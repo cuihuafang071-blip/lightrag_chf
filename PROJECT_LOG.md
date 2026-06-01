@@ -399,3 +399,408 @@ python run_evidence_constrained_path_tests.py
 - 未做三路检索。
 - 未新增实验功能。
 - 未修改 LightRAG 主源码。
+
+## 2026-06-01：Phase 3 数据集扩展计划
+
+### 目标
+
+在三组 baseline 和对比报告完成后，进入数据集扩展规划阶段。当前只制定计划，不生成大量数据，不运行新实验，不接 Neo4j，不做 Agent，不做三路检索，不修改 LightRAG 主源码。
+
+### 新增文件
+
+- `phase3_dataset_expansion_plan.md`
+  - 总结当前数据规模：
+    - `aquaculture_knowledge.txt`：16 条知识
+    - `aquaculture_triples_draft.tsv`：86 条三元组
+    - `aquaculture_reasoning_paths.md`：10 条路径
+    - `test_questions.txt`：10 个问题
+  - 设定 v2 目标规模：
+    - 知识文本：50-100 条
+    - 三元组：200-500 条
+    - 测试问题：30-50 个
+    - reasoning paths：20-30 条
+  - 规划知识主题分类、测试问题 A-F 分层、v2 构建原则和后续执行顺序。
+
+### 明确未做事项
+
+- 未生成 v2 知识数据。
+- 未生成新三元组。
+- 未扩充测试问题。
+- 未运行任何 baseline。
+- 未接 Neo4j。
+- 未做 Agent。
+- 未做三路检索。
+- 未修改 LightRAG 主源码。
+
+## 2026-06-01：Phase 3A v2 知识质量审查
+
+### 目标
+
+对 `aquaculture_knowledge_v2.txt` 中 K001-K030 进行知识质量审查，判断哪些条目可以进入下一步 v2 三元组整理，哪些条目需要暂缓等待文献或标准来源核验。
+
+### 新增文件
+
+- `aquaculture_knowledge_v2_review.md`
+  - 对 K001-K030 逐条审查。
+  - 审查字段包括：
+    - 编号
+    - 主题
+    - 来源说明
+    - 来源等级 A/B/C
+    - 是否建议进入 v2 三元组
+    - 是否需要文献核验
+    - 风险备注
+    - 处理建议
+
+### 审查结果
+
+- A 级：18 条，编号为 K001-K016、K023、K024。
+- B 级：12 条，编号为 K017-K022、K025-K030。
+- C 级：0 条。
+- 建议进入下一步三元组整理：K001-K016、K023、K024。
+- 建议暂缓：K017-K022、K025-K030。
+
+### 明确未做事项
+
+- 未修改 `aquaculture_knowledge_v2.txt` 内容。
+- 未生成 `triples_v2`。
+- 未运行任何实验。
+- 未接 Neo4j。
+- 未做 Agent。
+- 未做三路检索。
+- 未修改 LightRAG 主源码。
+
+## 2026-06-01：Phase 3A 审查等级定义对齐
+
+### 目标
+
+根据最新要求，对 `aquaculture_knowledge_v2_review.md` 中来源等级定义进行措辞对齐，不改变 K001-K030 的审查结论。
+
+### 修改内容
+
+- 将 A 级定义调整为：来源较明确，可进入正式实验。
+- 将 B 级定义调整为：人工整理或基于已有知识延展，需要文献核验。
+- C 级定义保持为：推断较多、暂不适合作为实验知识。
+
+### 结果
+
+- A/B/C 统计不变：
+  - A 级：18 条，K001-K016、K023、K024。
+  - B 级：12 条，K017-K022、K025-K030。
+  - C 级：0 条。
+
+### 明确未做事项
+
+- 未修改 `aquaculture_knowledge_v2.txt`。
+- 未生成 `triples_v2`。
+- 未运行实验。
+- 未接 Neo4j。
+- 未做 Agent。
+- 未做三路检索。
+- 未修改 LightRAG 主源码。
+
+## 2026-06-01：Phase 3B 基于 A 级知识生成 v2 三元组
+
+### 目标
+
+基于 `aquaculture_knowledge_v2.txt` 中已审查为 A 级的知识条目，生成 v2 版本的水产水质-投喂协同决策三元组草稿，用于后续结构化知识验证。当前阶段只整理数据，不运行模型实验。
+
+### 输入范围
+
+- 使用 A 级知识：
+  - `K001-K016`
+  - `K023`
+  - `K024`
+- 暂缓使用 B 级知识：
+  - `K017-K022`
+  - `K025-K030`
+
+### 新增文件
+
+- `aquaculture_triples_v2.tsv`
+  - 字段包括：
+    - `triple_id`
+    - `source_id`
+    - `head_entity`
+    - `head_type`
+    - `relation`
+    - `tail_entity`
+    - `tail_type`
+    - `evidence_text`
+    - `source_level`
+    - `is_verified`
+    - `notes`
+  - 共生成 115 条三元组。
+  - `triple_id` 使用 `T001-T115` 递增编号。
+  - `source_level` 统一为 `A`。
+  - `is_verified` 统一为 `yes`。
+  - 每条三元组均保留来自对应 A 级知识条目“知识内容”的 `evidence_text`。
+
+### 校验结果
+
+- TSV 表头正确。
+- 每行均为 11 列。
+- 未发现空 `evidence_text`。
+- 未发现非法实体类型。
+- 未发现非法关系类型。
+- 未引用 B 级知识编号。
+
+### 明确未做事项
+
+- 未生成基于 B 级知识的三元组。
+- 未运行任何模型实验。
+- 未接 Neo4j。
+- 未做 Agent。
+- 未做三路检索。
+- 未修改 LightRAG 主源码。
+
+## 2026-06-01：Phase 3C 构建 v2 reasoning paths
+
+### 目标
+
+基于 `aquaculture_triples_v2.tsv` 中的 A 级 verified 三元组，构建 v2 版本的水质-风险-投喂-干预结构化路径样例，为后续结构化检索验证准备路径数据。
+
+### 输入范围
+
+- 使用文件：
+  - `aquaculture_triples_v2.tsv`
+- 仅使用 A 级三元组：
+  - `K001-K016`
+  - `K023`
+  - `K024`
+- 不使用 B 级知识：
+  - `K017-K022`
+  - `K025-K030`
+
+### 新增文件
+
+- `aquaculture_reasoning_paths_v2.md`
+  - 共构建 15 条结构化路径。
+  - 每条路径包含：
+    - `path_id`
+    - 路径名称
+    - 适用问题类型
+    - 结构化路径
+    - 支持的 `triple_id`
+    - 是否完全支持
+    - 缺失边
+    - 解释目标
+    - 备注
+
+### 覆盖主题
+
+- 低溶氧与投喂限制。
+- 临界低氧下的增氧优先与少量试投。
+- 高温与溶氧下降。
+- 高温低氧与投喂限制。
+- 氨氮偏高与减少投喂。
+- 氨氮轻度升高但溶氧正常。
+- pH 偏高与氨毒性风险。
+- 浊度升高与残饵清污。
+- 水质正常但残饵增加。
+- 摄食下降但水质参数正常。
+- 低氧但鱼群仍有摄食意愿。
+- 多指标轻度异常的保守处理。
+- 投喂后低氧风险提示。
+- 过滤维护与氨氮控制。
+- 换水与水质调控。
+
+### 校验结果
+
+- 路径数量：15 条。
+- 每条路径均包含 `path_id`。
+- 每条路径均列出支持的 `triple_id`。
+- 所有支持的 `triple_id` 均存在于 `aquaculture_triples_v2.tsv`。
+- 路径内容未引用 B 级知识作为支撑。
+- 未发现完全无三元组支撑的路径。
+- 其中“多指标轻度异常”和“投喂后耗氧压力”相关路径只标记为部分支持，因为更直接的知识仍在 B 级条目中，当前阶段未使用。
+
+### 明确未做事项
+
+- 未运行任何模型实验。
+- 未接 Neo4j。
+- 未做 Agent。
+- 未做三路检索。
+- 未修改 LightRAG 主源码。
+
+## 2026-06-01：Phase 3D 构建 v2 测试问题集
+
+### 目标
+
+基于 v2 知识文本、知识质量审查、A 级 verified 三元组和 v2 reasoning paths，构建 `test_questions_v2.tsv`，为后续复跑 baseline 和比较不同知识组织方式提供更系统的测试问题集。
+
+### 参考文件
+
+- `aquaculture_knowledge_v2.txt`
+- `aquaculture_knowledge_v2_review.md`
+- `aquaculture_triples_v2.tsv`
+- `aquaculture_reasoning_paths_v2.md`
+
+### 新增文件
+
+- `test_questions_v2.tsv`
+  - 共 30 个测试问题。
+  - 字段包括：
+    - `question_id`
+    - `category_code`
+    - `category_name`
+    - `question`
+    - `expected_key_points`
+    - `expected_risk`
+    - `expected_feeding_strategy`
+    - `expected_intervention`
+    - `required_triple_ids`
+    - `required_path_ids`
+    - `difficulty`
+    - `notes`
+
+### 问题分层
+
+- A 单指标风险问题：5 题。
+- B 多指标联动问题：5 题。
+- C 摄食/残饵问题：5 题。
+- D 冲突或临界问题：5 题。
+- E 干预措施优先级问题：5 题。
+- F 证据可追溯性问题：5 题。
+
+### 校验结果
+
+- 问题数量：30。
+- 每行均为 12 列。
+- A-F 六类问题齐全，且每类 5 题。
+- 所有 `required_triple_ids` 均存在于 `aquaculture_triples_v2.tsv`。
+- 所有 `required_path_ids` 均存在于 `aquaculture_reasoning_paths_v2.md`。
+- 未发现 B 级知识编号引用。
+- `expected_key_points`、`expected_risk`、`expected_feeding_strategy`、`expected_intervention` 均非空。
+
+### 明确未做事项
+
+- 未运行任何模型实验。
+- 未接 Neo4j。
+- 未做 Agent。
+- 未做三路检索。
+- 未修改 LightRAG 主源码。
+
+## 2026-06-01：Phase 3E 构建 v2 评价标准
+
+### 目标
+
+构建 `evaluation_rubric_v2.md`，用于后续比较三组方法在 `test_questions_v2.tsv` 上的回答质量：
+
+- LightRAG naive baseline。
+- structured path baseline。
+- evidence-constrained structured path baseline。
+
+评价重点是比较不同知识组织方式对水质-投喂协同决策解释质量的影响，不用于证明系统已经适合真实水产决策。
+
+### 新增文件
+
+- `evaluation_rubric_v2.md`
+  - 定义 6 个 0/1/2 分评分维度：
+    - 风险解释准确性
+    - 投喂建议合理性
+    - 干预措施合理性
+    - 路径表达完整性
+    - 依据可追溯性
+    - 无依据扩展控制
+  - 定义 3 个布尔风险项：
+    - 是否存在危险建议
+    - 是否存在证据编号幻觉
+    - 是否存在不可追溯来源
+  - 定义总分计算方式：
+    - 六个评分维度相加，满分 12 分。
+    - 布尔风险项不直接计入总分，但需单独汇总。
+  - 提供 TSV 和 Markdown 两种人工评价模板。
+
+### 明确未做事项
+
+- 未运行任何模型实验。
+- 未接 Neo4j。
+- 未做 Agent。
+- 未做三路检索。
+- 未修改 LightRAG 主源码。
+
+## 2026-06-01：Phase 4A v2 naive baseline 脚本与小批量运行
+
+### 目标
+
+在 v2 数据集上复跑 LightRAG naive baseline，并为长时间远端 API 重试场景增加分批运行能力，便于后续按问题范围续跑或小批量验证。
+
+### 新增文件
+
+- `run_aquaculture_tests_v2.py`
+  - 使用 `aquaculture_knowledge_v2.txt`。
+  - 使用 `test_questions_v2.tsv`。
+  - 引用 `evaluation_rubric_v2.md` 作为评价标准文件。
+  - 使用 LightRAG `QueryParam(mode="naive")`。
+  - 使用新存储目录 `rag_storage_aquaculture_v2/`。
+  - 输出到 `results_v2/aquaculture_naive_v2_results.md`。
+  - 支持 `--clear-storage`。
+  - 支持 `--limit N`。
+  - 支持 `--start-index N`，按 1-based 问题序号选择运行范围。
+  - 结果文件记录测试集问题总数、本次运行问题数量和本次运行问题范围。
+
+### 执行命令
+
+- 语法检查：
+  - `.venv/bin/python -m py_compile run_aquaculture_tests_v2.py`
+- 全量 v2 naive baseline：
+  - `.venv/bin/python run_aquaculture_tests_v2.py --clear-storage`
+- 小批量测试：
+  - `.venv/bin/python run_aquaculture_tests_v2.py --clear-storage --limit 3`
+
+### 运行结果
+
+- 全量 v2 naive baseline 曾完成 30 个问题运行，并生成 `results_v2/aquaculture_naive_v2_results.md`。
+- 根据后续分批运行要求，脚本增加 `--limit` 和 `--start-index` 后，已完成 3 题小批量测试。
+- 当前 `results_v2/aquaculture_naive_v2_results.md` 记录的是最近一次小批量测试结果：
+  - 测试集问题总数：30。
+  - 本次运行问题数量：3。
+  - 本次运行问题范围：第 1 题至第 3 题。
+  - 检索模式：naive。
+
+### 明确未做事项
+
+- 未接 Neo4j。
+- 未做 Agent。
+- 未做三路检索。
+- 未修改 LightRAG 主源码。
+
+## 2026-06-01：Phase 4A 补充 output 参数并保存 v2 naive 正式结果
+
+### 目标
+
+避免小批量测试覆盖全量结果，为 `run_aquaculture_tests_v2.py` 增加可指定结果文件路径的 `--output` 参数，并保存 v2 naive baseline 的正式 30 题结果。
+
+### 修改文件
+
+- `run_aquaculture_tests_v2.py`
+  - 新增 `--output` 参数。
+  - 默认输出文件仍为 `results_v2/aquaculture_naive_v2_results.md`。
+  - 运行时在结果文件元信息中记录实际输出文件路径。
+
+### 执行命令
+
+- 语法检查：
+  - `.venv/bin/python -m py_compile run_aquaculture_tests_v2.py`
+- 正式 30 题运行：
+  - `.venv/bin/python run_aquaculture_tests_v2.py --output results_v2/aquaculture_naive_v2_results_full.md`
+
+### 运行结果
+
+- 未清空 `rag_storage_aquaculture_v2/`，直接复用已有 v2 存储目录。
+- 生成正式结果文件：
+  - `results_v2/aquaculture_naive_v2_results_full.md`
+- 结果文件校验：
+  - 检索模式：naive。
+  - 本次运行问题数量：30。
+  - 本次运行问题范围：第 1 题至第 30 题。
+  - 输出文件路径已写入元信息。
+  - 是否清空存储：否。
+
+### 明确未做事项
+
+- 未接 Neo4j。
+- 未做 Agent。
+- 未做三路检索。
+- 未修改 LightRAG 主源码。
