@@ -1154,3 +1154,47 @@ python run_evidence_constrained_path_tests.py
 - 未做 Agent。
 - 未做三路检索。
 - 未修改 LightRAG 主源码。
+
+## 2026-06-02：Phase 5A 论文实验章节草稿整理
+
+### 目标
+
+基于 v2 三组 baseline、人工评分结果、评分审核报告和 4E 对比报告，整理一版可放入论文的“实验设计与结果分析”章节草稿。
+
+### 输入文件
+
+- `results_v2/v2_experiment_comparison_report.md`
+- `results_v2/v2_evaluation_summary.md`
+- `results_v2/v2_manual_evaluation_audit_report.md`
+- `evaluation_rubric_v2.md`
+- `test_questions_v2.tsv`
+- `aquaculture_knowledge_v2.txt`
+- `aquaculture_triples_v2.tsv`
+- `aquaculture_reasoning_paths_v2.md`
+
+### 新增文件
+
+- `results_v2/v2_paper_experiment_section_draft.md`
+  - 按中文论文实验章节风格组织。
+  - 包含实验目的、数据集构建、对比方法设置、评价指标、实验结果、分维度结果分析、风险项分析、典型案例分析、局限性和阶段性结论。
+  - 明确保持保守表述，不声称方法可直接用于真实投喂决策。
+
+### 主要内容
+
+- v2 数据集包括 30 条知识文本、115 条 A 级 verified 三元组、15 条 reasoning paths 和 30 个 A-F 分类测试问题。
+- 对比方法包括 `naive_rag`、`structured_path` 和 `evidence_constrained_path`。
+- 报告记录平均总分：`naive_rag` 8.80、`structured_path` 11.43、`evidence_constrained_path` 11.17。
+- 章节草稿说明结构化路径提升解释链条和证据组织，证据约束降低编号幻觉但不能完全消除，也未全面超过 `structured_path`。
+
+### 明确未做事项
+
+- 未重新运行 baseline。
+- 未修改三组 baseline 结果。
+- 未修改 v2 数据集。
+- 未修改人工评分表。
+- 未重新评分。
+- 未生成新的实验数据。
+- 未接 Neo4j。
+- 未做 Agent。
+- 未做三路检索。
+- 未修改 LightRAG 主源码。
