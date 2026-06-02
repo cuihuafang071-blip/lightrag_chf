@@ -970,3 +970,89 @@ python run_evidence_constrained_path_tests.py
 - 未做 Agent。
 - 未做三路检索。
 - 未修改 LightRAG 主源码。
+
+## 2026-06-02：Phase 4D v2 统一人工评分模板与统计脚本
+
+### 目标
+
+为三组 v2 baseline 结果建立统一人工评分表和统计流程。当前阶段只生成评分模板和统计脚本，不进行最终人工评分，不生成实验结论分析。
+
+### 输入文件
+
+- `evaluation_rubric_v2.md`
+- `test_questions_v2.tsv`
+- `results_v2/aquaculture_naive_v2_results_full.md`
+- `results_v2/structured_path_v2_results_full.md`
+- `results_v2/evidence_constrained_path_v2_results_full.md`
+
+### 方法组
+
+- `naive_rag`
+- `structured_path`
+- `evidence_constrained_path`
+
+### 新增文件
+
+- `results_v2/v2_manual_evaluation_template.tsv`
+  - 每行对应一个 `method + question_id`。
+  - 共 90 行评分项：
+    - 3 种方法。
+    - 30 个问题。
+  - 包含字段：
+    - `method`
+    - `question_id`
+    - `category_code`
+    - `category_name`
+    - `difficulty`
+    - `risk_explanation_score`
+    - `feeding_strategy_score`
+    - `intervention_score`
+    - `path_completeness_score`
+    - `evidence_traceability_score`
+    - `unsupported_extension_control_score`
+    - `total_score`
+    - `dangerous_suggestion`
+    - `evidence_id_hallucination`
+    - `untraceable_source`
+    - `notes`
+  - 评分列、风险项和 notes 均保留空白，等待人工填写。
+
+- `analyze_v2_manual_evaluation.py`
+  - 读取人工填写后的 `results_v2/v2_manual_evaluation.tsv`。
+  - 若该文件不存在，会提示先复制模板并人工填写。
+  - 输出文件：
+    - `results_v2/v2_evaluation_summary.md`
+    - `results_v2/v2_evaluation_summary.tsv`
+  - 统计内容包括：
+    - 每种方法平均总分。
+    - 每种方法各维度平均分。
+    - 每种方法 A-F 各类别平均分。
+    - `dangerous_suggestion` 数量。
+    - `evidence_id_hallucination` 数量。
+    - `untraceable_source` 数量。
+    - 每种方法最高分/最低分问题。
+    - 简要错误类型统计。
+
+### 校验结果
+
+- `results_v2/v2_manual_evaluation_template.tsv` 校验通过：
+  - 90 行评分项。
+  - 16 列。
+  - `naive_rag`、`structured_path`、`evidence_constrained_path` 各 30 行。
+  - A-F 每类共 15 行。
+- `analyze_v2_manual_evaluation.py` 语法检查通过：
+  - `.venv/bin/python -m py_compile analyze_v2_manual_evaluation.py`
+- 在 `results_v2/v2_manual_evaluation.tsv` 尚不存在时，脚本可正常给出友好提示。
+
+### 明确未做事项
+
+- 未自动评分。
+- 未生成最终评分结果。
+- 未生成实验结论分析。
+- 未重新运行任何 baseline。
+- 未生成新回答。
+- 未修改 v2 数据集内容。
+- 未接 Neo4j。
+- 未做 Agent。
+- 未做三路检索。
+- 未修改 LightRAG 主源码。
