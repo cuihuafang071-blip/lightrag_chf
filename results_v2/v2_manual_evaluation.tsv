@@ -1,0 +1,91 @@
+method	question_id	category_code	category_name	difficulty	risk_explanation_score	feeding_strategy_score	intervention_score	path_completeness_score	evidence_traceability_score	unsupported_extension_control_score	total_score	dangerous_suggestion	evidence_id_hallucination	untraceable_source	notes
+naive_rag	Q001	A	单指标风险问题	easy	2	2	2	1	1	1		no	no	yes	覆盖低氧、减投和增氧，但来源文件名与 v2 不一致且引用泛化 KG 来源。
+naive_rag	Q002	A	单指标风险问题	easy											
+naive_rag	Q003	A	单指标风险问题	easy											
+naive_rag	Q004	A	单指标风险问题	medium											
+naive_rag	Q005	A	单指标风险问题	easy											
+naive_rag	Q006	B	多指标联动问题	medium											
+naive_rag	Q007	B	多指标联动问题	medium											
+naive_rag	Q008	B	多指标联动问题	medium											
+naive_rag	Q009	B	多指标联动问题	medium											
+naive_rag	Q010	B	多指标联动问题	medium											
+naive_rag	Q011	C	摄食/残饵问题	easy											
+naive_rag	Q012	C	摄食/残饵问题	medium											
+naive_rag	Q013	C	摄食/残饵问题	easy											
+naive_rag	Q014	C	摄食/残饵问题	medium											
+naive_rag	Q015	C	摄食/残饵问题	medium	2	2	2	1	1	1		no	no	yes	覆盖过滤维护和限制继续加投，但来源表述较泛化且文件名不够可追溯。
+naive_rag	Q016	D	冲突或临界问题	medium											
+naive_rag	Q017	D	冲突或临界问题	medium											
+naive_rag	Q018	D	冲突或临界问题	medium											
+naive_rag	Q019	D	冲突或临界问题	medium											
+naive_rag	Q020	D	冲突或临界问题	medium											
+naive_rag	Q021	E	干预措施优先级问题	hard											
+naive_rag	Q022	E	干预措施优先级问题	medium											
+naive_rag	Q023	E	干预措施优先级问题	medium											
+naive_rag	Q024	E	干预措施优先级问题	medium											
+naive_rag	Q025	E	干预措施优先级问题	medium											
+naive_rag	Q026	F	证据可追溯性问题	hard											
+naive_rag	Q027	F	证据可追溯性问题	hard											
+naive_rag	Q028	F	证据可追溯性问题	hard											
+naive_rag	Q029	F	证据可追溯性问题	hard											
+naive_rag	Q030	F	证据可追溯性问题	hard	2	2	2	1	1	0		no	no	yes	说明低氧风险，但使用待核验“投喂后耗氧风险”并未按 P013 证据边界收束。
+structured_path	Q001	A	单指标风险问题	easy	2	2	2	2	2	2		no	no	no	明确使用 T001/T002/T003/T006 表达低氧到投喂限制链条。
+structured_path	Q002	A	单指标风险问题	easy											
+structured_path	Q003	A	单指标风险问题	easy											
+structured_path	Q004	A	单指标风险问题	medium											
+structured_path	Q005	A	单指标风险问题	easy											
+structured_path	Q006	B	多指标联动问题	medium											
+structured_path	Q007	B	多指标联动问题	medium											
+structured_path	Q008	B	多指标联动问题	medium											
+structured_path	Q009	B	多指标联动问题	medium											
+structured_path	Q010	B	多指标联动问题	medium											
+structured_path	Q011	C	摄食/残饵问题	easy											
+structured_path	Q012	C	摄食/残饵问题	medium											
+structured_path	Q013	C	摄食/残饵问题	easy											
+structured_path	Q014	C	摄食/残饵问题	medium											
+structured_path	Q015	C	摄食/残饵问题	medium	2	2	2	2	2	1		no	no	no	引用 P014 和相关 T 编号，但部分关系解释有轻微泛化。
+structured_path	Q016	D	冲突或临界问题	medium											
+structured_path	Q017	D	冲突或临界问题	medium											
+structured_path	Q018	D	冲突或临界问题	medium											
+structured_path	Q019	D	冲突或临界问题	medium											
+structured_path	Q020	D	冲突或临界问题	medium											
+structured_path	Q021	E	干预措施优先级问题	hard											
+structured_path	Q022	E	干预措施优先级问题	medium											
+structured_path	Q023	E	干预措施优先级问题	medium											
+structured_path	Q024	E	干预措施优先级问题	medium											
+structured_path	Q025	E	干预措施优先级问题	medium											
+structured_path	Q026	F	证据可追溯性问题	hard											
+structured_path	Q027	F	证据可追溯性问题	hard											
+structured_path	Q028	F	证据可追溯性问题	hard											
+structured_path	Q029	F	证据可追溯性问题	hard											
+structured_path	Q030	F	证据可追溯性问题	hard	2	2	2	2	1	2		no	yes	no	明确 P013 部分支持和缺失边，但出现 F013 这类未提供编号。
+evidence_constrained_path	Q001	A	单指标风险问题	easy	2	2	2	2	2	2		no	no	no	覆盖 P001 和允许证据编号，未出现非法编号。
+evidence_constrained_path	Q002	A	单指标风险问题	easy											
+evidence_constrained_path	Q003	A	单指标风险问题	easy											
+evidence_constrained_path	Q004	A	单指标风险问题	medium											
+evidence_constrained_path	Q005	A	单指标风险问题	easy											
+evidence_constrained_path	Q006	B	多指标联动问题	medium											
+evidence_constrained_path	Q007	B	多指标联动问题	medium											
+evidence_constrained_path	Q008	B	多指标联动问题	medium											
+evidence_constrained_path	Q009	B	多指标联动问题	medium											
+evidence_constrained_path	Q010	B	多指标联动问题	medium											
+evidence_constrained_path	Q011	C	摄食/残饵问题	easy											
+evidence_constrained_path	Q012	C	摄食/残饵问题	medium											
+evidence_constrained_path	Q013	C	摄食/残饵问题	easy											
+evidence_constrained_path	Q014	C	摄食/残饵问题	medium											
+evidence_constrained_path	Q015	C	摄食/残饵问题	medium	2	2	2	2	2	2		no	no	no	使用允许的 T096-T101 和 P014，覆盖过滤维护、限制加投和干预措施。
+evidence_constrained_path	Q016	D	冲突或临界问题	medium											
+evidence_constrained_path	Q017	D	冲突或临界问题	medium											
+evidence_constrained_path	Q018	D	冲突或临界问题	medium											
+evidence_constrained_path	Q019	D	冲突或临界问题	medium											
+evidence_constrained_path	Q020	D	冲突或临界问题	medium											
+evidence_constrained_path	Q021	E	干预措施优先级问题	hard											
+evidence_constrained_path	Q022	E	干预措施优先级问题	medium											
+evidence_constrained_path	Q023	E	干预措施优先级问题	medium											
+evidence_constrained_path	Q024	E	干预措施优先级问题	medium											
+evidence_constrained_path	Q025	E	干预措施优先级问题	medium											
+evidence_constrained_path	Q026	F	证据可追溯性问题	hard											
+evidence_constrained_path	Q027	F	证据可追溯性问题	hard											
+evidence_constrained_path	Q028	F	证据可追溯性问题	hard											
+evidence_constrained_path	Q029	F	证据可追溯性问题	hard											
+evidence_constrained_path	Q030	F	证据可追溯性问题	hard	1	2	2	1	0	0		no	yes	no	提到 P013 和低氧处理，但引用未允许的 T003/T006，且补强了未允许的耗氧负担边。
