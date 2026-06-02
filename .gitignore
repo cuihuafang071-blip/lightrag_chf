@@ -69,3 +69,4 @@ test_*
 # Cline files
 memory-bank/
 rag_storage_aquaculture_v2/
+!test_questions_v2.tsv
