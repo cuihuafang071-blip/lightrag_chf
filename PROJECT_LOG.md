@@ -1107,3 +1107,50 @@ python run_evidence_constrained_path_tests.py
 - 未做 Agent。
 - 未做三路检索。
 - 未修改 LightRAG 主源码。
+
+## 2026-06-02：Phase 4E 三组 v2 实验对比报告
+
+### 目标
+
+基于已完成的 v2 naive baseline、structured path baseline、evidence-constrained structured path baseline，以及人工评分表、统计摘要和审核报告，整理三组方法的阶段性对比分析。
+
+### 输入文件
+
+- `results_v2/v2_evaluation_summary.md`
+- `results_v2/v2_evaluation_summary.tsv`
+- `results_v2/v2_manual_evaluation.tsv`
+- `results_v2/v2_manual_evaluation_audit_report.md`
+- `results_v2/aquaculture_naive_v2_results_full.md`
+- `results_v2/structured_path_v2_results_full.md`
+- `results_v2/evidence_constrained_path_v2_results_full.md`
+- `evaluation_rubric_v2.md`
+
+### 新增文件
+
+- `results_v2/v2_experiment_comparison_report.md`
+  - 记录三组方法设置。
+  - 汇总总体平均分、分维度结果、分类别结果和风险项。
+  - 分析 `Q026`、`Q028`、`Q030` 三个典型案例。
+  - 保守讨论结构化路径与证据约束的作用和局限。
+
+### 主要观察
+
+- `naive_rag` 平均总分为 8.80，能生成基本安全回答，但路径表达和证据可追溯性不足。
+- `structured_path` 平均总分为 11.43，当前三组方法中最高，路径完整性和证据组织明显改善。
+- `evidence_constrained_path` 平均总分为 11.17，证据追溯略高于 `structured_path`，证据编号幻觉数量从 3 降为 1，但总分未全面超过 `structured_path`。
+- 三组方法均未出现危险建议。
+- `naive_rag` 的不可追溯来源为 30/30。
+- 证据约束只能减少编号层面的幻觉，不能自动消除所有无依据扩展。
+
+### 明确未做事项
+
+- 未重新运行 baseline。
+- 未修改三组 baseline 结果。
+- 未修改 v2 数据集。
+- 未修改人工评分表。
+- 未重新评分。
+- 未生成新的实验数据。
+- 未接 Neo4j。
+- 未做 Agent。
+- 未做三路检索。
+- 未修改 LightRAG 主源码。
