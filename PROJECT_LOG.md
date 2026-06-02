@@ -1056,3 +1056,54 @@ python run_evidence_constrained_path_tests.py
 - 未做 Agent。
 - 未做三路检索。
 - 未修改 LightRAG 主源码。
+
+## 2026-06-02：Phase 4D-1 人工评分校准材料
+
+### 目标
+
+为人工评分前的尺度校准整理代表性问题材料。当前阶段只抽取并并列展示三组 v2 baseline 在指定问题上的回答内容，不给分、不比较优劣、不进入实验结论分析。
+
+### 输入文件
+
+- `results_v2/aquaculture_naive_v2_results_full.md`
+- `results_v2/structured_path_v2_results_full.md`
+- `results_v2/evidence_constrained_path_v2_results_full.md`
+
+### 新增文件
+
+- `results_v2/manual_scoring_calibration_Q001_Q015_Q030.md`
+  - 按 `Q001`、`Q015`、`Q030` 分组。
+  - 每个问题包含：
+    - 问题原文。
+    - Expected 字段。
+    - `naive_rag` 的回答。
+    - `structured_path` 的回答。
+    - `evidence_constrained_path` 的回答。
+  - 对 `evidence_constrained_path` 额外包含：
+    - `allowed_triple_ids`
+    - `allowed_path_ids`
+    - `allowed_source_ids`
+    - `detected_triple_ids_in_answer`
+    - `detected_path_ids_in_answer`
+    - `detected_source_ids_in_answer`
+    - `evidence_id_hallucination`
+    - `hallucinated_ids`
+
+### 校验结果
+
+- 文件包含 3 个问题分组：`Q001`、`Q015`、`Q030`。
+- 每个问题均包含三组方法回答。
+- 未发现缺失模型回答。
+- 每个 `evidence_constrained_path` 分组均包含 allowed ids、detected ids 和编号幻觉字段。
+
+### 明确未做事项
+
+- 未自动评分。
+- 未修改 baseline 结果。
+- 未修改 v2 数据集内容。
+- 未重新运行任何 baseline。
+- 未生成新回答。
+- 未接 Neo4j。
+- 未做 Agent。
+- 未做三路检索。
+- 未修改 LightRAG 主源码。
