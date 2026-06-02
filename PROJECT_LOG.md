@@ -804,3 +804,75 @@ python run_evidence_constrained_path_tests.py
 - 未做 Agent。
 - 未做三路检索。
 - 未修改 LightRAG 主源码。
+
+## 2026-06-02：Phase 4B v2 Structured Path Baseline
+
+### 目标
+
+基于阶段 2 的结构化路径 baseline 思路，创建 v2 版本脚本，在 v2 数据集上运行本地结构化检索 + LLM 生成实验。当前阶段不使用 LightRAG 检索、不接 Neo4j、不做 Agent、不做三路检索。
+
+### 新增文件
+
+- `run_structured_path_tests_v2.py`
+  - 读取 `test_questions_v2.tsv`。
+  - 读取 `aquaculture_triples_v2.tsv`。
+  - 读取 `aquaculture_reasoning_paths_v2.md`。
+  - 引用 `evaluation_rubric_v2.md`。
+  - 复用旧版 structured path baseline 的本地字符 n-gram TF-IDF + 领域关键词加权检索思路。
+  - 支持参数：
+    - `--output`
+    - `--limit`
+    - `--start-index`
+    - `--top-k-triples`
+    - `--top-k-paths`
+  - 默认输出文件为 `results_v2/structured_path_v2_results.md`。
+
+### 输入文件
+
+- `test_questions_v2.tsv`
+- `aquaculture_triples_v2.tsv`
+- `aquaculture_reasoning_paths_v2.md`
+- `evaluation_rubric_v2.md`
+
+### 输出文件
+
+- 小样本测试：
+  - `results_v2/structured_path_v2_results_sample.md`
+- 正式 full 结果：
+  - `results_v2/structured_path_v2_results_full.md`
+
+### 执行命令
+
+- 语法检查：
+  - `.venv/bin/python -m py_compile run_structured_path_tests_v2.py`
+- 小样本测试：
+  - `.venv/bin/python run_structured_path_tests_v2.py --limit 3 --output results_v2/structured_path_v2_results_sample.md`
+- 正式 30 题运行：
+  - `.venv/bin/python run_structured_path_tests_v2.py --output results_v2/structured_path_v2_results_full.md`
+
+### 运行结果
+
+- 语法检查通过。
+- sample 文件已生成，包含 3 个问题。
+- full 文件已生成，包含 30 个问题。
+- `results_v2/structured_path_v2_results_full.md` 元信息记录：
+  - 实验名称：v2 Aquaculture Structured Path Baseline。
+  - 输入 triple 文件：`aquaculture_triples_v2.tsv`。
+  - 输入 reasoning path 文件：`aquaculture_reasoning_paths_v2.md`。
+  - 测试问题文件：`test_questions_v2.tsv`。
+  - 测试集问题总数：30。
+  - 本次运行问题数量：30。
+  - 本次运行范围：第 1 题至第 30 题。
+  - 输出文件：`results_v2/structured_path_v2_results_full.md`。
+  - 是否使用 LightRAG：否。
+  - 是否使用 Neo4j：否。
+  - 是否使用 Agent：否。
+
+### 明确未做事项
+
+- 未修改旧版 `run_structured_path_tests.py`。
+- 未修改 v2 数据集内容。
+- 未接 Neo4j。
+- 未做 Agent。
+- 未做三路检索。
+- 未修改 LightRAG 主源码。
