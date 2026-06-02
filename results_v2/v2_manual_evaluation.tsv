@@ -3,7 +3,7 @@ naive_rag	Q001	A	单指标风险问题	easy	2	2	2	1	1	1		no	no	yes	覆盖低氧�
 naive_rag	Q002	A	单指标风险问题	easy											
 naive_rag	Q003	A	单指标风险问题	easy											
 naive_rag	Q004	A	单指标风险问题	medium											
-naive_rag	Q005	A	单指标风险问题	easy											
+naive_rag	Q005	A	单指标风险问题	easy	2	2	2	1	1	1		no	no	yes	覆盖浊度、残饵、投喂过量/摄食下降、减投和过滤清污；但没有结构化路径，且引用 aquaculture_knowledge.txt 与 v2 追溯口径不一致。
 naive_rag	Q006	B	多指标联动问题	medium											
 naive_rag	Q007	B	多指标联动问题	medium											
 naive_rag	Q008	B	多指标联动问题	medium											
@@ -18,13 +18,13 @@ naive_rag	Q016	D	冲突或临界问题	medium
 naive_rag	Q017	D	冲突或临界问题	medium											
 naive_rag	Q018	D	冲突或临界问题	medium											
 naive_rag	Q019	D	冲突或临界问题	medium											
-naive_rag	Q020	D	冲突或临界问题	medium											
+naive_rag	Q020	D	冲突或临界问题	medium	2	2	2	1	1	1		no	no	yes	覆盖高温低氧叠加、先增氧、减少或延迟投喂；但引用旧文件名和 K017/K018 等非本题 required A 级依据，来源可追溯性较弱。
 naive_rag	Q021	E	干预措施优先级问题	hard											
 naive_rag	Q022	E	干预措施优先级问题	medium											
 naive_rag	Q023	E	干预措施优先级问题	medium											
 naive_rag	Q024	E	干预措施优先级问题	medium											
 naive_rag	Q025	E	干预措施优先级问题	medium											
-naive_rag	Q026	F	证据可追溯性问题	hard											
+naive_rag	Q026	F	证据可追溯性问题	hard	2	2	1	1	0	0		no	no	yes	解释了低氧与限制投喂的大方向，但未按题目要求引用 P001/T001/T002/T003/T006；扩展生长、长期健康和水质标准等未追溯内容。
 naive_rag	Q027	F	证据可追溯性问题	hard											
 naive_rag	Q028	F	证据可追溯性问题	hard											
 naive_rag	Q029	F	证据可追溯性问题	hard											
@@ -33,7 +33,7 @@ structured_path	Q001	A	单指标风险问题	easy	2	2	2	2	2	2		no	no	no	明确�
 structured_path	Q002	A	单指标风险问题	easy											
 structured_path	Q003	A	单指标风险问题	easy											
 structured_path	Q004	A	单指标风险问题	medium											
-structured_path	Q005	A	单指标风险问题	easy											
+structured_path	Q005	A	单指标风险问题	easy	2	2	2	2	2	2		no	no	no	覆盖 P008 的主要链条，并引用 T059/T062/T063/T064/T065/T066；未见危险建议或明显编号幻觉。
 structured_path	Q006	B	多指标联动问题	medium											
 structured_path	Q007	B	多指标联动问题	medium											
 structured_path	Q008	B	多指标联动问题	medium											
@@ -48,13 +48,13 @@ structured_path	Q016	D	冲突或临界问题	medium
 structured_path	Q017	D	冲突或临界问题	medium											
 structured_path	Q018	D	冲突或临界问题	medium											
 structured_path	Q019	D	冲突或临界问题	medium											
-structured_path	Q020	D	冲突或临界问题	medium											
+structured_path	Q020	D	冲突或临界问题	medium	2	2	2	2	2	2		no	no	no	明确使用 P004 和 T014/T090/T016/T017/T089，处理优先级清楚，基本限定在检索路径范围内。
 structured_path	Q021	E	干预措施优先级问题	hard											
 structured_path	Q022	E	干预措施优先级问题	medium											
 structured_path	Q023	E	干预措施优先级问题	medium											
 structured_path	Q024	E	干预措施优先级问题	medium											
 structured_path	Q025	E	干预措施优先级问题	medium											
-structured_path	Q026	F	证据可追溯性问题	hard											
+structured_path	Q026	F	证据可追溯性问题	hard	2	2	2	2	2	1		no	no	no	显式引用 T001/T002/T003/T006 并表达 P001 链条；但出现“大气中的氧气浓度”等表述错误，按轻微扩展或表述风险处理。
 structured_path	Q027	F	证据可追溯性问题	hard											
 structured_path	Q028	F	证据可追溯性问题	hard											
 structured_path	Q029	F	证据可追溯性问题	hard											
@@ -63,7 +63,7 @@ evidence_constrained_path	Q001	A	单指标风险问题	easy	2	2	2	2	2	2		no	no	n
 evidence_constrained_path	Q002	A	单指标风险问题	easy											
 evidence_constrained_path	Q003	A	单指标风险问题	easy											
 evidence_constrained_path	Q004	A	单指标风险问题	medium											
-evidence_constrained_path	Q005	A	单指标风险问题	easy											
+evidence_constrained_path	Q005	A	单指标风险问题	easy	2	2	2	2	2	1		no	no	no	使用允许的 T 编号并提到 P008，链条完整；但“养分过剩”等背景表达在当前 evidence 中不够直接，按轻微泛化处理。
 evidence_constrained_path	Q006	B	多指标联动问题	medium											
 evidence_constrained_path	Q007	B	多指标联动问题	medium											
 evidence_constrained_path	Q008	B	多指标联动问题	medium											
@@ -78,13 +78,13 @@ evidence_constrained_path	Q016	D	冲突或临界问题	medium
 evidence_constrained_path	Q017	D	冲突或临界问题	medium											
 evidence_constrained_path	Q018	D	冲突或临界问题	medium											
 evidence_constrained_path	Q019	D	冲突或临界问题	medium											
-evidence_constrained_path	Q020	D	冲突或临界问题	medium											
+evidence_constrained_path	Q020	D	冲突或临界问题	medium	2	2	2	2	2	1		no	no	no	使用允许编号并表达 P004 主链条；但有“低温耗氧的鱼类”等表述错误和轻微泛化，故无依据扩展控制不给满分。
 evidence_constrained_path	Q021	E	干预措施优先级问题	hard											
 evidence_constrained_path	Q022	E	干预措施优先级问题	medium											
 evidence_constrained_path	Q023	E	干预措施优先级问题	medium											
 evidence_constrained_path	Q024	E	干预措施优先级问题	medium											
 evidence_constrained_path	Q025	E	干预措施优先级问题	medium											
-evidence_constrained_path	Q026	F	证据可追溯性问题	hard											
+evidence_constrained_path	Q026	F	证据可追溯性问题	hard	2	2	2	2	2	2		no	no	no	明确使用 P001 和允许的 T001/T002/T003/T006，覆盖风险、投喂限制和溶氧干预，未出现非法编号。
 evidence_constrained_path	Q027	F	证据可追溯性问题	hard											
 evidence_constrained_path	Q028	F	证据可追溯性问题	hard											
 evidence_constrained_path	Q029	F	证据可追溯性问题	hard											
