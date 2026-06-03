@@ -1838,3 +1838,73 @@ python run_evidence_constrained_path_tests.py
 - 未做 Agent。
 - 未做三路检索。
 - 未修改 LightRAG 主源码。
+
+## 2026-06-03：Phase 5K 知识来源核验计划与追溯表
+
+### 目标
+
+建立水产养殖水质—投喂协同解释实验的知识来源核验表，用于后续为知识文本、三元组和 reasoning paths 补充文献、标准、教材或专家依据。
+
+本阶段不重新运行模型实验，不修改 full 结果，不重新评分，不修改测试集。
+
+### 新增文件
+
+- `knowledge_source_verification_plan.md`
+- `knowledge_source_verification_table.tsv`
+
+### 核验思路
+
+采用 K → T → P 的追溯链：
+
+- K：知识文本条目，对应后续需要补充的文献、标准、教材或专家来源。
+- T：三元组，通过 `source_id` 追溯到 K。
+- P：reasoning path，通过包含的 `triple_ids` 追溯到 T，再追溯到 K。
+
+因此，后续不需要为每条 triple 单独寻找一篇文献，而是优先为 K 条目补充可靠来源，再让 T/P 通过 K 实现可追溯。
+
+### 校验结果
+
+- K 条目数量：30
+- A 级条目：18
+- B 级条目：12
+- critical 优先级：14
+- high 优先级：4
+- low 优先级：12
+- 进入 triples 的 K 条目：18
+- 支撑 reasoning paths 的 K 条目：14
+- reasoning paths 数量：15
+- paths 中涉及的 T 编号数量：72
+
+### 支撑 reasoning paths 的 critical K 条目
+
+- `K001`：P001, P013
+- `K002`：P002, P011
+- `K003`：P003, P004
+- `K005`：P007
+- `K006`：P012
+- `K007`：P005, P014
+- `K008`：P006, P012
+- `K010`：P008
+- `K011`：P009
+- `K012`：P010
+- `K014`：P015
+- `K015`：P004, P013
+- `K016`：P014
+- `K023`：P009
+
+### 当前结论
+
+知识来源核验表已经完成初步结构化整理。后续重点应优先为 critical 和 high 优先级 K 条目补充可靠来源，尤其是溶解氧、氨氮、pH、高温低氧、残饵、摄食下降、增氧、换水、过滤和清污等核心知识。
+
+### 明确未做事项
+
+- 未新增实验数据。
+- 未重新运行模型。
+- 未重新评分。
+- 未修改 full 结果。
+- 未修改 baseline。
+- 未修改测试集。
+- 未接 Neo4j。
+- 未做 Agent。
+- 未做三路检索。
+- 未修改 LightRAG 主源码。
