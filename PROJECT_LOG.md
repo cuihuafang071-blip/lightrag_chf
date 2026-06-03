@@ -1442,3 +1442,69 @@ python run_evidence_constrained_path_tests.py
 - 未做 Agent。
 - 未做三路检索。
 - 未修改 LightRAG 主源码。
+
+## 2026-06-03：Phase 5D-2 状态案例解释 Full 运行
+
+### 目标
+
+使用 `run_state_case_explanation_tests_v2.py` 分别运行 `naive_rag`、`structured_path` 和 `evidence_constrained_path` 三种方法的 13 个状态案例 full 实验。本阶段只生成三组 full 结果，不进行人工评分。
+
+### 语法检查
+
+- 已执行：
+  - `.venv/bin/python -m py_compile run_state_case_explanation_tests_v2.py`
+- 语法检查通过。
+
+### Full 运行结果
+
+- `results_v2/state_case_naive_v2_results_full.md`
+  - 包含 13 个案例。
+  - 使用 LightRAG `naive` 文本知识检索。
+- `results_v2/state_case_structured_path_v2_results_full.md`
+  - 包含 13 个案例。
+  - 使用本地 structured triples 和 reasoning paths 检索。
+- `results_v2/state_case_evidence_constrained_path_v2_results_full.md`
+  - 包含 13 个案例。
+  - 使用 allowed IDs 证据约束和生成后编号校验。
+
+三组 full 均记录：
+
+- 测试案例总数为 13。
+- 本次运行案例数量为 13。
+- 本次运行范围为第 1 个案例至第 13 个案例。
+- `expected_explanation` 未作为模型输入。
+- `related_path_ids` 和 `related_triple_ids` 未作为模型输入。
+- 未接 Neo4j。
+- 未做 Agent。
+- 未做三路检索。
+
+### Evidence ID 自动校验
+
+- `evidence_constrained_path` 为 13 个案例均记录 allowed IDs、detected IDs、`evidence_id_hallucination` 和 `hallucinated_ids`。
+- `detected_path_ids_in_answer` 可以正常识别回答中的 P 编号。
+- `evidence_id_hallucination=yes` 的案例数量为 5，`no` 的案例数量为 8。
+- 自动检测到编号幻觉的案例：
+  - `C003`：`T014`
+  - `C008`：`T083`
+  - `C009`：`T004`
+  - `C011`：`T036, T037, T038, T041, T042, T043, T044`
+  - `C013`：`T045`
+
+### 结果边界说明
+
+- `naive_rag` 使用完整 `aquaculture_knowledge_v2.txt`，可能检索到 B 级待核验知识。
+- 编号约束只能控制证据 ID，不能完全控制语义扩展。
+- full 结果仍需后续人工评分，不能仅依据自动编号校验判断回答质量。
+
+### 明确未做事项
+
+- 未修改原 30 题 baseline 结果。
+- 未修改三组原 baseline 结果。
+- 未修改 v2 问答测试集。
+- 未修改 v2 人工评分表。
+- 未修改原三组问答 full results。
+- 未重新评分。
+- 未接 Neo4j。
+- 未做 Agent。
+- 未做三路检索。
+- 未修改 LightRAG 主源码。
