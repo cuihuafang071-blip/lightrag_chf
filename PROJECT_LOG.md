@@ -1302,3 +1302,36 @@ python run_evidence_constrained_path_tests.py
 - 未做 Agent。
 - 未做三路检索。
 - 未修改 LightRAG 主源码。
+
+## 2026-06-03：Phase 5D-0 状态案例解释实验设计
+
+### 目标
+
+基于 `water_quality_feeding_cases_v2.tsv` 设计“给定水质状态、风险判断和系统建议，解释为什么这样建议”的状态案例解释实验方案。本阶段只设计实验任务、方法边界、prompt 原则、结果文件结构和评价指标，不运行模型实验。
+
+### 新增文件
+
+- `state_case_explanation_experiment_plan.md`
+  - 说明状态案例解释实验用于补充当前问答实验与原有决策辅助原型之间的连接层。
+  - 区分模型可见的状态、风险和建议字段，以及仅用于评价的 `expected_explanation`、`related_path_ids` 和 `related_triple_ids`。
+  - 继续沿用 `naive_rag`、`structured_path` 和 `evidence_constrained_path` 三种方法。
+  - 规划三组状态案例 full results 文件，并说明独立文件和统一汇总文件的优缺点。
+  - 给出三种方法的 prompt 草案和证据边界要求。
+  - 建议增加状态理解一致性、协同关系覆盖度等状态案例评价维度。
+  - 明确状态案例为方法验证用合成数据，不代表真实生产数据或控制指令。
+
+### 明确未做事项
+
+- 未重新运行 baseline。
+- 未修改三组 baseline 结果。
+- 未修改 v2 问答测试集。
+- 未修改 v2 人工评分表。
+- 未修改三组 full results。
+- 未重新评分。
+- 未运行模型实验。
+- 未生成模型回答。
+- 未生成状态案例实验结果文件。
+- 未接 Neo4j。
+- 未做 Agent。
+- 未做三路检索。
+- 未修改 LightRAG 主源码。
