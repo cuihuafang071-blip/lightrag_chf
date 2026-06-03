@@ -1995,3 +1995,48 @@ python run_evidence_constrained_path_tests.py
 - 未做 Agent。
 - 未做三路检索。
 - 未修改 LightRAG 主源码。
+
+## 2026-06-03：Phase 5L 状态案例评分人工复核
+
+### 目标
+
+对状态案例实验中的 AI 辅助评分草稿进行人工重点复核，检查边界案例、编号幻觉案例、部分支持路径案例和典型优势案例的评分是否需要调整。
+
+### 新增文件
+
+- `results_v2/state_case_manual_evaluation_human_review.md`
+
+### 复核范围
+
+本次重点复核：
+
+- `C001` 三种方法：低氧基础案例
+- `C005` 三种方法：structured_path 典型优势案例
+- `C006 structured_path`：编号或语义边界问题
+- `C010 structured_path`：P013 部分支持路径问题
+- `C011 evidence_constrained_path`：多个未 allowed 编号
+- `C013 evidence_constrained_path`：T045 未 allowed 与语义扩展问题
+- `Q030 evidence_constrained_path`：30 题问答实验中的边界失败案例
+
+### 复核结论
+
+本次复核未发现必须立即修改的明显错误评分。当前评分总体可以保留，并可作为状态案例实验阶段性统计结果继续使用。
+
+需要保留的说明：
+
+- 当前评分仍应表述为“AI 辅助初评，经人工重点案例复核后暂定”。
+- 当前复核不是专家最终评分，也不是多评分者一致性检验。
+- `C011`、`C013` 和 `Q030` 的编号问题同时涉及 prompt 约束和 allowed IDs 构建机制，不宜简单归因于模型胡编。
+- 后续 strict prompt 或 allowed IDs 构建逻辑改进应作为独立改进实验，不覆盖当前 full 结果和评分。
+
+### 明确未做事项
+
+- 未重新运行模型实验。
+- 未修改三个状态案例 full 结果。
+- 未修改原 30 题 full 结果。
+- 未修改评分表。
+- 未修改测试集。
+- 未接 Neo4j。
+- 未做 Agent。
+- 未做三路检索。
+- 未修改 LightRAG 主源码。
