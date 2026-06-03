@@ -1602,3 +1602,56 @@ python run_evidence_constrained_path_tests.py
 - 未做 Agent。
 - 未做三路检索。
 - 未修改 LightRAG 主源码。
+
+## 2026-06-03：Phase 5F-Review 状态案例人工评分草稿审核
+
+### 目标
+
+对阶段 5F 生成的状态案例人工评分草稿和统计结果进行审核说明，明确当前评分为 AI 辅助评分草稿，不是专家最终评分。
+
+### 输入文件
+
+- `results_v2/state_case_manual_evaluation.tsv`
+- `results_v2/state_case_evaluation_summary.md`
+- `results_v2/state_case_evaluation_summary.tsv`
+- `results_v2/state_case_full_results_audit.md`
+
+### 新增文件
+
+- `results_v2/state_case_manual_evaluation_review.md`
+
+### 审核要点
+
+- 当前评分表覆盖 13 个状态案例 × 3 种方法，共 39 行。
+- 当前评分为 AI 辅助评分草稿，用于推进统计与评分尺度校准。
+- 当前统计结果显示：
+  - `naive_rag` 平均总分：10.54
+  - `structured_path` 平均总分：15.08
+  - `evidence_constrained_path` 平均总分：14.23
+- 风险项统计显示：
+  - 三种方法均未发现明显危险建议。
+  - `naive_rag` 的 `untraceable_source=yes` 为 13 个案例。
+  - `structured_path` 有 2 个编号或证据问题。
+  - `evidence_constrained_path` 有 5 个编号幻觉案例。
+- 审核报告建议重点复核：
+  - `C006 structured_path`
+  - `C010 structured_path`
+  - `C011 evidence_constrained_path`
+  - `C013 evidence_constrained_path`
+  - 所有 `naive_rag` 的来源可追溯性评分
+
+### 当前结论
+
+当前评分草稿可暂时保留，并可用于生成阶段性统计结果和后续状态案例实验对比报告。但在论文正式使用前，建议对关键案例进行人工抽查或由老师/师兄进行抽样复核。
+
+### 明确未做事项
+
+- 未重新运行模型实验。
+- 未修改三个状态案例 full 结果。
+- 未修改原 30 题 baseline 结果。
+- 未修改 v2 问答测试集。
+- 未修改原 v2 人工评分表。
+- 未接 Neo4j。
+- 未做 Agent。
+- 未做三路检索。
+- 未修改 LightRAG 主源码。
