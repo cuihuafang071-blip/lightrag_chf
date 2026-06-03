@@ -2147,3 +2147,42 @@ strict prompt 与 allowed IDs 扩展能够缓解状态案例中的未 allowed �
 - 未做 Agent。
 - 未做三路检索。
 - 未修改 LightRAG 主源码。
+
+## 2026-06-03：Phase 5O 论文实验章节二次修订
+
+### 目标
+
+在原论文实验章节草稿基础上，整合近期纵向深化内容，包括知识来源核验、状态案例评分人工复核、证据约束失败分析和 strict evidence constraint 小规模改进验证。
+
+### 新增文件
+
+- `results_v2/paper_experiment_section_revised_after_validation.md`
+
+### 整合内容
+
+本阶段将以下内容整合进论文实验章节：
+
+- 30 题问答解释实验；
+- 13 个状态案例解释实验；
+- K → T → P 知识来源追溯链；
+- 第一批和第二批核心知识来源 partial 核验；
+- 状态案例 AI 辅助评分的人工重点复核；
+- evidence_constrained_path 的编号幻觉失败分析；
+- strict evidence constraint 小规模改进验证；
+- 当前实验边界和局限性。
+
+### 当前定位
+
+该章节仍属于论文实验章节草稿，不是最终投稿稿。其作用是为后续导师讨论、实验补强和论文修改提供较完整的实验叙事基础。
+
+### 明确未做事项
+
+- 未新增模型实验。
+- 未修改 full 结果。
+- 未修改评分表。
+- 未重新评分。
+- 未修改测试集。
+- 未接 Neo4j。
+- 未做 Agent。
+- 未做三路检索。
+- 未修改 LightRAG 主源码。
