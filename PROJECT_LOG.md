@@ -1508,3 +1508,43 @@ python run_evidence_constrained_path_tests.py
 - 未做 Agent。
 - 未做三路检索。
 - 未修改 LightRAG 主源码。
+
+## 2026-06-03：Phase 5D-3 状态案例 Full 结果审核
+
+### 目标
+
+对阶段 5D-2 生成的三组状态案例 full 结果进行完整性、gold 字段泄露、回答边界、证据编号和典型异常审核。本阶段只生成审核报告，不运行模型、不修改 full 结果、不进行人工评分。
+
+### 输出文件
+
+- `results_v2/state_case_full_results_audit.md`
+
+### 审核结论
+
+- 三个状态案例 full 文件均存在，每个文件均包含 13 个案例。
+- 三个文件的元信息均记录 `expected_explanation`、`related_path_ids` 和 `related_triple_ids` 未作为模型输入。
+- 未发现 gold 字段泄露。
+- 未发现明显危险投喂建议、具体剂量、数值阈值、换水比例、设备控制参数或真实养殖场直接操作声明。
+- `naive_rag` 存在 B 级待核验知识参与、来源格式污染、非中文片段和将知识条目称为“文献”等问题。
+- `structured_path` 发现 C006/T096、C010/T013 两个未出现在展示检索上下文中的 T 编号，并存在部分支持路径被写得过强的问题。
+- `evidence_constrained_path` 的 `evidence_id_hallucination=yes` 案例核对为 5 个：
+  - C003：T014
+  - C008：T083
+  - C009：T004
+  - C011：T036、T037、T038、T041、T042、T043、T044
+  - C013：T045
+- 编号约束只能提高证据 ID 的可检查性，不能完全控制 allowed IDs 内的语义扩展。
+- 建议进入 5E 状态案例人工评分模板阶段，并保留当前 full 结果作为正式状态案例实验结果。
+
+### 明确未做事项
+
+- 未重新运行模型实验。
+- 未修改三个状态案例 full 结果文件。
+- 未修改原 30 题 baseline 结果。
+- 未修改 v2 问答测试集。
+- 未修改 v2 人工评分表。
+- 未重新评分。
+- 未接 Neo4j。
+- 未做 Agent。
+- 未做三路检索。
+- 未修改 LightRAG 主源码。
