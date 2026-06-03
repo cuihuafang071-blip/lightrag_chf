@@ -2040,3 +2040,69 @@ python run_evidence_constrained_path_tests.py
 - 未做 Agent。
 - 未做三路检索。
 - 未修改 LightRAG 主源码。
+
+## 2026-06-03：Phase 5M-2 strict evidence constraint 小规模改进验证
+
+### 目标
+
+在不覆盖原正式实验结果的前提下，针对状态案例实验中 evidence-constrained 方法出现编号幻觉的 5 个失败案例，进行 strict evidence constraint 小规模改进验证。
+
+### 新增文件
+
+- `run_evidence_constrained_path_tests_v2_strict.py`
+- `run_state_case_explanation_tests_v2_strict.py`
+- `results_v2/state_case_evidence_constrained_path_v2_results_strict_failures.md`
+- `results_v2/evidence_constraint_strict_comparison_report.md`
+
+### 改进内容
+
+- 新增 `evidence_constrained_path_strict` 方法。
+- 增加 `--case-ids` 参数，用于只运行指定状态案例。
+- 加强 prompt 中的证据约束，要求模型只能引用 allowed IDs，并区分 partial support 与 missing_edges。
+- 将 retrieved reasoning paths 的 `supporting_triple_ids` 合并进 `allowed_triple_ids`。
+- 同步将 supporting triples 对应的 `source_id` 合并进 `allowed_source_ids`。
+
+### 运行范围
+
+只运行原 evidence-constrained 状态案例中的 5 个编号幻觉案例：
+
+- `C003`
+- `C008`
+- `C009`
+- `C011`
+- `C013`
+
+### 结果
+
+原 evidence-constrained 方法中，这 5 个案例均存在编号幻觉：
+
+- C003：T014
+- C008：T083
+- C009：T004
+- C011：T036、T037、T038、T041、T042、T043、T044
+- C013：T045
+
+strict 版本运行后：
+
+- 5 个案例均未检测到 hallucinated_ids。
+- 失败案例数从 5 降为 0。
+- hallucinated_ids 数量从 11 降为 0。
+
+### 当前结论
+
+strict prompt 与 allowed IDs 扩展能够缓解状态案例中的未 allowed 编号问题，说明原方法的部分失败与 prompt 约束不足和 allowed IDs 构建覆盖不足有关。
+
+但该结果仅来自 5 个已知失败案例的小规模改进验证，不能声称完全解决证据幻觉问题，也不能替代原 full 结果和评分表。
+
+### 明确未做事项
+
+- 未覆盖原 evidence-constrained full 结果。
+- 未修改原评分表。
+- 未重新评分。
+- 未重新运行全部 13 个状态案例。
+- 未重新运行 30 题问答实验。
+- 未修改 v2 测试集。
+- 未接 Neo4j。
+- 未做 Agent。
+- 未做三路检索。
+- 未修改 LightRAG 主源码。
