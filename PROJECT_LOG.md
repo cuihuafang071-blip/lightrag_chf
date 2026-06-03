@@ -2106,3 +2106,44 @@ strict prompt 与 allowed IDs 扩展能够缓解状态案例中的未 allowed �
 - 未做 Agent。
 - 未做三路检索。
 - 未修改 LightRAG 主源码。
+
+## 2026-06-03：Phase 5N 证据约束机制分析整合
+
+### 目标
+
+整合阶段 5M-1 的证据约束失败分析和阶段 5M-2 的 strict evidence constraint 小规模改进验证结果，形成论文可用的机制分析说明。
+
+### 新增文件
+
+- `results_v2/evidence_constraint_mechanism_analysis.md`
+
+### 核心内容
+
+该文件说明：
+
+- 原 evidence-constrained 方法的设计目标是提高证据编号的可检查性和可追溯性。
+- 原方法在部分状态案例中出现未 allowed 编号。
+- 失败原因包括 prompt 约束不足、partial support path 过强表达，以及 allowed IDs 构建覆盖不足。
+- F 类问题尤其重要，即 retrieved paths 的 supporting triples 未自动合并进 allowed_triple_ids。
+- strict 版本通过强化 prompt 和合并 path supporting triples，在 5 个已知失败状态案例中将 hallucinated_ids 从 11 个降为 0 个。
+- strict 版本不替代原 full 结果和原评分表，只作为机制改进验证。
+
+### 当前结论
+
+证据约束机制的价值不应表述为“完全消除幻觉”，而应表述为：
+
+- 能够显式检测未 allowed 编号；
+- 能够帮助定位证据引用失败原因；
+- 能够支持后续对 prompt 和 allowed IDs 构建逻辑的迭代改进。
+
+### 明确未做事项
+
+- 未重新运行模型实验。
+- 未修改原 full 结果。
+- 未修改原评分表。
+- 未重新评分。
+- 未修改测试集。
+- 未接 Neo4j。
+- 未做 Agent。
+- 未做三路检索。
+- 未修改 LightRAG 主源码。
