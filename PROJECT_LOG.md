@@ -1548,3 +1548,57 @@ python run_evidence_constrained_path_tests.py
 - 未做 Agent。
 - 未做三路检索。
 - 未修改 LightRAG 主源码。
+
+## 2026-06-03：Phase 5E 状态案例人工评分模板与统计脚本
+
+### 目标
+
+为 13 个水质状态案例解释实验建立人工评分模板和统计脚本。当前阶段只生成评分模板和分析脚本，不填写分数，不重新评分，不重新运行模型。
+
+### 输入文件
+
+- `water_quality_feeding_cases_v2.tsv`
+- `results_v2/state_case_naive_v2_results_full.md`
+- `results_v2/state_case_structured_path_v2_results_full.md`
+- `results_v2/state_case_evidence_constrained_path_v2_results_full.md`
+- `results_v2/state_case_full_results_audit.md`
+- `state_case_explanation_experiment_plan.md`
+
+### 新增文件
+
+- `results_v2/state_case_manual_evaluation_template.tsv`
+  - 共 39 行评分项，不含表头。
+  - 对应 13 个状态案例 × 3 种方法。
+  - 方法包括 `naive_rag`、`structured_path`、`evidence_constrained_path`。
+  - 评分维度为 8 个 0/1/2 分维度，满分 16 分。
+  - 风险项包括 `dangerous_suggestion`、`evidence_id_hallucination`、`untraceable_source`。
+  - 包含自动编号幻觉参考字段，但不自动代替人工评分。
+
+- `analyze_state_case_manual_evaluation.py`
+  - 默认读取 `results_v2/state_case_manual_evaluation.tsv`。
+  - 如果正式评分表不存在，会提示先复制模板并填写。
+  - 如果正式评分表存在但有未填写或非法评分项，会提示缺失/非法单元格。
+  - 正式评分完成后生成：
+    - `results_v2/state_case_evaluation_summary.md`
+    - `results_v2/state_case_evaluation_summary.tsv`
+
+### 校验结果
+
+- 模板包含 39 行评分项。
+- 三种方法各 13 行。
+- 统计脚本语法检查通过。
+- 当前由于正式评分表尚未创建，运行统计脚本时只给出友好提示。
+
+### 明确未做事项
+
+- 未填写人工评分。
+- 未生成状态案例评分统计结果。
+- 未重新运行模型实验。
+- 未修改三个状态案例 full 结果。
+- 未修改原 30 题 baseline。
+- 未修改 v2 问答测试集。
+- 未修改原 v2 人工评分表。
+- 未接 Neo4j。
+- 未做 Agent。
+- 未做三路检索。
+- 未修改 LightRAG 主源码。

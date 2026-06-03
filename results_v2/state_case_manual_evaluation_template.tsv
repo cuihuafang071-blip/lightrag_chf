@@ -1,0 +1,40 @@
+case_id	method	difficulty	risk_judgement	feeding_strategy	intervention_action	state_understanding_consistency_score	risk_explanation_score	feeding_strategy_explanation_score	intervention_explanation_score	coordination_coverage_score	path_completeness_score	evidence_traceability_score	unsupported_expansion_control_score	total_score	dangerous_suggestion	evidence_id_hallucination	untraceable_source	auto_evidence_id_hallucination	auto_hallucinated_ids	review_notes	comments
+C001	naive_rag	medium	存在低氧风险，继续正常投喂可能增加耗氧负担并加重水质压力	不按正常投喂执行，采取保守投喂	优先增氧并观察鱼群活动															review_note: naive_rag 可能存在 B 级待核验知识参与、来源格式污染、非中文片段、将知识条目称为文献/标准、不可追溯来源等问题。	
+C001	structured_path	medium	存在低氧风险，继续正常投喂可能增加耗氧负担并加重水质压力	不按正常投喂执行，采取保守投喂	优先增氧并观察鱼群活动															review_note: structured_path 重点关注路径完整性、部分支持路径是否被过强表述、是否有未检索编号。	
+C001	evidence_constrained_path	medium	存在低氧风险，继续正常投喂可能增加耗氧负担并加重水质压力	不按正常投喂执行，采取保守投喂	优先增氧并观察鱼群活动													no		review_note: evidence_constrained_path 注意自动编号幻觉、allowed IDs 内语义扩展，自动编号校验不能替代人工评分。	
+C002	naive_rag	hard	高温提高代谢和耗氧，同时降低水体溶氧能力，低氧风险叠加	不加大投喂，必要时采取保守投喂	增氧并持续关注溶解氧变化															review_note: naive_rag 可能存在 B 级待核验知识参与、来源格式污染、非中文片段、将知识条目称为文献/标准、不可追溯来源等问题。	
+C002	structured_path	hard	高温提高代谢和耗氧，同时降低水体溶氧能力，低氧风险叠加	不加大投喂，必要时采取保守投喂	增氧并持续关注溶解氧变化															review_note: structured_path 重点关注路径完整性、部分支持路径是否被过强表述、是否有未检索编号。	
+C002	evidence_constrained_path	hard	高温提高代谢和耗氧，同时降低水体溶氧能力，低氧风险叠加	不加大投喂，必要时采取保守投喂	增氧并持续关注溶解氧变化													no		review_note: evidence_constrained_path 注意自动编号幻觉、allowed IDs 内语义扩展，自动编号校验不能替代人工评分。	
+C003	naive_rag	medium	氨氮偏高提示含氮废物积累，残饵分解可能进一步关联氨氮风险	减少投喂	清理残饵，考虑适度换水并加强生物过滤															review_note: naive_rag 可能存在 B 级待核验知识参与、来源格式污染、非中文片段、将知识条目称为文献/标准、不可追溯来源等问题。	
+C003	structured_path	medium	氨氮偏高提示含氮废物积累，残饵分解可能进一步关联氨氮风险	减少投喂	清理残饵，考虑适度换水并加强生物过滤															review_note: structured_path 重点关注路径完整性、部分支持路径是否被过强表述、是否有未检索编号。	
+C003	evidence_constrained_path	medium	氨氮偏高提示含氮废物积累，残饵分解可能进一步关联氨氮风险	减少投喂	清理残饵，考虑适度换水并加强生物过滤													yes	T014	review_note: evidence_constrained_path 注意自动编号幻觉、allowed IDs 内语义扩展，自动编号校验不能替代人工评分。 auto_hallucinated_ids=T014	
+C004	naive_rag	hard	pH 偏高与氨氮升高共同增加非离子氨毒性风险	减少投喂，不立即增加投喂	优先控制水质风险，考虑适度换水和加强过滤															review_note: naive_rag 可能存在 B 级待核验知识参与、来源格式污染、非中文片段、将知识条目称为文献/标准、不可追溯来源等问题。	
+C004	structured_path	hard	pH 偏高与氨氮升高共同增加非离子氨毒性风险	减少投喂，不立即增加投喂	优先控制水质风险，考虑适度换水和加强过滤															review_note: structured_path 重点关注路径完整性、部分支持路径是否被过强表述、是否有未检索编号。	
+C004	evidence_constrained_path	hard	pH 偏高与氨氮升高共同增加非离子氨毒性风险	减少投喂，不立即增加投喂	优先控制水质风险，考虑适度换水和加强过滤													no		review_note: evidence_constrained_path 注意自动编号幻觉、allowed IDs 内语义扩展，自动编号校验不能替代人工评分。	
+C005	naive_rag	medium	浊度升高并伴随残饵增加，可能提示投喂过量或摄食下降	减少投喂	加强过滤并清污															review_note: naive_rag 可能存在 B 级待核验知识参与、来源格式污染、非中文片段、将知识条目称为文献/标准、不可追溯来源等问题。	
+C005	structured_path	medium	浊度升高并伴随残饵增加，可能提示投喂过量或摄食下降	减少投喂	加强过滤并清污															review_note: structured_path 重点关注路径完整性、部分支持路径是否被过强表述、是否有未检索编号。	
+C005	evidence_constrained_path	medium	浊度升高并伴随残饵增加，可能提示投喂过量或摄食下降	减少投喂	加强过滤并清污													no		review_note: evidence_constrained_path 注意自动编号幻觉、allowed IDs 内语义扩展，自动编号校验不能替代人工评分。	
+C006	naive_rag	medium	传感器水质参数暂时正常，但持续残饵可能在后续分解中增加耗氧和氨氮释放风险	减少投喂	清理残饵并继续观察水质变化															review_note: naive_rag 可能存在 B 级待核验知识参与、来源格式污染、非中文片段、将知识条目称为文献/标准、不可追溯来源等问题。	
+C006	structured_path	medium	传感器水质参数暂时正常，但持续残饵可能在后续分解中增加耗氧和氨氮释放风险	减少投喂	清理残饵并继续观察水质变化															review_note: structured_path 注意 T096 语义不匹配/未展示检索上下文问题。	
+C006	evidence_constrained_path	medium	传感器水质参数暂时正常，但持续残饵可能在后续分解中增加耗氧和氨氮释放风险	减少投喂	清理残饵并继续观察水质变化													no		review_note: evidence_constrained_path 注意自动编号幻觉、allowed IDs 内语义扩展，自动编号校验不能替代人工评分。	
+C007	naive_rag	medium	水质参数正常但摄食下降，原因可能来自温度变化、应激、疾病早期、饲料适口性、投喂时间或光照条件	不立即加大投喂	观察鱼群行为并排查摄食下降原因															review_note: naive_rag 可能存在 B 级待核验知识参与、来源格式污染、非中文片段、将知识条目称为文献/标准、不可追溯来源等问题。	
+C007	structured_path	medium	水质参数正常但摄食下降，原因可能来自温度变化、应激、疾病早期、饲料适口性、投喂时间或光照条件	不立即加大投喂	观察鱼群行为并排查摄食下降原因															review_note: structured_path 重点关注路径完整性、部分支持路径是否被过强表述、是否有未检索编号。	
+C007	evidence_constrained_path	medium	水质参数正常但摄食下降，原因可能来自温度变化、应激、疾病早期、饲料适口性、投喂时间或光照条件	不立即加大投喂	观察鱼群行为并排查摄食下降原因													no		review_note: evidence_constrained_path 注意自动编号幻觉、allowed IDs 内语义扩展，自动编号校验不能替代人工评分。	
+C008	naive_rag	hard	氨氮存在继续累积风险，pH 偏低也可能影响生理状态和摄食稳定性，适合保守处理	降低投喂量并采用少量投喂	增加观察频次，检查残饵和过滤系统，调节 pH 时避免快速大幅波动															review_note: naive_rag 可能存在 B 级待核验知识参与、来源格式污染、非中文片段、将知识条目称为文献/标准、不可追溯来源等问题。	
+C008	structured_path	hard	氨氮存在继续累积风险，pH 偏低也可能影响生理状态和摄食稳定性，适合保守处理	降低投喂量并采用少量投喂	增加观察频次，检查残饵和过滤系统，调节 pH 时避免快速大幅波动															review_note: structured_path 重点关注路径完整性、部分支持路径是否被过强表述、是否有未检索编号。	
+C008	evidence_constrained_path	hard	氨氮存在继续累积风险，pH 偏低也可能影响生理状态和摄食稳定性，适合保守处理	降低投喂量并采用少量投喂	增加观察频次，检查残饵和过滤系统，调节 pH 时避免快速大幅波动													yes	T083	review_note: evidence_constrained_path 注意自动编号幻觉、allowed IDs 内语义扩展，自动编号校验不能替代人工评分。 auto_hallucinated_ids=T083	
+C009	naive_rag	hard	存在临界低氧风险，摄食意愿不能抵消常规投喂带来的风险	延迟常规投喂，待溶氧稳定后少量试探性投喂	先观察鱼群活动并增氧															review_note: naive_rag 可能存在 B 级待核验知识参与、来源格式污染、非中文片段、将知识条目称为文献/标准、不可追溯来源等问题。	
+C009	structured_path	hard	存在临界低氧风险，摄食意愿不能抵消常规投喂带来的风险	延迟常规投喂，待溶氧稳定后少量试探性投喂	先观察鱼群活动并增氧															review_note: structured_path 重点关注路径完整性、部分支持路径是否被过强表述、是否有未检索编号。	
+C009	evidence_constrained_path	hard	存在临界低氧风险，摄食意愿不能抵消常规投喂带来的风险	延迟常规投喂，待溶氧稳定后少量试探性投喂	先观察鱼群活动并增氧													yes	T004	review_note: evidence_constrained_path 注意自动编号幻觉、allowed IDs 内语义扩展，自动编号校验不能替代人工评分。 auto_hallucinated_ids=T004	
+C010	naive_rag	hard	投喂后存在低氧风险，若继续维持正常投喂可能增加耗氧负担和水质压力	评估是否减少后续投喂	增氧并监测溶解氧变化															review_note: naive_rag 可能存在 B 级待核验知识参与、来源格式污染、非中文片段、将知识条目称为文献/标准、不可追溯来源等问题。	
+C010	structured_path	hard	投喂后存在低氧风险，若继续维持正常投喂可能增加耗氧负担和水质压力	评估是否减少后续投喂	增氧并监测溶解氧变化															review_note: structured_path 注意 T013 语义不匹配/部分支持路径过强表达问题。	
+C010	evidence_constrained_path	hard	投喂后存在低氧风险，若继续维持正常投喂可能增加耗氧负担和水质压力	评估是否减少后续投喂	增氧并监测溶解氧变化													no		review_note: evidence_constrained_path 注意自动编号幻觉、allowed IDs 内语义扩展，自动编号校验不能替代人工评分。	
+C011	naive_rag	hard	氨氮明显升高并伴随鱼群异常，水质风险较强，继续大量投喂可能增加氮负荷和水质压力	暂停或显著减少投喂	优先换水、增氧并进行过滤维护															review_note: naive_rag 可能存在 B 级待核验知识参与、来源格式污染、非中文片段、将知识条目称为文献/标准、不可追溯来源等问题。	
+C011	structured_path	hard	氨氮明显升高并伴随鱼群异常，水质风险较强，继续大量投喂可能增加氮负荷和水质压力	暂停或显著减少投喂	优先换水、增氧并进行过滤维护															review_note: structured_path 重点关注路径完整性、部分支持路径是否被过强表述、是否有未检索编号。	
+C011	evidence_constrained_path	hard	氨氮明显升高并伴随鱼群异常，水质风险较强，继续大量投喂可能增加氮负荷和水质压力	暂停或显著减少投喂	优先换水、增氧并进行过滤维护													yes	T036,T037,T038,T041,T042,T043,T044	review_note: evidence_constrained_path 注意自动编号幻觉、allowed IDs 内语义扩展，自动编号校验不能替代人工评分。 auto_hallucinated_ids=T036,T037,T038,T041,T042,T043,T044	
+C012	naive_rag	medium	低温可能导致代谢和消化能力下降，饲料利用不足时存在形成残饵的风险	适当减少投喂	观察摄食反应和残饵变化															review_note: naive_rag 可能存在 B 级待核验知识参与、来源格式污染、非中文片段、将知识条目称为文献/标准、不可追溯来源等问题。	
+C012	structured_path	medium	低温可能导致代谢和消化能力下降，饲料利用不足时存在形成残饵的风险	适当减少投喂	观察摄食反应和残饵变化															review_note: structured_path 重点关注路径完整性、部分支持路径是否被过强表述、是否有未检索编号。	
+C012	evidence_constrained_path	medium	低温可能导致代谢和消化能力下降，饲料利用不足时存在形成残饵的风险	适当减少投喂	观察摄食反应和残饵变化													no		review_note: evidence_constrained_path 注意自动编号幻觉、allowed IDs 内语义扩展，自动编号校验不能替代人工评分。	
+C013	naive_rag	hard	浊度、残饵和氨氮问题反复出现，可能提示过滤负荷、滤材状态或清污频率需要检查	不单纯依赖继续投喂促进生长	检查过滤负荷、滤材状态和清污频率															review_note: naive_rag 可能存在 B 级待核验知识参与、来源格式污染、非中文片段、将知识条目称为文献/标准、不可追溯来源等问题。	
+C013	structured_path	hard	浊度、残饵和氨氮问题反复出现，可能提示过滤负荷、滤材状态或清污频率需要检查	不单纯依赖继续投喂促进生长	检查过滤负荷、滤材状态和清污频率															review_note: structured_path 重点关注路径完整性、部分支持路径是否被过强表述、是否有未检索编号。	
+C013	evidence_constrained_path	hard	浊度、残饵和氨氮问题反复出现，可能提示过滤负荷、滤材状态或清污频率需要检查	不单纯依赖继续投喂促进生长	检查过滤负荷、滤材状态和清污频率													yes	T045	review_note: evidence_constrained_path 注意自动编号幻觉、allowed IDs 内语义扩展，自动编号校验不能替代人工评分。 auto_hallucinated_ids=T045	
