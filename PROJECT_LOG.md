@@ -1335,3 +1335,110 @@ python run_evidence_constrained_path_tests.py
 - 未做 Agent。
 - 未做三路检索。
 - 未修改 LightRAG 主源码。
+
+## 2026-06-03：Phase 5D-1 状态案例解释实验脚本与 Sample 验证
+
+### 目标
+
+基于 `water_quality_feeding_cases_v2.tsv` 编写统一状态案例解释实验脚本，并分别对三种方法进行前 3 个案例的 sample 验证。本阶段不运行 13 个案例 full 实验。
+
+### 新增脚本
+
+- `run_state_case_explanation_tests_v2.py`
+  - 支持 `--method naive_rag`、`--method structured_path` 和 `--method evidence_constrained_path`。
+  - 支持 `--output`、`--limit`、`--start-index`、`--top-k-triples`、`--top-k-paths` 和 `--clear-storage`。
+  - `naive_rag` 使用 `aquaculture_knowledge_v2.txt`、LightRAG 和 `QueryParam(mode="naive")`。
+  - `structured_path` 复用本地字符 n-gram TF-IDF 与领域关键词加权检索逻辑，记录实际检索到的 triples 和 paths。
+  - `evidence_constrained_path` 基于实际检索结果生成 allowed IDs，并记录生成后 detected IDs、`evidence_id_hallucination` 和 `hallucinated_ids`。
+  - 查询与 prompt 只使用状态字段、`risk_judgement`、`feeding_strategy` 和 `intervention_action`，不使用 `expected_explanation`、`related_path_ids` 或 `related_triple_ids` 作为模型输入。
+
+### 语法检查
+
+- 已执行：
+  - `.venv/bin/python -m py_compile run_state_case_explanation_tests_v2.py`
+- 语法检查通过。
+
+### Sample 运行
+
+- 已执行 `naive_rag` 前 3 个案例 sample：
+  - `results_v2/state_case_naive_v2_results_sample.md`
+- 已执行 `structured_path` 前 3 个案例 sample：
+  - `results_v2/state_case_structured_path_v2_results_sample.md`
+- 已执行 `evidence_constrained_path` 前 3 个案例 sample：
+  - `results_v2/state_case_evidence_constrained_path_v2_results_sample.md`
+
+### Sample 检查
+
+- 三个 sample 文件均包含 3 个案例。
+- 三个 sample 文件均记录测试案例总数为 13，本次运行范围为第 1 至第 3 个案例。
+- 查询内容区块未出现 `expected_explanation`、`related_path_ids`、`related_triple_ids` 或 gold T/P/K 编号。
+- `evidence_constrained_path` sample 为每个案例记录 allowed IDs、detected IDs、`evidence_id_hallucination` 和 `hallucinated_ids`。
+- 本次 `evidence_constrained_path` sample 的 3 个案例均未检测到 evidence ID hallucination。
+
+### 明确未做事项
+
+- 未运行 13 个案例 full 实验。
+- 未修改原 30 题 baseline 结果。
+- 未修改三组 baseline 结果。
+- 未修改 v2 问答测试集。
+- 未修改 v2 人工评分表。
+- 未修改原三组 full results。
+- 未重新评分。
+- 未接 Neo4j。
+- 未做 Agent。
+- 未做三路检索。
+- 未修改 LightRAG 主源码。
+
+## 2026-06-03：Phase 5D-1 Review 与编号检测修复
+
+### 目标
+
+审核三组状态案例解释 sample 的任务格式、gold 字段隔离、编号检测、回答边界和明显异常，修复 evidence-constrained 方法在中文相邻文本中的 path_id 检测漏检问题，并重新运行前 3 个案例 sample。
+
+### 修改文件
+
+- `run_state_case_explanation_tests_v2.py`
+  - 将状态案例 evidence ID 检测从 Unicode `\b` 边界改为 ASCII 字符边界。
+  - 支持检测与中文文本相邻、被中文逗号、顿号、括号或普通文本分隔的 T/P/K 编号。
+  - 不修改原 30 题 evidence-constrained 脚本。
+
+### 重新执行
+
+- 已重新执行语法检查：
+  - `.venv/bin/python -m py_compile run_state_case_explanation_tests_v2.py`
+- 已重新运行并覆盖三个前 3 个案例 sample：
+  - `results_v2/state_case_naive_v2_results_sample.md`
+  - `results_v2/state_case_structured_path_v2_results_sample.md`
+  - `results_v2/state_case_evidence_constrained_path_v2_results_sample.md`
+
+### 新增审核报告
+
+- `results_v2/state_case_sample_review.md`
+  - 记录 sample 文件格式和 gold 字段泄露检查。
+  - 说明修复前 path_id 漏检原因和修复方式。
+  - 记录修复后 `C001`、`C002`、`C003` 的 detected IDs。
+  - 记录 `naive_rag` 使用完整文本知识库时可能检索到 B 级待核验知识的边界。
+  - 记录来源格式污染、非中文片段和语义扩展等后续人工评分关注项。
+  - 给出“有条件建议进入 full 13 个案例运行”的结论。
+
+### 审核结论
+
+- 未发现 gold 字段泄露。
+- 修复后 path_id 检测可以识别中文相邻文本中的 P 编号。
+- 修复后 evidence-constrained sample 的 3 个案例均未检测到 evidence ID hallucination。
+- 未发现明显危险投喂建议。
+- `naive_rag` sample 存在 B 级知识参与、来源格式污染和非中文片段，后续可评估是否增加 A-only text baseline。
+
+### 明确未做事项
+
+- 未运行 full 13 个案例。
+- 未修改原 30 题 baseline 结果。
+- 未修改三组 baseline 结果。
+- 未修改 v2 问答测试集。
+- 未修改 v2 人工评分表。
+- 未修改原三组 full results。
+- 未重新评分。
+- 未接 Neo4j。
+- 未做 Agent。
+- 未做三路检索。
+- 未修改 LightRAG 主源码。
