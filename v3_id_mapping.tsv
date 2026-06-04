@@ -1,0 +1,21 @@
+object_type	v2_id	v3_id	migration_status	source_verification_status	notes
+knowledge	K001	KV3_001	direct_migration	partial	低溶氧与投喂限制；来源已有初步核验，阈值和物种边界待补充。
+knowledge	K002	KV3_002	direct_migration	partial	临界低氧与少量试投；低氧风险间接支持，少量试投需直接来源。
+knowledge	K003	KV3_003	direct_migration	partial	高温与溶氧风险；不包含具体温度阈值。
+knowledge	K007	KV3_004	direct_migration	partial	氨氮偏高与含氮废物积累；管理建议需更直接来源。
+knowledge	K010	KV3_005	direct_migration	partial	浊度升高与残饵增加；浊度来源多样性需保留。
+knowledge	K014	KV3_006	direct_migration	pending	换水与水质改善；当前来源核验表为 pending。
+knowledge	K015	KV3_007	direct_migration	partial	增氧与低氧风险处理；增氧后投喂恢复仍需直接来源。
+knowledge	K023	KV3_008	direct_migration	partial	残饵增加与减少投喂；残饵-氨氮直接来源待补充。
+knowledge	K004	KV3_009	revised_migration	pending	低温与摄食下降；保守改写，具体温度和物种边界待核验。
+knowledge	K005	KV3_010	revised_migration	pending	pH 偏高与氨毒性风险；当前来源核验表为 pending。
+knowledge	K006	KV3_011	revised_migration	pending	pH 偏低与投喂恢复；逐步恢复投喂需直接来源。
+knowledge	K008	KV3_012	revised_migration	partial	氨氮轻度升高与投喂调整；轻度处理策略为部分支持。
+knowledge	K009	KV3_013	revised_migration	pending	氨氮明显升高与暂停投喂；强管理建议需补充来源。
+knowledge	K011	KV3_014	revised_migration	pending	残饵增加与后续水质压力；残饵到氨氮释放需直接来源。
+knowledge	K012	KV3_015	revised_migration	pending	摄食下降但水质参数正常；不作为疾病诊断依据。
+knowledge	K013	KV3_016	revised_migration	pending	鱼群异常行为与低氧风险；仅作为预警信号。
+knowledge	K016	KV3_017	revised_migration	partial	过滤系统与反复水质问题；过滤维护直接来源待补充。
+knowledge	K024	KV3_018	revised_migration	partial	暂停投喂的适用情形；强氨氮投喂管理来源待补充。
+knowledge	K027	KV3_019	revised_migration	pending	增氧后仍需评估投喂；恢复投喂条件待核验。
+knowledge	K030	KV3_020	revised_migration	pending	多指标轻度异常下保守调整；综合性原则待核验。
