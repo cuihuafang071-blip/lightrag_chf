@@ -2,9 +2,9 @@
 
 ## 1. 规范目的
 
-本文件用于固定 v3 普通问答问题集和状态案例集的标签、字段、输入边界、gold 字段边界和静态校验规则。
+本文件用于固定 v3 普通问答问题集和状态案例集的标签、字段、输入边界、gold 字段边界、知识覆盖边界、公平性规则和静态校验规则。
 
-后续所有 v3 数据文件、实验脚本、检索输入、评分表和统计分析都应以本规范为准。若后续确需调整字段或标签，应先修改本规范并记录原因，再生成或更新数据集。
+后续所有 v3 数据文件、实验脚本、检索输入、评分表和统计分析都应以本规范为准。若后续确需调整字段、标签或受控词表，应先修改本规范并记录原因，再生成或更新数据集。
 
 本规范只定义数据结构和校验口径，不生成具体问题集、不生成状态案例集、不扩充知识库、不修改脚本、不运行模型。
 
@@ -29,36 +29,7 @@
 - 若问题同时满足多个标签，优先选择评分时最需要单独统计的标签；
 - 次级风险、变量和证据属性写入 `secondary_attributes`，不改变主标签。
 
-## 3. 普通问答次级属性
-
-`secondary_attributes` 用于记录普通问答问题涉及的变量、风险或证据边界属性。多个属性使用 `|` 分隔。
-
-建议值如下：
-
-| 属性值 | 含义 |
-|---|---|
-| `low_do` | 涉及低溶氧、临界低氧或溶氧恢复。 |
-| `ammonia` | 涉及氨氮升高、氨氮累积或含氮废物。 |
-| `nitrite` | 涉及亚硝酸盐风险。 |
-| `ph` | 涉及 pH 偏高、偏低或 pH 调节。 |
-| `temperature` | 涉及高温、低温或温度变化。 |
-| `turbidity` | 涉及浊度升高、悬浮物或清污。 |
-| `residual_feed` | 涉及残饵、残饵分解或残饵反复出现。 |
-| `feeding_behavior` | 涉及摄食下降、摄食意愿、异常行为等。 |
-| `risk_warning` | 涉及预警信号或提前干预。 |
-| `evidence_boundary` | 涉及证据边界、缺失边或 partial support。 |
-| `intervention_priority` | 涉及增氧、换水、过滤维护等干预优先级。 |
-
-示例：
-
-```text
-low_do|feeding_behavior|intervention_priority
-ammonia|residual_feed|evidence_boundary
-```
-
-`secondary_attributes` 仅用于覆盖检查和辅助统计，默认不得作为模型输入。
-
-## 4. 状态案例主标签体系
+## 3. 状态案例主标签体系
 
 状态案例固定使用以下 6 个主标签。每个案例只能有一个 `primary_case_type`。可以使用 `risk_types` 和 `secondary_attributes` 记录其他风险。状态案例分类型统计属于描述性比较，不作为强统计推断。
 
@@ -74,9 +45,80 @@ ammonia|residual_feed|evidence_boundary
 状态案例标签使用原则：
 
 - 每个案例只允许一个 `primary_case_type`；
-- `risk_types` 记录风险集合，如 `low_do|ammonia|residual_feed`；
+- `risk_types` 记录风险集合；
 - `secondary_attributes` 记录次级变量、证据边界或干预优先级；
 - 分类型统计用于描述不同案例类型下方法表现，不进行过强统计推断。
+
+## 4. 受控词表
+
+正式数据不得临时使用未登记值。如需新增值，必须先修改本规范。多值字段统一使用 `|` 分隔。
+
+### 4.1 `main_variables` 合法值
+
+`main_variables` 用于普通问答，记录问题主要涉及的变量或措施。合法值至少包括：
+
+```text
+dissolved_oxygen
+ammonia
+nitrite
+ph
+temperature
+turbidity
+residual_feed
+feeding_behavior
+feeding_load
+filtration
+water_exchange
+aeration
+```
+
+### 4.2 `risk_types` 合法值
+
+`risk_types` 用于状态案例，记录案例涉及的风险类型。合法值至少包括：
+
+```text
+low_do_risk
+ammonia_risk
+nitrite_risk
+toxicity_risk
+oxygen_consumption_risk
+residual_feed_risk
+feeding_overload_risk
+compound_stress_risk
+```
+
+### 4.3 `secondary_attributes` 合法值
+
+`secondary_attributes` 用于普通问答和状态案例，记录次级属性。合法值固定为：
+
+```text
+low_do
+ammonia
+nitrite
+ph
+temperature
+turbidity
+residual_feed
+feeding_behavior
+feeding_load
+filtration
+water_exchange
+aeration
+risk_warning
+evidence_boundary
+intervention_priority
+partial_support
+multi_factor
+```
+
+示例：
+
+```text
+low_do|feeding_behavior|intervention_priority
+ammonia|residual_feed|evidence_boundary
+```
+
+`main_variables`、`risk_types` 和 `secondary_attributes` 均默认不得作为模型输入。
 
 ## 5. 亚硝酸盐知识覆盖门槛
 
@@ -97,12 +139,42 @@ ammonia|residual_feed|evidence_boundary
 - 是否存在包含亚硝酸盐 triples 的 `PV3_*` path；
 - 所有 nitrite 相关题目或案例的 required/related IDs 均非空且可追溯。
 
-## 6. 普通问答 TSV 字段顺序
+## 6. dataset_split 规则
+
+普通问答和状态案例 TSV 均必须包含 `dataset_split` 字段。
+
+允许值：
+
+```text
+calibration
+test
+```
+
+含义：
+
+- `calibration`：用于 Prompt、脚本、sample 测试和评分尺度校准，不进入正式论文统计。
+- `test`：用于正式实验统计，正式论文结果只统计 `test`。
+
+建议划分：
+
+| 数据类型 | calibration | test | 总数 |
+|---|---:|---:|---:|
+| 普通问答 | 12 | 48 | 60 |
+| 状态案例 | 4 | 16 | 20 |
+
+校验要求：
+
+- 每条数据必须且只能属于一个 split；
+- calibration 和 test 不得存在文本重复或 gold 要点重复；
+- 用于调整 prompt、脚本或评分尺度的 calibration 样本不得进入正式统计。
+
+## 7. 普通问答 TSV 字段顺序
 
 `aquaculture_questions_v3.tsv` 固定字段顺序如下：
 
 ```text
 question_id
+dataset_split
 primary_question_type
 secondary_attributes
 question
@@ -123,34 +195,43 @@ notes
 
 | 字段 | 字段含义 | 是否必填 | 允许值 | 是否作为模型输入 | 是否用于统计 | 是否属于 gold 字段 |
 |---|---|---|---|---|---|---|
-| `question_id` | 普通问答问题唯一 ID。 | 是 | `QV3_001` 至 `QV3_060` | 是 | 是 | 否 |
+| `question_id` | 普通问答问题唯一 ID。 | 是 | `QV3_001` 至 `QV3_060` | 否 | 是 | 否 |
+| `dataset_split` | 数据划分。 | 是 | `calibration` / `test` | 否 | 是 | 否 |
 | `primary_question_type` | 普通问答主标签。 | 是 | 第 2 节固定 6 类之一 | 否 | 是 | 否 |
-| `secondary_attributes` | 次级属性，多值用 `|` 分隔。 | 否 | 第 3 节建议值，可扩展但需登记 | 否 | 是 | 否 |
+| `secondary_attributes` | 次级属性，多值用 `|` 分隔。 | 否 | 第 4.3 节受控词表 | 否 | 是 | 否 |
 | `question` | 模型需要回答的问题文本。 | 是 | 自然语言文本 | 是 | 否 | 否 |
-| `main_variables` | 主要变量，如溶氧、氨氮、残饵。 | 是 | 多值文本，建议用 `|` 分隔 | 否 | 是 | 否 |
+| `main_variables` | 主要变量。 | 是 | 第 4.1 节受控词表，多值用 `|` 分隔 | 否 | 是 | 否 |
 | `involves_feeding` | 是否涉及投喂策略。 | 是 | `yes` / `no` | 否 | 是 | 否 |
 | `involves_risk` | 是否涉及风险判断或预警。 | 是 | `yes` / `no` | 否 | 是 | 否 |
-| `expected_key_points` | 标准要点或评分依据。 | 是 | 文本 | 否 | 否 | 是 |
-| `expected_risk` | 期望风险判断。 | 否 | 文本；无则空字符串 | 否 | 否 | 是 |
-| `expected_feeding_strategy` | 期望投喂策略。 | 否 | 文本；无则空字符串 | 否 | 否 | 是 |
-| `expected_intervention` | 期望干预措施。 | 否 | 文本；无则空字符串 | 否 | 否 | 是 |
-| `required_triple_ids` | 期望支撑 triples。 | 是 | `TV3_*` 多值或对应 v2 迁移 ID，多值用 `|` 分隔 | 否 | 是 | 是 |
-| `required_path_ids` | 期望支撑 paths。 | 是 | `PV3_*` 多值、或明确写 `not_applicable` | 否 | 是 | 是 |
+| `expected_key_points` | 标准要点或评分依据。 | 是，非空 | 文本 | 否 | 否 | 是 |
+| `expected_risk` | 期望风险判断。 | 视问题类型可空 | 文本；无则空字符串 | 否 | 否 | 是 |
+| `expected_feeding_strategy` | 期望投喂策略。 | 视问题类型可空 | 文本；无则空字符串 | 否 | 否 | 是 |
+| `expected_intervention` | 期望干预措施。 | 视问题类型可空 | 文本；无则空字符串 | 否 | 否 | 是 |
+| `required_triple_ids` | 期望支撑 triples。 | 是，非空 | 仅允许 `TV3_*`，多值用 `|` 分隔 | 否 | 是 | 是 |
+| `required_path_ids` | 期望支撑 paths。 | 是，非空或 `not_applicable` | 仅允许 `PV3_*`，多值用 `|` 分隔；或 `not_applicable` | 否 | 是 | 是 |
 | `difficulty` | 难度。 | 是 | `easy` / `medium` / `hard` | 否 | 是 | 否 |
 | `notes` | 出题备注、边界说明、审核记录。 | 否 | 文本；无则空字符串 | 否 | 否 | 视内容默认按不可见处理 |
 
-## 7. 普通问答模型输入边界
+gold 字段非空要求：
+
+- `expected_key_points` 必须非空；
+- `required_triple_ids` 必须非空；
+- `required_path_ids` 必须非空，或填写 `not_applicable`；
+- `expected_risk`、`expected_feeding_strategy`、`expected_intervention` 可根据问题类型为空。
+
+## 8. 普通问答模型输入边界
 
 默认模型可见字段只能包括：
 
 ```text
-question_id
 question
 ```
 
 以下字段默认不可作为模型输入：
 
 ```text
+question_id
+dataset_split
 primary_question_type
 secondary_attributes
 main_variables
@@ -168,18 +249,20 @@ notes
 
 说明：
 
-- 类型标签、变量标签和难度标签只用于统计和覆盖检查；
+- `question_id` 只用于结果记录和追踪，不进入 Prompt；
+- 类型标签、变量标签、split 和难度标签只用于统计和覆盖检查；
 - expected、required、gold、notes 字段不得进入 prompt 或 retrieval query；
 - 如果后续确实需要增加模型可见安全说明，应新增独立字段 `visible_safety_instruction`，不能复用 `notes`；
 - 脚本构建 prompt 时必须使用字段白名单；
 - sample/full 结果应记录实际进入模型的字段，便于审计。
 
-## 8. 状态案例 TSV 字段顺序
+## 9. 状态案例 TSV 字段顺序
 
 `aquaculture_state_cases_v3.tsv` 固定字段顺序如下：
 
 ```text
 case_id
+dataset_split
 primary_case_type
 secondary_attributes
 risk_types
@@ -200,28 +283,78 @@ notes
 
 | 字段 | 字段含义 | 是否必填 | 允许值 | 是否作为模型输入 | 是否用于统计 | 是否属于 gold 字段 |
 |---|---|---|---|---|---|---|
-| `case_id` | 状态案例唯一 ID。 | 是 | `CV3_001` 至 `CV3_020` | 是 | 是 | 否 |
-| `primary_case_type` | 状态案例主标签。 | 是 | 第 4 节固定 6 类之一 | 否 | 是 | 否 |
-| `secondary_attributes` | 次级属性，多值用 `|` 分隔。 | 否 | 第 3 节属性或案例特有属性 | 否 | 是 | 否 |
-| `risk_types` | 风险类型集合。 | 是 | 如 `low_do`、`ammonia`、`nitrite` 等，多值用 `|` 分隔 | 否 | 是 | 否 |
+| `case_id` | 状态案例唯一 ID。 | 是 | `CV3_001` 至 `CV3_020` | 否 | 是 | 否 |
+| `dataset_split` | 数据划分。 | 是 | `calibration` / `test` | 否 | 是 | 否 |
+| `primary_case_type` | 状态案例主标签。 | 是 | 第 3 节固定 6 类之一 | 否 | 是 | 否 |
+| `secondary_attributes` | 次级属性，多值用 `|` 分隔。 | 否 | 第 4.3 节受控词表 | 否 | 是 | 否 |
+| `risk_types` | 风险类型集合。 | 是 | 第 4.2 节受控词表，多值用 `|` 分隔 | 否 | 是 | 否 |
 | `state_description` | 状态自然语言概述。 | 是 | 文本 | 是 | 否 | 否 |
-| `water_quality_variables` | 水质变量状态集合。 | 是 | 建议记录 pH、温度、溶氧、氨氮、亚硝酸盐、浊度等 | 是 | 是 | 否 |
+| `water_quality_variables` | 机器可解析的水质变量状态集合。 | 是 | 第 10 节格式 | 是 | 是 | 否 |
 | `feeding_context` | 残饵、摄食行为、投喂背景。 | 是 | 文本或结构化状态文本 | 是 | 是 | 否 |
 | `risk_judgement` | 给定风险判断，模型需解释其依据。 | 是 | 文本 | 是 | 否 | 否 |
 | `feeding_strategy` | 给定投喂策略，模型需解释其依据。 | 是 | 文本 | 是 | 否 | 否 |
 | `intervention_action` | 给定干预措施，模型需解释其依据。 | 是 | 文本 | 是 | 否 | 否 |
-| `expected_explanation` | 标准解释或人工评价依据。 | 是 | 文本 | 否 | 否 | 是 |
-| `related_triple_ids` | gold 相关 triples。 | 是 | `TV3_*` 多值或对应 v2 迁移 ID，多值用 `|` 分隔 | 否 | 是 | 是 |
-| `related_path_ids` | gold 相关 paths。 | 是 | `PV3_*` 多值、或明确写 `not_applicable` | 否 | 是 | 是 |
+| `expected_explanation` | 标准解释或人工评价依据。 | 是，非空 | 文本 | 否 | 否 | 是 |
+| `related_triple_ids` | gold 相关 triples。 | 是，非空 | 仅允许 `TV3_*`，多值用 `|` 分隔 | 否 | 是 | 是 |
+| `related_path_ids` | gold 相关 paths。 | 是，非空或 `not_applicable` | 仅允许 `PV3_*`，多值用 `|` 分隔；或 `not_applicable` | 否 | 是 | 是 |
 | `difficulty` | 难度。 | 是 | `easy` / `medium` / `hard` | 否 | 是 | 否 |
 | `notes` | 案例备注、适用边界、审核记录。 | 否 | 文本；无则空字符串 | 否 | 否 | 视内容默认按不可见处理 |
 
-## 9. 状态案例模型输入边界
+gold 字段非空要求：
+
+- `expected_explanation` 必须非空；
+- `related_triple_ids` 必须非空；
+- `related_path_ids` 必须非空，或填写 `not_applicable`。
+
+## 10. water_quality_variables 格式
+
+`water_quality_variables` 是状态案例的机器可解析结构化变量字段。固定格式：
+
+```text
+variable=value|variable=value
+```
+
+示例：
+
+```text
+dissolved_oxygen=low|ammonia=normal|temperature=high
+```
+
+允许变量名优先使用第 4.1 节中与水质状态直接相关的值，包括：
+
+```text
+dissolved_oxygen
+ammonia
+nitrite
+ph
+temperature
+turbidity
+residual_feed
+feeding_behavior
+```
+
+允许状态值：
+
+```text
+low
+normal
+high
+unknown
+not_measured
+```
+
+说明：
+
+- `state_description` 是自然语言概述；
+- `water_quality_variables` 是结构化变量；
+- 两者不得冲突；
+- 静态校验应检查明显不一致，例如 `state_description` 写“溶氧偏低”但 `water_quality_variables` 写 `dissolved_oxygen=normal`。
+
+## 11. 状态案例模型输入边界
 
 默认模型可见字段只能包括：
 
 ```text
-case_id
 state_description
 water_quality_variables
 feeding_context
@@ -233,6 +366,8 @@ intervention_action
 以下字段默认不可作为模型输入：
 
 ```text
+case_id
+dataset_split
 primary_case_type
 secondary_attributes
 risk_types
@@ -245,13 +380,22 @@ notes
 
 说明：
 
+- `case_id` 只用于结果记录和追踪，不进入 Prompt；
 - 构建 prompt 时必须使用字段白名单；
 - gold 字段不得作为 prompt、retrieval query 或检索增强提示的一部分；
 - sample 和 full 结果文件应记录实际使用的模型输入字段；
 - full 实验前必须进行 gold leakage 静态检查；
 - 如果后续需要模型可见安全说明，应新增 `visible_safety_instruction`，不能复用 `notes`。
 
-## 10. ID 命名规则
+## 12. ID 命名与引用规则
+
+正式 v3 数据集只允许引用以下 v3 ID：
+
+```text
+KV3_*
+TV3_*
+PV3_*
+```
 
 固定建议命名：
 
@@ -268,15 +412,18 @@ notes
 - ID 必须唯一；
 - ID 不得重复使用；
 - 删除数据时不得将旧 ID 分配给新数据；
+- 正式 v3 问题集和状态案例集不得直接引用 v2 ID；
+- 如需复用 v2 内容，后续建立 `v3_id_mapping.tsv`，将 v2 ID 映射为 v3 ID；
 - required/related IDs 必须可追溯；
 - 同一文件内 ID 不得重复；
-- 跨文件引用时必须保持前缀类型一致，例如 `required_triple_ids` 只能引用 triple IDs。
+- 跨文件引用时必须保持前缀类型一致，例如 `required_triple_ids` 只能引用 `TV3_*`。
 
-## 11. 字段分隔规则
+## 13. 字段分隔规则
 
 字段格式规则：
 
 - 多值字段统一使用 `|` 分隔；
+- `water_quality_variables` 使用 `variable=value|variable=value`；
 - TSV 单元格中不得包含未转义的制表符；
 - 换行应避免写入单元格；
 - 布尔值统一使用 `yes` / `no`；
@@ -285,7 +432,24 @@ notes
 - `required_path_ids` 或 `related_path_ids` 确实不适用时，使用 `not_applicable`，并在 `notes` 中说明原因；
 - 文本字段应避免写入会被误识别为 evidence ID 的伪编号。
 
-## 12. 问题和案例去重规则
+## 14. 正式实验知识范围与公平性规则
+
+正式实验必须保证三种方法处于相同知识覆盖范围内：
+
+1. 正式 test 集的 gold 要点只能基于达到规定核验状态的知识条目；
+2. `naive_rag` 使用的文本知识范围应与 `structured_path` 和 `evidence_constrained_path` 使用的 triples 上游知识范围一致；
+3. 不允许三种方法使用不同知识覆盖范围造成不公平比较；
+4. partial 知识若进入正式实验，必须单独记录并在报告中说明；
+5. 无可靠知识覆盖的问题或案例不得进入正式 test 集。
+
+执行要求：
+
+- knowledge stats 文件应记录哪些 `KV3_*` 进入正式 test 支撑范围；
+- triples 和 paths 必须能追溯到同一批知识范围；
+- calibration 可用于发现知识覆盖不足，但不能把无可靠知识覆盖的样本转入 test；
+- 报告中应区分 verified 与 partial 知识支撑的题目或案例。
+
+## 15. 问题和案例去重规则
 
 后续数据构建时至少检查以下重复类型：
 
@@ -297,7 +461,8 @@ notes
 - 不同主标签之间仅换表述但实质相同；
 - 状态案例数值或状态组合高度相似；
 - 同一知识路径被重复包装为多个问题；
-- 同一风险判断和投喂策略组合被重复包装为多个状态案例。
+- 同一风险判断和投喂策略组合被重复包装为多个状态案例；
+- calibration 与 test 之间存在实质重复。
 
 处理原则：
 
@@ -307,24 +472,26 @@ notes
 - 每个主标签内部应尽量覆盖不同变量和证据路径；
 - 不应为了凑数量重复包装同一 path。
 
-## 13. 知识覆盖与证据可追溯要求
+## 16. 知识覆盖与证据可追溯要求
 
 每个正式普通问答必须满足：
 
+- `expected_key_points` 非空；
 - `required_triple_ids` 非空；
-- `required_path_ids` 非空或明确说明不适用；
-- required IDs 均存在；
-- required triples 均能追溯到知识条目；
+- `required_path_ids` 非空或为 `not_applicable`；
+- required IDs 均存在，且只能使用 `TV3_*` 和 `PV3_*`；
+- required triples 均能追溯到 `KV3_*` 知识条目；
 - required paths 均能追溯到 supporting triples；
 - gold 要点不能超出当前知识证据边界。
 
 每个正式状态案例必须满足：
 
+- `expected_explanation` 非空；
 - `related_triple_ids` 非空；
-- `related_path_ids` 非空或明确说明不适用；
-- related IDs 均存在；
+- `related_path_ids` 非空或为 `not_applicable`；
+- related IDs 均存在，且只能使用 `TV3_*` 和 `PV3_*`；
 - 风险判断、投喂策略和干预措施均有知识依据；
-- related triples 均能追溯到知识条目；
+- related triples 均能追溯到 `KV3_*` 知识条目；
 - related paths 均能追溯到 supporting triples；
 - gold 解释不能仅依赖模型常识。
 
@@ -336,41 +503,51 @@ Knowledge -> Triple -> Path
 
 任何 gold 答案、expected 字段或 related/required ID 都不得依赖不可追溯的模型常识。
 
-## 14. 静态校验规则
+## 17. 静态校验规则
 
 后续数据文件至少需要检查：
 
-- 行数是否符合目标规模；
+- 行数是否符合目标规模和 split 规模；
 - 列数是否一致；
 - 表头是否与本规范字段顺序一致；
 - ID 是否唯一；
+- 是否存在 v2 ID 直接引用；
+- `dataset_split` 是否只使用 `calibration` / `test`；
 - 主标签是否合法；
-- `secondary_attributes` 和 `risk_types` 是否使用合法分隔符；
+- `main_variables`、`secondary_attributes` 和 `risk_types` 是否来自受控词表；
+- `water_quality_variables` 是否符合 `variable=value|variable=value` 格式；
+- `water_quality_variables` 的变量名和状态值是否合法；
+- `state_description` 与 `water_quality_variables` 是否存在明显不一致；
 - 布尔字段是否合法；
 - 难度字段是否合法；
 - required/related IDs 是否存在；
 - `Knowledge -> Triple -> Path` 是否可追溯；
-- gold 字段是否非空；
+- gold 字段是否按本规范满足非空要求；
 - 模型可见字段与 gold 字段是否隔离；
 - 是否存在明显重复问题或案例；
+- 是否存在 calibration/test 泄漏或重复；
 - 是否存在无知识覆盖的问题或案例；
 - 是否存在未满足亚硝酸盐覆盖门槛的 nitrite 题目或案例；
 - 是否存在未转义制表符、单元格换行或混用空值标记。
 
-建议为静态校验输出独立报告，至少包含错误数量、警告数量、重复候选清单、ID 追溯失败清单和 gold leakage 风险清单。
+建议为静态校验输出独立报告，至少包含错误数量、警告数量、重复候选清单、ID 追溯失败清单、v2 ID 引用清单、受控词表违规清单和 gold leakage 风险清单。
 
-## 15. 下一阶段验收条件
+## 18. 下一阶段验收条件
 
 进入普通问答问题集构建阶段前，必须满足：
 
 - 普通问答主标签已固定；
 - 状态案例主标签已固定；
-- 次级属性字段已固定；
+- 受控词表已固定；
+- `dataset_split` 字段已固定；
 - 两个 TSV 字段顺序已固定；
-- 模型可见字段已固定；
+- 模型可见字段已固定，且 ID 不进入模型输入；
 - gold 不可见字段已固定；
-- ID 命名规则已固定；
+- gold 字段非空要求已固定；
+- `water_quality_variables` 机器可解析格式已固定；
+- v3-only ID 引用规则已固定；
 - 分隔规则已固定；
+- 正式实验知识范围与公平性规则已固定；
 - 去重规则已固定；
 - 知识覆盖门槛已固定；
 - 静态校验规则已固定；
