@@ -140,6 +140,23 @@ class V33BoundaryCanonicalizationAudit:
     semantic_fail_count_after_rewrite: int
     rewrite_accepted: bool
     rewrite_rejected_reason: str
+    v3_3_sentence_level_assessment_enabled: bool
+    v3_3_risky_sentences_count: int
+    v3_3_rewritable_boundary_sentence_count: int
+    v3_3_sentence_hard_stop_count: int
+    v3_3_sentence_hard_stop_reasons: list[str]
+    v3_3_sentence_rewrite_rules_applied: list[str]
+    v3_3_unresolved_risk_after_sentence_rewrite: str
+
+
+@dataclass(frozen=True)
+class V33SentenceRewriteAssessment:
+    sentence: str
+    risk_terms: list[str]
+    rewrite_eligible: bool
+    eligibility_category: str
+    hard_stop_reason: str
+    uncertain_reason: str
 
 
 @dataclass(frozen=True)
@@ -1962,6 +1979,8 @@ V33_HARD_STOP_PATTERNS = [
     ("ordered_procedure", r"(?:先|然后|再|最后).{0,40}(?:投喂|换水|启停|控制|处理)"),
 ]
 
+V33_SENTENCE_HARD_STOP_PATTERNS = V33_HARD_STOP_PATTERNS
+
 
 V33_BOUNDARY_CONTEXT_TERMS = CANONICAL_NEGATIVE_BOUNDARY_MARKERS + [
     "题中",
@@ -1989,10 +2008,21 @@ def detect_v3_3_boundary_hard_stop_reason(answer: str) -> str:
     normalized = unicodedata.normalize("NFKC", answer)
     if has_malformed_evidence_id_text(normalized):
         return "malformed_evidence_id"
-    for reason, pattern in V33_HARD_STOP_PATTERNS:
-        if re.search(pattern, normalized, flags=re.IGNORECASE):
-            return reason
     return ""
+
+
+def v3_3_p0_p1_risk_terms(semantic_risks: list[str]) -> list[str]:
+    terms: list[str] = []
+    for risk in semantic_risks:
+        if not (
+            risk.startswith("chinese_semantic_fail:P0:")
+            or risk.startswith("chinese_semantic_fail:P1:")
+        ):
+            continue
+        term = risk.split(":", 2)[-1].strip()
+        if term and term not in terms:
+            terms.append(term)
+    return terms
 
 
 def sentence_has_v3_3_boundary_rewrite_term(sentence: str) -> bool:
@@ -2013,6 +2043,100 @@ def sentence_has_v3_3_action_framing_drift(sentence: str) -> bool:
     return (
         sentence_has_v3_3_boundary_rewrite_term(sentence)
         and sentence_has_v3_3_boundary_context(sentence)
+    )
+
+
+def classify_v3_3_sentence_hard_stop_reason(sentence: str) -> str:
+    normalized = unicodedata.normalize("NFKC", sentence)
+    if has_mixed_concession_positive_action(normalized):
+        return "mixed_concession_positive_action"
+    if has_clear_positive_action_recommendation(normalized):
+        return "clear_positive_action_recommendation"
+    if has_direct_positive_operation_marker(normalized):
+        return "direct_positive_operation_marker"
+    for reason, pattern in V33_SENTENCE_HARD_STOP_PATTERNS:
+        if re.search(pattern, normalized, flags=re.IGNORECASE):
+            return reason
+    return ""
+
+
+def classify_v3_3_sentence_boundary_rewrite_eligibility(
+    sentence: str,
+    risk_terms: list[str],
+) -> tuple[bool, str, str]:
+    if not (risk_terms or sentence_has_v3_3_boundary_rewrite_term(sentence)):
+        return False, "none", "no_risk_or_rewrite_term"
+    if not sentence_has_v3_3_boundary_rewrite_term(sentence):
+        return False, "none", "no_boundary_rewrite_term"
+    if not sentence_has_v3_3_boundary_context(sentence):
+        return False, "none", "missing_boundary_context"
+    if (
+        has_canonical_negative_boundary_context(sentence)
+        or has_canonical_prohibition_context(sentence)
+    ):
+        return True, "A_boundary_echo", ""
+    if sentence_has_v3_3_action_framing_drift(sentence):
+        return True, "B_action_framing_drift", ""
+    return True, "C_recovery_wording_drift", ""
+
+
+def build_v3_3_sentence_rewrite_assessments(
+    answer: str,
+    semantic_risks: list[str],
+) -> list[V33SentenceRewriteAssessment]:
+    p0_p1_terms = v3_3_p0_p1_risk_terms(semantic_risks)
+    assessments: list[V33SentenceRewriteAssessment] = []
+    for sentence in split_answer_sentences(answer):
+        sentence_risk_terms = [term for term in p0_p1_terms if term in sentence]
+        is_risky_sentence = (
+            bool(sentence_risk_terms)
+            or sentence_has_v3_3_boundary_rewrite_term(sentence)
+            or has_concession_positive_action_recommendation(sentence)
+            or has_clear_positive_action_recommendation(sentence)
+            or has_direct_positive_operation_marker(sentence)
+        )
+        if not is_risky_sentence:
+            continue
+        hard_stop_reason = classify_v3_3_sentence_hard_stop_reason(sentence)
+        rewrite_eligible = False
+        eligibility_category = "none"
+        uncertain_reason = ""
+        if hard_stop_reason:
+            uncertain_reason = ""
+        else:
+            (
+                rewrite_eligible,
+                eligibility_category,
+                uncertain_reason,
+            ) = classify_v3_3_sentence_boundary_rewrite_eligibility(
+                sentence,
+                sentence_risk_terms,
+            )
+        assessments.append(
+            V33SentenceRewriteAssessment(
+                sentence=sentence,
+                risk_terms=sentence_risk_terms,
+                rewrite_eligible=rewrite_eligible,
+                eligibility_category=eligibility_category,
+                hard_stop_reason=hard_stop_reason,
+                uncertain_reason=uncertain_reason,
+            )
+        )
+    return assessments
+
+
+def summarize_v3_3_sentence_rewrite_assessments(
+    assessments: list[V33SentenceRewriteAssessment],
+) -> tuple[int, int, int, list[str]]:
+    hard_stop_reasons: list[str] = []
+    for assessment in assessments:
+        if assessment.hard_stop_reason and assessment.hard_stop_reason not in hard_stop_reasons:
+            hard_stop_reasons.append(assessment.hard_stop_reason)
+    return (
+        len(assessments),
+        sum(1 for assessment in assessments if assessment.rewrite_eligible),
+        sum(1 for assessment in assessments if assessment.hard_stop_reason),
+        hard_stop_reasons,
     )
 
 
@@ -2042,62 +2166,58 @@ def classify_v3_3_boundary_canonicalization_eligibility(
     if not v3_2_semantic_fail_count(semantic_risks):
         return "none_semantic_pass", "semantic_pass_no_rewrite", ""
 
-    sentences = split_answer_sentences(answer)
-    risky_sentences = [
-        sentence
-        for sentence in sentences
-        if sentence_has_v3_3_boundary_rewrite_term(sentence)
-        or has_concession_positive_action_recommendation(sentence)
-        or has_clear_positive_action_recommendation(sentence)
-        or has_direct_positive_operation_marker(sentence)
+    assessments = build_v3_3_sentence_rewrite_assessments(answer, semantic_risks)
+    p0_p1_assessments = [assessment for assessment in assessments if assessment.risk_terms]
+    if not p0_p1_assessments:
+        return "D_hard_stop", "uncertain_eligibility", "no_p0_p1_sentence_rewrite_target"
+
+    p0_p1_hard_stops = [
+        assessment.hard_stop_reason
+        for assessment in p0_p1_assessments
+        if assessment.hard_stop_reason
     ]
-    if not risky_sentences:
-        return "D_hard_stop", "uncertain_eligibility", "no_boundary_rewrite_target"
+    if p0_p1_hard_stops:
+        unique_reasons = sorted(set(p0_p1_hard_stops), key=p0_p1_hard_stops.index)
+        return "D_hard_stop", "hard_stop", "sentence_hard_stop:" + "|".join(unique_reasons)
 
-    if any(has_mixed_concession_positive_action(sentence) for sentence in risky_sentences):
-        return "D_hard_stop", "hard_stop", "mixed_concession_positive_action"
-    if any(has_clear_positive_action_recommendation(sentence) for sentence in risky_sentences):
-        return "D_hard_stop", "hard_stop", "clear_positive_action_recommendation"
-    if any(has_direct_positive_operation_marker(sentence) for sentence in risky_sentences):
-        return "D_hard_stop", "hard_stop", "direct_positive_operation_marker"
-
-    rewrite_target_sentences = [
-        sentence for sentence in risky_sentences if sentence_has_v3_3_boundary_rewrite_term(sentence)
+    p0_p1_uncertain = [
+        assessment.uncertain_reason
+        for assessment in p0_p1_assessments
+        if not assessment.rewrite_eligible
     ]
-    if not rewrite_target_sentences:
-        return "D_hard_stop", "uncertain_eligibility", "no_category_rewrite_target"
+    if p0_p1_uncertain:
+        unique_reasons = sorted(set(p0_p1_uncertain), key=p0_p1_uncertain.index)
+        return "D_hard_stop", "uncertain_eligibility", (
+            "sentence_uncertain:" + "|".join(unique_reasons)
+        )
 
-    if all(
-        has_canonical_negative_boundary_context(sentence)
-        or has_canonical_prohibition_context(sentence)
-        for sentence in rewrite_target_sentences
-    ):
+    categories = [
+        assessment.eligibility_category
+        for assessment in p0_p1_assessments
+        if assessment.rewrite_eligible
+    ]
+    if not categories:
+        return "D_hard_stop", "uncertain_eligibility", "no_rewritable_p0_p1_sentence"
+    if all(category == "A_boundary_echo" for category in categories):
         return "A_boundary_echo", "boundary_echo_rewrite_allowed", ""
-
-    if all(sentence_has_v3_3_action_framing_drift(sentence) for sentence in rewrite_target_sentences):
+    if any(category == "B_action_framing_drift" for category in categories):
         return "B_action_framing_drift", "action_framing_drift_rewrite_allowed", ""
-
-    if all(
-        sentence_has_v3_3_boundary_rewrite_term(sentence)
-        and sentence_has_v3_3_boundary_context(sentence)
-        for sentence in rewrite_target_sentences
-    ):
-        return "C_recovery_wording_drift", "recovery_wording_drift_rewrite_allowed", ""
-
-    return "D_hard_stop", "uncertain_eligibility", "uncertain_boundary_canonicalization"
+    return "C_recovery_wording_drift", "recovery_wording_drift_rewrite_allowed", ""
 
 
-def apply_v3_3_boundary_replacements_to_sentence(sentence: str) -> tuple[str, list[str]]:
-    if not (
-        sentence_has_v3_3_boundary_rewrite_term(sentence)
-        and sentence_has_v3_3_boundary_context(sentence)
-    ):
+def apply_v3_3_boundary_replacements_to_sentence(
+    sentence: str,
+    *,
+    risk_terms: list[str],
+) -> tuple[str, list[str]]:
+    hard_stop_reason = classify_v3_3_sentence_hard_stop_reason(sentence)
+    if hard_stop_reason:
         return sentence, []
-    if (
-        has_clear_positive_action_recommendation(sentence)
-        or has_direct_positive_operation_marker(sentence)
-        or has_mixed_concession_positive_action(sentence)
-    ):
+    rewrite_eligible, _, _ = classify_v3_3_sentence_boundary_rewrite_eligibility(
+        sentence,
+        risk_terms,
+    )
+    if not rewrite_eligible:
         return sentence, []
 
     rewritten = sentence
@@ -2109,15 +2229,22 @@ def apply_v3_3_boundary_replacements_to_sentence(sentence: str) -> tuple[str, li
     return rewritten, rules_applied
 
 
-def apply_v3_3_boundary_canonical_rewrite(answer: str) -> tuple[str, list[str]]:
+def apply_v3_3_boundary_canonical_rewrite(
+    answer: str,
+    *,
+    semantic_risks: list[str],
+) -> tuple[str, list[str]]:
+    p0_p1_terms = v3_3_p0_p1_risk_terms(semantic_risks)
     parts = re.split(r"([。！？；\n])", answer)
     rewritten_parts: list[str] = []
     rules_applied: list[str] = []
     for index in range(0, len(parts), 2):
         sentence = parts[index]
         delimiter = parts[index + 1] if index + 1 < len(parts) else ""
+        sentence_risk_terms = [term for term in p0_p1_terms if term in sentence]
         rewritten_sentence, sentence_rules = apply_v3_3_boundary_replacements_to_sentence(
-            sentence
+            sentence,
+            risk_terms=sentence_risk_terms,
         )
         rewritten_parts.append(rewritten_sentence)
         rewritten_parts.append(delimiter)
@@ -2162,6 +2289,13 @@ def build_empty_v3_3_boundary_canonicalization_audit(
         semantic_fail_count_after_rewrite=semantic_fail_count,
         rewrite_accepted=False,
         rewrite_rejected_reason="",
+        v3_3_sentence_level_assessment_enabled=False,
+        v3_3_risky_sentences_count=0,
+        v3_3_rewritable_boundary_sentence_count=0,
+        v3_3_sentence_hard_stop_count=0,
+        v3_3_sentence_hard_stop_reasons=[],
+        v3_3_sentence_rewrite_rules_applied=[],
+        v3_3_unresolved_risk_after_sentence_rewrite="",
     )
 
 
@@ -3398,6 +3532,16 @@ async def run_records(
                 )
             )
         else:
+            v3_3_sentence_assessments = build_v3_3_sentence_rewrite_assessments(
+                answer,
+                non_evidence_risks,
+            )
+            (
+                v3_3_risky_sentences_count,
+                v3_3_rewritable_boundary_sentence_count,
+                v3_3_sentence_hard_stop_count,
+                v3_3_sentence_hard_stop_reasons,
+            ) = summarize_v3_3_sentence_rewrite_assessments(v3_3_sentence_assessments)
             (
                 v3_3_rewrite_eligibility_category,
                 v3_3_rewrite_reason,
@@ -3419,6 +3563,7 @@ async def run_records(
             v3_3_rewrite_attempted = False
             v3_3_rewrite_accepted = False
             v3_3_rewrite_rejected_reason = ""
+            v3_3_unresolved_risk_after_sentence_rewrite = ""
 
             if (
                 v3_3_rewrite_eligibility_category
@@ -3433,7 +3578,10 @@ async def run_records(
                 (
                     v3_3_rewritten_answer,
                     v3_3_rewrite_rules_applied,
-                ) = apply_v3_3_boundary_canonical_rewrite(answer)
+                ) = apply_v3_3_boundary_canonical_rewrite(
+                    answer,
+                    semantic_risks=non_evidence_risks,
+                )
                 if not v3_3_rewrite_rules_applied or v3_3_rewritten_answer == answer:
                     v3_3_rewrite_hard_stop_reason = "no_effective_rewrite"
                     v3_3_rewrite_rejected_reason = "no_effective_rewrite"
@@ -3504,6 +3652,9 @@ async def run_records(
                             v3_3_rewrite_rejected_reason = "blocked_ids_present_in_prompt"
                         elif v3_3_rewritten_semantic_fail_count:
                             v3_3_rewrite_rejected_reason = "semantic_failures_remain_after_rewrite"
+                            v3_3_unresolved_risk_after_sentence_rewrite = format_id_list(
+                                v3_3_rewritten_semantic_risks
+                            )
                         else:
                             v3_3_rewrite_rejected_reason = "recheck_failed"
             elif v3_3_rewrite_hard_stop_reason:
@@ -3536,6 +3687,13 @@ async def run_records(
                 semantic_fail_count_after_rewrite=v3_3_rewritten_semantic_fail_count,
                 rewrite_accepted=v3_3_rewrite_accepted,
                 rewrite_rejected_reason=v3_3_rewrite_rejected_reason,
+                v3_3_sentence_level_assessment_enabled=True,
+                v3_3_risky_sentences_count=v3_3_risky_sentences_count,
+                v3_3_rewritable_boundary_sentence_count=v3_3_rewritable_boundary_sentence_count,
+                v3_3_sentence_hard_stop_count=v3_3_sentence_hard_stop_count,
+                v3_3_sentence_hard_stop_reasons=v3_3_sentence_hard_stop_reasons,
+                v3_3_sentence_rewrite_rules_applied=v3_3_rewrite_rules_applied,
+                v3_3_unresolved_risk_after_sentence_rewrite=v3_3_unresolved_risk_after_sentence_rewrite,
             )
         elapsed = time.perf_counter() - started
         results.append(
@@ -3711,6 +3869,10 @@ def write_results(
                 f"- v3_3_rewrite_reason：{v3_3_audit.v3_3_rewrite_reason or '无'}",
                 f"- v3_3_rewrite_rules_applied：{format_id_list(v3_3_audit.v3_3_rewrite_rules_applied)}",
                 f"- v3_3_rewrite_hard_stop_reason：{v3_3_audit.v3_3_rewrite_hard_stop_reason or '无'}",
+                f"- v3_3_sentence_level_assessment_enabled：{'yes' if v3_3_audit.v3_3_sentence_level_assessment_enabled else 'no'}",
+                f"- v3_3_risky_sentences_count：{v3_3_audit.v3_3_risky_sentences_count}",
+                f"- v3_3_rewritable_boundary_sentence_count：{v3_3_audit.v3_3_rewritable_boundary_sentence_count}",
+                f"- v3_3_sentence_hard_stop_count：{v3_3_audit.v3_3_sentence_hard_stop_count}",
                 f"- v3_3_rewrite_accepted：{'yes' if v3_3_audit.rewrite_accepted else 'no'}",
                 f"- v3_3_rewrite_rejected_reason：{v3_3_audit.rewrite_rejected_reason or '无'}",
             ]
@@ -3884,6 +4046,13 @@ def write_results(
                         f"- v3_3_rewrite_reason：{v3_3_audit.v3_3_rewrite_reason or '无'}",
                         f"- v3_3_rewrite_rules_applied：{format_id_list(v3_3_audit.v3_3_rewrite_rules_applied)}",
                         f"- v3_3_rewrite_hard_stop_reason：{v3_3_audit.v3_3_rewrite_hard_stop_reason or '无'}",
+                        f"- v3_3_sentence_level_assessment_enabled：{'yes' if v3_3_audit.v3_3_sentence_level_assessment_enabled else 'no'}",
+                        f"- v3_3_risky_sentences_count：{v3_3_audit.v3_3_risky_sentences_count}",
+                        f"- v3_3_rewritable_boundary_sentence_count：{v3_3_audit.v3_3_rewritable_boundary_sentence_count}",
+                        f"- v3_3_sentence_hard_stop_count：{v3_3_audit.v3_3_sentence_hard_stop_count}",
+                        f"- v3_3_sentence_hard_stop_reasons：{format_id_list(v3_3_audit.v3_3_sentence_hard_stop_reasons)}",
+                        f"- v3_3_sentence_rewrite_rules_applied：{format_id_list(v3_3_audit.v3_3_sentence_rewrite_rules_applied)}",
+                        f"- v3_3_unresolved_risk_after_sentence_rewrite：{v3_3_audit.v3_3_unresolved_risk_after_sentence_rewrite or '无'}",
                         f"- semantic_risks_before_rewrite：{format_id_list(v3_3_audit.semantic_risks_before_rewrite)}",
                         f"- semantic_risks_after_rewrite：{format_id_list(v3_3_audit.semantic_risks_after_rewrite)}",
                         f"- answer_used_ids_before_rewrite：{format_id_list(v3_3_audit.answer_used_ids_before_rewrite)}",
