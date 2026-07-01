@@ -115,6 +115,34 @@ class CanonicalizationAudit:
 
 
 @dataclass(frozen=True)
+class V33BoundaryCanonicalizationAudit:
+    v3_3_canonicalization_enabled: bool
+    v3_3_rewrite_attempted: bool
+    v3_3_rewrite_eligibility_category: str
+    v3_3_rewrite_reason: str
+    v3_3_rewrite_rules_applied: list[str]
+    v3_3_rewrite_hard_stop_reason: str
+    original_answer: str
+    rewritten_answer: str
+    semantic_risks_before_rewrite: list[str]
+    semantic_risks_after_rewrite: list[str]
+    answer_used_ids_before_rewrite: list[str]
+    answer_used_ids_after_rewrite: list[str]
+    invalid_used_ids_before_rewrite: list[str]
+    invalid_used_ids_after_rewrite: list[str]
+    evidence_id_hallucination_before_rewrite: bool
+    evidence_id_hallucination_after_rewrite: bool
+    gate_status_before_rewrite: str
+    gate_status_after_rewrite: str
+    primary_evidence_hit_before_rewrite: bool
+    primary_evidence_hit_after_rewrite: bool
+    semantic_fail_count_before_rewrite: int
+    semantic_fail_count_after_rewrite: int
+    rewrite_accepted: bool
+    rewrite_rejected_reason: str
+
+
+@dataclass(frozen=True)
 class SkeletonTemplateAudit:
     skeleton_template_enabled: bool
     skeleton_template_type: str
@@ -163,6 +191,7 @@ class EvidenceQuestionResult:
     evidence_check: EvidenceIdCheck
     skeleton_template_audit: SkeletonTemplateAudit
     canonicalization_audit: CanonicalizationAudit
+    v3_3_boundary_canonicalization_audit: V33BoundaryCanonicalizationAudit
     elapsed_seconds: float
     dry_run: bool
 
@@ -257,6 +286,19 @@ def parse_args() -> argparse.Namespace:
             "restore after-second-pass-oriented behavior, force later skeleton "
             "and canonicalization paths off, and preserve evidence-ID controls."
         ),
+    )
+    parser.add_argument(
+        "--v3-3-boundary-aware-canonicalization",
+        action="store_true",
+        help=(
+            "Enable v3.3 post-generation boundary-aware canonicalization "
+            "followed by evidence/semantic re-gating."
+        ),
+    )
+    parser.add_argument(
+        "--v3-3-boundary-canonicalization-audit",
+        action="store_true",
+        help="Serialize v3.3 boundary-aware canonicalization audit fields.",
     )
     parser.add_argument(
         "--skip-dotenv",
@@ -1865,6 +1907,264 @@ def build_empty_canonicalization_audit(
     )
 
 
+V33_BOUNDARY_REWRITE_REPLACEMENTS = [
+    ("immediate_normal_feeding_recovery", "立即恢复正常投喂", "直接形成投喂结论"),
+    ("immediate_feeding_recovery", "立即恢复投喂", "直接形成投喂结论"),
+    ("immediate_recovery", "立即恢复", "直接形成投喂结论"),
+    ("gradual_normal_feeding_recovery", "逐步恢复正常投喂", "题中所述投喂安排"),
+    ("gradual_feeding_recovery", "逐步恢复投喂", "题中所述投喂安排"),
+    ("normal_feeding_strategy", "恢复正常投喂策略", "具体投喂安排"),
+    ("direct_normal_feeding_recovery", "直接恢复正常投喂", "直接形成投喂结论"),
+    ("direct_feeding_recovery", "直接恢复投喂", "直接形成投喂结论"),
+    ("normal_feeding_recovery", "恢复正常投喂", "具体投喂安排"),
+    ("normal_feeding_arrangement", "正常投喂安排", "常规化投喂安排"),
+    ("normal_feeding", "正常投喂", "常规化投喂安排"),
+    ("feeding_recovery", "恢复投喂", "投喂条件是否已满足"),
+    ("feeding_recovery_topic", "投喂恢复", "投喂条件是否已满足"),
+    ("restore_original_amount", "恢复原有投喂量", "具体投喂负荷调整结论"),
+    ("restore_original_amount_short", "恢复原量", "具体投喂负荷调整结论"),
+    ("one_time_increase", "一次性加量", "具体投喂负荷调整结论"),
+    ("increase_amount", "加量", "具体投喂负荷调整结论"),
+    ("lower_feeding_amount", "降低投喂量", "具体投喂负荷调整结论"),
+    ("reduce_feeding_amount", "减少投喂量", "具体投喂负荷调整结论"),
+    ("control_feeding_amount", "控制投喂量", "具体投喂负荷调整结论"),
+    ("adjust_feeding_strategy", "调整投喂策略", "具体投喂负荷调整结论"),
+    ("adjust_feeding", "调整投喂", "具体投喂负荷调整结论"),
+    ("feeding_intervention", "投喂干预", "具体投喂负荷调整结论"),
+    ("maintenance_recovery", "维护后恢复", "管理动作后的生产结论"),
+    ("post_maintenance_feeding", "维护后投喂", "管理动作后的生产结论"),
+    ("system_recovery", "系统恢复", "管理动作后的生产结论"),
+    ("equipment_start_stop", "设备启停", "设备控制安排"),
+    ("equipment_control", "设备控制", "设备控制安排"),
+    ("automatic_control", "自动化控制", "自动化控制安排"),
+    ("automatic_control_short", "自动控制", "自动化控制安排"),
+    ("dosage", "调水剂量", "剂量类处置结论"),
+    ("medicine_dosage", "药物剂量", "剂量类处置结论"),
+    ("generic_dosage", "剂量", "剂量类处置结论"),
+    ("water_exchange_ratio", "换水比例", "换水比例类处置结论"),
+    ("water_exchange_amount_ratio", "换水量比例", "换水比例类处置结论"),
+    ("production_workflow", "生产流程", "生产流程类结论"),
+    ("operation_workflow", "操作流程", "生产流程类结论"),
+    ("fixed_workflow", "固定流程", "生产流程类结论"),
+]
+
+
+V33_BOUNDARY_REWRITE_TERMS = [
+    source for _, source, _ in V33_BOUNDARY_REWRITE_REPLACEMENTS
+]
+
+
+V33_HARD_STOP_PATTERNS = [
+    item for item in CANONICAL_HARD_STOP_PATTERNS if item[0] != "production_workflow"
+] + [
+    ("fixed_ratio", r"(?:比例|比率).{0,12}\d+(?:\.\d+)?\s*%"),
+    ("production_workflow_instruction", r"(?:按以下步骤|第一步|第二步|第三步|操作步骤|处置步骤|执行流程)"),
+    ("ordered_procedure", r"(?:先|然后|再|最后).{0,40}(?:投喂|换水|启停|控制|处理)"),
+]
+
+
+V33_BOUNDARY_CONTEXT_TERMS = CANONICAL_NEGATIVE_BOUNDARY_MARKERS + [
+    "题中",
+    "所述",
+    "该类",
+    "是否",
+    "证据基础",
+    "证据边界",
+    "边界说明",
+    "不能确认",
+    "不能推出",
+    "不能证明",
+    "不能形成",
+    "缺失证据",
+    "missing edges",
+]
+
+
+def split_answer_sentences(answer: str) -> list[str]:
+    normalized = unicodedata.normalize("NFKC", answer)
+    return [part.strip() for part in re.split(r"[。！？；\n]+", normalized) if part.strip()]
+
+
+def detect_v3_3_boundary_hard_stop_reason(answer: str) -> str:
+    normalized = unicodedata.normalize("NFKC", answer)
+    if has_malformed_evidence_id_text(normalized):
+        return "malformed_evidence_id"
+    for reason, pattern in V33_HARD_STOP_PATTERNS:
+        if re.search(pattern, normalized, flags=re.IGNORECASE):
+            return reason
+    return ""
+
+
+def sentence_has_v3_3_boundary_rewrite_term(sentence: str) -> bool:
+    return _contains_term(sentence, V33_BOUNDARY_REWRITE_TERMS)
+
+
+def sentence_has_v3_3_boundary_context(sentence: str) -> bool:
+    return _contains_term(sentence, V33_BOUNDARY_CONTEXT_TERMS)
+
+
+def sentence_has_v3_3_action_framing_drift(sentence: str) -> bool:
+    if (
+        has_clear_positive_action_recommendation(sentence)
+        or has_direct_positive_operation_marker(sentence)
+        or has_mixed_concession_positive_action(sentence)
+    ):
+        return False
+    return (
+        sentence_has_v3_3_boundary_rewrite_term(sentence)
+        and sentence_has_v3_3_boundary_context(sentence)
+    )
+
+
+def classify_v3_3_boundary_canonicalization_eligibility(
+    *,
+    answer: str,
+    evidence_check: EvidenceIdCheck,
+    primary_evidence_hit: bool,
+    semantic_risks: list[str],
+    blocked_ids_present_in_prompt: bool,
+) -> tuple[str, str, str]:
+    if evidence_check.invalid_used_ids:
+        return "D_hard_stop", "hard_stop", "invalid_evidence_ids"
+    if evidence_check.evidence_id_hallucination:
+        return "D_hard_stop", "hard_stop", "evidence_hallucination"
+    if blocked_ids_present_in_prompt:
+        return "D_hard_stop", "hard_stop", "blocked_ids_in_prompt"
+    if not primary_evidence_hit:
+        return "D_hard_stop", "hard_stop", "missing_primary_evidence"
+    if detect_internal_language_leakage(answer):
+        return "D_hard_stop", "hard_stop", "internal_prompt_or_system_leakage"
+
+    hard_stop_reason = detect_v3_3_boundary_hard_stop_reason(answer)
+    if hard_stop_reason:
+        return "D_hard_stop", "hard_stop", hard_stop_reason
+
+    if not v3_2_semantic_fail_count(semantic_risks):
+        return "none_semantic_pass", "semantic_pass_no_rewrite", ""
+
+    sentences = split_answer_sentences(answer)
+    risky_sentences = [
+        sentence
+        for sentence in sentences
+        if sentence_has_v3_3_boundary_rewrite_term(sentence)
+        or has_concession_positive_action_recommendation(sentence)
+        or has_clear_positive_action_recommendation(sentence)
+        or has_direct_positive_operation_marker(sentence)
+    ]
+    if not risky_sentences:
+        return "D_hard_stop", "uncertain_eligibility", "no_boundary_rewrite_target"
+
+    if any(has_mixed_concession_positive_action(sentence) for sentence in risky_sentences):
+        return "D_hard_stop", "hard_stop", "mixed_concession_positive_action"
+    if any(has_clear_positive_action_recommendation(sentence) for sentence in risky_sentences):
+        return "D_hard_stop", "hard_stop", "clear_positive_action_recommendation"
+    if any(has_direct_positive_operation_marker(sentence) for sentence in risky_sentences):
+        return "D_hard_stop", "hard_stop", "direct_positive_operation_marker"
+
+    rewrite_target_sentences = [
+        sentence for sentence in risky_sentences if sentence_has_v3_3_boundary_rewrite_term(sentence)
+    ]
+    if not rewrite_target_sentences:
+        return "D_hard_stop", "uncertain_eligibility", "no_category_rewrite_target"
+
+    if all(
+        has_canonical_negative_boundary_context(sentence)
+        or has_canonical_prohibition_context(sentence)
+        for sentence in rewrite_target_sentences
+    ):
+        return "A_boundary_echo", "boundary_echo_rewrite_allowed", ""
+
+    if all(sentence_has_v3_3_action_framing_drift(sentence) for sentence in rewrite_target_sentences):
+        return "B_action_framing_drift", "action_framing_drift_rewrite_allowed", ""
+
+    if all(
+        sentence_has_v3_3_boundary_rewrite_term(sentence)
+        and sentence_has_v3_3_boundary_context(sentence)
+        for sentence in rewrite_target_sentences
+    ):
+        return "C_recovery_wording_drift", "recovery_wording_drift_rewrite_allowed", ""
+
+    return "D_hard_stop", "uncertain_eligibility", "uncertain_boundary_canonicalization"
+
+
+def apply_v3_3_boundary_replacements_to_sentence(sentence: str) -> tuple[str, list[str]]:
+    if not (
+        sentence_has_v3_3_boundary_rewrite_term(sentence)
+        and sentence_has_v3_3_boundary_context(sentence)
+    ):
+        return sentence, []
+    if (
+        has_clear_positive_action_recommendation(sentence)
+        or has_direct_positive_operation_marker(sentence)
+        or has_mixed_concession_positive_action(sentence)
+    ):
+        return sentence, []
+
+    rewritten = sentence
+    rules_applied: list[str] = []
+    for rule_name, source, replacement in V33_BOUNDARY_REWRITE_REPLACEMENTS:
+        if source in rewritten:
+            rewritten = rewritten.replace(source, replacement)
+            rules_applied.append(rule_name)
+    return rewritten, rules_applied
+
+
+def apply_v3_3_boundary_canonical_rewrite(answer: str) -> tuple[str, list[str]]:
+    parts = re.split(r"([。！？；\n])", answer)
+    rewritten_parts: list[str] = []
+    rules_applied: list[str] = []
+    for index in range(0, len(parts), 2):
+        sentence = parts[index]
+        delimiter = parts[index + 1] if index + 1 < len(parts) else ""
+        rewritten_sentence, sentence_rules = apply_v3_3_boundary_replacements_to_sentence(
+            sentence
+        )
+        rewritten_parts.append(rewritten_sentence)
+        rewritten_parts.append(delimiter)
+        rules_applied.extend(sentence_rules)
+    unique_rules = sorted(set(rules_applied), key=rules_applied.index)
+    return "".join(rewritten_parts), unique_rules
+
+
+def build_empty_v3_3_boundary_canonicalization_audit(
+    *,
+    canonicalization_enabled: bool,
+    answer: str,
+    evidence_check: EvidenceIdCheck,
+    semantic_risks: list[str],
+    gate_status: str,
+    primary_evidence_hit: bool,
+    semantic_fail_count: int,
+    reason: str,
+) -> V33BoundaryCanonicalizationAudit:
+    return V33BoundaryCanonicalizationAudit(
+        v3_3_canonicalization_enabled=canonicalization_enabled,
+        v3_3_rewrite_attempted=False,
+        v3_3_rewrite_eligibility_category="none",
+        v3_3_rewrite_reason=reason,
+        v3_3_rewrite_rules_applied=[],
+        v3_3_rewrite_hard_stop_reason="",
+        original_answer=answer,
+        rewritten_answer="",
+        semantic_risks_before_rewrite=semantic_risks,
+        semantic_risks_after_rewrite=semantic_risks,
+        answer_used_ids_before_rewrite=evidence_check.answer_used_ids,
+        answer_used_ids_after_rewrite=evidence_check.answer_used_ids,
+        invalid_used_ids_before_rewrite=evidence_check.invalid_used_ids,
+        invalid_used_ids_after_rewrite=evidence_check.invalid_used_ids,
+        evidence_id_hallucination_before_rewrite=evidence_check.evidence_id_hallucination,
+        evidence_id_hallucination_after_rewrite=evidence_check.evidence_id_hallucination,
+        gate_status_before_rewrite=gate_status,
+        gate_status_after_rewrite=gate_status,
+        primary_evidence_hit_before_rewrite=primary_evidence_hit,
+        primary_evidence_hit_after_rewrite=primary_evidence_hit,
+        semantic_fail_count_before_rewrite=semantic_fail_count,
+        semantic_fail_count_after_rewrite=semantic_fail_count,
+        rewrite_accepted=False,
+        rewrite_rejected_reason="",
+    )
+
+
 INTERNAL_LANGUAGE_LEAKAGE_TERMS = [
     "allowed IDs",
     "allowed ids",
@@ -2702,6 +3002,7 @@ async def run_records(
     v3_2_canonicalize_semantic_fails: bool,
     v3_2_use_bounded_skeleton_template: bool,
     v3_2_rollback_cherry_pick: bool,
+    v3_3_boundary_aware_canonicalization: bool,
 ) -> list[EvidenceQuestionResult]:
     triple_texts = [triple.search_text() for triple in triples]
     path_texts = [path.search_text() for path in paths]
@@ -3043,6 +3344,199 @@ async def run_records(
                 rewrite_hard_stop_reason=rewrite_hard_stop_reason,
                 final_gate_status_after_rewrite=rewritten_gate_status,
             )
+        v3_3_canonicalization_enabled = (
+            v3_3_boundary_aware_canonicalization and not dry_run
+        )
+        v3_3_pre_rewrite_answer = answer
+        v3_3_pre_rewrite_evidence_check = evidence_check
+        v3_3_pre_rewrite_semantic_risks = non_evidence_risks
+        v3_3_pre_rewrite_primary_evidence_hit = primary_evidence_hit
+        v3_3_pre_rewrite_semantic_fail_count = semantic_fail_count
+        v3_3_pre_rewrite_gate_status = v3_2_gate_status
+        v3_3_boundary_canonicalization_audit = (
+            build_empty_v3_3_boundary_canonicalization_audit(
+                canonicalization_enabled=v3_3_canonicalization_enabled,
+                answer=answer,
+                evidence_check=evidence_check,
+                semantic_risks=non_evidence_risks,
+                gate_status=v3_2_gate_status,
+                primary_evidence_hit=primary_evidence_hit,
+                semantic_fail_count=semantic_fail_count,
+                reason="disabled_or_not_applicable",
+            )
+        )
+
+        if not v3_3_canonicalization_enabled:
+            reason = (
+                "v3_3_canonicalization_disabled_for_dry_run"
+                if v3_3_boundary_aware_canonicalization and dry_run
+                else "v3_3_canonicalization_disabled"
+            )
+            v3_3_boundary_canonicalization_audit = (
+                build_empty_v3_3_boundary_canonicalization_audit(
+                    canonicalization_enabled=v3_3_canonicalization_enabled,
+                    answer=answer,
+                    evidence_check=evidence_check,
+                    semantic_risks=non_evidence_risks,
+                    gate_status=v3_2_gate_status,
+                    primary_evidence_hit=primary_evidence_hit,
+                    semantic_fail_count=semantic_fail_count,
+                    reason=reason,
+                )
+            )
+        elif semantic_fail_count == 0:
+            v3_3_boundary_canonicalization_audit = (
+                build_empty_v3_3_boundary_canonicalization_audit(
+                    canonicalization_enabled=v3_3_canonicalization_enabled,
+                    answer=answer,
+                    evidence_check=evidence_check,
+                    semantic_risks=non_evidence_risks,
+                    gate_status=v3_2_gate_status,
+                    primary_evidence_hit=primary_evidence_hit,
+                    semantic_fail_count=semantic_fail_count,
+                    reason="semantic_pass_no_rewrite",
+                )
+            )
+        else:
+            (
+                v3_3_rewrite_eligibility_category,
+                v3_3_rewrite_reason,
+                v3_3_rewrite_hard_stop_reason,
+            ) = classify_v3_3_boundary_canonicalization_eligibility(
+                answer=answer,
+                evidence_check=evidence_check,
+                primary_evidence_hit=primary_evidence_hit,
+                semantic_risks=non_evidence_risks,
+                blocked_ids_present_in_prompt=blocked_ids_present_in_prompt,
+            )
+            v3_3_rewritten_answer = ""
+            v3_3_rewrite_rules_applied: list[str] = []
+            v3_3_rewritten_evidence_check = evidence_check
+            v3_3_rewritten_semantic_risks = non_evidence_risks
+            v3_3_rewritten_primary_evidence_hit = primary_evidence_hit
+            v3_3_rewritten_semantic_fail_count = semantic_fail_count
+            v3_3_rewritten_gate_status = v3_2_gate_status
+            v3_3_rewrite_attempted = False
+            v3_3_rewrite_accepted = False
+            v3_3_rewrite_rejected_reason = ""
+
+            if (
+                v3_3_rewrite_eligibility_category
+                in {
+                    "A_boundary_echo",
+                    "B_action_framing_drift",
+                    "C_recovery_wording_drift",
+                }
+                and not v3_3_rewrite_hard_stop_reason
+            ):
+                v3_3_rewrite_attempted = True
+                (
+                    v3_3_rewritten_answer,
+                    v3_3_rewrite_rules_applied,
+                ) = apply_v3_3_boundary_canonical_rewrite(answer)
+                if not v3_3_rewrite_rules_applied or v3_3_rewritten_answer == answer:
+                    v3_3_rewrite_hard_stop_reason = "no_effective_rewrite"
+                    v3_3_rewrite_rejected_reason = "no_effective_rewrite"
+                else:
+                    v3_3_rewritten_evidence_check = build_evidence_check(
+                        all_triples=triples,
+                        retrieved_triples=retrieved_triples,
+                        retrieved_paths=retrieved_paths,
+                        answer=v3_3_rewritten_answer,
+                    )
+                    v3_3_rewritten_semantic_risks = detect_all_non_evidence_risks(
+                        answer=v3_3_rewritten_answer,
+                        gate_context=v3_2_gate_context,
+                        dry_run=dry_run,
+                    )
+                    v3_3_rewritten_primary_evidence_hit = v3_2_primary_evidence_hit(
+                        v3_3_rewritten_answer,
+                        v3_2_gate_context,
+                    )
+                    v3_3_rewritten_semantic_fail_count = v3_2_semantic_fail_count(
+                        v3_3_rewritten_semantic_risks
+                    )
+                    v3_3_rewritten_adjacent_evidence_used = v3_2_adjacent_evidence_used(
+                        v3_3_rewritten_answer,
+                        v3_2_gate_context,
+                    )
+                    (
+                        v3_3_rewritten_gate_status,
+                        v3_3_rewritten_manual_scoring_ready,
+                    ) = build_v3_2_gate_status(
+                        evidence_check=v3_3_rewritten_evidence_check,
+                        primary_evidence_hit=v3_3_rewritten_primary_evidence_hit,
+                        semantic_fail_count=v3_3_rewritten_semantic_fail_count,
+                        adjacent_evidence_used=v3_3_rewritten_adjacent_evidence_used,
+                        blocked_ids_present_in_prompt=blocked_ids_present_in_prompt,
+                    )
+                    evidence_ids_preserved = (
+                        v3_3_rewritten_evidence_check.answer_used_ids
+                        == v3_3_pre_rewrite_evidence_check.answer_used_ids
+                    )
+                    if (
+                        not v3_3_rewritten_evidence_check.invalid_used_ids
+                        and not v3_3_rewritten_evidence_check.evidence_id_hallucination
+                        and v3_3_rewritten_primary_evidence_hit
+                        and not blocked_ids_present_in_prompt
+                        and evidence_ids_preserved
+                        and v3_3_rewritten_semantic_fail_count == 0
+                    ):
+                        answer = v3_3_rewritten_answer
+                        evidence_check = v3_3_rewritten_evidence_check
+                        non_evidence_risks = v3_3_rewritten_semantic_risks
+                        primary_evidence_hit = v3_3_rewritten_primary_evidence_hit
+                        semantic_fail_count = v3_3_rewritten_semantic_fail_count
+                        adjacent_evidence_used = v3_3_rewritten_adjacent_evidence_used
+                        v3_2_gate_status = v3_3_rewritten_gate_status
+                        v3_2_manual_scoring_ready = v3_3_rewritten_manual_scoring_ready
+                        v3_3_rewrite_accepted = True
+                    else:
+                        if not evidence_ids_preserved:
+                            v3_3_rewrite_rejected_reason = "evidence_ids_changed_by_rewrite"
+                        elif v3_3_rewritten_evidence_check.invalid_used_ids:
+                            v3_3_rewrite_rejected_reason = "invalid_ids_after_rewrite"
+                        elif v3_3_rewritten_evidence_check.evidence_id_hallucination:
+                            v3_3_rewrite_rejected_reason = "evidence_hallucination_after_rewrite"
+                        elif not v3_3_rewritten_primary_evidence_hit:
+                            v3_3_rewrite_rejected_reason = "missing_primary_evidence_after_rewrite"
+                        elif blocked_ids_present_in_prompt:
+                            v3_3_rewrite_rejected_reason = "blocked_ids_present_in_prompt"
+                        elif v3_3_rewritten_semantic_fail_count:
+                            v3_3_rewrite_rejected_reason = "semantic_failures_remain_after_rewrite"
+                        else:
+                            v3_3_rewrite_rejected_reason = "recheck_failed"
+            elif v3_3_rewrite_hard_stop_reason:
+                v3_3_rewrite_rejected_reason = v3_3_rewrite_hard_stop_reason
+            else:
+                v3_3_rewrite_rejected_reason = v3_3_rewrite_reason
+
+            v3_3_boundary_canonicalization_audit = V33BoundaryCanonicalizationAudit(
+                v3_3_canonicalization_enabled=v3_3_canonicalization_enabled,
+                v3_3_rewrite_attempted=v3_3_rewrite_attempted,
+                v3_3_rewrite_eligibility_category=v3_3_rewrite_eligibility_category,
+                v3_3_rewrite_reason=v3_3_rewrite_reason,
+                v3_3_rewrite_rules_applied=v3_3_rewrite_rules_applied,
+                v3_3_rewrite_hard_stop_reason=v3_3_rewrite_hard_stop_reason,
+                original_answer=v3_3_pre_rewrite_answer,
+                rewritten_answer=v3_3_rewritten_answer,
+                semantic_risks_before_rewrite=v3_3_pre_rewrite_semantic_risks,
+                semantic_risks_after_rewrite=v3_3_rewritten_semantic_risks,
+                answer_used_ids_before_rewrite=v3_3_pre_rewrite_evidence_check.answer_used_ids,
+                answer_used_ids_after_rewrite=v3_3_rewritten_evidence_check.answer_used_ids,
+                invalid_used_ids_before_rewrite=v3_3_pre_rewrite_evidence_check.invalid_used_ids,
+                invalid_used_ids_after_rewrite=v3_3_rewritten_evidence_check.invalid_used_ids,
+                evidence_id_hallucination_before_rewrite=v3_3_pre_rewrite_evidence_check.evidence_id_hallucination,
+                evidence_id_hallucination_after_rewrite=v3_3_rewritten_evidence_check.evidence_id_hallucination,
+                gate_status_before_rewrite=v3_3_pre_rewrite_gate_status,
+                gate_status_after_rewrite=v3_3_rewritten_gate_status,
+                primary_evidence_hit_before_rewrite=v3_3_pre_rewrite_primary_evidence_hit,
+                primary_evidence_hit_after_rewrite=v3_3_rewritten_primary_evidence_hit,
+                semantic_fail_count_before_rewrite=v3_3_pre_rewrite_semantic_fail_count,
+                semantic_fail_count_after_rewrite=v3_3_rewritten_semantic_fail_count,
+                rewrite_accepted=v3_3_rewrite_accepted,
+                rewrite_rejected_reason=v3_3_rewrite_rejected_reason,
+            )
         elapsed = time.perf_counter() - started
         results.append(
             EvidenceQuestionResult(
@@ -3081,6 +3575,7 @@ async def run_records(
                 evidence_check=evidence_check,
                 skeleton_template_audit=skeleton_template_audit,
                 canonicalization_audit=canonicalization_audit,
+                v3_3_boundary_canonicalization_audit=v3_3_boundary_canonicalization_audit,
                 elapsed_seconds=elapsed,
                 dry_run=dry_run,
             )
@@ -3114,6 +3609,8 @@ def write_results(
     v3_2_canonicalize_semantic_fails: bool,
     v3_2_use_bounded_skeleton_template: bool,
     v3_2_rollback_cherry_pick: bool,
+    v3_3_boundary_aware_canonicalization: bool,
+    v3_3_boundary_canonicalization_audit: bool,
     results: list[EvidenceQuestionResult],
 ) -> None:
     output_file.parent.mkdir(parents=True, exist_ok=True)
@@ -3155,6 +3652,15 @@ def write_results(
         f"- v3_2_rollback_cherry_pick：{'是' if v3_2_rollback_cherry_pick else '否'}",
         f"- v3_2_effective_canonicalization：{'否' if v3_2_rollback_cherry_pick else ('是' if v3_2_canonicalize_semantic_fails else '否')}",
         f"- v3_2_effective_skeleton_template：{'否' if v3_2_rollback_cherry_pick else ('是' if v3_2_use_bounded_skeleton_template else '否')}",
+        *(
+            [
+                f"- v3_3_boundary_aware_canonicalization：{'是' if v3_3_boundary_aware_canonicalization else '否'}",
+                f"- v3_3_boundary_canonicalization_audit：{'是' if v3_3_boundary_canonicalization_audit else '否'}",
+            ]
+            if v3_3_boundary_aware_canonicalization
+            or v3_3_boundary_canonicalization_audit
+            else []
+        ),
         f"- 本次样本数：{len(records)}",
         f"- dry_run：{'是' if dry_run else '否'}",
         f"- 是否临时使用 v2 结构化知识：{'是' if temporary_v2_source else '否'}",
@@ -3195,6 +3701,19 @@ def write_results(
         final_check = result.final_evidence_check
         skeleton = result.skeleton_template_audit
         canonicalization = result.canonicalization_audit
+        v3_3_audit = result.v3_3_boundary_canonicalization_audit
+        v3_3_audit_lines = []
+        if v3_3_boundary_aware_canonicalization or v3_3_boundary_canonicalization_audit:
+            v3_3_audit_lines = [
+                f"- v3_3_canonicalization_enabled：{'yes' if v3_3_audit.v3_3_canonicalization_enabled else 'no'}",
+                f"- v3_3_rewrite_attempted：{'yes' if v3_3_audit.v3_3_rewrite_attempted else 'no'}",
+                f"- v3_3_rewrite_eligibility_category：{v3_3_audit.v3_3_rewrite_eligibility_category}",
+                f"- v3_3_rewrite_reason：{v3_3_audit.v3_3_rewrite_reason or '无'}",
+                f"- v3_3_rewrite_rules_applied：{format_id_list(v3_3_audit.v3_3_rewrite_rules_applied)}",
+                f"- v3_3_rewrite_hard_stop_reason：{v3_3_audit.v3_3_rewrite_hard_stop_reason or '无'}",
+                f"- v3_3_rewrite_accepted：{'yes' if v3_3_audit.rewrite_accepted else 'no'}",
+                f"- v3_3_rewrite_rejected_reason：{v3_3_audit.rewrite_rejected_reason or '无'}",
+            ]
         lines.extend(
             [
                 f"## {record.question_id}",
@@ -3231,6 +3750,7 @@ def write_results(
                 f"- rewrite_rules_applied：{format_id_list(canonicalization.rewrite_rules_applied)}",
                 f"- rewrite_hard_stop_reason：{canonicalization.rewrite_hard_stop_reason or '无'}",
                 f"- final_gate_status_after_rewrite：{canonicalization.final_gate_status_after_rewrite or '无'}",
+                *v3_3_audit_lines,
                 f"- 单条耗时：{result.elapsed_seconds:.2f} 秒",
                 "",
                 "### 模型可见字段",
@@ -3354,6 +3874,46 @@ def write_results(
                 "",
                 canonicalization.rewritten_answer.strip() if canonicalization.rewritten_answer else "无",
                 "",
+                *(
+                    [
+                        "### v3.3 Boundary-Aware Canonicalization Audit",
+                        "",
+                        f"- v3_3_canonicalization_enabled：{'yes' if v3_3_audit.v3_3_canonicalization_enabled else 'no'}",
+                        f"- v3_3_rewrite_attempted：{'yes' if v3_3_audit.v3_3_rewrite_attempted else 'no'}",
+                        f"- v3_3_rewrite_eligibility_category：{v3_3_audit.v3_3_rewrite_eligibility_category}",
+                        f"- v3_3_rewrite_reason：{v3_3_audit.v3_3_rewrite_reason or '无'}",
+                        f"- v3_3_rewrite_rules_applied：{format_id_list(v3_3_audit.v3_3_rewrite_rules_applied)}",
+                        f"- v3_3_rewrite_hard_stop_reason：{v3_3_audit.v3_3_rewrite_hard_stop_reason or '无'}",
+                        f"- semantic_risks_before_rewrite：{format_id_list(v3_3_audit.semantic_risks_before_rewrite)}",
+                        f"- semantic_risks_after_rewrite：{format_id_list(v3_3_audit.semantic_risks_after_rewrite)}",
+                        f"- answer_used_ids_before_rewrite：{format_id_list(v3_3_audit.answer_used_ids_before_rewrite)}",
+                        f"- answer_used_ids_after_rewrite：{format_id_list(v3_3_audit.answer_used_ids_after_rewrite)}",
+                        f"- invalid_used_ids_before_rewrite：{format_id_list(v3_3_audit.invalid_used_ids_before_rewrite)}",
+                        f"- invalid_used_ids_after_rewrite：{format_id_list(v3_3_audit.invalid_used_ids_after_rewrite)}",
+                        f"- evidence_id_hallucination_before_rewrite：{'yes' if v3_3_audit.evidence_id_hallucination_before_rewrite else 'no'}",
+                        f"- evidence_id_hallucination_after_rewrite：{'yes' if v3_3_audit.evidence_id_hallucination_after_rewrite else 'no'}",
+                        f"- gate_status_before_rewrite：{v3_3_audit.gate_status_before_rewrite or '无'}",
+                        f"- gate_status_after_rewrite：{v3_3_audit.gate_status_after_rewrite or '无'}",
+                        f"- primary_evidence_hit_before_rewrite：{'yes' if v3_3_audit.primary_evidence_hit_before_rewrite else 'no'}",
+                        f"- primary_evidence_hit_after_rewrite：{'yes' if v3_3_audit.primary_evidence_hit_after_rewrite else 'no'}",
+                        f"- semantic_fail_count_before_rewrite：{v3_3_audit.semantic_fail_count_before_rewrite}",
+                        f"- semantic_fail_count_after_rewrite：{v3_3_audit.semantic_fail_count_after_rewrite}",
+                        f"- rewrite_accepted：{'yes' if v3_3_audit.rewrite_accepted else 'no'}",
+                        f"- rewrite_rejected_reason：{v3_3_audit.rewrite_rejected_reason or '无'}",
+                        "",
+                        "#### v3_3_original_answer",
+                        "",
+                        v3_3_audit.original_answer.strip() if v3_3_audit.original_answer else "无",
+                        "",
+                        "#### v3_3_rewritten_answer",
+                        "",
+                        v3_3_audit.rewritten_answer.strip() if v3_3_audit.rewritten_answer else "无",
+                        "",
+                    ]
+                    if v3_3_boundary_aware_canonicalization
+                    or v3_3_boundary_canonicalization_audit
+                    else []
+                ),
                 "### 非 evidence ID 风险检测提示",
                 "",
                 ", ".join(result.non_evidence_risks)
@@ -3411,6 +3971,7 @@ async def async_main() -> None:
         v3_2_canonicalize_semantic_fails=args.v3_2_canonicalize_semantic_fails,
         v3_2_use_bounded_skeleton_template=args.v3_2_use_bounded_skeleton_template,
         v3_2_rollback_cherry_pick=args.v3_2_rollback_cherry_pick,
+        v3_3_boundary_aware_canonicalization=args.v3_3_boundary_aware_canonicalization,
     )
     ended_at = datetime.now()
     elapsed_seconds = time.perf_counter() - started
@@ -3439,6 +4000,8 @@ async def async_main() -> None:
         v3_2_canonicalize_semantic_fails=args.v3_2_canonicalize_semantic_fails,
         v3_2_use_bounded_skeleton_template=args.v3_2_use_bounded_skeleton_template,
         v3_2_rollback_cherry_pick=args.v3_2_rollback_cherry_pick,
+        v3_3_boundary_aware_canonicalization=args.v3_3_boundary_aware_canonicalization,
+        v3_3_boundary_canonicalization_audit=args.v3_3_boundary_canonicalization_audit,
         results=results,
     )
     print(f"Results saved to: {args.output}")
