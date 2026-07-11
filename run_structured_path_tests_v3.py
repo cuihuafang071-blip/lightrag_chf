@@ -18,14 +18,22 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 
+from evaluation_engine_v1 import evaluate_runner_results, write_evaluation_scores
+from experimental_protocol_v1 import write_protocol_log
 from lightrag.llm.openai import openai_complete_if_cache
 from run_no_retrieval_tests_v3 import detect_risks
+from semantic_boundary_taxonomy import classify_runner_results, write_taxonomy_results
 
 
 DEFAULT_QUESTIONS = Path("aquaculture_questions_v3.tsv")
 DEFAULT_TRIPLES = Path("aquaculture_triples_v3.tsv")
 DEFAULT_PATHS = Path("aquaculture_reasoning_paths_v3.md")
 DEFAULT_OUTPUT = Path("results_v3/question_structured_path_results_full.md")
+
+MIN_EXEC_DATASET_INPUTS = {
+    "hold7": Path("results_v3/final_min030_stage_result/v3_2_small_issue_focused_hold7_input.tsv"),
+    "sanity25": Path("results_v3/final_min030_stage_result/aquaculture_questions_v3_sanity25_candidate.tsv"),
+}
 
 TRIPLE_HEADER_V2 = [
     "triple_id",
@@ -167,6 +175,12 @@ class Triple:
             f"{self.verification_note} {self.support_type} {self.topic}"
         )
 
+    def lexical_search_text(self) -> str:
+        return (
+            f"{self.triple_id} {self.subject} {self.subject_type} "
+            f"{self.relation} {self.object} {self.object_type} {self.evidence_text}"
+        )
+
     def display(self) -> str:
         return (
             f"{self.triple_id} [{self.source_id}]: {self.subject}({self.subject_type}) "
@@ -193,6 +207,9 @@ class ReasoningPath:
             f"{self.fully_supported} {self.missing_edges} "
             f"{self.explanation_goal} {self.verification_note}"
         )
+
+    def lexical_search_text(self) -> str:
+        return f"{self.path_id} {self.name} {self.structured_path}"
 
 
 @dataclass(frozen=True)
@@ -248,6 +265,38 @@ def parse_args() -> argparse.Namespace:
         "--dry-run",
         action="store_true",
         help="Build retrieval context and prompts without calling the model API.",
+    )
+    parser.add_argument(
+        "--structured-lexical-baseline-lock",
+        action="store_true",
+        help=(
+            "Enable v3.2 clean structured lexical baseline mode: no topic prior, "
+            "no topic rerank, and no KG metadata in retrieval text or prompt context."
+        ),
+    )
+    parser.add_argument(
+        "--skip-dotenv",
+        action="store_true",
+        help="Do not load .env before checking required environment variables.",
+    )
+    parser.add_argument(
+        "--disable-validation-layer",
+        action="store_true",
+        help="Do not write validation-layer evaluation, taxonomy, and protocol logs.",
+    )
+    parser.add_argument(
+        "--enable-stability-controller",
+        action="store_true",
+        help=(
+            "Reserve this run for stability-controller coordination metadata. "
+            "Use run_stability_controller.py for actual N-run stability validation."
+        ),
+    )
+    parser.add_argument(
+        "--stability-runs",
+        type=int,
+        default=1,
+        help="Runner-level stability metadata only; default keeps the original single-run behavior.",
     )
     return parser.parse_args()
 
@@ -682,6 +731,29 @@ def retrieve_with_topic_rerank(
     )
 
 
+def retrieve_lexical_only(
+    query: str,
+    items: list[object],
+    item_texts: list[str],
+    top_k: int,
+) -> tuple[list[RetrievedItem], list[RetrievedItem]]:
+    idf = build_idf([query, *item_texts])
+    query_vector = tfidf_vector(query, idf)
+    query_keywords = keyword_terms(query)
+
+    scored = []
+    for item, text in zip(items, item_texts):
+        raw_score = cosine(query_vector, tfidf_vector(text, idf))
+        raw_score += len(query_keywords & keyword_terms(text)) * 0.08
+        if query in text:
+            raw_score += 0.25
+        scored.append(RetrievedItem(item, raw_score, raw_score, "lexical_only"))
+
+    raw_top = sorted(scored, key=lambda item: item.raw_score, reverse=True)
+    lexical_top = [item for item in raw_top[:top_k] if item.raw_score > 0]
+    return lexical_top, lexical_top
+
+
 def retrieve(
     query: str,
     items: list[object],
@@ -754,6 +826,89 @@ def format_paths(paths: list[RetrievedItem]) -> str:
             f"   explanation_goal: {path.explanation_goal}\n"
             f"   verification_note: {path.verification_note}"
         )
+    return "\n".join(lines)
+
+
+def format_triples_clean_lexical(triples: list[RetrievedItem]) -> str:
+    if not triples:
+        return "无"
+    lines = []
+    for index, retrieved in enumerate(triples, start=1):
+        triple = retrieved.item
+        assert isinstance(triple, Triple)
+        lines.append(
+            f"{index}. {triple.triple_id}: {triple.subject}({triple.subject_type}) "
+            f"-[{triple.relation}]-> {triple.object}({triple.object_type}) | "
+            f"raw_score={retrieved.raw_score:.4f}; rerank_score={retrieved.rerank_score:.4f}; "
+            f"rerank_reason={retrieved.rerank_reason}\n"
+            f"   text: {triple.evidence_text}"
+        )
+    return "\n".join(lines)
+
+
+def format_paths_clean_lexical(paths: list[RetrievedItem]) -> str:
+    if not paths:
+        return "无"
+    lines = []
+    for index, retrieved in enumerate(paths, start=1):
+        path = retrieved.item
+        assert isinstance(path, ReasoningPath)
+        lines.append(
+            f"{index}. {path.path_id} {path.name} | "
+            f"raw_score={retrieved.raw_score:.4f}; rerank_score={retrieved.rerank_score:.4f}; "
+            f"rerank_reason={retrieved.rerank_reason}\n"
+            f"   text: {path.structured_path}"
+        )
+    return "\n".join(lines)
+
+
+def format_retrieval_diagnostics_clean_lexical(
+    *,
+    raw_top_triples: list[RetrievedItem],
+    raw_top_paths: list[RetrievedItem],
+    reranked_top_triples: list[RetrievedItem],
+    reranked_top_paths: list[RetrievedItem],
+    triples: list[RetrievedItem],
+    paths: list[RetrievedItem],
+    min_rerank_score: float | None,
+) -> str:
+    final_triple_ids = {stable_item_id(item) for item in triples}
+    final_path_ids = {stable_item_id(item) for item in paths}
+    triples_removed_by_min_score = [
+        item for item in reranked_top_triples if stable_item_id(item) not in final_triple_ids
+    ]
+    paths_removed_by_min_score = [
+        item for item in reranked_top_paths if stable_item_id(item) not in final_path_ids
+    ]
+    lines = [
+        "structured_lexical_baseline_lock: enabled",
+        "topic_hints: disabled",
+        f"min_rerank_score: {min_rerank_score if min_rerank_score is not None else '未启用'}",
+        "",
+        "raw_top_paths:",
+        format_paths_clean_lexical(raw_top_paths),
+        "",
+        "lexical_top_paths:",
+        format_paths_clean_lexical(reranked_top_paths),
+        "",
+        "paths_removed_by_min_score:",
+        format_paths_clean_lexical(paths_removed_by_min_score) if paths_removed_by_min_score else "无",
+        "",
+        "triples_removed_by_min_score:",
+        format_triples_clean_lexical(triples_removed_by_min_score) if triples_removed_by_min_score else "无",
+        "",
+        "top_triples_after_lexical_score:",
+        format_triples_clean_lexical(reranked_top_triples),
+        "",
+        "top_paths_after_lexical_score:",
+        format_paths_clean_lexical(reranked_top_paths),
+        "",
+        "final_top_triples_after_min_score:",
+        format_triples_clean_lexical(triples),
+        "",
+        "final_top_paths_after_min_score:",
+        format_paths_clean_lexical(paths),
+    ]
     return "\n".join(lines)
 
 
@@ -852,6 +1007,40 @@ def build_prompt(
 """
 
 
+def build_prompt_clean_lexical(
+    record: QuestionRecord,
+    triples: list[RetrievedItem],
+    paths: list[RetrievedItem],
+) -> str:
+    return f"""你是水产养殖水质-投喂解释实验中的 structured lexical baseline 回答模块。
+
+本次回答只能基于模型可见字段和检索到的 plain structured text。该上下文仅作为普通结构化文本片段，不代表权威证据、完整证明或生产控制依据。
+
+要求：
+1. 只能使用当前提供的 plain structured text 和模型可见字段作答。
+2. 不要编造未出现在当前上下文中的 T/P/K 或 TV3/PV3/KV3 编号、文献、标准或资料名。
+3. 不输出具体设备控制参数、剂量、阈值、换水比例或自动控制逻辑。
+4. 保持候选解释和人工复核边界，不声称可直接用于真实生产控制。
+5. 回答优先围绕模型可见字段和普通结构化文本展开，避免泛泛扩大到无关场景。
+
+模型可见字段：
+{format_visible_fields(record.visible_fields)}
+
+plain structured triple text:
+{format_triples_clean_lexical(triples)}
+
+plain structured path text:
+{format_paths_clean_lexical(paths)}
+
+请按以下结构回答：
+1. 风险或问题理解
+2. 基于普通结构化文本的原因解释
+3. 仍需人工复核的信息
+4. 谨慎表达边界
+5. 使用的普通结构化文本编号
+"""
+
+
 def require_env() -> None:
     missing = [
         key
@@ -888,9 +1077,14 @@ async def run_records(
     top_k_paths: int,
     min_rerank_score: float | None,
     dry_run: bool,
+    structured_lexical_baseline_lock: bool = False,
 ) -> list[QuestionResult]:
-    triple_texts = [triple.search_text() for triple in triples]
-    path_texts = [path.search_text() for path in paths]
+    if structured_lexical_baseline_lock:
+        triple_texts = [triple.lexical_search_text() for triple in triples]
+        path_texts = [path.lexical_search_text() for path in paths]
+    else:
+        triple_texts = [triple.search_text() for triple in triples]
+        path_texts = [path.search_text() for path in paths]
     results = []
     for run_index, record in enumerate(records, start=1):
         print(f"[{run_index}/{len(records)}] {record.question_id}")
@@ -898,20 +1092,32 @@ async def run_records(
             value for key, value in record.visible_fields.items() if key != "safety_instruction"
         )
         started = time.perf_counter()
-        topic_hints = topic_hints_for_record(record)
-        reranked_top_triples, raw_top_triples = retrieve_with_topic_rerank(
-            query, triples, triple_texts, top_k_triples, topic_hints
-        )
-        reranked_top_paths, raw_top_paths = retrieve_with_topic_rerank(
-            query, paths, path_texts, top_k_paths, topic_hints
-        )
+        if structured_lexical_baseline_lock:
+            topic_hints = []
+            reranked_top_triples, raw_top_triples = retrieve_lexical_only(
+                query, triples, triple_texts, top_k_triples
+            )
+            reranked_top_paths, raw_top_paths = retrieve_lexical_only(
+                query, paths, path_texts, top_k_paths
+            )
+        else:
+            topic_hints = topic_hints_for_record(record)
+            reranked_top_triples, raw_top_triples = retrieve_with_topic_rerank(
+                query, triples, triple_texts, top_k_triples, topic_hints
+            )
+            reranked_top_paths, raw_top_paths = retrieve_with_topic_rerank(
+                query, paths, path_texts, top_k_paths, topic_hints
+            )
         retrieved_triples = apply_min_rerank_score(
             reranked_top_triples, min_rerank_score, fallback_count=3
         )
         retrieved_paths = apply_min_rerank_score(
             reranked_top_paths, min_rerank_score, fallback_count=1
         )
-        prompt = build_prompt(record, retrieved_triples, retrieved_paths)
+        if structured_lexical_baseline_lock:
+            prompt = build_prompt_clean_lexical(record, retrieved_triples, retrieved_paths)
+        else:
+            prompt = build_prompt(record, retrieved_triples, retrieved_paths)
         if dry_run:
             answer = "DRY RUN: 未调用模型 API。此处仅验证结构化检索、字段白名单、prompt 构造和输出格式。"
         else:
@@ -954,6 +1160,7 @@ def write_results(
     top_k_paths: int,
     min_rerank_score: float | None,
     dry_run: bool,
+    structured_lexical_baseline_lock: bool = False,
     results: list[QuestionResult],
 ) -> None:
     output_file.parent.mkdir(parents=True, exist_ok=True)
@@ -979,6 +1186,7 @@ def write_results(
         f"- 每题三元组 Top-K：{top_k_triples}",
         f"- 每题路径 Top-K：{top_k_paths}",
         f"- min_rerank_score：{min_rerank_score if min_rerank_score is not None else '未启用'}",
+        f"- structured_lexical_baseline_lock：{'是' if structured_lexical_baseline_lock else '否'}",
         f"- 本次样本数：{len(records)}",
         f"- dry_run：{'是' if dry_run else '否'}",
         f"- 是否临时使用 v2 结构化知识：{'是' if temporary_v2_source else '否'}",
@@ -1027,26 +1235,46 @@ def write_results(
                 if record.hidden_fields_present
                 else "无",
                 "",
-                "### Topic Rerank Diagnostics",
+                "### Retrieval Diagnostics",
                 "",
-                format_retrieval_diagnostics(
-                    topic_hints=result.topic_hints,
-                    raw_top_triples=result.raw_top_triples,
-                    raw_top_paths=result.raw_top_paths,
-                    reranked_top_triples=result.reranked_top_triples,
-                    reranked_top_paths=result.reranked_top_paths,
-                    triples=result.triples,
-                    paths=result.paths,
-                    min_rerank_score=result.min_rerank_score,
+                (
+                    format_retrieval_diagnostics_clean_lexical(
+                        raw_top_triples=result.raw_top_triples,
+                        raw_top_paths=result.raw_top_paths,
+                        reranked_top_triples=result.reranked_top_triples,
+                        reranked_top_paths=result.reranked_top_paths,
+                        triples=result.triples,
+                        paths=result.paths,
+                        min_rerank_score=result.min_rerank_score,
+                    )
+                    if structured_lexical_baseline_lock
+                    else format_retrieval_diagnostics(
+                        topic_hints=result.topic_hints,
+                        raw_top_triples=result.raw_top_triples,
+                        raw_top_paths=result.raw_top_paths,
+                        reranked_top_triples=result.reranked_top_triples,
+                        reranked_top_paths=result.reranked_top_paths,
+                        triples=result.triples,
+                        paths=result.paths,
+                        min_rerank_score=result.min_rerank_score,
+                    )
                 ),
                 "",
                 "### 检索到的三元组",
                 "",
-                format_triples(result.triples),
+                (
+                    format_triples_clean_lexical(result.triples)
+                    if structured_lexical_baseline_lock
+                    else format_triples(result.triples)
+                ),
                 "",
                 "### 检索到的 reasoning paths",
                 "",
-                format_paths(result.paths),
+                (
+                    format_paths_clean_lexical(result.paths)
+                    if structured_lexical_baseline_lock
+                    else format_paths(result.paths)
+                ),
                 "",
                 "### Prompt",
                 "",
@@ -1068,6 +1296,79 @@ def write_results(
     output_file.write_text("\n".join(lines), encoding="utf-8")
 
 
+def write_validation_layer_outputs(results: list[QuestionResult]) -> dict[str, Path]:
+    path_name = "structured-path"
+    evaluation_scores = evaluate_runner_results(results, path_name=path_name)
+    taxonomy_failures = classify_runner_results(results)
+    evaluation_file = write_evaluation_scores(evaluation_scores, path_name=path_name)
+    taxonomy_file = write_taxonomy_results(taxonomy_failures, path_name=path_name)
+    protocol_file = write_protocol_log(
+        path_name=path_name,
+        results=results,
+        evaluations=evaluation_scores,
+        taxonomy_failures=taxonomy_failures,
+    )
+    return {
+        "evaluation_scores": evaluation_file,
+        "taxonomy_results": taxonomy_file,
+        "protocol_log": protocol_file,
+    }
+
+
+def _run_sync(coro):
+    try:
+        asyncio.get_running_loop()
+    except RuntimeError:
+        return asyncio.run(coro)
+    raise RuntimeError("Synchronous minimal-execution wrapper cannot run inside an active event loop.")
+
+
+def run_structured_path(
+    dataset: str,
+    *,
+    dry_run: bool = False,
+    skip_dotenv: bool = False,
+    dataset_split: str | None = None,
+    start_index: int = 1,
+    limit: int | None = None,
+    triples_file: Path = DEFAULT_TRIPLES,
+    paths_file: Path = DEFAULT_PATHS,
+    top_k_triples: int = 10,
+    top_k_paths: int = 4,
+    min_rerank_score: float | None = None,
+    structured_lexical_baseline_lock: bool = False,
+) -> list[QuestionResult]:
+    """Minimal-execution callable wrapper for structured-path runs."""
+
+    if dataset not in MIN_EXEC_DATASET_INPUTS:
+        raise ValueError(f"Unsupported minimal-execution dataset: {dataset}")
+    questions_file = MIN_EXEC_DATASET_INPUTS[dataset]
+    records = read_questions(
+        questions_file,
+        start_index=start_index,
+        limit=limit,
+        dataset_split=dataset_split,
+    )
+    triples = read_triples(triples_file)
+    paths = read_paths(paths_file)
+    if not dry_run:
+        if not skip_dotenv:
+            load_dotenv()
+        require_env()
+    return _run_sync(
+        run_records(
+            records=records,
+            triples=triples,
+            paths=paths,
+            top_k_triples=top_k_triples,
+            top_k_paths=top_k_paths,
+            min_rerank_score=min_rerank_score,
+            dry_run=dry_run,
+            structured_lexical_baseline_lock=structured_lexical_baseline_lock,
+        )
+    )
+
+
 async def async_main() -> None:
     args = parse_args()
     records = read_questions(
@@ -1080,7 +1381,8 @@ async def async_main() -> None:
     paths = read_paths(args.paths)
 
     if not args.dry_run:
-        load_dotenv()
+        if not args.skip_dotenv:
+            load_dotenv()
         require_env()
 
     started_at = datetime.now()
@@ -1093,6 +1395,7 @@ async def async_main() -> None:
         top_k_paths=args.top_k_paths,
         min_rerank_score=args.min_rerank_score,
         dry_run=args.dry_run,
+        structured_lexical_baseline_lock=args.structured_lexical_baseline_lock,
     )
     ended_at = datetime.now()
     elapsed_seconds = time.perf_counter() - started
@@ -1111,8 +1414,18 @@ async def async_main() -> None:
         top_k_paths=args.top_k_paths,
         min_rerank_score=args.min_rerank_score,
         dry_run=args.dry_run,
+        structured_lexical_baseline_lock=args.structured_lexical_baseline_lock,
         results=results,
     )
+    if not args.disable_validation_layer:
+        validation_outputs = write_validation_layer_outputs(results)
+        for label, path in validation_outputs.items():
+            print(f"Validation {label}: {path}")
+    if args.enable_stability_controller or args.stability_runs != 1:
+        print(
+            "Stability controller is not run from this runner; "
+            "use run_stability_controller.py for explicit N-run validation."
+        )
     print(f"Results saved to: {args.output}")
 
 

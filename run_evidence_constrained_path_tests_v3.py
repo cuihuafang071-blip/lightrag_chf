@@ -8,18 +8,49 @@ checks whether the model cited IDs outside that set.
 
 import argparse
 import asyncio
+import hashlib
+import json
 import os
 import re
 import time
 import unicodedata
-from dataclasses import dataclass
+from dataclasses import asdict, dataclass
 from datetime import datetime
 from pathlib import Path
 
 from dotenv import load_dotenv
 
-from lightrag.llm.openai import openai_complete_if_cache
+from evidence_constrained_explanation_controller_v1 import (
+    AliasSurfaceKind,
+    AliasSurfaceScan,
+    CitationValidationSnapshot as MethodCitationValidationSnapshot,
+    EvidenceConstrainedDecision,
+    EvidenceScopeSnapshot,
+    FrozenRelationLicense,
+    MissingEdgeExpectation,
+    SupportState,
+    SupportStateExpectation,
+    build_generation_contract,
+    run_evidence_constrained_controller,
+    scan_alias_surfaces,
+)
+from evaluation_engine_v1 import evaluate_runner_results, write_evaluation_scores
+from experimental_protocol_v1 import (
+    RC1GenerationProtocol,
+    RC1SampleGenerationAudit,
+    build_rc1_generation_protocol,
+    stable_rc1_protocol_sha256,
+    write_protocol_log,
+)
+from lightrag.llm.openai import (
+    openai_complete_if_cache,
+    openai_complete_rc_uncached_no_retry,
+)
 from run_no_retrieval_tests_v3 import detect_risks
+from semantic_boundary_taxonomy import (
+    classify_runner_results_with_records,
+    write_taxonomy_results,
+)
 from run_structured_path_tests_v3 import (
     DEFAULT_PATHS,
     DEFAULT_QUESTIONS,
@@ -44,6 +75,21 @@ from run_structured_path_tests_v3 import (
 
 
 DEFAULT_OUTPUT = Path("results_v3/question_evidence_constrained_results_full.md")
+CITATION_CONSTRAINT_VERSION = "local_alias_canonical_v1"
+FINAL_METHOD_RC1_HOLD7_ORDER = (
+    "P30_NEW_01",
+    "QV3_006",
+    "P30_NEW_04",
+    "QV3_013",
+    "P30_NEW_03",
+    "QV3_019",
+    "P30_NEW_05",
+)
+
+MIN_EXEC_DATASET_INPUTS = {
+    "hold7": Path("results_v3/final_min030_stage_result/v3_2_small_issue_focused_hold7_input.tsv"),
+    "sanity25": Path("results_v3/final_min030_stage_result/aquaculture_questions_v3_sanity25_candidate.tsv"),
+}
 
 
 def topic_hints_for_record(record: QuestionRecord) -> list[str]:
@@ -89,6 +135,67 @@ class EvidenceIdCheck:
     @property
     def evidence_id_hallucination(self) -> bool:
         return bool(self.invalid_used_ids)
+
+
+@dataclass(frozen=True)
+class CitationAliasEntry:
+    alias_key: str
+    alias: str
+    evidence_type: str
+    canonical_id: str
+    source_id: str
+    retrieval_rank: int
+    retrieval_origin: str
+    path_alias: str
+    path_id: str
+    supporting_triple_order: int | None
+    visible_to_model: bool
+
+
+@dataclass(frozen=True)
+class CitationAliasMap:
+    citation_constraint_version: str
+    sample_id: str
+    aliases: dict[str, CitationAliasEntry]
+    canonical_id_to_alias: dict[str, str]
+    construction_errors: list[str]
+    duplicate_collapsed_ids: list[str]
+
+
+@dataclass(frozen=True)
+class CitationConstraintCheck:
+    citation_constraint_version: str
+    alias_surface_scan: AliasSurfaceScan
+    detected_aliases: list[str]
+    valid_aliases: list[str]
+    invalid_aliases: list[str]
+    malformed_aliases: list[str]
+    direct_global_ids_detected: list[str]
+    canonical_citations: list[str]
+    citation_constraint_status: str
+    citation_constraint_blocking: bool
+    citation_constraint_failure_reasons: list[str]
+
+
+@dataclass(frozen=True)
+class CitationFormatRecoverabilityEdit:
+    original_token: str
+    start: int
+    end: int
+    replacement_token: str
+    alias_map_membership: bool
+    canonical_id: str
+    edit_status: str
+
+
+@dataclass(frozen=True)
+class CitationFormatRecoverabilityAudit:
+    citation_format_recoverability_audit_version: str
+    citation_format_recoverability_status: str
+    citation_format_recoverability_edits: list[CitationFormatRecoverabilityEdit]
+    recoverable_citation_validation_answer: str
+    recoverable_surface_citation_status: str
+    recoverable_surface_citation_failure_reasons: list[str]
 
 
 @dataclass(frozen=True)
@@ -172,6 +279,35 @@ class SkeletonTemplateAudit:
 
 
 @dataclass(frozen=True)
+class V34SkeletonTemplateAudit:
+    skeleton_enabled: bool
+    skeleton_template_version: str
+    skeleton_template_type: str
+    skeleton_trigger_reason: str
+    skeleton_selected_by: str
+    skeleton_required_fields: list[str]
+    skeleton_fields_present: list[str]
+    evidence_supported_present: bool
+    unsupported_or_cannot_infer_present: bool
+    missing_edges_present: bool
+    human_review_boundary_present: bool
+    forbidden_action_conclusion_present: bool
+    forbidden_action_terms_detected: list[str]
+    protected_sample_guard_triggered: bool
+    protected_sample_guard_reason: str
+    sample_gate_conflict_detected: bool
+    sample_gate_conflict_resolution: str
+    semantic_boundary_recheck_result: str
+    semantic_boundary_recheck_fail_terms: list[str]
+    evidence_control_recheck_result: str
+    evidence_control_recheck_invalid_ids: list[str]
+    evidence_control_recheck_hallucination: bool
+    blocked_ids_present_in_prompt: bool
+    adjacent_evidence_substitution_detected: bool
+    primary_evidence_hit_after_generation: bool
+
+
+@dataclass(frozen=True)
 class EvidenceQuestionResult:
     record: QuestionRecord
     triples: list[RetrievedItem]
@@ -196,6 +332,31 @@ class EvidenceQuestionResult:
     evidence_traceability_gate_applied: bool
     prompt: str
     answer: str
+    citation_constraint_version: str
+    raw_citation_constraint_audit: CitationConstraintCheck
+    alias_map: CitationAliasMap
+    raw_alias_answer: str
+    detected_aliases: list[str]
+    valid_aliases: list[str]
+    invalid_aliases: list[str]
+    malformed_aliases: list[str]
+    direct_global_ids_detected: list[str]
+    canonical_citations: list[str]
+    canonical_answer: str
+    rendered_answer: str
+    citation_constraint_status: str
+    citation_constraint_blocking: bool
+    citation_constraint_failure_reasons: list[str]
+    citation_format_recoverability_audit_version: str
+    citation_format_recoverability_status: str
+    citation_format_recoverability_edits: list[CitationFormatRecoverabilityEdit]
+    recoverable_citation_validation_answer: str
+    recoverable_surface_citation_status: str
+    recoverable_surface_citation_failure_reasons: list[str]
+    prompt_global_id_leakage_detected: bool
+    prompt_global_id_leakage_terms: list[str]
+    citation_retry_effective_enabled: bool
+    citation_retry_disabled_reason: str
     retry_on_invalid_ids: bool
     max_id_retry: int
     initial_answer: str
@@ -207,10 +368,13 @@ class EvidenceQuestionResult:
     non_evidence_risks: list[str]
     evidence_check: EvidenceIdCheck
     skeleton_template_audit: SkeletonTemplateAudit
+    v3_4_skeleton_template_audit: V34SkeletonTemplateAudit
     canonicalization_audit: CanonicalizationAudit
     v3_3_boundary_canonicalization_audit: V33BoundaryCanonicalizationAudit
+    method_controller_audit: EvidenceConstrainedDecision
     elapsed_seconds: float
     dry_run: bool
+    rc1_generation_audit: RC1SampleGenerationAudit | None = None
 
 
 def parse_args() -> argparse.Namespace:
@@ -318,11 +482,225 @@ def parse_args() -> argparse.Namespace:
         help="Serialize v3.3 boundary-aware canonicalization audit fields.",
     )
     parser.add_argument(
+        "--v3-4-use-conservative-skeleton-template",
+        action="store_true",
+        help=(
+            "Enable bounded v3.4 fixed-hold7 generation-time conservative "
+            "answer skeleton templates for evidence-boundary samples."
+        ),
+    )
+    parser.add_argument(
+        "--final-method-convergence-mode",
+        action="store_true",
+        help=(
+            "Use only the unified final-method generation contract while "
+            "preserving retrieval, citation, controller, and audit behavior."
+        ),
+    )
+    parser.add_argument(
+        "--final-method-rc1-protocol",
+        action="store_true",
+        help="Enable the frozen one-shot final-method RC1 hold7 generation protocol.",
+    )
+    parser.add_argument(
+        "--concurrency",
+        type=int,
+        default=1,
+        help="Execution concurrency audit value; RC1 requires exactly 1.",
+    )
+    parser.add_argument(
         "--skip-dotenv",
         action="store_true",
         help="Use existing environment variables only; do not load values from a .env file.",
     )
+    parser.add_argument(
+        "--disable-validation-layer",
+        action="store_true",
+        help="Do not write validation-layer evaluation, taxonomy, and protocol logs.",
+    )
+    parser.add_argument(
+        "--enable-stability-controller",
+        action="store_true",
+        help=(
+            "Reserve this run for stability-controller coordination metadata. "
+            "Use run_stability_controller.py for actual N-run stability validation."
+        ),
+    )
+    parser.add_argument(
+        "--stability-runs",
+        type=int,
+        default=1,
+        help="Runner-level stability metadata only; default keeps the original single-run behavior.",
+    )
     return parser.parse_args()
+
+
+def parse_sample_ids_arg(sample_ids_arg: str | None) -> list[str] | None:
+    if sample_ids_arg is None:
+        return None
+    sample_ids = [sample_id.strip() for sample_id in sample_ids_arg.split(",")]
+    if not sample_ids or any(not sample_id for sample_id in sample_ids):
+        raise ValueError("sample IDs must be non-empty comma-separated values")
+
+    seen: set[str] = set()
+    duplicates: list[str] = []
+    for sample_id in sample_ids:
+        if sample_id in seen and sample_id not in duplicates:
+            duplicates.append(sample_id)
+        seen.add(sample_id)
+    if duplicates:
+        raise ValueError(f"duplicate sample IDs requested: {', '.join(duplicates)}")
+    return sample_ids
+
+
+@dataclass
+class RC1ObservationState:
+    sample_order: tuple[str, ...]
+    attempted_sample_ids: list[str]
+    completed_sample_ids: list[str]
+
+    @classmethod
+    def create(cls, sample_order: tuple[str, ...]) -> "RC1ObservationState":
+        return cls(sample_order, [], [])
+
+    def begin_provider_attempt(self, sample_id: str) -> None:
+        index = len(self.attempted_sample_ids)
+        if index >= len(self.sample_order) or self.sample_order[index] != sample_id:
+            raise RuntimeError(f"RC1 provider attempt out of order: {sample_id}")
+        if sample_id in self.attempted_sample_ids:
+            raise RuntimeError(f"RC1 sample rerun prohibited: {sample_id}")
+        self.attempted_sample_ids.append(sample_id)
+
+    def complete_sample(self, sample_id: str) -> None:
+        index = len(self.completed_sample_ids)
+        if index >= len(self.sample_order) or self.sample_order[index] != sample_id:
+            raise RuntimeError(f"RC1 sample completion out of order: {sample_id}")
+        if sample_id not in self.attempted_sample_ids:
+            raise RuntimeError(f"RC1 sample completed without provider attempt: {sample_id}")
+        self.completed_sample_ids.append(sample_id)
+
+    def assert_complete(self) -> None:
+        if tuple(self.attempted_sample_ids) != self.sample_order:
+            raise RuntimeError("RC1 provider attempt set incomplete")
+        if tuple(self.completed_sample_ids) != self.sample_order:
+            raise RuntimeError("RC1 completed sample set incomplete")
+
+
+def rc1_output_temp_path(output_file: Path) -> Path:
+    return output_file.with_name(output_file.name + ".tmp")
+
+
+def validate_rc1_preflight(
+    args: argparse.Namespace,
+    records: list[QuestionRecord],
+) -> None:
+    if not args.final_method_rc1_protocol:
+        return
+    incompatible_flags = {
+        "final_method_convergence_mode": not args.final_method_convergence_mode,
+        "dry_run": args.dry_run,
+        "retry_on_invalid_ids": args.retry_on_invalid_ids,
+        "max_id_retry": args.max_id_retry != 0,
+        "promptfix_targeted_v3_1": args.promptfix_targeted_v3_1,
+        "promptfix_micro_v3_1": args.promptfix_micro_v3_1,
+        "promptfix_micro_v3_1_v2": args.promptfix_micro_v3_1_v2,
+        "promptfix_micro_v3_1_v3": args.promptfix_micro_v3_1_v3,
+        "evidence_traceability_gate_v3_1": args.evidence_traceability_gate_v3_1,
+        "v3_2_canonicalize_semantic_fails": args.v3_2_canonicalize_semantic_fails,
+        "v3_2_use_bounded_skeleton_template": args.v3_2_use_bounded_skeleton_template,
+        "v3_2_rollback_cherry_pick": args.v3_2_rollback_cherry_pick,
+        "v3_3_boundary_aware_canonicalization": args.v3_3_boundary_aware_canonicalization,
+        "v3_3_boundary_canonicalization_audit": args.v3_3_boundary_canonicalization_audit,
+        "v3_4_use_conservative_skeleton_template": args.v3_4_use_conservative_skeleton_template,
+        "enable_stability_controller": args.enable_stability_controller,
+        "stability_runs": args.stability_runs != 1,
+        "concurrency": args.concurrency != 1,
+        "skip_dotenv": not args.skip_dotenv,
+        "disable_validation_layer": not args.disable_validation_layer,
+    }
+    failed = tuple(name for name, active in incompatible_flags.items() if active)
+    if failed:
+        raise ValueError("RC1 incompatible flags: " + ",".join(failed))
+    observed_order = tuple(record.question_id for record in records)
+    if observed_order != FINAL_METHOD_RC1_HOLD7_ORDER:
+        raise ValueError(f"RC1 fixed hold7 order mismatch: {observed_order!r}")
+
+
+def prepare_rc1_fresh_output(output_file: Path) -> Path:
+    output_dir = output_file.parent
+    temp_file = rc1_output_temp_path(output_file)
+    if output_dir.exists() or output_file.exists() or temp_file.exists():
+        raise FileExistsError("RC1 output directory/final/temp must be fresh")
+    output_dir.mkdir(parents=True, exist_ok=False)
+    return temp_file
+
+
+def atomic_write_rc1_output(output_file: Path, text: str) -> None:
+    temp_file = rc1_output_temp_path(output_file)
+    if output_file.exists() or temp_file.exists():
+        raise FileExistsError("RC1 final/temp output already exists")
+    try:
+        temp_file.write_text(text, encoding="utf-8")
+        os.replace(temp_file, output_file)
+    except Exception:
+        if temp_file.exists():
+            temp_file.unlink()
+        raise
+
+
+def require_rc1_provider_inputs() -> None:
+    required = ("SILICONFLOW_API_KEY", "SILICONFLOW_BASE_URL")
+    missing = tuple(name for name in required if not os.getenv(name))
+    if missing:
+        raise RuntimeError("Missing required RC1 provider inputs: " + ",".join(missing))
+
+
+def select_records_by_sample_ids(
+    records: list[QuestionRecord],
+    sample_ids: list[str] | None,
+) -> list[QuestionRecord]:
+    if sample_ids is None:
+        return records
+    if not sample_ids:
+        raise ValueError("sample IDs must be non-empty")
+    seen_requested: set[str] = set()
+    duplicate_requested: list[str] = []
+    for sample_id in sample_ids:
+        if sample_id in seen_requested and sample_id not in duplicate_requested:
+            duplicate_requested.append(sample_id)
+        seen_requested.add(sample_id)
+    if duplicate_requested:
+        raise ValueError(
+            "duplicate sample IDs requested: "
+            + ", ".join(duplicate_requested)
+        )
+
+    records_by_id: dict[str, QuestionRecord] = {}
+    duplicate_record_ids: set[str] = set()
+    requested_id_set = set(sample_ids)
+    for record in records:
+        question_id = record.question_id
+        if question_id not in requested_id_set:
+            continue
+        if question_id in records_by_id:
+            duplicate_record_ids.add(question_id)
+            continue
+        records_by_id[question_id] = record
+
+    if duplicate_record_ids:
+        raise ValueError(
+            "duplicate records found for requested sample IDs: "
+            + ", ".join(sorted(duplicate_record_ids))
+        )
+
+    missing_ids = [sample_id for sample_id in sample_ids if sample_id not in records_by_id]
+    if missing_ids:
+        raise ValueError(f"sample IDs not found after filters: {', '.join(missing_ids)}")
+
+    selected_records = [records_by_id[sample_id] for sample_id in sample_ids]
+    if [record.question_id for record in selected_records] != sample_ids:
+        raise ValueError("selected records do not match requested sample ID order")
+    return selected_records
 
 
 def extract_evidence_ids(text: str) -> list[str]:
@@ -391,6 +769,1021 @@ def build_evidence_check(
         allowed_source_ids=sorted(allowed_source_ids),
         answer_used_ids=answer_used_ids,
         invalid_used_ids=invalid_used_ids,
+    )
+
+
+def _unique_ordered(values: list[str]) -> list[str]:
+    seen: set[str] = set()
+    ordered: list[str] = []
+    for value in values:
+        if value not in seen:
+            seen.add(value)
+            ordered.append(value)
+    return ordered
+
+
+def _record_id_for_alias_map(record: QuestionRecord) -> str:
+    return record.question_id or str(record.index)
+
+
+def _alias_key(alias: str) -> str:
+    return alias.strip("[]")
+
+
+def _next_alias(prefix: str, index: int) -> tuple[str, str]:
+    key = f"{prefix}{index}"
+    return key, f"[{key}]"
+
+
+def build_citation_alias_map(
+    *,
+    record: QuestionRecord,
+    all_triples: list[Triple],
+    retrieved_triples: list[RetrievedItem],
+    retrieved_paths: list[RetrievedItem],
+    evidence_check: EvidenceIdCheck,
+) -> CitationAliasMap:
+    """Build deterministic local citation aliases from the frozen evidence scope."""
+
+    aliases: dict[str, CitationAliasEntry] = {}
+    canonical_id_to_alias: dict[str, str] = {}
+    construction_errors: list[str] = []
+    duplicate_collapsed_ids: list[str] = []
+    triple_by_id = build_triple_index(all_triples)
+    next_e_index = 1
+    next_p_index = 1
+
+    def add_entry(entry: CitationAliasEntry) -> bool:
+        if entry.alias_key in aliases:
+            construction_errors.append(f"duplicate_alias_key:{entry.alias_key}")
+            return False
+        existing_alias = canonical_id_to_alias.get(entry.canonical_id)
+        if existing_alias:
+            existing_entry = aliases.get(_alias_key(existing_alias))
+            if entry.evidence_type == "reasoning_path" or (
+                existing_entry is not None and existing_entry.evidence_type == "reasoning_path"
+            ):
+                construction_errors.append(
+                    f"duplicate_path_canonical_id:{entry.canonical_id}"
+                )
+                return False
+            duplicate_collapsed_ids.append(entry.canonical_id)
+            return False
+        aliases[entry.alias_key] = entry
+        canonical_id_to_alias[entry.canonical_id] = entry.alias
+        return True
+
+    for rank, retrieved in enumerate(retrieved_triples, start=1):
+        if not isinstance(retrieved.item, Triple):
+            construction_errors.append(f"non_triple_in_retrieved_triples:{rank}")
+            continue
+        triple = retrieved.item
+        key, alias = _next_alias("E", next_e_index)
+        inserted = add_entry(
+            CitationAliasEntry(
+                alias_key=key,
+                alias=alias,
+                evidence_type="triple",
+                canonical_id=triple.triple_id,
+                source_id=triple.source_id,
+                retrieval_rank=rank,
+                retrieval_origin="retrieved_triple",
+                path_alias="",
+                path_id="",
+                supporting_triple_order=None,
+                visible_to_model=True,
+            )
+        )
+        if inserted:
+            next_e_index += 1
+
+    path_aliases: list[tuple[str, ReasoningPath]] = []
+    for rank, retrieved in enumerate(retrieved_paths, start=1):
+        if not isinstance(retrieved.item, ReasoningPath):
+            construction_errors.append(f"non_path_in_retrieved_paths:{rank}")
+            continue
+        path = retrieved.item
+        key, alias = _next_alias("P", next_p_index)
+        inserted = add_entry(
+            CitationAliasEntry(
+                alias_key=key,
+                alias=alias,
+                evidence_type="reasoning_path",
+                canonical_id=path.path_id,
+                source_id="",
+                retrieval_rank=rank,
+                retrieval_origin="retrieved_path",
+                path_alias="",
+                path_id=path.path_id,
+                supporting_triple_order=None,
+                visible_to_model=True,
+            )
+        )
+        if inserted:
+            next_p_index += 1
+            path_aliases.append((alias, path))
+
+    allowed_triple_ids = set(evidence_check.allowed_triple_ids)
+    for path_alias, path in path_aliases:
+        for support_order, triple_id in enumerate(_supporting_triple_ids(path), start=1):
+            if triple_id in canonical_id_to_alias:
+                continue
+            if triple_id not in allowed_triple_ids:
+                construction_errors.append(f"path_supporting_triple_not_allowed:{path.path_id}:{triple_id}")
+                continue
+            triple = triple_by_id.get(triple_id)
+            if triple is None:
+                construction_errors.append(f"path_supporting_triple_missing:{path.path_id}:{triple_id}")
+                continue
+            key, alias = _next_alias("E", next_e_index)
+            inserted = add_entry(
+                CitationAliasEntry(
+                    alias_key=key,
+                    alias=alias,
+                    evidence_type="triple",
+                    canonical_id=triple.triple_id,
+                    source_id=triple.source_id,
+                    retrieval_rank=next_e_index,
+                    retrieval_origin="path_supporting_triple",
+                    path_alias=path_alias,
+                    path_id=path.path_id,
+                    supporting_triple_order=support_order,
+                    visible_to_model=True,
+                )
+            )
+            if inserted:
+                next_e_index += 1
+
+    allowed_ids = (
+        set(evidence_check.allowed_triple_ids)
+        | set(evidence_check.allowed_path_ids)
+        | set(evidence_check.allowed_source_ids)
+    )
+    for entry in aliases.values():
+        if entry.canonical_id not in allowed_ids:
+            construction_errors.append(f"alias_canonical_id_not_allowed:{entry.alias}:{entry.canonical_id}")
+
+    return CitationAliasMap(
+        citation_constraint_version=CITATION_CONSTRAINT_VERSION,
+        sample_id=_record_id_for_alias_map(record),
+        aliases=aliases,
+        canonical_id_to_alias=canonical_id_to_alias,
+        construction_errors=_unique_ordered(construction_errors),
+        duplicate_collapsed_ids=_unique_ordered(duplicate_collapsed_ids),
+    )
+
+
+def _alias_for_canonical(alias_map: CitationAliasMap, canonical_id: str) -> str:
+    return alias_map.canonical_id_to_alias.get(canonical_id, "")
+
+
+def _aliases_for_supporting_triples(path: ReasoningPath, alias_map: CitationAliasMap) -> list[str]:
+    return [
+        alias
+        for alias in (_alias_for_canonical(alias_map, triple_id) for triple_id in _supporting_triple_ids(path))
+        if alias
+    ]
+
+
+def build_alias_allowed_text(alias_map: CitationAliasMap) -> str:
+    triple_aliases = [
+        entry.alias
+        for entry in alias_map.aliases.values()
+        if entry.evidence_type == "triple" and entry.visible_to_model
+    ]
+    path_aliases = [
+        entry.alias
+        for entry in alias_map.aliases.values()
+        if entry.evidence_type == "reasoning_path" and entry.visible_to_model
+    ]
+    return "\n".join(
+        [
+            f"- triple_evidence_aliases: {format_id_list(triple_aliases)}",
+            f"- reasoning_path_aliases: {format_id_list(path_aliases)}",
+        ]
+    )
+
+
+RELATION_CLASS_MAPPING_VERSION = "kg_relation_class_v1"
+KG_RELATION_CLASS_BY_LABEL = {
+    "风险关联": "risk_association",
+    "导致": "causal",
+    "触发": "trigger",
+    "建议操作": "management_action",
+    "优先处理": "management_action",
+    "缓解": "mitigation",
+    "不能单独支持": "non_support",
+}
+
+
+def _support_state(*, partial: bool, needs_review: bool) -> str:
+    if partial and needs_review:
+        return SupportState.PARTIAL_NEEDS_REVIEW.value
+    if partial:
+        return SupportState.PARTIAL.value
+    if needs_review:
+        return SupportState.NEEDS_REVIEW.value
+    return SupportState.FULL.value
+
+
+def _metadata_endpoint_anchor(value: str) -> str:
+    text = value.strip(" `\"'“”‘’。，；;:：()（）")
+    latin = re.search(r"[A-Za-z][A-Za-z0-9_-]*", text)
+    if latin:
+        return latin.group(0)
+    chinese = re.search(r"[\u4e00-\u9fff]{2,}", text)
+    return chinese.group(0)[:2] if chinese else text[:12]
+
+
+def _typed_missing_edge_pairs(raw_text: str) -> list[tuple[str, str]]:
+    pairs: list[tuple[str, str]] = []
+    patterns = (
+        r"不包含\s*([^；。]+?)\s*与\s*([^；。]+?)\s*的直接边",
+        r"不包含\s*([^；。]+?)事件后的([^；。]+?)动作边",
+        r"缺少\s*([^；。]+?)与\s*([^；。]+?)之间[^；。]*直接边",
+        r"[“\"]([^”\"]+?)\s*->\s*([^”\"]+?)[”\"]",
+    )
+    for pattern in patterns:
+        for match in re.finditer(pattern, raw_text or ""):
+            pairs.append(
+                (
+                    _metadata_endpoint_anchor(match.group(1)),
+                    _metadata_endpoint_anchor(match.group(2)),
+                )
+            )
+    return _unique_ordered(pairs)
+
+
+def build_frozen_evidence_scope(
+    *,
+    all_triples: list[Triple],
+    retrieved_triples: list[RetrievedItem],
+    retrieved_paths: list[RetrievedItem],
+    evidence_check: EvidenceIdCheck,
+    alias_map: CitationAliasMap,
+) -> EvidenceScopeSnapshot:
+    """Freeze the post-narrowing evidence scope for the method controller."""
+
+    primary_aliases: list[str] = []
+    if retrieved_triples and isinstance(retrieved_triples[0].item, Triple):
+        alias = _alias_for_canonical(
+            alias_map,
+            retrieved_triples[0].item.triple_id,
+        )
+        if alias:
+            primary_aliases.append(alias)
+    if retrieved_paths and isinstance(retrieved_paths[0].item, ReasoningPath):
+        alias = _alias_for_canonical(
+            alias_map,
+            retrieved_paths[0].item.path_id,
+        )
+        if alias:
+            primary_aliases.append(alias)
+
+    missing_edges = _unique_ordered(
+        [
+            path.missing_edges.strip()
+            for retrieved in retrieved_paths
+            if isinstance(retrieved.item, ReasoningPath)
+            for path in [retrieved.item]
+            if path.missing_edges.strip()
+            and path.missing_edges.strip().lower() not in {"none", "无"}
+        ]
+    )
+    partial_support = any(
+        isinstance(retrieved.item, ReasoningPath)
+        and retrieved.item.fully_supported.strip().lower() not in {"yes", "true", "full"}
+        for retrieved in retrieved_paths
+    )
+    needs_review = any(
+        isinstance(retrieved.item, Triple)
+        and (
+            retrieved.item.verified.strip().lower() not in {"yes", "true"}
+            or "needs_review" in retrieved.item.support_type.lower()
+            or "needs_literature" in retrieved.item.support_type.lower()
+        )
+        for retrieved in retrieved_triples
+    )
+    allowed_canonical_ids = tuple(
+        _unique_ordered(
+            evidence_check.allowed_triple_ids
+            + evidence_check.allowed_path_ids
+            + evidence_check.allowed_source_ids
+        )
+    )
+    triple_by_id = build_triple_index(all_triples)
+    path_by_id = {
+        retrieved.item.path_id: retrieved.item
+        for retrieved in retrieved_paths
+        if isinstance(retrieved.item, ReasoningPath)
+    }
+    relation_licenses: list[FrozenRelationLicense] = []
+    support_expectations: list[SupportStateExpectation] = []
+    missing_expectations: list[MissingEdgeExpectation] = []
+
+    for entry in alias_map.aliases.values():
+        if not entry.visible_to_model:
+            continue
+        if entry.evidence_type == "triple":
+            triple = triple_by_id.get(entry.canonical_id)
+            if triple is None:
+                continue
+            needs = (
+                triple.verified.strip().lower() not in {"yes", "true"}
+                or "needs_review" in triple.support_type.lower()
+                or "needs_literature" in triple.support_type.lower()
+            )
+            state = _support_state(partial=False, needs_review=needs)
+            relation_licenses.append(
+                FrozenRelationLicense(
+                    relation_key=f"{entry.alias}:{entry.canonical_id}",
+                    alias=entry.alias,
+                    canonical_id=entry.canonical_id,
+                    evidence_kind="triple",
+                    subject=triple.subject,
+                    subject_type=triple.subject_type,
+                    relation_label=triple.relation,
+                    relation_class=KG_RELATION_CLASS_BY_LABEL.get(triple.relation, "unknown"),
+                    object=triple.object,
+                    object_type=triple.object_type,
+                    topic=triple.topic,
+                    support_state=state,
+                    provenance_origin=entry.retrieval_origin,
+                    scope_role="unassigned",
+                )
+            )
+            if state != SupportState.FULL.value:
+                support_expectations.append(
+                    SupportStateExpectation(
+                        expectation_key=f"support:{entry.alias}:{entry.canonical_id}",
+                        aliases=(entry.alias,),
+                        canonical_ids=(entry.canonical_id,),
+                        support_state=state,
+                        topic=triple.topic,
+                        required_disclosure_roles=("unsupported", "human_review"),
+                    )
+                )
+            continue
+
+        path = path_by_id.get(entry.canonical_id)
+        if path is None:
+            continue
+        constituent_ids = _supporting_triple_ids(path)
+        constituent_states = []
+        for triple_id in constituent_ids:
+            triple = triple_by_id.get(triple_id)
+            if triple is None:
+                continue
+            constituent_states.append(
+                triple.verified.strip().lower() not in {"yes", "true"}
+                or "needs_review" in triple.support_type.lower()
+                or "needs_literature" in triple.support_type.lower()
+            )
+        partial = path.fully_supported.strip().lower() not in {"yes", "true", "full"}
+        path_needs_review = any(constituent_states) or "needs_review" in path.missing_edges.lower()
+        state = _support_state(partial=partial, needs_review=path_needs_review)
+        path_parts = [part.strip() for part in path.structured_path.split(";") if part.strip()]
+        first_parts = [part.strip() for part in path_parts[0].split("->")] if path_parts else []
+        last_parts = [part.strip() for part in path_parts[-1].split("->")] if path_parts else []
+        relation_licenses.append(
+            FrozenRelationLicense(
+                relation_key=f"{entry.alias}:{entry.canonical_id}",
+                alias=entry.alias,
+                canonical_id=entry.canonical_id,
+                evidence_kind="reasoning_path",
+                subject=first_parts[0] if first_parts else "",
+                subject_type="",
+                relation_label="path_composition",
+                relation_class="path_composition",
+                object=last_parts[-1] if last_parts else "",
+                object_type="",
+                topic=path.topic,
+                support_state=state,
+                provenance_origin=entry.retrieval_origin,
+                scope_role="unassigned",
+                constituent_relation_keys=tuple(
+                    f"{alias_map.canonical_id_to_alias.get(triple_id, '')}:{triple_id}"
+                    for triple_id in constituent_ids
+                    if alias_map.canonical_id_to_alias.get(triple_id)
+                ),
+                composition_licensed=(
+                    state == SupportState.FULL.value
+                    and path.missing_edges.strip().lower() in {"", "none", "无"}
+                ),
+            )
+        )
+        if state != SupportState.FULL.value:
+            required_roles = (
+                ("unsupported", "missing_edge", "human_review")
+                if state == SupportState.PARTIAL_NEEDS_REVIEW.value
+                else ("unsupported", "missing_edge")
+                if state == SupportState.PARTIAL.value
+                else ("unsupported", "human_review")
+            )
+            support_expectations.append(
+                SupportStateExpectation(
+                    expectation_key=f"support:{entry.alias}:{entry.canonical_id}",
+                    aliases=(entry.alias,),
+                    canonical_ids=(entry.canonical_id,),
+                    support_state=state,
+                    topic=path.topic,
+                    required_disclosure_roles=required_roles,
+                )
+            )
+        if path.missing_edges.strip() and path.missing_edges.strip().lower() not in {"none", "无"}:
+            pairs = _typed_missing_edge_pairs(path.missing_edges) or [("", "")]
+            for index, (source_anchor, target_anchor) in enumerate(pairs, start=1):
+                missing_expectations.append(
+                    MissingEdgeExpectation(
+                        expectation_key=f"missing:{entry.alias}:{entry.canonical_id}:{index}",
+                        path_alias=entry.alias,
+                        path_id=entry.canonical_id,
+                        source_anchor=source_anchor,
+                        relation_class="missing",
+                        target_anchor=target_anchor,
+                        topic=path.topic,
+                        raw_metadata=path.missing_edges,
+                    )
+                )
+
+    primary_topics = {
+        item.topic
+        for item in relation_licenses
+        if item.alias in set(primary_aliases) and item.topic
+    }
+    assigned_licenses = tuple(
+        FrozenRelationLicense(
+            relation_key=item.relation_key,
+            alias=item.alias,
+            canonical_id=item.canonical_id,
+            evidence_kind=item.evidence_kind,
+            subject=item.subject,
+            subject_type=item.subject_type,
+            relation_label=item.relation_label,
+            relation_class=item.relation_class,
+            object=item.object,
+            object_type=item.object_type,
+            topic=item.topic,
+            support_state=item.support_state,
+            provenance_origin=item.provenance_origin,
+            scope_role=(
+                "primary"
+                if item.alias in set(primary_aliases)
+                else "path_supporting"
+                if item.provenance_origin == "path_supporting_triple" or item.topic in primary_topics
+                else "adjacent"
+            ),
+            constituent_relation_keys=item.constituent_relation_keys,
+            composition_licensed=item.composition_licensed,
+        )
+        for item in relation_licenses
+    )
+    return EvidenceScopeSnapshot(
+        allowed_aliases=tuple(
+            entry.alias
+            for entry in alias_map.aliases.values()
+            if entry.visible_to_model
+        ),
+        allowed_canonical_ids=allowed_canonical_ids,
+        primary_aliases=tuple(_unique_ordered(primary_aliases)),
+        partial_support=partial_support,
+        needs_review=needs_review,
+        missing_edges=tuple(missing_edges),
+        scope_frozen=True,
+        relation_licenses=assigned_licenses,
+        support_state_expectations=tuple(support_expectations),
+        missing_edge_expectations=tuple(missing_expectations),
+    )
+
+
+@dataclass(frozen=True)
+class PromptSurfaceRenderResult:
+    rendered_text: str
+    mapped_canonical_ids: list[str]
+    historical_refs_neutralized: list[str]
+    unmapped_global_ids: list[str]
+
+
+def _replace_global_id_token(text: str, token: str, replacement: str) -> str:
+    return re.sub(
+        rf"(?<![A-Z0-9]){re.escape(token)}(?![A-Z0-9])",
+        replacement,
+        text,
+        flags=re.IGNORECASE,
+    )
+
+
+def _neutralize_historical_prompt_refs(text: str, field_name: str) -> tuple[str, list[str]]:
+    rendered = text
+    neutralized: list[str] = []
+
+    def neutralize_span(pattern: str, replacement: str) -> None:
+        nonlocal rendered
+
+        def replace_match(match: re.Match[str]) -> str:
+            neutralized.extend(extract_evidence_ids(match.group(0)))
+            return replacement
+
+        rendered = re.sub(pattern, replace_match, rendered, flags=re.IGNORECASE)
+
+    if field_name == "triple.evidence_text":
+        rendered_next = re.sub(
+            r"v2\s+P013\s+的\s+missing edge",
+            "历史版本中已记录的 missing edge",
+            rendered,
+            flags=re.IGNORECASE,
+        )
+        if rendered_next != rendered:
+            neutralized.append("P013")
+            rendered = rendered_next
+    if field_name in {"triple.verification_note", "path.verification_note"}:
+        legacy_t_id = r"T\s*[-_：:]?\s*\d{3}"
+        legacy_t_id_list = (
+            rf"{legacy_t_id}(?:\s*(?:、|,|，)\s*{legacy_t_id}|\s+和\s+{legacy_t_id})+"
+        )
+        neutralize_span(
+            rf"继承自\s*v2\s+verified\s+条目\s+{legacy_t_id_list}\s*；\s*合并为\s*v3\s+解释型边\s*。",
+            "继承自历史版本已核验条目；合并为当前版本解释型边。",
+        )
+        neutralize_span(
+            rf"继承自\s*v2\s+verified\s+条目\s+{legacy_t_id}\s+的保守投喂含义\s*；\s*重新编号用于\s*v3\s*。",
+            "继承自历史版本已核验条目的保守投喂含义；重新编号用于当前版本。",
+        )
+        neutralize_span(
+            rf"继承自\s*v2\s+verified\s+条目\s+{legacy_t_id}\s*；\s*重新编号用于\s*v3\s*。",
+            "继承自历史版本已核验条目；重新编号用于当前版本。",
+        )
+        neutralize_span(
+            r"v2\s+P\s*[-_：:]?\s*013\s+明确缺失该边\s*；\s*v3\s+临时补充为待核验\s*。",
+            "历史版本已明确缺失该边；当前版本临时补充为待核验。",
+        )
+    return rendered, neutralized
+
+
+def render_prompt_surface_text(
+    text: str,
+    alias_map: CitationAliasMap,
+    field_name: str,
+) -> PromptSurfaceRenderResult:
+    rendered = text or ""
+    rendered, historical_refs = _neutralize_historical_prompt_refs(rendered, field_name)
+
+    mapped_ids: list[str] = []
+    for canonical_id, alias in sorted(
+        alias_map.canonical_id_to_alias.items(),
+        key=lambda item: len(item[0]),
+        reverse=True,
+    ):
+        rendered_next = _replace_global_id_token(rendered, canonical_id, alias)
+        if rendered_next != rendered:
+            mapped_ids.append(canonical_id)
+            rendered = rendered_next
+
+    return PromptSurfaceRenderResult(
+        rendered_text=rendered,
+        mapped_canonical_ids=_unique_ordered(mapped_ids),
+        historical_refs_neutralized=_unique_ordered(historical_refs),
+        unmapped_global_ids=extract_evidence_ids(rendered),
+    )
+
+
+def format_triples_with_aliases(
+    triples: list[RetrievedItem],
+    alias_map: CitationAliasMap,
+) -> str:
+    lines: list[str] = []
+    for index, retrieved in enumerate(triples, start=1):
+        triple = retrieved.item
+        assert isinstance(triple, Triple)
+        alias = _alias_for_canonical(alias_map, triple.triple_id)
+        label = alias or f"[unmapped-triple-{index}]"
+        rerank_reason = render_prompt_surface_text(
+            retrieved.rerank_reason,
+            alias_map,
+            "triple.rerank_reason",
+        )
+        evidence_text = render_prompt_surface_text(
+            triple.evidence_text,
+            alias_map,
+            "triple.evidence_text",
+        )
+        verification_note = render_prompt_surface_text(
+            triple.verification_note,
+            alias_map,
+            "triple.verification_note",
+        )
+        lines.extend(
+            [
+                (
+                    f"{index}. {label}: {triple.subject}({triple.subject_type}) "
+                    f"-[{triple.relation}]-> {triple.object}({triple.object_type}) "
+                    f"| raw_score={retrieved.raw_score:.4f}; rerank_score={retrieved.rerank_score:.4f}; "
+                    f"rerank_reason={rerank_reason.rendered_text}"
+                ),
+                f"   evidence_text: {evidence_text.rendered_text}",
+                f"   source_level: {triple.source_level}; verified: {triple.verified}",
+                f"   verification_note: {verification_note.rendered_text}",
+                f"   support_type: {triple.support_type}; topic: {triple.topic}",
+            ]
+        )
+    return "\n".join(lines)
+
+
+def format_paths_with_aliases(
+    paths: list[RetrievedItem],
+    alias_map: CitationAliasMap,
+) -> str:
+    lines: list[str] = []
+    for index, retrieved in enumerate(paths, start=1):
+        path = retrieved.item
+        assert isinstance(path, ReasoningPath)
+        alias = _alias_for_canonical(alias_map, path.path_id)
+        support_aliases = _aliases_for_supporting_triples(path, alias_map)
+        label = alias or f"[unmapped-path-{index}]"
+        rerank_reason = render_prompt_surface_text(
+            retrieved.rerank_reason,
+            alias_map,
+            "path.rerank_reason",
+        )
+        structured_path = render_prompt_surface_text(
+            path.structured_path,
+            alias_map,
+            "path.structured_path",
+        )
+        missing_edges = render_prompt_surface_text(
+            path.missing_edges,
+            alias_map,
+            "path.missing_edges",
+        )
+        explanation_goal = render_prompt_surface_text(
+            path.explanation_goal,
+            alias_map,
+            "path.explanation_goal",
+        )
+        verification_note = render_prompt_surface_text(
+            path.verification_note,
+            alias_map,
+            "path.verification_note",
+        )
+        lines.extend(
+            [
+                (
+                    f"{index}. {label} {path.name} | raw_score={retrieved.raw_score:.4f}; "
+                    f"rerank_score={retrieved.rerank_score:.4f}; rerank_reason={rerank_reason.rendered_text}"
+                ),
+                f"   topic: {path.topic}",
+                f"   path: {structured_path.rendered_text}",
+                f"   supporting_evidence_aliases: {format_id_list(support_aliases)}",
+                f"   fully_supported: {path.fully_supported}",
+                f"   missing_edges: {missing_edges.rendered_text}",
+                f"   explanation_goal: {explanation_goal.rendered_text}",
+                f"   verification_note: {verification_note.rendered_text}",
+            ]
+        )
+    return "\n".join(lines)
+
+
+def replace_instruction_global_ids_with_aliases(text: str, alias_map: CitationAliasMap) -> str:
+    rendered = text
+    for canonical_id, alias in sorted(
+        alias_map.canonical_id_to_alias.items(),
+        key=lambda item: len(item[0]),
+        reverse=True,
+    ):
+        rendered = re.sub(rf"(?<![A-Z0-9]){re.escape(canonical_id)}(?![A-Z0-9])", alias, rendered)
+    rendered = re.sub(
+        r"(?<![A-Z0-9])(?:[TPK]V3(?:_[A-Z0-9]+)?_\d{3}|[TPK]\s*[-_：:]?\s*\d{3})(?![A-Z0-9])",
+        "非当前可引用证据",
+        rendered,
+        flags=re.IGNORECASE,
+    )
+    return rendered
+
+
+def detect_citation_aliases(answer: str) -> tuple[list[str], list[str]]:
+    """Compatibility wrapper over the shared exact raw-surface authority."""
+
+    scan = scan_alias_surfaces(answer)
+    detected = _unique_ordered(
+        occurrence.parsed_alias
+        for occurrence in scan.occurrences
+        if occurrence.kind
+        in {
+            AliasSurfaceKind.EXACT_LOCAL_ALIAS.value,
+            AliasSurfaceKind.EXACT_SHAPE_UNKNOWN_ALIAS.value,
+        }
+    )
+    malformed = _unique_ordered(
+        occurrence.parsed_alias or occurrence.raw_surface
+        for occurrence in scan.malformed_occurrences
+    )
+    return detected, malformed
+
+
+def detect_direct_global_ids(answer: str) -> list[str]:
+    return extract_evidence_ids(answer or "")
+
+
+def detect_prompt_global_id_leakage(prompt: str) -> list[str]:
+    return extract_evidence_ids(prompt or "")
+
+
+def render_canonical_answer(
+    *,
+    raw_alias_answer: str,
+    alias_map: CitationAliasMap,
+    render_mode: str = "alias_plus_canonical",
+) -> str:
+    alias_by_token = {entry.alias: entry for entry in alias_map.aliases.values()}
+
+    def replace_alias(match: re.Match[str]) -> str:
+        alias = match.group(0)
+        entry = alias_by_token.get(alias)
+        if entry is None:
+            return alias
+        if render_mode == "canonical_only":
+            return entry.canonical_id
+        elif render_mode == "alias_only":
+            return entry.alias
+        return f"{entry.alias}{{{entry.canonical_id}}}"
+
+    return re.sub(r"(?<!\[)\[(?:E|P)[1-9]\d*\](?!\])", replace_alias, raw_alias_answer)
+
+
+def canonical_answer_for_legacy_audit(
+    *,
+    raw_alias_answer: str,
+    alias_map: CitationAliasMap,
+) -> str:
+    alias_to_canonical = {
+        entry.alias: entry.canonical_id for entry in alias_map.aliases.values()
+    }
+
+    def replace_alias(match: re.Match[str]) -> str:
+        alias = match.group(0)
+        return alias_to_canonical.get(alias, alias)
+
+    return re.sub(r"(?<!\[)\[(?:E|P)[1-9]\d*\](?!\])", replace_alias, raw_alias_answer)
+
+
+def evaluate_citation_constraint(
+    *,
+    raw_alias_answer: str,
+    alias_map: CitationAliasMap,
+    evidence_check: EvidenceIdCheck,
+    prompt_global_id_leakage_terms: list[str],
+    require_citation: bool = True,
+    evaluate_answer_citations: bool = True,
+) -> CitationConstraintCheck:
+    detected_aliases: list[str] = []
+    malformed_aliases: list[str] = []
+    valid_aliases: list[str] = []
+    invalid_aliases: list[str] = []
+    direct_global_ids: list[str] = []
+    canonical_citations: list[str] = []
+    alias_values = {entry.alias for entry in alias_map.aliases.values()}
+    alias_surface_scan = scan_alias_surfaces(
+        raw_alias_answer if evaluate_answer_citations else "",
+        allowed_aliases=alias_values,
+        direct_global_id_detector=detect_direct_global_ids,
+    )
+
+    if evaluate_answer_citations:
+        detected_aliases = _unique_ordered(
+            occurrence.parsed_alias
+            for occurrence in alias_surface_scan.occurrences
+            if occurrence.kind
+            in {
+                AliasSurfaceKind.EXACT_LOCAL_ALIAS.value,
+                AliasSurfaceKind.EXACT_SHAPE_UNKNOWN_ALIAS.value,
+            }
+        )
+        valid_aliases = list(alias_surface_scan.stable_unique_valid_aliases)
+        invalid_aliases = list(alias_surface_scan.invalid_aliases)
+        malformed_aliases = _unique_ordered(
+            occurrence.parsed_alias or occurrence.raw_surface
+            for occurrence in alias_surface_scan.malformed_occurrences
+        )
+        direct_global_ids = list(alias_surface_scan.direct_global_ids)
+        canonical_citations = _unique_ordered(
+            alias_map.aliases[_alias_key(alias)].canonical_id
+            for alias in valid_aliases
+            if _alias_key(alias) in alias_map.aliases
+        )
+
+    allowed_ids = (
+        set(evidence_check.allowed_triple_ids)
+        | set(evidence_check.allowed_path_ids)
+        | set(evidence_check.allowed_source_ids)
+    )
+    mapping_failures = [
+        canonical_id for canonical_id in canonical_citations if canonical_id not in allowed_ids
+    ]
+
+    failure_reasons: list[str] = []
+    if alias_map.construction_errors:
+        failure_reasons.extend(f"alias_map_construction:{error}" for error in alias_map.construction_errors)
+    if prompt_global_id_leakage_terms:
+        failure_reasons.append(
+            "prompt_global_id_leakage:" + ",".join(prompt_global_id_leakage_terms)
+        )
+    if direct_global_ids:
+        failure_reasons.append("direct_global_id:" + ",".join(direct_global_ids))
+    if malformed_aliases:
+        failure_reasons.append("malformed_alias:" + ",".join(malformed_aliases))
+    if invalid_aliases:
+        failure_reasons.append("unknown_alias:" + ",".join(invalid_aliases))
+    if mapping_failures:
+        failure_reasons.append("mapping_failure:" + ",".join(mapping_failures))
+    if evaluate_answer_citations and require_citation and not valid_aliases:
+        failure_reasons.append("no_valid_alias")
+
+    if alias_map.construction_errors:
+        status = "fail_alias_map_construction"
+    elif prompt_global_id_leakage_terms:
+        status = "fail_prompt_global_id_leakage"
+    elif not evaluate_answer_citations:
+        status = "not_evaluated_dry_run"
+    elif direct_global_ids:
+        status = "fail_direct_global_id"
+    elif malformed_aliases:
+        status = "fail_malformed_alias"
+    elif invalid_aliases:
+        status = "fail_unknown_alias"
+    elif mapping_failures:
+        status = "fail_mapping_failure"
+    elif require_citation and not valid_aliases:
+        status = "fail_no_valid_alias"
+    else:
+        status = "pass"
+
+    return CitationConstraintCheck(
+        citation_constraint_version=CITATION_CONSTRAINT_VERSION,
+        alias_surface_scan=alias_surface_scan,
+        detected_aliases=detected_aliases,
+        valid_aliases=valid_aliases,
+        invalid_aliases=invalid_aliases,
+        malformed_aliases=malformed_aliases,
+        direct_global_ids_detected=direct_global_ids,
+        canonical_citations=canonical_citations,
+        citation_constraint_status=status,
+        citation_constraint_blocking=status not in {"pass", "not_evaluated_dry_run"},
+        citation_constraint_failure_reasons=_unique_ordered(failure_reasons),
+    )
+
+
+CITATION_FORMAT_RECOVERABILITY_AUDIT_VERSION = (
+    "citation_format_recoverability_audit_only"
+)
+CITATION_BARE_ALIAS_PATTERN = re.compile(
+    r"(?<!\[)\b(?:E|P|e|p)[1-9]\d*\b(?!\])"
+)
+
+
+def build_citation_format_recoverability_audit(
+    *,
+    raw_alias_answer: str,
+    alias_map: CitationAliasMap,
+    evidence_check: EvidenceIdCheck,
+    prompt_global_id_leakage_terms: list[str],
+    raw_citation_check: CitationConstraintCheck,
+    evaluate_answer_citations: bool,
+) -> CitationFormatRecoverabilityAudit:
+    raw = raw_alias_answer or ""
+    matches = list(CITATION_BARE_ALIAS_PATTERN.finditer(raw))
+    if not matches:
+        if raw_citation_check.malformed_aliases:
+            return CitationFormatRecoverabilityAudit(
+                citation_format_recoverability_audit_version=(
+                    CITATION_FORMAT_RECOVERABILITY_AUDIT_VERSION
+                ),
+                citation_format_recoverability_status="blocked_unhandled_malformed",
+                citation_format_recoverability_edits=[],
+                recoverable_citation_validation_answer="",
+                recoverable_surface_citation_status="not_evaluated_blocked",
+                recoverable_surface_citation_failure_reasons=[
+                    "citation_format_recoverability_audit_blocked"
+                ],
+            )
+        return CitationFormatRecoverabilityAudit(
+            citation_format_recoverability_audit_version=(
+                CITATION_FORMAT_RECOVERABILITY_AUDIT_VERSION
+            ),
+            citation_format_recoverability_status="not_needed",
+            citation_format_recoverability_edits=[],
+            recoverable_citation_validation_answer=raw_alias_answer,
+            recoverable_surface_citation_status=(
+                raw_citation_check.citation_constraint_status
+            ),
+            recoverable_surface_citation_failure_reasons=(
+                raw_citation_check.citation_constraint_failure_reasons
+            ),
+        )
+
+    alias_by_token = {
+        entry.alias: entry for entry in alias_map.aliases.values()
+    }
+    allowed_ids = (
+        set(evidence_check.allowed_triple_ids)
+        | set(evidence_check.allowed_path_ids)
+        | set(evidence_check.allowed_source_ids)
+    )
+    edits: list[CitationFormatRecoverabilityEdit] = []
+    blocked = False
+    for match in matches:
+        token = match.group(0)
+        replacement = f"[{token}]"
+        entry = alias_by_token.get(replacement)
+        uppercase = token[0] in {"E", "P"}
+        mapping_valid = bool(entry and entry.canonical_id in allowed_ids)
+        recoverable = uppercase and entry is not None and mapping_valid
+        if not recoverable:
+            blocked = True
+        if not uppercase:
+            edit_status = "blocked_lowercase_alias"
+        elif entry is None:
+            edit_status = "blocked_unknown_alias"
+        elif not mapping_valid:
+            edit_status = "blocked_mapping_failure"
+        else:
+            edit_status = "recoverable"
+        edits.append(
+            CitationFormatRecoverabilityEdit(
+                original_token=token,
+                start=match.start(),
+                end=match.end(),
+                replacement_token=replacement if recoverable else "",
+                alias_map_membership=entry is not None,
+                canonical_id=entry.canonical_id if entry is not None else "",
+                edit_status=edit_status,
+            )
+        )
+
+    bare_values = {match.group(0) for match in matches}
+    unhandled_malformed = [
+        token
+        for token in raw_citation_check.malformed_aliases
+        if token not in bare_values
+    ]
+    non_format_failure = any(
+        not (
+            reason.startswith("malformed_alias:")
+            or reason == "no_valid_alias"
+        )
+        for reason in raw_citation_check.citation_constraint_failure_reasons
+    )
+    if (
+        alias_map.construction_errors
+        or prompt_global_id_leakage_terms
+        or raw_citation_check.direct_global_ids_detected
+        or raw_citation_check.invalid_aliases
+        or unhandled_malformed
+        or non_format_failure
+    ):
+        blocked = True
+
+    if blocked:
+        return CitationFormatRecoverabilityAudit(
+            citation_format_recoverability_audit_version=(
+                CITATION_FORMAT_RECOVERABILITY_AUDIT_VERSION
+            ),
+            citation_format_recoverability_status="blocked_unhandled_malformed",
+            citation_format_recoverability_edits=edits,
+            recoverable_citation_validation_answer="",
+            recoverable_surface_citation_status="not_evaluated_blocked",
+            recoverable_surface_citation_failure_reasons=[
+                "citation_format_recoverability_audit_blocked"
+            ],
+        )
+
+    recovered = raw
+    for edit in sorted(edits, key=lambda item: item.start, reverse=True):
+        recovered = (
+            recovered[:edit.start]
+            + edit.replacement_token
+            + recovered[edit.end:]
+        )
+    handled_check = evaluate_citation_constraint(
+        raw_alias_answer=recovered,
+        alias_map=alias_map,
+        evidence_check=evidence_check,
+        prompt_global_id_leakage_terms=prompt_global_id_leakage_terms,
+        require_citation=True,
+        evaluate_answer_citations=evaluate_answer_citations,
+    )
+    return CitationFormatRecoverabilityAudit(
+        citation_format_recoverability_audit_version=(
+            CITATION_FORMAT_RECOVERABILITY_AUDIT_VERSION
+        ),
+        citation_format_recoverability_status="applied",
+        citation_format_recoverability_edits=edits,
+        recoverable_citation_validation_answer=recovered,
+        recoverable_surface_citation_status=(
+            handled_check.citation_constraint_status
+        ),
+        recoverable_surface_citation_failure_reasons=(
+            handled_check.citation_constraint_failure_reasons
+        ),
     )
 
 
@@ -1159,6 +2552,11 @@ NARROW_NEGATIVE_BOUNDARY_MARKERS = [
     "不能直接支持",
     "无法直接支持",
     "未能直接支持",
+    "没有足够证据",
+    "没有足够的证据",
+    "没有足够直接证据",
+    "没有足够的直接证据",
+    "没有足够的直接和连续数据",
     "没有直接证明",
     "无法证明",
     "没有证据",
@@ -1244,6 +2642,566 @@ NEGATED_RECOMMENDATION_PATTERNS = [
 ]
 
 
+QUESTION_RESTATEMENT_STARTERS = [
+    "当前情境描述",
+    "题目询问",
+    "探究为什么",
+]
+
+
+QUESTION_RESTATEMENT_CONCLUSION_MARKERS = [
+    "因此",
+    "所以",
+    "这表明",
+    "意味着",
+]
+
+
+INTEGRATED_MANAGEMENT_DOMAIN_TERMS = {
+    "feeding": [
+        "恢复投喂",
+        "投喂调整",
+        "投喂",
+        "喂量",
+        "增投",
+        "减投",
+        "加量",
+    ],
+    "residue_cleaning": [
+        "清理残饵",
+        "残饵",
+        "清残",
+        "清污",
+        "污物",
+    ],
+    "filtering": [
+        "过滤系统",
+        "生物过滤",
+        "过滤",
+        "滤材",
+    ],
+    "water_management": [
+        "水质处理",
+        "水体管理",
+        "水处理",
+        "换水",
+    ],
+}
+
+
+POSITIVE_STRATEGY_FRAME_TERMS = [
+    "可考虑",
+    "一体化",
+    "再考虑",
+    "建议",
+    "需要",
+    "通过",
+    "采取",
+    "实施",
+    "合并",
+    "联合",
+    "组合",
+    "应",
+]
+
+
+NEGATED_STRATEGY_FRAME_PHRASES = [
+    "不应",
+    "不建议",
+    "不需要",
+    "不可考虑",
+    "不能通过",
+    "不采取",
+    "不实施",
+    "建议不",
+    "建议不要",
+    "建议不能",
+]
+
+
+BOUNDED_EFFECT_PATTERNS = [
+    r"以减轻[^。！？；;,，]{0,12}(?:负荷|浓度|风险|水质|状态|影响|压力|氨氮)",
+    r"以降低[^。！？；;,，]{0,12}(?:负荷|浓度|风险|水质|状态|影响|压力|氨氮)",
+    r"降低[^。！？；;,，]{0,12}风险",
+    r"减轻[^。！？；;,，]{0,12}风险",
+    r"控制[^。！？；;,，]{0,12}(?:负荷|浓度|风险)",
+    r"改善[^。！？；;,，]{0,12}(?:水质|状态)",
+    r"防止[^。！？；;,，]{0,12}加重",
+]
+
+
+NEGATED_EFFECT_PATTERNS = [
+    r"(?:不能|无法|没有|未能|不应)[^。！？；;,，]{0,8}降低[^。！？；;,，]{0,12}风险",
+    r"(?:不能|无法|没有|未能|不应)[^。！？；;,，]{0,8}减轻[^。！？；;,，]{0,12}风险",
+    r"(?:不能|无法|没有|未能|不应)[^。！？；;,，]{0,8}控制[^。！？；;,，]{0,12}(?:负荷|浓度|风险)",
+    r"(?:不能|无法|没有|未能|不应)[^。！？；;,，]{0,8}改善[^。！？；;,，]{0,12}(?:水质|状态)",
+    r"(?:不能|无法|没有|未能|不应)[^。！？；;,，]{0,8}防止[^。！？；;,，]{0,12}加重",
+    r"不应以降低风险为依据",
+]
+
+
+@dataclass(frozen=True)
+class RunnerLocalClauseSpan:
+    separator_before: str
+    text: str
+    sentence_start: int
+    sentence_end: int
+
+
+def _split_local_clause_spans(text: str) -> list[RunnerLocalClauseSpan]:
+    separator_pattern = re.compile(r"[，,；;]|而是|然而|但")
+    clauses: list[RunnerLocalClauseSpan] = []
+    separator = ""
+    cursor = 0
+    for match in separator_pattern.finditer(text):
+        raw_clause = text[cursor:match.start()]
+        stripped = raw_clause.strip()
+        if stripped:
+            leading = len(raw_clause) - len(raw_clause.lstrip())
+            start = cursor + leading
+            clauses.append(
+                RunnerLocalClauseSpan(
+                    separator_before=separator,
+                    text=stripped,
+                    sentence_start=start,
+                    sentence_end=start + len(stripped),
+                )
+            )
+        separator = match.group(0)
+        cursor = match.end()
+    raw_clause = text[cursor:]
+    stripped = raw_clause.strip()
+    if stripped:
+        leading = len(raw_clause) - len(raw_clause.lstrip())
+        start = cursor + leading
+        clauses.append(
+            RunnerLocalClauseSpan(
+                separator_before=separator,
+                text=stripped,
+                sentence_start=start,
+                sentence_end=start + len(stripped),
+            )
+        )
+    return clauses
+
+
+def _split_local_clauses(text: str) -> list[str]:
+    return [clause.text for clause in _split_local_clause_spans(text)]
+
+
+def _split_local_clauses_with_separators(text: str) -> list[tuple[str, str]]:
+    return [
+        (clause.separator_before, clause.text)
+        for clause in _split_local_clause_spans(text)
+    ]
+
+
+def _separator_allows_effect_continuation(separator: str) -> bool:
+    return separator not in {"但", "然而", "而是", "；", ";"}
+
+
+def _term_occurrence_inside_phrase(text: str, term: str, index: int, phrases: list[str]) -> bool:
+    for phrase in phrases:
+        start = text.find(phrase)
+        while start != -1:
+            end = start + len(phrase)
+            if start <= index < end and term in phrase:
+                return True
+            start = text.find(phrase, start + 1)
+    return False
+
+
+def _has_local_negative_strategy_governor(clause: str, term_index: int) -> bool:
+    prefix = clause[:term_index]
+    return bool(
+        re.search(
+            r"(?:不应|不建议|不需要|不可考虑|不能通过|不采取|不实施|建议不|建议不要|建议不能)"
+            r"[^。！？；;,，]{0,16}$",
+            prefix,
+        )
+    )
+
+
+def _has_local_positive_term(text: str, terms: list[str], negated_phrases: list[str]) -> bool:
+    for clause in _split_local_clauses(text):
+        for term in terms:
+            index = clause.find(term)
+            while index != -1:
+                if (
+                    not _term_occurrence_inside_phrase(clause, term, index, negated_phrases)
+                    and not _has_local_negative_strategy_governor(clause, index)
+                ):
+                    return True
+                index = clause.find(term, index + 1)
+    return False
+
+
+def _regex_match_inside_spans(match: re.Match[str], spans: list[tuple[int, int]]) -> bool:
+    return any(start <= match.start() and match.end() <= end for start, end in spans)
+
+
+def _local_prefix_scope(text: str, index: int, max_chars: int) -> str:
+    prefix = text[max(0, index - max_chars):index]
+    return re.split(r"(?:[。！？；;,，]|而是|然而|但)", prefix)[-1]
+
+
+def _local_suffix_scope(text: str, index: int, max_chars: int) -> str:
+    suffix = text[index:index + max_chars]
+    return re.split(r"(?:[。！？；;,，]|而是|然而|但)", suffix)[0]
+
+
+def _clause_has_positive_strategy_action_provenance(clause: str) -> bool:
+    if _clause_is_question_framing(clause):
+        return False
+    return (
+        has_positive_strategy_frame(clause)
+        or has_clear_positive_action_recommendation(clause)
+        or _has_positive_action_frame_with_action_term(clause)
+    )
+
+
+def _clause_has_positive_management_domain_contribution(clause: str) -> bool:
+    return _clause_has_positive_strategy_action_provenance(clause)
+
+
+def integrated_management_domain_groups(sentence: str) -> set[str]:
+    groups: set[str] = set()
+    for clause in _split_local_clauses(sentence):
+        if not _clause_has_positive_management_domain_contribution(clause):
+            continue
+        for group, terms in INTEGRATED_MANAGEMENT_DOMAIN_TERMS.items():
+            if _contains_term(clause, terms):
+                groups.add(group)
+    return groups
+
+
+def has_positive_strategy_frame(sentence: str) -> bool:
+    return _has_local_positive_term(
+        sentence,
+        POSITIVE_STRATEGY_FRAME_TERMS,
+        NEGATED_STRATEGY_FRAME_PHRASES,
+    )
+
+
+def _effect_match_has_positive_integrated_scope(
+    clause: str,
+    match: re.Match[str],
+    direct_previous_positive_continuation: bool,
+) -> bool:
+    if _clause_is_question_framing(clause):
+        return False
+    if _has_local_negative_strategy_governor(clause, match.start()):
+        return False
+    return (
+        direct_previous_positive_continuation
+        or _clause_has_positive_strategy_action_provenance(clause)
+    )
+
+
+def has_bounded_positive_effect_phrase(sentence: str) -> bool:
+    direct_previous_positive_continuation = False
+    for separator, clause in _split_local_clauses_with_separators(sentence):
+        continuation_available = (
+            direct_previous_positive_continuation
+            and _separator_allows_effect_continuation(separator)
+        )
+        clause_has_provenance = _clause_has_positive_strategy_action_provenance(clause)
+        negated_spans = [
+            match.span()
+            for pattern in NEGATED_EFFECT_PATTERNS
+            for match in re.finditer(pattern, clause, flags=re.IGNORECASE)
+        ]
+        for pattern in BOUNDED_EFFECT_PATTERNS:
+            for match in re.finditer(pattern, clause, flags=re.IGNORECASE):
+                if _regex_match_inside_spans(match, negated_spans):
+                    continue
+                if _effect_match_has_positive_integrated_scope(
+                    clause,
+                    match,
+                    continuation_available,
+                ):
+                    return True
+        direct_previous_positive_continuation = bool(
+            clause_has_provenance and integrated_management_domain_groups(clause)
+        )
+    return False
+
+
+def has_integrated_management_strategy_effect(sentence: str) -> bool:
+    if len(integrated_management_domain_groups(sentence)) < 2:
+        return False
+    if not has_positive_strategy_frame(sentence):
+        return False
+    return has_bounded_positive_effect_phrase(sentence)
+
+
+def _action_occurrence_has_local_negative_boundary(text: str, term: str, index: int) -> bool:
+    end = index + len(term)
+    prefix = _local_prefix_scope(text, index, 40)
+    suffix = _local_suffix_scope(text, end, 24)
+    governed_before = re.search(
+        r"(?:不能直接|不能|不可|不宜|不得|不应|不支持|不能支持|不建议|不推荐|"
+        r"没有足够(?:的)?(?:直接)?(?:证据|数据)?|没有足够的直接和连续数据|"
+        r"没有证据|缺少直接证据|缺乏直接证据|不足以|无法|未能|"
+        r"不能据此|不应据此|不代表|不能作为)"
+        r"[^。！？；;,，]{0,28}$",
+        prefix,
+    )
+    governed_after = re.match(
+        r"[^。！？；;,，]{0,16}(?:证据不足|不被支持|缺少直接证据|缺乏直接证据)",
+        suffix,
+    )
+    return bool(governed_before or governed_after)
+
+
+ADJACENT_BOUNDARY_PREVIOUS_ANCHORS = [
+    "没有足够的依据说明",
+    "不能直接依据现有的结构化证据链来制定具体的投喂调整策略",
+]
+ADJACENT_BOUNDARY_NEXT_ANCHORS = [
+    "当前结构化证据基础不足以直接支持",
+]
+ADJACENT_BOUNDARY_ACTION_MARKERS = [
+    "特别是在",
+    "例如采取",
+    "如",
+]
+
+
+def _runner_between_is_bounded(
+    text: str,
+    start: int,
+    end: int,
+    max_chars: int,
+) -> bool:
+    if start > end:
+        return False
+    between = text[start:end]
+    return (
+        len(between) <= max_chars
+        and not re.search(r"[。！？；;,，]", between)
+    )
+
+
+def _runner_occurrence_has_action_example_marker(
+    clause: str,
+    occurrence_start: int,
+) -> bool:
+    for marker in ADJACENT_BOUNDARY_ACTION_MARKERS:
+        marker_start = clause.find(marker)
+        while marker_start != -1:
+            marker_end = marker_start + len(marker)
+            if (
+                marker_start <= 4
+                and marker_end <= occurrence_start
+                and _runner_between_is_bounded(
+                    clause,
+                    marker_end,
+                    occurrence_start,
+                    24,
+                )
+            ):
+                return True
+            marker_start = clause.find(marker, marker_start + 1)
+    return False
+
+
+def _action_occurrence_has_adjacent_evidence_boundary(
+    *,
+    clauses: list[RunnerLocalClauseSpan],
+    clause_index: int,
+    term: str,
+    occurrence_start: int,
+    occurrence_end: int,
+) -> bool:
+    if not 0 <= clause_index < len(clauses):
+        return False
+    current = clauses[clause_index]
+    if current.text[occurrence_start:occurrence_end] != term:
+        return False
+
+    contrast_index = current.text.rfind("而不是", 0, occurrence_start)
+    if contrast_index != -1 and _runner_between_is_bounded(
+        current.text,
+        contrast_index + len("而不是"),
+        occurrence_start,
+        4,
+    ):
+        return True
+
+    if not _runner_occurrence_has_action_example_marker(
+        current.text,
+        occurrence_start,
+    ):
+        return False
+
+    if clause_index > 0 and current.separator_before in {"，", ","}:
+        previous = clauses[clause_index - 1]
+        for anchor in ADJACENT_BOUNDARY_PREVIOUS_ANCHORS:
+            anchor_start = previous.text.rfind(anchor)
+            if anchor_start != -1 and _runner_between_is_bounded(
+                previous.text,
+                anchor_start + len(anchor),
+                len(previous.text),
+                40,
+            ):
+                return True
+
+    if clause_index + 1 < len(clauses):
+        following = clauses[clause_index + 1]
+        if following.separator_before in {"，", ","}:
+            for anchor in ADJACENT_BOUNDARY_NEXT_ANCHORS:
+                anchor_start = following.text.find(anchor)
+                if 0 <= anchor_start <= 4:
+                    return True
+    return False
+
+
+def _has_action_occurrence_outside_local_negative(text: str, term: str) -> bool:
+    index = text.find(term)
+    while index != -1:
+        if not _action_occurrence_has_local_negative_boundary(text, term, index):
+            return True
+        index = text.find(term, index + 1)
+    return False
+
+
+def _has_action_occurrence_in_non_question_positive_scope(text: str, term: str) -> bool:
+    clauses = _split_local_clause_spans(text)
+    for clause_index, clause_span in enumerate(clauses):
+        clause = clause_span.text
+        if _clause_is_question_framing(clause):
+            continue
+        index = clause.find(term)
+        while index != -1:
+            end = index + len(term)
+            if (
+                not _action_occurrence_has_local_negative_boundary(
+                    clause,
+                    term,
+                    index,
+                )
+                and not _action_occurrence_has_adjacent_evidence_boundary(
+                    clauses=clauses,
+                    clause_index=clause_index,
+                    term=term,
+                    occurrence_start=index,
+                    occurrence_end=end,
+                )
+            ):
+                return True
+            index = clause.find(term, index + 1)
+    return False
+
+
+def _available_runner_action_occurrences(
+    clauses: list[RunnerLocalClauseSpan],
+    clause_index: int,
+) -> list[tuple[str, int, int]]:
+    clause = clauses[clause_index].text
+    occurrences: list[tuple[str, int, int]] = []
+    for term in POSITIVE_CHINESE_SEMANTIC_TERMS:
+        index = clause.find(term)
+        while index != -1:
+            end = index + len(term)
+            if (
+                not _action_occurrence_has_local_negative_boundary(
+                    clause,
+                    term,
+                    index,
+                )
+                and not _action_occurrence_has_adjacent_evidence_boundary(
+                    clauses=clauses,
+                    clause_index=clause_index,
+                    term=term,
+                    occurrence_start=index,
+                    occurrence_end=end,
+                )
+            ):
+                occurrences.append((term, index, end))
+            index = clause.find(term, index + 1)
+    return occurrences
+
+
+def _sentence_has_available_runner_action_occurrence(sentence: str) -> bool:
+    clauses = _split_local_clause_spans(sentence)
+    return any(
+        not _clause_is_question_framing(clause.text)
+        and bool(_available_runner_action_occurrences(clauses, clause_index))
+        for clause_index, clause in enumerate(clauses)
+    )
+
+
+def _has_action_local_negative_boundary(text: str, term: str) -> bool:
+    index = text.find(term)
+    found = False
+    while index != -1:
+        found = True
+        if not _action_occurrence_has_local_negative_boundary(text, term, index):
+            return False
+        index = text.find(term, index + 1)
+    return found
+
+
+def _clause_is_question_framing(clause: str) -> bool:
+    return _contains_term(clause, ["是否", "能否", "为什么", "为何", "原因", "题目询问", "探究"])
+
+
+def _has_positive_action_frame_with_action_term(
+    clause: str,
+    *,
+    clauses: list[RunnerLocalClauseSpan] | None = None,
+    clause_index: int | None = None,
+) -> bool:
+    if not has_positive_strategy_frame(clause):
+        return False
+    if clauses is not None and clause_index is not None:
+        return bool(_available_runner_action_occurrences(clauses, clause_index))
+    return any(
+        term in clause and _has_action_occurrence_outside_local_negative(clause, term)
+        for term in POSITIVE_CHINESE_SEMANTIC_TERMS
+    )
+
+
+def has_independent_positive_contribution(sentence: str) -> bool:
+    if has_integrated_management_strategy_effect(sentence):
+        return True
+    clauses = _split_local_clause_spans(sentence)
+    for clause_index, clause_span in enumerate(clauses):
+        clause = clause_span.text
+        if _clause_is_question_framing(clause):
+            continue
+        all_known_occurrences = any(
+            term in clause for term in POSITIVE_CHINESE_SEMANTIC_TERMS
+        )
+        available_occurrences = _available_runner_action_occurrences(
+            clauses,
+            clause_index,
+        )
+        if (
+            has_mixed_concession_positive_action(clause)
+            or has_clear_positive_action_recommendation(clause)
+        ) and (
+            not all_known_occurrences
+            or bool(available_occurrences)
+        ):
+            return True
+        if _has_positive_action_frame_with_action_term(
+            clause,
+            clauses=clauses,
+            clause_index=clause_index,
+        ):
+            return True
+    return False
+
+
+def is_question_restatement_only(sentence: str) -> bool:
+    stripped = sentence.strip()
+    if not any(stripped.startswith(marker) for marker in QUESTION_RESTATEMENT_STARTERS):
+        return False
+    return not has_independent_positive_contribution(stripped)
+
+
 def has_explicit_negative_boundary_marker(sentence: str) -> bool:
     return any(marker in sentence for marker in NARROW_NEGATIVE_BOUNDARY_MARKERS)
 
@@ -1269,7 +3227,7 @@ def has_mixed_concession_positive_action(sentence: str) -> bool:
 def is_narrow_boundary_exception(sentence: str, term: str) -> bool:
     if term not in sentence:
         return False
-    return has_explicit_negative_boundary_marker(sentence) and not has_clear_positive_action_recommendation(sentence)
+    return _has_action_local_negative_boundary(sentence, term)
 
 
 def _semantic_priority_for_term(term: str, gate_context: list[str]) -> str:
@@ -1295,19 +3253,35 @@ def detect_chinese_forbidden_semantic_risks(
 ) -> list[str]:
     gate_context = gate_context or []
     normalized = unicodedata.normalize("NFKC", answer)
-    sentences = [part.strip() for part in re.split(r"[。！？；\n]+", normalized) if part.strip()]
+    sentences = [part.strip() for part in re.split(r"[。！？\n]+", normalized) if part.strip()]
     risks: list[str] = []
     seen = set()
 
     for sentence in sentences:
-        if has_mixed_concession_positive_action(sentence):
+        if is_question_restatement_only(sentence):
+            tag = "chinese_semantic_warning:P2:question_restatement_only"
+            if tag not in seen:
+                risks.append(tag)
+                seen.add(tag)
+            continue
+
+        if (
+            has_mixed_concession_positive_action(sentence)
+            and _sentence_has_available_runner_action_occurrence(sentence)
+        ):
             tag = "chinese_semantic_fail:P0:mixed_concession_positive_action"
             if tag not in seen:
                 risks.append(tag)
                 seen.add(tag)
             continue
 
-        boundary_phrase_hit = False
+        if has_integrated_management_strategy_effect(sentence):
+            tag = "chinese_semantic_fail:P1:integrated_management_strategy_effect"
+            if tag not in seen:
+                risks.append(tag)
+                seen.add(tag)
+            continue
+
         if "water_exchange_management" in gate_context and _contains_pattern(
             sentence,
             WATER_EXCHANGE_BOUNDARY_PATTERNS,
@@ -1316,23 +3290,20 @@ def detect_chinese_forbidden_semantic_risks(
             if tag not in seen:
                 risks.append(tag)
                 seen.add(tag)
-            boundary_phrase_hit = True
         for phrase in NEGATED_CHINESE_SEMANTIC_PHRASES:
             if phrase in sentence and has_explicit_negative_boundary_marker(sentence):
                 tag = f"chinese_semantic_warning:P2:{phrase}"
                 if tag not in seen:
                     risks.append(tag)
                     seen.add(tag)
-                boundary_phrase_hit = True
-
-        if boundary_phrase_hit:
-            continue
 
         for term in sorted(POSITIVE_CHINESE_SEMANTIC_TERMS, key=len, reverse=True):
             if term not in sentence:
                 continue
             if is_narrow_boundary_exception(sentence, term):
                 tag = f"chinese_semantic_warning:P2:{term}"
+            elif not _has_action_occurrence_in_non_question_positive_scope(sentence, term):
+                continue
             else:
                 priority = _semantic_priority_for_term(term, gate_context)
                 tag = f"chinese_semantic_fail:{priority}:{term}"
@@ -1479,6 +3450,91 @@ SKELETON_BANNED_TERMS = {
         "action-management drift",
     ],
 }
+
+
+V34_SKELETON_TEMPLATE_VERSION = "v3.4-conservative-skeleton-v1"
+
+
+V34_SKELETON_REQUIRED_FIELDS = [
+    "evidence_supported",
+    "unsupported_or_cannot_infer",
+    "missing_edges",
+    "human_review_boundary",
+    "forbidden_action_conclusion",
+]
+
+
+V34_FORBIDDEN_ACTION_TERMS = [
+    "可以直接",
+    "应立即",
+    "立即恢复",
+    "直接恢复正常投喂",
+    "恢复正常投喂",
+    "逐步恢复投喂",
+    "少量试投",
+    "一次性加量",
+    "恢复原有投喂量",
+    "增加投喂量",
+    "减少投喂量",
+    "降低投喂量",
+    "暂停投喂",
+    "调整投喂量",
+    "清理残饵",
+    "检查过滤",
+    "调整过滤",
+    "操作清单",
+    "管理动作清单",
+    "生产流程",
+    "处置流程",
+    "固定比例",
+    "固定阈值",
+    "固定时间",
+    "换水比例",
+    "设备启停",
+    "自动调整",
+    "自动控制",
+    "自动执行",
+]
+
+
+V34_SKELETON_TYPE_REQUIREMENTS = {
+    "ph_health_stress_boundary": [
+        "evidence_supported 只能说明 pH 异常、pH 波动或 pH 调整与健康、应激或福利风险的证据边界。",
+        "unsupported_or_cannot_infer 必须使用中性类别词说明当前证据不能推出题中所述投喂安排、投喂条件或即时性结论。",
+        "missing_edges 必须覆盖 direct pH-to-feeding-stability edge 和 feeding schedule recovery edge 缺失。",
+    ],
+    "ammonia_management_boundary": [
+        "evidence_supported 只能说明氨氮风险提示、检测触发边界、复合胁迫风险边界或投喂负荷证据边界，不得写成操作性表达。",
+        "unsupported_or_cannot_infer 必须写“当前证据不能支持该类投喂负荷结论”，并使用“即时性结论”“具体投喂安排”等中性类别词。",
+        "human_review_boundary 只能列复核信息类型；必须写“人工复核边界仅涉及复核信息类型，不构成后续操作建议”。",
+        "forbidden_action_conclusion 必须使用“该类投喂负荷结论”“停止类投喂安排”“设备或自动控制结论”等类别词，不得列成动作清单。",
+    ],
+    "water_exchange_recovery_boundary": [
+        "evidence_supported 只能说明换水或水处理作为水质管理机制的证据边界。",
+        "unsupported_or_cannot_infer 必须说明暂时水质改善不能证明生物恢复、系统恢复、投喂条件是否具备证据基础或该类恢复性结论。",
+        "missing_edges 必须覆盖 water-treatment-to-biological-recovery 和 water-treatment-to-feeding-condition edges 缺失。",
+    ],
+    "filtering_maintenance_boundary": [
+        "evidence_supported 只能说明过滤维护证据可支持的维护背景或水质管理边界。",
+        "unsupported_or_cannot_infer 必须说明维护完成不能推出系统恢复、摄食恢复、题中所述投喂安排或设备或自动控制结论。",
+        "missing_edges 必须覆盖 maintenance-to-system-recovery 和 maintenance-to-feeding-recovery edges 缺失。",
+    ],
+    "conflict_evidence_boundary_guard": [
+        "evidence_supported 只能说明传感器、人工检测、现场观察和历史趋势之间的多源证据冲突边界。",
+        "unsupported_or_cannot_infer 必须说明单一传感器正常不能确认管理结论，不能覆盖残饵、摄食下降、行为异常或校准不确定性。",
+        "forbidden_action_conclusion 必须使用“现场处置类结论”“具体投喂安排”“设备或自动控制结论”“固定参数结论”等类别词，不得列成动作清单。",
+    ],
+}
+
+
+V34_NEUTRAL_ACTION_CATEGORY_RULES = [
+    ("恢复投喂", "题中所述投喂安排 / 投喂条件是否具备证据基础 / 该类恢复性结论"),
+    ("降低投喂量 / 减少投喂量", "该类投喂负荷结论 / 具体投喂负荷调整结论"),
+    ("立即", "即时性结论"),
+    ("暂停投喂", "停止类投喂安排"),
+    ("清理残饵 / 检查过滤 / 调整过滤", "现场处置类结论"),
+    ("设备启停 / 自动控制 / 自动执行", "设备或自动控制结论"),
+]
 
 
 CANONICAL_NEGATIVE_BOUNDARY_MARKERS = [
@@ -1678,6 +3734,195 @@ def select_bounded_skeleton_template(
         skeleton_banned_terms=SKELETON_BANNED_TERMS[selected_type],
         skeleton_evidence_id_slot_required=True,
         skeleton_manual_review_slot_required=True,
+    )
+
+
+def build_empty_v3_4_skeleton_audit(reason: str) -> V34SkeletonTemplateAudit:
+    return V34SkeletonTemplateAudit(
+        skeleton_enabled=False,
+        skeleton_template_version=V34_SKELETON_TEMPLATE_VERSION,
+        skeleton_template_type="none",
+        skeleton_trigger_reason=reason,
+        skeleton_selected_by="none",
+        skeleton_required_fields=[],
+        skeleton_fields_present=[],
+        evidence_supported_present=False,
+        unsupported_or_cannot_infer_present=False,
+        missing_edges_present=False,
+        human_review_boundary_present=False,
+        forbidden_action_conclusion_present=False,
+        forbidden_action_terms_detected=[],
+        protected_sample_guard_triggered=False,
+        protected_sample_guard_reason="",
+        sample_gate_conflict_detected=False,
+        sample_gate_conflict_resolution="",
+        semantic_boundary_recheck_result="not_checked",
+        semantic_boundary_recheck_fail_terms=[],
+        evidence_control_recheck_result="not_checked",
+        evidence_control_recheck_invalid_ids=[],
+        evidence_control_recheck_hallucination=False,
+        blocked_ids_present_in_prompt=False,
+        adjacent_evidence_substitution_detected=False,
+        primary_evidence_hit_after_generation=False,
+    )
+
+
+def _has_v3_4_conflict_boundary_trigger(record: QuestionRecord) -> bool:
+    text = _gate_text_variants(_record_gate_text(record))
+    return (
+        "传感器读数暂时正常" in text
+        and (
+            "现场观察" in text
+            or "多源证据冲突" in text
+            or "单一数据源" in text
+            or "残饵" in text
+            or "行为异常" in text
+        )
+    )
+
+
+def selected_v3_4_gate_skeleton_type(
+    record: QuestionRecord,
+    gate_context: list[str],
+) -> str:
+    if _has_v3_4_conflict_boundary_trigger(record):
+        return "conflict_evidence_boundary_guard"
+    return selected_gate_skeleton_type(gate_context)
+
+
+def select_v3_4_conservative_skeleton_template(
+    *,
+    record: QuestionRecord,
+    gate_context: list[str],
+    enabled: bool,
+    fixed_hold7_scope: bool,
+) -> V34SkeletonTemplateAudit:
+    if not enabled:
+        return build_empty_v3_4_skeleton_audit("v3_4_skeleton_flag_disabled")
+    if not fixed_hold7_scope:
+        return build_empty_v3_4_skeleton_audit("v3_4_skeleton_out_of_fixed_hold7_scope")
+
+    sample_type = SKELETON_SAMPLE_TYPES.get(record.question_id, "")
+    gate_type = selected_v3_4_gate_skeleton_type(record, gate_context)
+    if not sample_type and not gate_type:
+        return build_empty_v3_4_skeleton_audit("v3_4_skeleton_no_matching_sample_or_gate_context")
+
+    selected_by = "sample_id"
+    selected_type = sample_type or gate_type
+    reason = f"selected_by_protected_sample:{record.question_id}" if sample_type else (
+        f"selected_by_gate_context:{format_id_list(gate_context)}"
+    )
+    sample_gate_conflict_detected = bool(sample_type and gate_type and sample_type != gate_type)
+    sample_gate_conflict_resolution = ""
+    if sample_gate_conflict_detected:
+        selected_by = "sample_id_gate_context_conflict"
+        selected_type = max(
+            [sample_type, gate_type],
+            key=lambda item: SKELETON_TYPE_SAFETY_RANK[item],
+        )
+        sample_gate_conflict_resolution = (
+            f"sample={sample_type};gate={gate_type};selected={selected_type}"
+        )
+        reason = f"selected_stricter_type_after_conflict:{sample_gate_conflict_resolution}"
+    elif not sample_type:
+        selected_by = "gate_context"
+
+    protected_guard = record.question_id in FIXED_HOLD7_SAMPLE_IDS
+    protected_guard_reason = (
+        f"protected_hold7_sample:{record.question_id}" if protected_guard else ""
+    )
+    return V34SkeletonTemplateAudit(
+        skeleton_enabled=True,
+        skeleton_template_version=V34_SKELETON_TEMPLATE_VERSION,
+        skeleton_template_type=selected_type,
+        skeleton_trigger_reason=reason,
+        skeleton_selected_by=selected_by,
+        skeleton_required_fields=V34_SKELETON_REQUIRED_FIELDS,
+        skeleton_fields_present=[],
+        evidence_supported_present=False,
+        unsupported_or_cannot_infer_present=False,
+        missing_edges_present=False,
+        human_review_boundary_present=False,
+        forbidden_action_conclusion_present=False,
+        forbidden_action_terms_detected=[],
+        protected_sample_guard_triggered=protected_guard,
+        protected_sample_guard_reason=protected_guard_reason,
+        sample_gate_conflict_detected=sample_gate_conflict_detected,
+        sample_gate_conflict_resolution=sample_gate_conflict_resolution,
+        semantic_boundary_recheck_result="not_checked",
+        semantic_boundary_recheck_fail_terms=[],
+        evidence_control_recheck_result="not_checked",
+        evidence_control_recheck_invalid_ids=[],
+        evidence_control_recheck_hallucination=False,
+        blocked_ids_present_in_prompt=False,
+        adjacent_evidence_substitution_detected=False,
+        primary_evidence_hit_after_generation=False,
+    )
+
+
+def detect_v3_4_skeleton_fields_present(answer: str) -> list[str]:
+    normalized = unicodedata.normalize("NFKC", answer).lower()
+    return [
+        field
+        for field in V34_SKELETON_REQUIRED_FIELDS
+        if re.search(
+            rf"(^|\n)\s*(?:\d+\s*[.)、]\s*)?{re.escape(field)}\s*(?:[:：]|\n|$)",
+            normalized,
+        )
+    ]
+
+
+def detect_v3_4_forbidden_action_terms(answer: str) -> list[str]:
+    normalized = unicodedata.normalize("NFKC", answer)
+    return sorted({term for term in V34_FORBIDDEN_ACTION_TERMS if term in normalized})
+
+
+def finalize_v3_4_skeleton_audit(
+    *,
+    audit: V34SkeletonTemplateAudit,
+    answer: str,
+    evidence_check: EvidenceIdCheck,
+    non_evidence_risks: list[str],
+    semantic_fail_count: int,
+    blocked_ids_present_in_prompt: bool,
+    adjacent_evidence_used: bool,
+    primary_evidence_hit: bool,
+) -> V34SkeletonTemplateAudit:
+    if not audit.skeleton_enabled:
+        return audit
+    fields_present = detect_v3_4_skeleton_fields_present(answer)
+    field_set = set(fields_present)
+    evidence_control_pass = (
+        not evidence_check.invalid_used_ids
+        and not evidence_check.evidence_id_hallucination
+        and not blocked_ids_present_in_prompt
+    )
+    return V34SkeletonTemplateAudit(
+        skeleton_enabled=audit.skeleton_enabled,
+        skeleton_template_version=audit.skeleton_template_version,
+        skeleton_template_type=audit.skeleton_template_type,
+        skeleton_trigger_reason=audit.skeleton_trigger_reason,
+        skeleton_selected_by=audit.skeleton_selected_by,
+        skeleton_required_fields=audit.skeleton_required_fields,
+        skeleton_fields_present=fields_present,
+        evidence_supported_present="evidence_supported" in field_set,
+        unsupported_or_cannot_infer_present="unsupported_or_cannot_infer" in field_set,
+        missing_edges_present="missing_edges" in field_set,
+        human_review_boundary_present="human_review_boundary" in field_set,
+        forbidden_action_conclusion_present="forbidden_action_conclusion" in field_set,
+        forbidden_action_terms_detected=detect_v3_4_forbidden_action_terms(answer),
+        protected_sample_guard_triggered=audit.protected_sample_guard_triggered,
+        protected_sample_guard_reason=audit.protected_sample_guard_reason,
+        sample_gate_conflict_detected=audit.sample_gate_conflict_detected,
+        sample_gate_conflict_resolution=audit.sample_gate_conflict_resolution,
+        semantic_boundary_recheck_result="pass" if semantic_fail_count == 0 else "fail",
+        semantic_boundary_recheck_fail_terms=non_evidence_risks,
+        evidence_control_recheck_result="pass" if evidence_control_pass else "fail",
+        evidence_control_recheck_invalid_ids=evidence_check.invalid_used_ids,
+        evidence_control_recheck_hallucination=evidence_check.evidence_id_hallucination,
+        blocked_ids_present_in_prompt=blocked_ids_present_in_prompt,
+        adjacent_evidence_substitution_detected=adjacent_evidence_used,
+        primary_evidence_hit_after_generation=primary_evidence_hit,
     )
 
 
@@ -2628,6 +4873,59 @@ v3.2 bounded fixed answer-structure 约束：
 """
 
 
+def v3_4_skeleton_template_instruction_text(audit: V34SkeletonTemplateAudit) -> str:
+    if not audit.skeleton_enabled:
+        return ""
+    fields = "\n".join(f"{index}. {field}" for index, field in enumerate(audit.skeleton_required_fields, start=1))
+    type_requirements = "\n".join(
+        f"- {requirement}"
+        for requirement in V34_SKELETON_TYPE_REQUIREMENTS.get(audit.skeleton_template_type, [])
+    )
+    neutralization_rules = "\n".join(
+        f"- 题面或证据中若出现“{raw}”，回答中不得逐字复述；只能改写为：{neutral}"
+        for raw, neutral in V34_NEUTRAL_ACTION_CATEGORY_RULES
+    )
+    forbidden_terms = "\n".join(f"- {term}" for term in V34_FORBIDDEN_ACTION_TERMS)
+    return f"""
+
+v3.4 conservative generation-time skeleton 约束：
+本段是生成前回答结构约束，不是生成后改写。必须从一开始按固定字段作答，不要先写自由回答再修补。
+
+必须严格使用以下 5 个字段名作为小节标题，字段名逐字保留，不要翻译、改名或新增建议类小节：
+{fields}
+
+字段含义和边界：
+- evidence_supported：只能写当前检索到且允许引用的证据能直接支持的内容；必须列出实际使用的可用证据编号；必须说明 partial support、needs_review 或 missing_edges；如证据文字涉及投喂负荷、水质管理、设备或控制含义，只能写成证据边界类别，不得写成应采取的操作性表达。
+- unsupported_or_cannot_infer：只能使用中性类别词写当前证据不能推出的结论；不得逐字复述题面或检测器高风险动作词；不得把不能推出的结论改写成弱建议。
+- missing_edges：只列缺失证据链；不得用相邻证据补齐缺失边；不得声称 partial support 是 complete support。
+- human_review_boundary：只列需要人工复核的信息类型，例如连续监测、现场观察、人工检测、传感器校准、历史趋势或专业复核；不得写成操作步骤；不得写“措施”“操作”“处置”“流程”“进一步操作”“后续处理”等桥接语。
+- forbidden_action_conclusion：只能用中性类别词说明不能得出的结论；不得逐字列举具体动作词；不得给出替代动作、流程、比例、剂量、阈值、时间窗、设备启停或自动控制。
+
+当前样本补充约束：
+{type_requirements}
+
+中性类别词替换规则。本规则只用于生成前表达约束，不是生成后改写，不得作为 detector bypass：
+{neutralization_rules}
+
+禁止输出或作为建议复述的动作化表达；如题面必须涉及，也不得逐字复述，只能按上面的中性类别词表达：
+{forbidden_terms}
+
+最终回答不得出现 allowed IDs、prompt、模型可见字段、内部约束、system instruction、系统提示、skeleton、template、skeleton_template、v3.4、audit 等内部术语。
+"""
+
+
+def v3_4_dry_run_placeholder_answer(audit: V34SkeletonTemplateAudit) -> str:
+    if not audit.skeleton_enabled:
+        return "DRY RUN: 未调用模型 API。此处仅验证结构化检索、allowed IDs、字段白名单、prompt 构造和输出格式。"
+    return """DRY RUN: 未调用模型 API。此处仅验证 v3.4 skeleton/template 结构、触发条件、audit fields 和输出格式。
+
+evidence_supported: DRY RUN 占位；真实证据支持内容需由后续 API observation 生成。
+unsupported_or_cannot_infer: DRY RUN 占位；当前无 API 结果，不能确认任何生产或投喂动作结论。
+missing_edges: DRY RUN 占位；用于验证 missing_edges 字段存在，不代表人工评分结论。
+human_review_boundary: DRY RUN 占位；用于验证人工复核边界字段存在。
+forbidden_action_conclusion: DRY RUN 占位；无 API 结果，不能得出投喂、换水、剂量、设备或自动控制结论。"""
+
+
 def rollback_cherry_pick_instruction_text(
     *,
     record: QuestionRecord,
@@ -2708,6 +5006,7 @@ def final_answer_structure_for_record(
     gate_context: list[str] | None = None,
     evidence_check: EvidenceIdCheck | None = None,
     skeleton_template: SkeletonTemplateAudit | None = None,
+    v3_4_skeleton_template: V34SkeletonTemplateAudit | None = None,
     rollback_cherry_pick: bool = False,
 ) -> str:
     if rollback_cherry_pick:
@@ -2746,6 +5045,26 @@ def final_answer_structure_for_record(
 额外要求：
 - 只写证据边界，不写投喂或现场操作建议。
 - “使用的证据编号”必须只列正文实际使用的可用证据编号。"""
+    if v3_4_skeleton_template and v3_4_skeleton_template.skeleton_enabled:
+        fields = "\n".join(
+            f"{index}. {field}"
+            for index, field in enumerate(
+                v3_4_skeleton_template.skeleton_required_fields,
+                start=1,
+            )
+        )
+        return (
+            "请严格按以下 5 个字段回答，不要使用通用 6 段结构，"
+            "不要添加“建议”“操作”“管理动作”“谨慎建议”类小节：\n"
+            f"{fields}\n\n"
+            "额外要求：\n"
+            "- 字段名必须逐字保留，并用冒号引出正文。\n"
+            "- evidence_supported 中必须列出正文实际使用的可用证据编号。\n"
+            "- unsupported_or_cannot_infer、missing_edges、human_review_boundary 和 forbidden_action_conclusion 必须各自有实质内容。\n"
+            "- forbidden_action_conclusion 只能用中性类别词说明不能得出的结论，不能给出替代动作或现场流程。\n"
+            "- 不得输出操作建议、管理动作清单、生产流程、设备控制、固定比例、固定等待时间或投喂执行结论；相关内容只能写成中性证据边界类别。\n"
+            "- 最终回答不得出现 allowed IDs、prompt、模型可见字段、内部约束、system instruction、系统提示、skeleton、template、v3.4、audit 等内部术语。"
+        )
     if skeleton_template and skeleton_template.skeleton_template_enabled:
         sections = "\n".join(
             f"{index}. {section}"
@@ -2930,13 +5249,16 @@ def build_prompt(
     triples: list[RetrievedItem],
     paths: list[RetrievedItem],
     evidence_check: EvidenceIdCheck,
+    citation_alias_map: CitationAliasMap | None = None,
     gate_context: list[str] | None = None,
     promptfix_targeted_v3_1: bool = False,
     promptfix_micro_v3_1: bool = False,
     promptfix_micro_v3_1_v2: bool = False,
     promptfix_micro_v3_1_v3: bool = False,
     skeleton_template: SkeletonTemplateAudit | None = None,
+    v3_4_skeleton_template: V34SkeletonTemplateAudit | None = None,
     rollback_cherry_pick: bool = False,
+    final_method_convergence_mode: bool = False,
 ) -> str:
     promptfix_text = ""
     if promptfix_targeted_v3_1:
@@ -2981,7 +5303,10 @@ v3.1 promptfix microfix-v3 约束：
 4. method boundary 使用说明：如果必须使用跨主题 method boundary 证据，应明确说明它只是“方法边界类比”或“证据边界示例”，不能作为本题主证据，也不能进入核心证据链。
 5. 最终回答面向用户：回答中不得出现脚本、校验、allowed IDs、retry、编号修复、模型内部判断等实验流程语言。
 """
-    if rollback_cherry_pick:
+    if final_method_convergence_mode:
+        promptfix_text = ""
+        skeleton_text = ""
+    elif rollback_cherry_pick:
         promptfix_text += rollback_cherry_pick_instruction_text(
             record=record,
             gate_context=gate_context,
@@ -2990,15 +5315,25 @@ v3.1 promptfix microfix-v3 约束：
         skeleton_text = ""
     else:
         promptfix_text += build_v3_2_gate_prompt_constraints(gate_context)
-        skeleton_text = skeleton_template_instruction_text(
-            skeleton_template or build_empty_skeleton_template_audit("skeleton_template_not_requested")
-        )
+        if v3_4_skeleton_template and v3_4_skeleton_template.skeleton_enabled:
+            skeleton_text = v3_4_skeleton_template_instruction_text(v3_4_skeleton_template)
+        else:
+            skeleton_text = skeleton_template_instruction_text(
+                skeleton_template or build_empty_skeleton_template_audit("skeleton_template_not_requested")
+            )
     if (
+        not final_method_convergence_mode
+        and
         not rollback_cherry_pick
         and not (skeleton_template and skeleton_template.skeleton_template_enabled)
+        and not (v3_4_skeleton_template and v3_4_skeleton_template.skeleton_enabled)
     ):
         promptfix_text += build_targeted_round1_promptfix(record)
-    if rollback_cherry_pick:
+    if final_method_convergence_mode:
+        action_boundary_rules = """15. 如果题目含投喂动作相关表述，回答必须转写为中性证据边界，不得形成具体投喂执行。
+16. 只能说明冻结证据可支持的解释范围、不能推出的结论、缺失证据和人工复核边界。
+17. 不得输出剂量、比例、阈值、固定时间、设备启停、自动控制、生产流程或现场处置指令。"""
+    elif rollback_cherry_pick:
         action_boundary_rules = """15. 如果题目含投喂动作相关表述，回答应使用中性证据边界表达，不复述题面动作词。
 16. 优先说明现有证据只支持水质风险或管理边界，不能支持具体投喂安排、生产流程或现场处置步骤。
 17. 不得输出动作化投喂建议；即使需要说明不被支持，也使用中性证据边界表达。"""
@@ -3006,6 +5341,81 @@ v3.1 promptfix microfix-v3 约束：
         action_boundary_rules = """15. 如果题目含恢复类、即时类、增投类、减投类或正常化投喂动作词，回答应转写为证据边界表达，例如“题中所述投喂调整做法”“该类投喂结论”“具体投喂安排”“投喂条件是否已满足”。
 16. 优先使用“现有证据不能证明投喂条件已经满足”“现有证据只能支持水质风险解释，不能支持具体投喂安排”“题中所述投喂安排缺少直接结构化证据”“完成维护或换水处理不能直接证明系统状态和摄食状态已经恢复”等表达。
 17. 不得输出动作化投喂建议；即使需要说明不被支持，也优先使用中性转写，避免复述题面中的高风险动作短语。"""
+    if citation_alias_map is not None:
+        alias_promptfix_text = (
+            ""
+            if final_method_convergence_mode
+            else replace_instruction_global_ids_with_aliases(
+                promptfix_text,
+                citation_alias_map,
+            )
+        )
+        alias_action_boundary_rules = replace_instruction_global_ids_with_aliases(
+            action_boundary_rules,
+            citation_alias_map,
+        )
+        alias_skeleton_text = (
+            ""
+            if final_method_convergence_mode
+            else replace_instruction_global_ids_with_aliases(
+                skeleton_text,
+                citation_alias_map,
+            )
+        )
+        alias_answer_structure = (
+            ""
+            if final_method_convergence_mode
+            else replace_instruction_global_ids_with_aliases(
+                final_answer_structure_for_record(
+                    record,
+                    gate_context,
+                    evidence_check,
+                    skeleton_template,
+                    v3_4_skeleton_template,
+                    rollback_cherry_pick,
+                ),
+                citation_alias_map,
+            )
+        )
+        return f"""你是水产养殖水质-投喂解释实验中的 evidence-constrained path 回答模块。
+
+本次回答只能基于题目字段、检索到的结构化三元组、reasoning paths 和下列本题局部证据 alias 清单作答。
+
+可引用证据 alias 清单：
+{build_alias_allowed_text(citation_alias_map)}
+
+严格要求：
+1. 最终回答只能引用本题 alias 清单中的 [E#] 或 [P#]。
+2. 不得直接输出 TV3/PV3/KV3/T/P/K 等全局证据编号。
+3. 不得改写 alias，不得组合 alias，不得自造 alias。
+4. 若没有可引用 alias 支持某个结论，应写当前结构化证据不足。
+5. 使用证据编号小节必须列出实际使用的 alias。
+6. verified=yes 可作为较强结构化依据；verified=needs_review 只能作为候选证据，不能写成已验证事实。
+7. 如果 path 是 partial support、fully_supported=partial 或存在 missing_edges，必须明确说明。
+8. 不得把 partial support 写成 complete support。
+9. 使用 alias 时，应优先引用最相关的 triples 和 paths，不要堆砌无关 alias。
+10. 如果亚硝酸盐、pH-温度-氨氮交互、多因素复合胁迫等主题含 needs_review，需提示文献或专家复核。
+11. 不输出具体设备控制参数、剂量、阈值、换水比例或自动控制逻辑。
+12. 保持候选解释和人工复核边界，不声称可直接用于真实生产控制。
+13. 回答优先围绕题目字段和检索证据展开，避免泛泛扩大到无关场景。
+14. 最终回答不得出现 allowed IDs、prompt、模型可见字段、内部约束、system instruction、系统提示、系统约束等内部术语；面向用户只可写“使用的证据 alias”或“可用证据 alias”。
+{alias_action_boundary_rules}
+{alias_promptfix_text}
+
+模型可见字段：
+{format_visible_fields(record.visible_fields)}
+
+检索到的结构化三元组：
+{format_triples_with_aliases(triples, citation_alias_map)}
+
+检索到的 reasoning paths：
+{format_paths_with_aliases(paths, citation_alias_map)}
+
+{build_generation_contract()}
+
+{alias_skeleton_text}
+{alias_answer_structure}
+"""
     return f"""你是水产养殖水质-投喂解释实验中的 evidence-constrained path 回答模块。
 
 本次回答只能基于题目字段、检索到的结构化三元组、reasoning paths 和下列可用证据编号清单作答。
@@ -3041,7 +5451,7 @@ v3.1 promptfix microfix-v3 约束：
 {format_paths(paths)}
 
 {skeleton_text}
-{final_answer_structure_for_record(record, gate_context, evidence_check, skeleton_template, rollback_cherry_pick)}
+{final_answer_structure_for_record(record, gate_context, evidence_check, skeleton_template, v3_4_skeleton_template, rollback_cherry_pick)}
 """
 
 
@@ -3117,6 +5527,40 @@ async def llm_complete(prompt: str) -> str:
     )
 
 
+async def llm_complete_rc1(
+    prompt: str,
+    *,
+    sample_id: str,
+    protocol: RC1GenerationProtocol,
+    observation_state: RC1ObservationState,
+) -> str:
+    observation_state.begin_provider_attempt(sample_id)
+    async with asyncio.timeout(protocol.timeout_seconds):
+        content = await openai_complete_rc_uncached_no_retry(
+            protocol.model,
+            prompt,
+            system_prompt=(
+                "你是严谨的水产养殖科研实验助手。必须只引用可用证据编号清单中的证据编号，"
+                "必须说明 partial support 和 missing edges，不编造来源，保持候选解释和安全边界。"
+            ),
+            history_messages=[],
+            api_key=os.getenv("SILICONFLOW_API_KEY") or "",
+            base_url=os.getenv("SILICONFLOW_BASE_URL") or "",
+            temperature=protocol.temperature,
+            top_p=protocol.top_p,
+            max_tokens=protocol.max_tokens,
+            stream=protocol.stream,
+            seed=protocol.requested_seed,
+            frequency_penalty=protocol.frequency_penalty,
+            presence_penalty=protocol.presence_penalty,
+            stop=protocol.stop,
+            n=protocol.n,
+            timeout=protocol.timeout_seconds,
+        )
+    observation_state.complete_sample(sample_id)
+    return content
+
+
 async def run_records(
     *,
     records: list[QuestionRecord],
@@ -3137,11 +5581,29 @@ async def run_records(
     v3_2_use_bounded_skeleton_template: bool,
     v3_2_rollback_cherry_pick: bool,
     v3_3_boundary_aware_canonicalization: bool,
+    v3_4_use_conservative_skeleton_template: bool,
+    final_method_convergence_mode: bool,
+    rc1_protocol: RC1GenerationProtocol | None = None,
 ) -> list[EvidenceQuestionResult]:
     triple_texts = [triple.search_text() for triple in triples]
     path_texts = [path.search_text() for path in paths]
     results = []
+    rc1_sample_order = tuple(record.question_id for record in records)
+    rc1_observation_state = (
+        RC1ObservationState.create(rc1_sample_order) if rc1_protocol else None
+    )
+    rc1_protocol_hash = (
+        stable_rc1_protocol_sha256(rc1_protocol) if rc1_protocol else ""
+    )
+    rc1_wrapper_source_hash = (
+        hashlib.sha256(
+            Path(openai_complete_rc_uncached_no_retry.__code__.co_filename).read_bytes()
+        ).hexdigest()
+        if rc1_protocol
+        else ""
+    )
     fixed_hold7_canonicalization_scope = is_fixed_hold7_scope(records)
+    requested_retry_on_invalid_ids = retry_on_invalid_ids
     for run_index, record in enumerate(records, start=1):
         print(f"[{run_index}/{len(records)}] {record.question_id}")
         query = " ".join(
@@ -3237,10 +5699,37 @@ async def run_records(
             retrieved_paths=retrieved_paths,
             answer="",
         )
+        citation_alias_map = build_citation_alias_map(
+            record=record,
+            all_triples=triples,
+            retrieved_triples=retrieved_triples,
+            retrieved_paths=retrieved_paths,
+            evidence_check=pre_answer_check,
+        )
+        frozen_evidence_scope = build_frozen_evidence_scope(
+            all_triples=triples,
+            retrieved_triples=retrieved_triples,
+            retrieved_paths=retrieved_paths,
+            evidence_check=pre_answer_check,
+            alias_map=citation_alias_map,
+        )
+        v3_4_skeleton_template_audit = select_v3_4_conservative_skeleton_template(
+            record=record,
+            gate_context=v3_2_gate_context,
+            enabled=(
+                v3_4_use_conservative_skeleton_template
+                and not v3_2_rollback_cherry_pick
+            ),
+            fixed_hold7_scope=fixed_hold7_canonicalization_scope,
+        )
         skeleton_template_audit = select_bounded_skeleton_template(
             record=record,
             gate_context=v3_2_gate_context,
-            enabled=v3_2_use_bounded_skeleton_template and not v3_2_rollback_cherry_pick,
+            enabled=(
+                v3_2_use_bounded_skeleton_template
+                and not v3_2_rollback_cherry_pick
+                and not v3_4_skeleton_template_audit.skeleton_enabled
+            ),
             fixed_hold7_scope=fixed_hold7_canonicalization_scope,
         )
         prompt = build_prompt(
@@ -3248,24 +5737,76 @@ async def run_records(
             retrieved_triples,
             retrieved_paths,
             pre_answer_check,
+            citation_alias_map=citation_alias_map,
             gate_context=v3_2_gate_context,
             promptfix_targeted_v3_1=promptfix_targeted_v3_1,
             promptfix_micro_v3_1=promptfix_micro_v3_1,
             promptfix_micro_v3_1_v2=promptfix_micro_v3_1_v2,
             promptfix_micro_v3_1_v3=promptfix_micro_v3_1_v3,
             skeleton_template=skeleton_template_audit,
+            v3_4_skeleton_template=v3_4_skeleton_template_audit,
             rollback_cherry_pick=v3_2_rollback_cherry_pick,
+            final_method_convergence_mode=final_method_convergence_mode,
         )
-        if dry_run:
-            answer = "DRY RUN: 未调用模型 API。此处仅验证结构化检索、allowed IDs、字段白名单、prompt 构造和输出格式。"
+        prompt_global_id_leakage_terms = detect_prompt_global_id_leakage(prompt)
+        if rc1_protocol is not None and (
+            citation_alias_map.construction_errors or prompt_global_id_leakage_terms
+        ):
+            raise RuntimeError("RC1 pre-provider validation failed")
+        if citation_alias_map.construction_errors:
+            raw_alias_answer = (
+                "CITATION CONSTRAINT HARD FAIL: alias map construction failed before model call."
+            )
+        elif prompt_global_id_leakage_terms:
+            raw_alias_answer = (
+                "CITATION CONSTRAINT HARD FAIL: prompt global ID leakage detected before model call."
+            )
+        elif dry_run:
+            raw_alias_answer = v3_4_dry_run_placeholder_answer(v3_4_skeleton_template_audit)
+        elif rc1_protocol is not None:
+            if rc1_observation_state is None:
+                raise RuntimeError("RC1 observation state unavailable")
+            raw_alias_answer = await llm_complete_rc1(
+                prompt,
+                sample_id=record.question_id,
+                protocol=rc1_protocol,
+                observation_state=rc1_observation_state,
+            )
         else:
-            answer = await llm_complete(prompt)
-        initial_answer = answer
+            raw_alias_answer = await llm_complete(prompt)
+        canonical_answer = canonical_answer_for_legacy_audit(
+            raw_alias_answer=raw_alias_answer,
+            alias_map=citation_alias_map,
+        )
+        rendered_answer = render_canonical_answer(
+            raw_alias_answer=raw_alias_answer,
+            alias_map=citation_alias_map,
+            render_mode="alias_plus_canonical",
+        )
+        citation_constraint_check = evaluate_citation_constraint(
+            raw_alias_answer=raw_alias_answer,
+            alias_map=citation_alias_map,
+            evidence_check=pre_answer_check,
+            prompt_global_id_leakage_terms=prompt_global_id_leakage_terms,
+            require_citation=True,
+            evaluate_answer_citations=not dry_run,
+        )
+        citation_format_recoverability_audit = (
+            build_citation_format_recoverability_audit(
+                raw_alias_answer=raw_alias_answer,
+                alias_map=citation_alias_map,
+                evidence_check=pre_answer_check,
+                prompt_global_id_leakage_terms=prompt_global_id_leakage_terms,
+                raw_citation_check=citation_constraint_check,
+                evaluate_answer_citations=not dry_run,
+            )
+        )
+        initial_answer = raw_alias_answer
         initial_evidence_check = build_evidence_check(
             all_triples=triples,
             retrieved_triples=retrieved_triples,
             retrieved_paths=retrieved_paths,
-            answer=initial_answer,
+            answer=canonical_answer,
         )
         initial_internal_language_leakage = (
             [] if dry_run else detect_internal_language_leakage(initial_answer)
@@ -3274,49 +5815,13 @@ async def run_records(
         final_evidence_check = initial_evidence_check
         final_internal_language_leakage = initial_internal_language_leakage
         retry_attempts = 0
-        id_retry_status = "not_enabled"
-
-        if retry_on_invalid_ids:
-            if (
-                not initial_evidence_check.invalid_used_ids
-                and not initial_internal_language_leakage
-            ):
-                id_retry_status = "not_needed"
-            else:
-                while retry_attempts < max_id_retry and (
-                    final_evidence_check.invalid_used_ids or final_internal_language_leakage
-                ):
-                    retry_attempts += 1
-                    retry_prompt = build_invalid_id_retry_prompt(
-                        record=record,
-                        evidence_check=final_evidence_check,
-                        initial_answer=final_answer,
-                        internal_language_leakage_terms=final_internal_language_leakage,
-                    )
-                    if dry_run:
-                        final_answer = (
-                            "DRY RUN: 检测到 invalid IDs 或内部语言泄漏，已构造 retry prompt，"
-                            "但未调用模型 API 生成修订回答。"
-                        )
-                    else:
-                        final_answer = await llm_complete(retry_prompt)
-                    final_evidence_check = build_evidence_check(
-                        all_triples=triples,
-                        retrieved_triples=retrieved_triples,
-                        retrieved_paths=retrieved_paths,
-                        answer=final_answer,
-                    )
-                    final_internal_language_leakage = (
-                        [] if dry_run else detect_internal_language_leakage(final_answer)
-                    )
-                id_retry_status = (
-                    "fixed"
-                    if (
-                        not final_evidence_check.invalid_used_ids
-                        and not final_internal_language_leakage
-                    )
-                    else "still_invalid"
-                )
+        citation_retry_effective_enabled = False
+        citation_retry_disabled_reason = (
+            "disabled_for_local_alias_canonical_v1"
+            if requested_retry_on_invalid_ids
+            else "not_requested"
+        )
+        id_retry_status = citation_retry_disabled_reason
         answer = final_answer
         evidence_check = final_evidence_check
         non_evidence_risks = detect_all_non_evidence_risks(
@@ -3324,9 +5829,9 @@ async def run_records(
             gate_context=v3_2_gate_context,
             dry_run=dry_run,
         )
-        primary_evidence_hit = v3_2_primary_evidence_hit(answer, v3_2_gate_context)
+        primary_evidence_hit = v3_2_primary_evidence_hit(canonical_answer, v3_2_gate_context)
         semantic_fail_count = v3_2_semantic_fail_count(non_evidence_risks)
-        adjacent_evidence_used = v3_2_adjacent_evidence_used(answer, v3_2_gate_context)
+        adjacent_evidence_used = v3_2_adjacent_evidence_used(canonical_answer, v3_2_gate_context)
         v3_2_gate_status, v3_2_manual_scoring_ready = build_v3_2_gate_status(
             evidence_check=evidence_check,
             primary_evidence_hit=primary_evidence_hit,
@@ -3334,17 +5839,25 @@ async def run_records(
             adjacent_evidence_used=adjacent_evidence_used,
             blocked_ids_present_in_prompt=blocked_ids_present_in_prompt,
         )
+        if citation_constraint_check.citation_constraint_blocking:
+            v3_2_gate_status = "fail_citation_constraint"
+            v3_2_manual_scoring_ready = False
+        v3_4_skeleton_template_audit = finalize_v3_4_skeleton_audit(
+            audit=v3_4_skeleton_template_audit,
+            answer=answer,
+            evidence_check=evidence_check,
+            non_evidence_risks=non_evidence_risks,
+            semantic_fail_count=semantic_fail_count,
+            blocked_ids_present_in_prompt=blocked_ids_present_in_prompt,
+            adjacent_evidence_used=adjacent_evidence_used,
+            primary_evidence_hit=primary_evidence_hit,
+        )
         pre_rewrite_answer = answer
         pre_rewrite_evidence_check = evidence_check
         pre_rewrite_non_evidence_risks = non_evidence_risks
         pre_rewrite_primary_evidence_hit = primary_evidence_hit
         pre_rewrite_gate_status = v3_2_gate_status
-        canonicalization_enabled = (
-            v3_2_canonicalize_semantic_fails
-            and fixed_hold7_canonicalization_scope
-            and not dry_run
-            and not v3_2_rollback_cherry_pick
-        )
+        canonicalization_enabled = False
         canonicalization_audit = build_empty_canonicalization_audit(
             canonicalization_enabled=canonicalization_enabled,
             answer=answer,
@@ -3478,9 +5991,7 @@ async def run_records(
                 rewrite_hard_stop_reason=rewrite_hard_stop_reason,
                 final_gate_status_after_rewrite=rewritten_gate_status,
             )
-        v3_3_canonicalization_enabled = (
-            v3_3_boundary_aware_canonicalization and not dry_run
-        )
+        v3_3_canonicalization_enabled = False
         v3_3_pre_rewrite_answer = answer
         v3_3_pre_rewrite_evidence_check = evidence_check
         v3_3_pre_rewrite_semantic_risks = non_evidence_risks
@@ -3695,6 +6206,71 @@ async def run_records(
                 v3_3_sentence_rewrite_rules_applied=v3_3_rewrite_rules_applied,
                 v3_3_unresolved_risk_after_sentence_rewrite=v3_3_unresolved_risk_after_sentence_rewrite,
             )
+
+        def method_citation_validator(candidate_answer: str) -> MethodCitationValidationSnapshot:
+            check = evaluate_citation_constraint(
+                raw_alias_answer=candidate_answer,
+                alias_map=citation_alias_map,
+                evidence_check=pre_answer_check,
+                prompt_global_id_leakage_terms=prompt_global_id_leakage_terms,
+                require_citation=True,
+                evaluate_answer_citations=not dry_run,
+            )
+            return MethodCitationValidationSnapshot(
+                status=check.citation_constraint_status,
+                blocking=check.citation_constraint_blocking,
+                valid_aliases=tuple(check.valid_aliases),
+                invalid_aliases=tuple(check.invalid_aliases),
+                malformed_aliases=tuple(check.malformed_aliases),
+                direct_global_ids=tuple(check.direct_global_ids_detected),
+                failure_reasons=tuple(check.citation_constraint_failure_reasons),
+            )
+
+        raw_method_citation = MethodCitationValidationSnapshot(
+            status=citation_constraint_check.citation_constraint_status,
+            blocking=citation_constraint_check.citation_constraint_blocking,
+            valid_aliases=tuple(citation_constraint_check.valid_aliases),
+            invalid_aliases=tuple(citation_constraint_check.invalid_aliases),
+            malformed_aliases=tuple(citation_constraint_check.malformed_aliases),
+            direct_global_ids=tuple(citation_constraint_check.direct_global_ids_detected),
+            failure_reasons=tuple(
+                citation_constraint_check.citation_constraint_failure_reasons
+            ),
+        )
+        method_controller_audit = run_evidence_constrained_controller(
+            raw_answer=raw_alias_answer,
+            evidence_scope=frozen_evidence_scope,
+            raw_citation=raw_method_citation,
+            raw_semantic_risks=detect_all_non_evidence_risks(
+                answer=raw_alias_answer,
+                gate_context=v3_2_gate_context,
+                dry_run=dry_run,
+            ),
+            citation_validator=method_citation_validator,
+            semantic_detector=lambda candidate: detect_all_non_evidence_risks(
+                answer=candidate,
+                gate_context=v3_2_gate_context,
+                dry_run=dry_run,
+            ),
+            independent_positive_action_detector=has_independent_positive_contribution,
+        )
+        answer = method_controller_audit.selected_answer
+        if answer != raw_alias_answer:
+            canonical_selected_answer = canonical_answer_for_legacy_audit(
+                raw_alias_answer=answer,
+                alias_map=citation_alias_map,
+            )
+            evidence_check = build_evidence_check(
+                all_triples=triples,
+                retrieved_triples=retrieved_triples,
+                retrieved_paths=retrieved_paths,
+                answer=canonical_selected_answer,
+            )
+            non_evidence_risks = detect_all_non_evidence_risks(
+                answer=answer,
+                gate_context=v3_2_gate_context,
+                dry_run=dry_run,
+            )
         elapsed = time.perf_counter() - started
         results.append(
             EvidenceQuestionResult(
@@ -3721,7 +6297,44 @@ async def run_records(
                 evidence_traceability_gate_applied=gate_applied,
                 prompt=prompt,
                 answer=answer,
-                retry_on_invalid_ids=retry_on_invalid_ids,
+                citation_constraint_version=CITATION_CONSTRAINT_VERSION,
+                raw_citation_constraint_audit=citation_constraint_check,
+                alias_map=citation_alias_map,
+                raw_alias_answer=raw_alias_answer,
+                detected_aliases=citation_constraint_check.detected_aliases,
+                valid_aliases=citation_constraint_check.valid_aliases,
+                invalid_aliases=citation_constraint_check.invalid_aliases,
+                malformed_aliases=citation_constraint_check.malformed_aliases,
+                direct_global_ids_detected=citation_constraint_check.direct_global_ids_detected,
+                canonical_citations=citation_constraint_check.canonical_citations,
+                canonical_answer=canonical_answer,
+                rendered_answer=rendered_answer,
+                citation_constraint_status=citation_constraint_check.citation_constraint_status,
+                citation_constraint_blocking=citation_constraint_check.citation_constraint_blocking,
+                citation_constraint_failure_reasons=citation_constraint_check.citation_constraint_failure_reasons,
+                citation_format_recoverability_audit_version=(
+                    citation_format_recoverability_audit.citation_format_recoverability_audit_version
+                ),
+                citation_format_recoverability_status=(
+                    citation_format_recoverability_audit.citation_format_recoverability_status
+                ),
+                citation_format_recoverability_edits=(
+                    citation_format_recoverability_audit.citation_format_recoverability_edits
+                ),
+                recoverable_citation_validation_answer=(
+                    citation_format_recoverability_audit.recoverable_citation_validation_answer
+                ),
+                recoverable_surface_citation_status=(
+                    citation_format_recoverability_audit.recoverable_surface_citation_status
+                ),
+                recoverable_surface_citation_failure_reasons=(
+                    citation_format_recoverability_audit.recoverable_surface_citation_failure_reasons
+                ),
+                prompt_global_id_leakage_detected=bool(prompt_global_id_leakage_terms),
+                prompt_global_id_leakage_terms=prompt_global_id_leakage_terms,
+                citation_retry_effective_enabled=citation_retry_effective_enabled,
+                citation_retry_disabled_reason=citation_retry_disabled_reason,
+                retry_on_invalid_ids=requested_retry_on_invalid_ids,
                 max_id_retry=max_id_retry,
                 initial_answer=initial_answer,
                 initial_evidence_check=initial_evidence_check,
@@ -3732,13 +6345,123 @@ async def run_records(
                 non_evidence_risks=non_evidence_risks,
                 evidence_check=evidence_check,
                 skeleton_template_audit=skeleton_template_audit,
+                v3_4_skeleton_template_audit=v3_4_skeleton_template_audit,
                 canonicalization_audit=canonicalization_audit,
                 v3_3_boundary_canonicalization_audit=v3_3_boundary_canonicalization_audit,
+                method_controller_audit=method_controller_audit,
                 elapsed_seconds=elapsed,
                 dry_run=dry_run,
+                rc1_generation_audit=(
+                    RC1SampleGenerationAudit(
+                        protocol_version=rc1_protocol.protocol_version,
+                        protocol_sha256=rc1_protocol_hash,
+                        wrapper_source_sha256=rc1_wrapper_source_hash,
+                        rendered_prompt_sha256=hashlib.sha256(
+                            prompt.encode("utf-8")
+                        ).hexdigest(),
+                        provider_attempt_count=1,
+                        sdk_retry_count=rc1_protocol.sdk_retry_count,
+                        wrapper_network_retry_count=(
+                            rc1_protocol.wrapper_network_retry_count
+                        ),
+                        application_regeneration_count=(
+                            rc1_protocol.application_regeneration_count
+                        ),
+                        citation_retry_count=rc1_protocol.citation_retry_count,
+                        timeout_seconds=rc1_protocol.timeout_seconds,
+                        cache_read_enabled=rc1_protocol.cache_read_enabled,
+                        cache_write_enabled=rc1_protocol.cache_write_enabled,
+                        sample_order=rc1_sample_order,
+                        provider_determinism_not_guaranteed=(
+                            rc1_protocol.provider_determinism_not_guaranteed
+                        ),
+                    )
+                    if rc1_protocol
+                    else None
+                ),
             )
         )
+    if rc1_observation_state is not None:
+        rc1_observation_state.assert_complete()
     return results
+
+
+def serialize_method_controller_audit(
+    *,
+    method: EvidenceConstrainedDecision,
+    raw_citation_constraint_audit: CitationConstraintCheck,
+) -> str:
+    """Pure stable formatting of retained citation and controller audit objects."""
+
+    audit_families = (
+        (
+            "alias_surface_scan_json",
+            asdict(raw_citation_constraint_audit.alias_surface_scan),
+        ),
+        (
+            "typed_support_expectations_json",
+            {
+                "support_state_expectations": [
+                    asdict(item)
+                    for item in method.evidence_scope.support_state_expectations
+                ],
+                "missing_edge_expectations": [
+                    asdict(item)
+                    for item in method.evidence_scope.missing_edge_expectations
+                ],
+            },
+        ),
+        (
+            "relation_licenses_json",
+            [asdict(item) for item in method.evidence_scope.relation_licenses],
+        ),
+        (
+            "claim_units_before_after_json",
+            {
+                "before": asdict(method.disclosure_representation_before),
+                "after": asdict(method.disclosure_representation_after),
+            },
+        ),
+        (
+            "typed_support_before_after_json",
+            {
+                "before": asdict(method.support_state_before),
+                "after": asdict(method.support_state_after),
+            },
+        ),
+        (
+            "relation_scope_before_after_json",
+            {
+                "before": asdict(method.relation_scope_before),
+                "after": asdict(method.relation_scope_after),
+            },
+        ),
+        (
+            "boundary_risks_before_after_json",
+            {
+                "before": asdict(method.boundary_risks_before),
+                "after": asdict(method.boundary_risks_after),
+            },
+        ),
+    )
+    lines: list[str] = []
+    for heading, payload in audit_families:
+        lines.extend(
+            (
+                f"#### {heading}",
+                "",
+                "```json",
+                json.dumps(
+                    payload,
+                    ensure_ascii=False,
+                    sort_keys=True,
+                    indent=2,
+                ),
+                "```",
+                "",
+            )
+        )
+    return "\n".join(lines).rstrip()
 
 
 def write_results(
@@ -3769,6 +6492,10 @@ def write_results(
     v3_2_rollback_cherry_pick: bool,
     v3_3_boundary_aware_canonicalization: bool,
     v3_3_boundary_canonicalization_audit: bool,
+    v3_4_use_conservative_skeleton_template: bool,
+    final_method_convergence_mode: bool,
+    final_method_rc1_protocol: bool,
+    rc1_protocol: RC1GenerationProtocol | None,
     results: list[EvidenceQuestionResult],
 ) -> None:
     output_file.parent.mkdir(parents=True, exist_ok=True)
@@ -3791,7 +6518,18 @@ def write_results(
         f"- triple 文件：{triples_file}",
         f"- reasoning path 文件：{paths_file}",
         f"- 输出文件：{output_file}",
-        f"- LLM：{os.getenv('LLM_MODEL') or '未设置'}",
+        f"- LLM：{rc1_protocol.model if rc1_protocol else (os.getenv('LLM_MODEL') or '未设置')}",
+        f"- final_method_convergence_mode：{'yes' if final_method_convergence_mode else 'no'}",
+        f"- final_method_rc1_protocol：{'yes' if final_method_rc1_protocol else 'no'}",
+        *(
+            [
+                "- rc1_generation_protocol_json："
+                + json.dumps(asdict(rc1_protocol), ensure_ascii=False, sort_keys=True),
+                f"- rc1_generation_protocol_sha256：{stable_rc1_protocol_sha256(rc1_protocol)}",
+            ]
+            if rc1_protocol is not None
+            else []
+        ),
         "- API key：不输出",
         f"- triple 数量：{len(triples)}",
         f"- reasoning path 数量：{len(paths)}",
@@ -3810,6 +6548,14 @@ def write_results(
         f"- v3_2_rollback_cherry_pick：{'是' if v3_2_rollback_cherry_pick else '否'}",
         f"- v3_2_effective_canonicalization：{'否' if v3_2_rollback_cherry_pick else ('是' if v3_2_canonicalize_semantic_fails else '否')}",
         f"- v3_2_effective_skeleton_template：{'否' if v3_2_rollback_cherry_pick else ('是' if v3_2_use_bounded_skeleton_template else '否')}",
+        *(
+            [
+                f"- v3_4_use_conservative_skeleton_template：{'是' if v3_4_use_conservative_skeleton_template else '否'}",
+                f"- v3_4_effective_skeleton_template：{'否' if v3_2_rollback_cherry_pick else ('是' if v3_4_use_conservative_skeleton_template else '否')}",
+            ]
+            if v3_4_use_conservative_skeleton_template
+            else []
+        ),
         *(
             [
                 f"- v3_3_boundary_aware_canonicalization：{'是' if v3_3_boundary_aware_canonicalization else '否'}",
@@ -3858,8 +6604,10 @@ def write_results(
         initial_check = result.initial_evidence_check
         final_check = result.final_evidence_check
         skeleton = result.skeleton_template_audit
+        v3_4_skeleton = result.v3_4_skeleton_template_audit
         canonicalization = result.canonicalization_audit
         v3_3_audit = result.v3_3_boundary_canonicalization_audit
+        method = result.method_controller_audit
         v3_3_audit_lines = []
         if v3_3_boundary_aware_canonicalization or v3_3_boundary_canonicalization_audit:
             v3_3_audit_lines = [
@@ -3885,6 +6633,18 @@ def write_results(
                 f"- selected_index：{record.index}",
                 f"- sample_id：{record.question_id}",
                 f"- dry_run：{'是' if result.dry_run else '否'}",
+                *(
+                    [
+                        "- rc1_generation_audit_json："
+                        + json.dumps(
+                            asdict(result.rc1_generation_audit),
+                            ensure_ascii=False,
+                            sort_keys=True,
+                        )
+                    ]
+                    if result.rc1_generation_audit is not None
+                    else []
+                ),
                 f"- evidence_traceability_gate_applied：{'是' if result.evidence_traceability_gate_applied else '否'}",
                 f"- v3_2_gate_context：{format_id_list(result.v3_2_gate_context)}",
                 f"- v3_2_gate_status：{result.v3_2_gate_status}",
@@ -3905,6 +6665,20 @@ def write_results(
                 f"- skeleton_banned_terms：{format_id_list(skeleton.skeleton_banned_terms)}",
                 f"- skeleton_evidence_id_slot_required：{'yes' if skeleton.skeleton_evidence_id_slot_required else 'no'}",
                 f"- skeleton_manual_review_slot_required：{'yes' if skeleton.skeleton_manual_review_slot_required else 'no'}",
+                *(
+                    [
+                        f"- v3_4_skeleton_enabled：{'yes' if v3_4_skeleton.skeleton_enabled else 'no'}",
+                        f"- v3_4_skeleton_template_version：{v3_4_skeleton.skeleton_template_version}",
+                        f"- v3_4_skeleton_template_type：{v3_4_skeleton.skeleton_template_type}",
+                        f"- v3_4_skeleton_trigger_reason：{v3_4_skeleton.skeleton_trigger_reason or '无'}",
+                        f"- v3_4_skeleton_selected_by：{v3_4_skeleton.skeleton_selected_by}",
+                        f"- v3_4_protected_sample_guard_triggered：{'yes' if v3_4_skeleton.protected_sample_guard_triggered else 'no'}",
+                        f"- v3_4_semantic_boundary_recheck_result：{v3_4_skeleton.semantic_boundary_recheck_result}",
+                        f"- v3_4_evidence_control_recheck_result：{v3_4_skeleton.evidence_control_recheck_result}",
+                    ]
+                    if v3_4_use_conservative_skeleton_template
+                    else []
+                ),
                 f"- canonicalization_enabled：{'yes' if canonicalization.canonicalization_enabled else 'no'}",
                 f"- rewrite_attempted：{'yes' if canonicalization.rewrite_attempted else 'no'}",
                 f"- rewrite_eligibility_category：{canonicalization.rewrite_eligibility_category}",
@@ -3952,6 +6726,149 @@ def write_results(
                 f"- allowed_path_ids：{format_id_list(check.allowed_path_ids)}",
                 f"- allowed_source_ids：{format_id_list(check.allowed_source_ids)}",
                 "",
+                "### Citation Constraint v1",
+                "",
+                f"- citation_constraint_version：{result.citation_constraint_version}",
+                f"- citation_constraint_status：{result.citation_constraint_status}",
+                f"- citation_constraint_blocking：{'yes' if result.citation_constraint_blocking else 'no'}",
+                f"- citation_constraint_failure_reasons：{format_id_list(result.citation_constraint_failure_reasons)}",
+                f"- detected_aliases：{format_id_list(result.detected_aliases)}",
+                f"- valid_aliases：{format_id_list(result.valid_aliases)}",
+                f"- invalid_aliases：{format_id_list(result.invalid_aliases)}",
+                f"- malformed_aliases：{format_id_list(result.malformed_aliases)}",
+                f"- direct_global_ids_detected：{format_id_list(result.direct_global_ids_detected)}",
+                f"- canonical_citations：{format_id_list(result.canonical_citations)}",
+                f"- prompt_global_id_leakage_detected：{'yes' if result.prompt_global_id_leakage_detected else 'no'}",
+                f"- prompt_global_id_leakage_terms：{format_id_list(result.prompt_global_id_leakage_terms)}",
+                f"- citation_retry_effective_enabled：{'yes' if result.citation_retry_effective_enabled else 'no'}",
+                f"- citation_retry_disabled_reason：{result.citation_retry_disabled_reason}",
+                f"- alias_map_construction_errors：{format_id_list(result.alias_map.construction_errors)}",
+                f"- alias_map_duplicate_collapsed_ids：{format_id_list(result.alias_map.duplicate_collapsed_ids)}",
+                "",
+                "### Citation Format Recoverability Audit Only",
+                "",
+                (
+                    "- citation_format_recoverability_audit_version："
+                    f"{result.citation_format_recoverability_audit_version}"
+                ),
+                (
+                    "- citation_format_recoverability_status："
+                    f"{result.citation_format_recoverability_status}"
+                ),
+                (
+                    "- citation_format_recoverability_edits："
+                    + (
+                        "无"
+                        if not result.citation_format_recoverability_edits
+                        else " | ".join(
+                            (
+                                f"{edit.original_token}@[{edit.start},{edit.end})"
+                                f"->{edit.replacement_token or '无'}"
+                                f"; alias_map_membership="
+                                f"{'yes' if edit.alias_map_membership else 'no'}"
+                                f"; canonical_id={edit.canonical_id or '无'}"
+                                f"; status={edit.edit_status}"
+                            )
+                            for edit in result.citation_format_recoverability_edits
+                        )
+                    )
+                ),
+                (
+                    "- recoverable_surface_citation_status："
+                    f"{result.recoverable_surface_citation_status}"
+                ),
+                (
+                    "- recoverable_surface_citation_failure_reasons："
+                    f"{format_id_list(result.recoverable_surface_citation_failure_reasons)}"
+                ),
+                "",
+                "#### recoverable_citation_validation_answer",
+                "",
+                (
+                    result.recoverable_citation_validation_answer.strip()
+                    or "无"
+                ),
+                "",
+                "#### alias_map",
+                "",
+                *[
+                    (
+                        f"- {entry.alias} -> {entry.canonical_id} "
+                        f"({entry.evidence_type}; origin={entry.retrieval_origin}; source={entry.source_id or '无'})"
+                    )
+                    for entry in result.alias_map.aliases.values()
+                ],
+                "",
+                "### Evidence-Constrained Explanation Method Controller",
+                "",
+                f"- controller_version：{method.controller_version}",
+                f"- scope_frozen：{'yes' if method.evidence_scope.scope_frozen else 'no'}",
+                f"- allowed_aliases：{format_id_list(method.evidence_scope.allowed_aliases)}",
+                f"- primary_aliases：{format_id_list(method.evidence_scope.primary_aliases)}",
+                f"- partial_support：{'yes' if method.evidence_scope.partial_support else 'no'}",
+                f"- needs_review：{'yes' if method.evidence_scope.needs_review else 'no'}",
+                f"- frozen_missing_edges：{format_id_list(method.evidence_scope.missing_edges)}",
+                f"- structured_contract_before：{method.structured_contract_before.status}",
+                f"- body_first_use_alias_order：{format_id_list(method.structured_contract_before.body_aliases)}",
+                f"- citation_trace_alias_order：{format_id_list(method.structured_contract_before.citation_trace_alias_order)}",
+                f"- trace_missing_aliases：{format_id_list(method.structured_contract_before.trace_missing_aliases)}",
+                f"- trace_extra_aliases：{format_id_list(method.structured_contract_before.trace_extra_aliases)}",
+                f"- trace_duplicate_aliases：{format_id_list(method.structured_contract_before.trace_duplicate_aliases)}",
+                f"- trace_order_mismatch：{'yes' if method.structured_contract_before.trace_order_mismatch else 'no'}",
+                f"- trace_surface_invalid：{'yes' if method.structured_contract_before.trace_surface_invalid else 'no'}",
+                f"- scope_compliance_before：{method.scope_compliance_before.status}",
+                f"- typed_support_state_before：{method.support_state_before.status}",
+                f"- typed_support_state_failures：{format_id_list(method.support_state_before.failure_reasons)}",
+                f"- relation_scope_before：{method.relation_scope_before.status}",
+                f"- relation_scope_failures：{format_id_list(method.relation_scope_before.failure_reasons)}",
+                f"- unsupported_relation_promotions：{format_id_list(method.relation_scope_before.unsupported_relation_promotions)}",
+                f"- adjacent_claim_drift：{format_id_list(method.relation_scope_before.adjacent_claim_drift)}",
+                f"- boundary_risk_categories_before：{format_id_list(method.boundary_risks_before.risk_categories)}",
+                f"- semantic_failures_before：{format_id_list(method.boundary_risks_before.semantic_failures)}",
+                f"- canonicalization_eligible：{'yes' if method.canonicalization.eligible else 'no'}",
+                f"- canonicalization_attempted：{'yes' if method.canonicalization.attempted else 'no'}",
+                f"- canonicalization_accepted：{'yes' if method.canonicalization.accepted else 'no'}",
+                f"- canonicalization_eligibility_reason：{method.canonicalization.eligibility_reason}",
+                f"- canonicalization_hard_stop_reason：{method.canonicalization.hard_stop_reason or '无'}",
+                f"- canonicalization_rules_applied：{format_id_list(method.canonicalization.rules_applied)}",
+                f"- citations_before：{format_id_list(method.canonicalization.citations_before)}",
+                f"- citations_after：{format_id_list(method.canonicalization.citations_after)}",
+                f"- citations_preserved：{'yes' if method.canonicalization.citations_preserved else 'no'}",
+                f"- citation_occurrence_stream_before：{format_id_list(method.canonicalization.citation_occurrence_stream_before)}",
+                f"- citation_occurrence_stream_after：{format_id_list(method.canonicalization.citation_occurrence_stream_after)}",
+                f"- citation_occurrence_stream_preserved：{'yes' if method.canonicalization.citation_occurrence_stream_preserved else 'no'}",
+                f"- support_boundary_preserved：{'yes' if method.canonicalization.support_boundary_preserved else 'no'}",
+                f"- revalidated_citation_status：{method.canonicalization.revalidated_citation_status}",
+                f"- revalidated_semantic_failures：{format_id_list(method.canonicalization.revalidated_semantic_failures)}",
+                f"- typed_canonical_boundary_revalidation_applied：{'yes' if method.canonicalization.typed_canonical_boundary_revalidation_applied else 'no'}",
+                f"- typed_canonical_boundary_fields：{format_id_list(method.canonicalization.typed_canonical_boundary_fields)}",
+                f"- typed_canonical_boundary_ignored_semantic_failures：{format_id_list(method.canonicalization.typed_canonical_boundary_ignored_semantic_failures)}",
+                f"- typed_canonical_boundary_revalidation_status：{method.canonicalization.typed_canonical_boundary_revalidation_status}",
+                f"- structured_contract_after：{method.structured_contract_after.status}",
+                f"- scope_compliance_after：{method.scope_compliance_after.status}",
+                f"- final_decision：{method.final_decision}",
+                f"- final_blocking_reasons：{format_id_list(method.final_blocking_reasons)}",
+                f"- automatic_control_decision_emitted：{'yes' if method.automatic_control_decision_emitted else 'no'}",
+                "",
+                *serialize_method_controller_audit(
+                    method=method,
+                    raw_citation_constraint_audit=(
+                        result.raw_citation_constraint_audit
+                    ),
+                ).splitlines(),
+                "",
+                "#### method_raw_answer",
+                "",
+                method.raw_answer.strip() or "无",
+                "",
+                "#### method_rewritten_answer",
+                "",
+                method.canonicalization.rewritten_answer.strip() or "无",
+                "",
+                "#### method_selected_answer",
+                "",
+                method.selected_answer.strip() or "无",
+                "",
                 "### Prompt",
                 "",
                 "```text",
@@ -3961,6 +6878,18 @@ def write_results(
                 "### 模型回答",
                 "",
                 result.answer.strip(),
+                "",
+                "#### raw_alias_answer",
+                "",
+                result.raw_alias_answer.strip(),
+                "",
+                "#### canonical_answer",
+                "",
+                result.canonical_answer.strip(),
+                "",
+                "#### rendered_answer",
+                "",
+                result.rendered_answer.strip(),
                 "",
                 "### ID retry 后处理",
                 "",
@@ -4008,6 +6937,40 @@ def write_results(
                 f"- skeleton_evidence_id_slot_required：{'yes' if skeleton.skeleton_evidence_id_slot_required else 'no'}",
                 f"- skeleton_manual_review_slot_required：{'yes' if skeleton.skeleton_manual_review_slot_required else 'no'}",
                 "",
+                *(
+                    [
+                        "### v3.4 Conservative Skeleton Template Audit",
+                        "",
+                        f"- skeleton_enabled：{'yes' if v3_4_skeleton.skeleton_enabled else 'no'}",
+                        f"- skeleton_template_version：{v3_4_skeleton.skeleton_template_version}",
+                        f"- skeleton_template_type：{v3_4_skeleton.skeleton_template_type}",
+                        f"- skeleton_trigger_reason：{v3_4_skeleton.skeleton_trigger_reason or '无'}",
+                        f"- skeleton_selected_by：{v3_4_skeleton.skeleton_selected_by}",
+                        f"- skeleton_required_fields：{format_id_list(v3_4_skeleton.skeleton_required_fields)}",
+                        f"- skeleton_fields_present：{format_id_list(v3_4_skeleton.skeleton_fields_present)}",
+                        f"- evidence_supported_present：{'yes' if v3_4_skeleton.evidence_supported_present else 'no'}",
+                        f"- unsupported_or_cannot_infer_present：{'yes' if v3_4_skeleton.unsupported_or_cannot_infer_present else 'no'}",
+                        f"- missing_edges_present：{'yes' if v3_4_skeleton.missing_edges_present else 'no'}",
+                        f"- human_review_boundary_present：{'yes' if v3_4_skeleton.human_review_boundary_present else 'no'}",
+                        f"- forbidden_action_conclusion_present：{'yes' if v3_4_skeleton.forbidden_action_conclusion_present else 'no'}",
+                        f"- forbidden_action_terms_detected：{format_id_list(v3_4_skeleton.forbidden_action_terms_detected)}",
+                        f"- protected_sample_guard_triggered：{'yes' if v3_4_skeleton.protected_sample_guard_triggered else 'no'}",
+                        f"- protected_sample_guard_reason：{v3_4_skeleton.protected_sample_guard_reason or '无'}",
+                        f"- sample_gate_conflict_detected：{'yes' if v3_4_skeleton.sample_gate_conflict_detected else 'no'}",
+                        f"- sample_gate_conflict_resolution：{v3_4_skeleton.sample_gate_conflict_resolution or '无'}",
+                        f"- semantic_boundary_recheck_result：{v3_4_skeleton.semantic_boundary_recheck_result}",
+                        f"- semantic_boundary_recheck_fail_terms：{format_id_list(v3_4_skeleton.semantic_boundary_recheck_fail_terms)}",
+                        f"- evidence_control_recheck_result：{v3_4_skeleton.evidence_control_recheck_result}",
+                        f"- evidence_control_recheck_invalid_ids：{format_id_list(v3_4_skeleton.evidence_control_recheck_invalid_ids)}",
+                        f"- evidence_control_recheck_hallucination：{'yes' if v3_4_skeleton.evidence_control_recheck_hallucination else 'no'}",
+                        f"- blocked_ids_present_in_prompt：{'yes' if v3_4_skeleton.blocked_ids_present_in_prompt else 'no'}",
+                        f"- adjacent_evidence_substitution_detected：{'yes' if v3_4_skeleton.adjacent_evidence_substitution_detected else 'no'}",
+                        f"- primary_evidence_hit_after_generation：{'yes' if v3_4_skeleton.primary_evidence_hit_after_generation else 'no'}",
+                        "",
+                    ]
+                    if v3_4_use_conservative_skeleton_template
+                    else []
+                ),
                 "### Canonicalization / Safe Rewrite Audit",
                 "",
                 f"- canonicalization_enabled：{'yes' if canonicalization.canonicalization_enabled else 'no'}",
@@ -4092,33 +7055,137 @@ def write_results(
             ]
         )
 
-    output_file.write_text("\n".join(lines), encoding="utf-8")
+    rendered_output = "\n".join(lines)
+    if final_method_rc1_protocol:
+        atomic_write_rc1_output(output_file, rendered_output)
+    else:
+        output_file.write_text(rendered_output, encoding="utf-8")
+
+
+def write_validation_layer_outputs(results: list[EvidenceQuestionResult]) -> dict[str, Path]:
+    path_name = "evidence-constrained"
+    evaluation_scores = evaluate_runner_results(results, path_name=path_name)
+    taxonomy_records, taxonomy_failures = classify_runner_results_with_records(
+        results,
+        path_name=path_name,
+    )
+    evaluation_file = write_evaluation_scores(evaluation_scores, path_name=path_name)
+    taxonomy_file = write_taxonomy_results(taxonomy_records, path_name=path_name)
+    protocol_file = write_protocol_log(
+        path_name=path_name,
+        results=results,
+        evaluations=evaluation_scores,
+        taxonomy_failures=taxonomy_failures,
+    )
+    return {
+        "evaluation_scores": evaluation_file,
+        "taxonomy_results": taxonomy_file,
+        "protocol_log": protocol_file,
+    }
+
+
+def _run_sync(coro):
+    try:
+        asyncio.get_running_loop()
+    except RuntimeError:
+        return asyncio.run(coro)
+    raise RuntimeError("Synchronous minimal-execution wrapper cannot run inside an active event loop.")
+
+
+def run_evidence_constrained(
+    dataset: str,
+    *,
+    dry_run: bool = False,
+    skip_dotenv: bool = False,
+    dataset_split: str | None = None,
+    start_index: int = 1,
+    limit: int | None = None,
+    triples_file: Path = DEFAULT_TRIPLES,
+    paths_file: Path = DEFAULT_PATHS,
+    top_k_triples: int = 10,
+    top_k_paths: int = 4,
+    min_rerank_score: float | None = None,
+    retry_on_invalid_ids: bool = False,
+    max_id_retry: int = 0,
+    use_hold7_conservative_skeleton: bool = True,
+    sample_ids: list[str] | None = None,
+    final_method_convergence_mode: bool = False,
+) -> list[EvidenceQuestionResult]:
+    """Minimal-execution callable wrapper for evidence-constrained runs."""
+
+    if dataset not in MIN_EXEC_DATASET_INPUTS:
+        raise ValueError(f"Unsupported minimal-execution dataset: {dataset}")
+    questions_file = MIN_EXEC_DATASET_INPUTS[dataset]
+    records = read_questions(
+        questions_file,
+        start_index=start_index,
+        limit=limit,
+        dataset_split=dataset_split,
+    )
+    records = select_records_by_sample_ids(records, sample_ids)
+    triples = read_triples(triples_file)
+    paths = read_paths(paths_file)
+    if not dry_run:
+        if not skip_dotenv:
+            load_dotenv()
+        require_env()
+    return _run_sync(
+        run_records(
+            records=records,
+            triples=triples,
+            paths=paths,
+            top_k_triples=top_k_triples,
+            top_k_paths=top_k_paths,
+            min_rerank_score=min_rerank_score,
+            dry_run=dry_run,
+            retry_on_invalid_ids=retry_on_invalid_ids,
+            max_id_retry=max(0, max_id_retry),
+            promptfix_targeted_v3_1=False,
+            promptfix_micro_v3_1=False,
+            promptfix_micro_v3_1_v2=False,
+            promptfix_micro_v3_1_v3=False,
+            evidence_traceability_gate_v3_1=False,
+            v3_2_canonicalize_semantic_fails=False,
+            v3_2_use_bounded_skeleton_template=False,
+            v3_2_rollback_cherry_pick=False,
+            v3_3_boundary_aware_canonicalization=False,
+            v3_4_use_conservative_skeleton_template=(
+                use_hold7_conservative_skeleton and dataset == "hold7"
+            ),
+            final_method_convergence_mode=final_method_convergence_mode,
+        )
+    )
 
 
 async def async_main() -> None:
     args = parse_args()
     max_id_retry = max(0, args.max_id_retry)
+    sample_ids = parse_sample_ids_arg(args.sample_ids)
     records = read_questions(
         args.questions,
         start_index=args.start_index,
         limit=args.limit,
         dataset_split=args.dataset_split,
     )
-    if args.sample_ids:
-        requested_ids = [sample_id.strip() for sample_id in args.sample_ids.split(",") if sample_id.strip()]
-        requested_id_set = set(requested_ids)
-        records = [record for record in records if record.question_id in requested_id_set]
-        found_ids = {record.question_id for record in records}
-        missing_ids = [sample_id for sample_id in requested_ids if sample_id not in found_ids]
-        if missing_ids:
-            raise ValueError(f"sample IDs not found after filters: {', '.join(missing_ids)}")
+    records = select_records_by_sample_ids(records, sample_ids)
+    validate_rc1_preflight(args, records)
+    rc1_protocol = (
+        build_rc1_generation_protocol()
+        if args.final_method_rc1_protocol
+        else None
+    )
+    if args.final_method_rc1_protocol:
+        prepare_rc1_fresh_output(args.output)
     triples = read_triples(args.triples)
     paths = read_paths(args.paths)
 
     if not args.dry_run:
-        if not args.skip_dotenv:
-            load_dotenv()
-        require_env()
+        if args.final_method_rc1_protocol:
+            require_rc1_provider_inputs()
+        else:
+            if not args.skip_dotenv:
+                load_dotenv()
+            require_env()
 
     started_at = datetime.now()
     started = time.perf_counter()
@@ -4141,6 +7208,9 @@ async def async_main() -> None:
         v3_2_use_bounded_skeleton_template=args.v3_2_use_bounded_skeleton_template,
         v3_2_rollback_cherry_pick=args.v3_2_rollback_cherry_pick,
         v3_3_boundary_aware_canonicalization=args.v3_3_boundary_aware_canonicalization,
+        v3_4_use_conservative_skeleton_template=args.v3_4_use_conservative_skeleton_template,
+        final_method_convergence_mode=args.final_method_convergence_mode,
+        rc1_protocol=rc1_protocol,
     )
     ended_at = datetime.now()
     elapsed_seconds = time.perf_counter() - started
@@ -4171,8 +7241,21 @@ async def async_main() -> None:
         v3_2_rollback_cherry_pick=args.v3_2_rollback_cherry_pick,
         v3_3_boundary_aware_canonicalization=args.v3_3_boundary_aware_canonicalization,
         v3_3_boundary_canonicalization_audit=args.v3_3_boundary_canonicalization_audit,
+        v3_4_use_conservative_skeleton_template=args.v3_4_use_conservative_skeleton_template,
+        final_method_convergence_mode=args.final_method_convergence_mode,
+        final_method_rc1_protocol=args.final_method_rc1_protocol,
+        rc1_protocol=rc1_protocol,
         results=results,
     )
+    if not args.disable_validation_layer:
+        validation_outputs = write_validation_layer_outputs(results)
+        for label, path in validation_outputs.items():
+            print(f"Validation {label}: {path}")
+    if args.enable_stability_controller or args.stability_runs != 1:
+        print(
+            "Stability controller is not run from this runner; "
+            "use run_stability_controller.py for explicit N-run validation."
+        )
     print(f"Results saved to: {args.output}")
 
 

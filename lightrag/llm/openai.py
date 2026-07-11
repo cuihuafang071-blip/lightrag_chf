@@ -157,6 +157,105 @@ async def openai_complete_if_cache(
         return content
 
 
+async def openai_complete_rc_uncached_no_retry(
+    model: str,
+    prompt: str,
+    *,
+    system_prompt: str,
+    history_messages: list[dict[str, Any]],
+    base_url: str,
+    api_key: str,
+    temperature: float,
+    top_p: float,
+    max_tokens: int,
+    stream: bool,
+    seed: int,
+    frequency_penalty: float,
+    presence_penalty: float,
+    stop: None,
+    n: int,
+    timeout: float,
+) -> str:
+    """One-shot RC1 completion with a closed payload and no cache/retry path."""
+
+    expected = {
+        "model": "Qwen/Qwen2.5-14B-Instruct",
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "max_tokens": 2048,
+        "stream": False,
+        "seed": 0,
+        "frequency_penalty": 0.0,
+        "presence_penalty": 0.0,
+        "stop": None,
+        "n": 1,
+        "timeout": 180.0,
+    }
+    observed = {
+        "model": model,
+        "temperature": temperature,
+        "top_p": top_p,
+        "max_tokens": max_tokens,
+        "stream": stream,
+        "seed": seed,
+        "frequency_penalty": frequency_penalty,
+        "presence_penalty": presence_penalty,
+        "stop": stop,
+        "n": n,
+        "timeout": timeout,
+    }
+    if observed != expected:
+        raise ValueError(f"RC1 generation payload mismatch: {observed!r}")
+    if not api_key or not base_url:
+        raise ValueError("RC1 provider credentials/base URL must be supplied explicitly")
+
+    default_headers = {
+        "User-Agent": f"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_8) LightRAG/{__api_version__}",
+        "Content-Type": "application/json",
+    }
+    client = AsyncOpenAI(
+        base_url=base_url,
+        default_headers=default_headers,
+        api_key=api_key,
+        max_retries=0,
+        timeout=timeout,
+    )
+    messages: list[dict[str, Any]] = [
+        {"role": "system", "content": system_prompt},
+        *history_messages,
+        {"role": "user", "content": prompt},
+    ]
+    response = await client.chat.completions.create(
+        model=model,
+        messages=messages,
+        temperature=temperature,
+        top_p=top_p,
+        max_tokens=max_tokens,
+        stream=stream,
+        seed=seed,
+        frequency_penalty=frequency_penalty,
+        presence_penalty=presence_penalty,
+        stop=stop,
+        n=n,
+        timeout=timeout,
+    )
+    if hasattr(response, "__aiter__"):
+        raise InvalidResponseError("RC1 streaming response is prohibited")
+    if (
+        not response
+        or not response.choices
+        or not hasattr(response.choices[0], "message")
+        or not hasattr(response.choices[0].message, "content")
+    ):
+        raise InvalidResponseError("Invalid RC1 provider response")
+    content = response.choices[0].message.content
+    if not content or content.strip() == "":
+        raise InvalidResponseError("Empty RC1 provider response")
+    if r"\u" in content:
+        content = safe_unicode_decode(content.encode("utf-8"))
+    return content
+
+
 async def openai_complete(
     prompt,
     system_prompt=None,

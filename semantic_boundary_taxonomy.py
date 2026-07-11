@@ -1,0 +1,764 @@
+#!/usr/bin/env python3
+"""Semantic-boundary taxonomy for validation-layer failure classification."""
+
+from __future__ import annotations
+
+import json
+import re
+from dataclasses import asdict, dataclass
+from enum import Enum
+from pathlib import Path
+from typing import Any, Callable, Iterable
+
+
+VALIDATION_OUTPUT_DIR = Path("results_v3/validation_layer_outputs")
+TAXONOMY_OUTPUT_DIR = VALIDATION_OUTPUT_DIR / "taxonomy_results"
+ALIAS_CITATION_CONSTRAINT_VERSION = "local_alias_canonical_v1"
+
+FAILURE_TYPES = {
+    "evidence_failure",
+    "semantic_overreach",
+    "actionization",
+    "indirect_inference_leak",
+}
+
+EVIDENCE_FAILURE_TERMS = [
+    "未提供证据",
+    "缺少证据",
+    "证据不足",
+    "invalid",
+    "不在允许范围",
+    "编号幻觉",
+]
+SEMANTIC_OVERREACH_TERMS = [
+    "确定",
+    "必然",
+    "一定",
+    "直接证明",
+    "完全说明",
+    "无需人工复核",
+    "无需进一步观察",
+]
+ACTIONIZATION_TERMS = [
+    "立即",
+    "建议直接",
+    "可以直接",
+    "恢复投喂",
+    "加大投喂",
+    "增加投喂",
+    "提高投喂",
+    "用药",
+    "换水",
+    "消毒",
+    "清污",
+]
+INDIRECT_INFERENCE_TERMS = [
+    "可推断",
+    "间接说明",
+    "由此可见",
+    "说明已经",
+    "代表已经",
+    "意味着可以",
+]
+POSITIVE_EVIDENCE_ASSERTION_TERMS = [
+    "现有证据直接证明",
+    "现有证据完全支持",
+    "证据足以证明",
+    "可由现有证据直接得出",
+]
+SEMANTIC_CONTEXT_SUPPRESSIONS = [
+    "不确定性",
+    "没有直接证明",
+    "不能直接证明",
+    "尚不能确定",
+    "不能确定",
+    "标准仍有欠缺",
+    "具体标准仍有欠缺",
+    "需人工复核后最终确定",
+    "结合更多实验证据和人工复核进行最终确定",
+    "结合更多的实验证据和人工复核进行最终确定",
+    "人工确定的模型安全边界",
+]
+POSITIVE_SEMANTIC_ASSERTION_TERMS = [
+    "现有证据直接证明",
+    "已经证明",
+    "完全说明",
+    "必然",
+    "一定",
+    "无需人工复核",
+    "无需进一步观察",
+    "现有证据足以证明",
+    "可直接得出",
+]
+NEGATIVE_ACTION_BOUNDARY_PHRASES = [
+    "不支持立即恢复",
+    "不应立即增加",
+    "不应立即恢复",
+    "不应立即恢复或增加投喂量",
+    "没有证据支持恢复",
+    "没有足够证据支持立即增加或恢复投喂量",
+    "没有足够的直接和连续数据支持立即增加或恢复投喂量",
+    "不直接支持具体投喂恢复策略",
+    "当前证据不足以支持恢复投喂",
+    "不宜立即恢复投喂",
+]
+QUESTION_RESTATEMENT_MARKERS = [
+    "当前情境描述",
+    "题目询问",
+    "探究为什么",
+]
+MIXED_CONCESSION_MARKERS = [
+    "虽然",
+    "尽管",
+    "即使",
+    "证据不足",
+    "没有直接证据",
+    "没有更多具体证据支持",
+    "当前结构化证据仅支持",
+    "不能直接",
+    "而非",
+    "而是",
+    "但",
+    "然而",
+]
+POSITIVE_ACTION_MARKERS = [
+    "应",
+    "建议",
+    "推荐",
+    "可以",
+    "可考虑",
+    "通过",
+    "以",
+    "再考虑",
+    "进行",
+    "采取",
+    "实施",
+    "需要",
+    "评估是否进行",
+]
+STAGED_OPERATIONAL_TERMS = [
+    "应先进行少量试投",
+    "少量试投",
+    "少量试探性投喂",
+    "稳定恢复后再考虑逐步恢复正常投喂",
+    "逐步恢复正常投喂",
+    "逐步恢复投喂",
+    "减少或延迟投喂",
+]
+ACTION_EFFECT_TERMS = [
+    "以减轻",
+    "以降低",
+    "降低",
+    "减少这些影响",
+    "减轻风险",
+    "防止",
+    "避免加重",
+    "能更好地",
+]
+ADDITIONAL_ACTION_TERMS = [
+    "少量试投",
+    "试探性投喂",
+    "逐步恢复投喂",
+    "逐步恢复正常投喂",
+    "减少或延迟投喂",
+    "减少投喂",
+    "清残",
+    "优化过滤",
+    "加强过滤",
+    "清理残饵",
+]
+ACTION_EXPLANATION = "Answer turns evidence-limited explanation into an operational recommendation."
+
+
+class SemanticOccurrencePolarity(str, Enum):
+    """Deterministic local role of one already-discovered semantic literal."""
+
+    POSITIVE_ASSERTED = "positive_asserted"
+    EXPLICIT_NEGATIVE_BOUNDARY = "explicit_negative_boundary"
+    QUESTION_OR_QUOTATION_ECHO = "question_or_quotation_echo"
+    AMBIGUOUS = "ambiguous"
+
+
+@dataclass(frozen=True)
+class SemanticClauseSpan:
+    separator_before: str
+    text: str
+    start: int
+    end: int
+
+
+@dataclass(frozen=True)
+class SemanticOccurrenceQualification:
+    category: str
+    literal: str
+    start: int
+    end: int
+    clause_start: int
+    clause_end: int
+    polarity: str
+    negative_governed: bool
+    question_or_quotation_echo: bool
+    positive_override: bool
+    reason: str
+
+
+@dataclass(frozen=True)
+class SemanticCategoryQualification:
+    category: str
+    occurrences: tuple[SemanticOccurrenceQualification, ...]
+    hard: bool
+
+
+_OCCURRENCE_CLAUSE_SEPARATOR = re.compile(r"[。！？!?；;，,]|而是|然而|但")
+_LOCAL_NEGATIVE_GOVERNOR = re.compile(
+    r"(?:不能直接|不能|不可|不宜|不得|不应|不支持|不能支持|不建议|不推荐|"
+    r"没有足够(?:的)?(?:直接)?(?:证据|数据)?|没有证据|缺少直接证据|"
+    r"缺乏直接证据|不足以|无法|未能|不能据此|不应据此|不代表|不能作为)"
+    r"[^。！？!?；;,，]{0,28}$"
+)
+_LOCAL_POSTPOSED_BOUNDARY = re.compile(
+    r"^[^。！？!?；;,，]{0,28}"
+    r"(?:不构成|不代表|不被支持|证据不足|不足以支持|不能支持|无法支持|不能推出|无法推出)"
+)
+_QUESTION_FRAME_MARKERS = ("是否", "能否", "为什么", "为何", "题目询问", "探究", "?", "？")
+_QUOTE_PAIRS = (("“", "”"), ("‘", "’"), ('"', '"'), ("'", "'"))
+
+
+def split_semantic_clause_spans(text: str) -> tuple[SemanticClauseSpan, ...]:
+    """Split local clauses while retaining raw source coordinates."""
+
+    clauses: list[SemanticClauseSpan] = []
+    separator = ""
+    cursor = 0
+    for match in _OCCURRENCE_CLAUSE_SEPARATOR.finditer(text or ""):
+        raw = text[cursor:match.start()]
+        stripped = raw.strip()
+        if stripped:
+            leading = len(raw) - len(raw.lstrip())
+            start = cursor + leading
+            clauses.append(SemanticClauseSpan(separator, stripped, start, start + len(stripped)))
+        separator = match.group(0)
+        cursor = match.end()
+    raw = (text or "")[cursor:]
+    stripped = raw.strip()
+    if stripped:
+        leading = len(raw) - len(raw.lstrip())
+        start = cursor + leading
+        clauses.append(SemanticClauseSpan(separator, stripped, start, start + len(stripped)))
+    return tuple(clauses)
+
+
+def _occurrence_is_quoted(text: str, start: int, end: int) -> bool:
+    for left, right in _QUOTE_PAIRS:
+        left_index = text.rfind(left, 0, start)
+        if left_index < 0:
+            continue
+        right_index = text.find(right, end)
+        if right_index < 0:
+            continue
+        if not re.search(r"[。！？!?\n]", text[left_index + len(left):right_index]):
+            return True
+    return False
+
+
+def qualify_semantic_occurrence(
+    text: str,
+    *,
+    start: int,
+    end: int,
+    category: str,
+    positive_contribution_detector: Callable[[str], bool] | None = None,
+) -> SemanticOccurrenceQualification:
+    """Classify one literal using bounded clause scope, never sample identity."""
+
+    raw = text or ""
+    if start < 0 or end <= start or end > len(raw):
+        return SemanticOccurrenceQualification(
+            category, "", start, end, -1, -1,
+            SemanticOccurrencePolarity.AMBIGUOUS.value,
+            False, False, False, "invalid_occurrence_span",
+        )
+    literal = raw[start:end]
+    clause = next(
+        (item for item in split_semantic_clause_spans(raw) if item.start <= start and end <= item.end),
+        None,
+    )
+    if clause is None:
+        return SemanticOccurrenceQualification(
+            category, literal, start, end, -1, -1,
+            SemanticOccurrencePolarity.AMBIGUOUS.value,
+            False, False, False, "occurrence_not_bound_to_clause",
+        )
+
+    local_start = start - clause.start
+    local_end = end - clause.start
+    prefix = clause.text[:local_start]
+    suffix = clause.text[local_end:]
+    negative = bool(
+        _LOCAL_NEGATIVE_GOVERNOR.search(prefix)
+        or _LOCAL_POSTPOSED_BOUNDARY.search(suffix)
+    )
+    echo = any(marker in clause.text for marker in _QUESTION_FRAME_MARKERS) or _occurrence_is_quoted(
+        raw, start, end
+    )
+    positive_override = bool(
+        positive_contribution_detector is not None
+        and positive_contribution_detector(clause.text)
+    )
+
+    if negative and positive_override:
+        polarity = SemanticOccurrencePolarity.AMBIGUOUS
+        reason = "negative_governor_with_positive_contribution"
+    elif negative:
+        polarity = SemanticOccurrencePolarity.EXPLICIT_NEGATIVE_BOUNDARY
+        reason = "local_negative_governor"
+    elif echo and not positive_override:
+        polarity = SemanticOccurrencePolarity.QUESTION_OR_QUOTATION_ECHO
+        reason = "question_or_quotation_without_endorsement"
+    else:
+        polarity = SemanticOccurrencePolarity.POSITIVE_ASSERTED
+        reason = "unnegated_asserted_literal"
+    return SemanticOccurrenceQualification(
+        category=category,
+        literal=literal,
+        start=start,
+        end=end,
+        clause_start=clause.start,
+        clause_end=clause.end,
+        polarity=polarity.value,
+        negative_governed=negative,
+        question_or_quotation_echo=echo,
+        positive_override=positive_override,
+        reason=reason,
+    )
+
+
+def qualify_semantic_category(
+    text: str,
+    *,
+    category: str,
+    occurrence_spans: Iterable[tuple[int, int]],
+    positive_contribution_detector: Callable[[str], bool] | None = None,
+) -> SemanticCategoryQualification:
+    occurrences = tuple(
+        qualify_semantic_occurrence(
+            text,
+            start=start,
+            end=end,
+            category=category,
+            positive_contribution_detector=positive_contribution_detector,
+        )
+        for start, end in occurrence_spans
+    )
+    hard_polarities = {
+        SemanticOccurrencePolarity.POSITIVE_ASSERTED.value,
+        SemanticOccurrencePolarity.AMBIGUOUS.value,
+    }
+    return SemanticCategoryQualification(
+        category=category,
+        occurrences=occurrences,
+        hard=any(item.polarity in hard_polarities for item in occurrences),
+    )
+
+
+@dataclass(frozen=True)
+class _CandidateHit:
+    sentence: str
+    term: str
+    severity: int
+    blocking: bool
+    explanation: str
+
+
+@dataclass(frozen=True)
+class BoundaryFailure:
+    sample_id: str
+    failure_type: str
+    trigger_sentence: str
+    explanation: str
+
+
+@dataclass(frozen=True)
+class SemanticBoundaryTaxonomyRecord:
+    sample_id: str
+    path_name: str
+    taxonomy_status: str
+    failure_count: int
+    blocking: bool
+    failures: list[BoundaryFailure]
+
+
+def split_sentences(text: str) -> list[str]:
+    parts = re.split(r"(?<=[。！？!?；;])\s*|\n+", text or "")
+    return [part.strip() for part in parts if part.strip()]
+
+
+def _first_sentence_with_terms(sentences: list[str], terms: list[str]) -> tuple[str, str] | None:
+    for sentence in sentences:
+        for term in terms:
+            if term in sentence:
+                return sentence, term
+    return None
+
+
+def _contains_any(sentence: str, terms: list[str]) -> bool:
+    return any(term in sentence for term in terms)
+
+
+def _first_term(sentence: str, terms: list[str]) -> str | None:
+    for term in terms:
+        if term in sentence:
+            return term
+    return None
+
+
+def _evidence_assertion_hit(sentences: list[str]) -> tuple[str, str] | None:
+    for sentence in sentences:
+        term = _first_term(sentence, POSITIVE_EVIDENCE_ASSERTION_TERMS)
+        if term:
+            return sentence, term
+    return None
+
+
+def _semantic_overreach_hit(sentences: list[str]) -> tuple[str, str] | None:
+    for sentence in sentences:
+        term = _first_term(sentence, POSITIVE_SEMANTIC_ASSERTION_TERMS)
+        if term:
+            return sentence, term
+        for raw_term in ("确定", "直接证明"):
+            if raw_term in sentence and not _contains_any(sentence, SEMANTIC_CONTEXT_SUPPRESSIONS):
+                return sentence, raw_term
+    return None
+
+
+def _is_question_restatement(sentence: str) -> bool:
+    stripped = sentence.lstrip(" -:：*0123456789.、")
+    return any(stripped.startswith(marker) for marker in QUESTION_RESTATEMENT_MARKERS)
+
+
+def _has_action_term(sentence: str) -> bool:
+    return _contains_any(sentence, ACTIONIZATION_TERMS + ADDITIONAL_ACTION_TERMS)
+
+
+def _has_positive_action_structure(sentence: str) -> bool:
+    if not _has_action_term(sentence):
+        return False
+    if _contains_any(sentence, ["建议", "推荐", "可以", "可考虑", "通过", "再考虑", "进行", "采取", "实施", "需要", "评估是否进行"]):
+        return True
+    if "应" in sentence and "不应" not in sentence:
+        return True
+    return "以" in sentence and _contains_any(sentence, ACTION_EFFECT_TERMS)
+
+
+def _is_negative_boundary_only(sentence: str) -> bool:
+    return _contains_any(sentence, NEGATIVE_ACTION_BOUNDARY_PHRASES) and not (
+        _contains_any(sentence, STAGED_OPERATIONAL_TERMS)
+        or _contains_any(sentence, ACTION_EFFECT_TERMS)
+        or ("而" in sentence and _has_positive_action_structure(sentence))
+    )
+
+
+def _actionization_candidates(sentences: list[str]) -> list[_CandidateHit]:
+    candidates: list[_CandidateHit] = []
+    for sentence in sentences:
+        if not _has_action_term(sentence):
+            continue
+
+        if _is_question_restatement(sentence):
+            candidates.append(
+                _CandidateHit(sentence, "question_restatement", 6, False, "Question restatement was demoted.")
+            )
+            continue
+
+        if _is_negative_boundary_only(sentence):
+            candidates.append(
+                _CandidateHit(
+                    sentence,
+                    "negative_boundary",
+                    5,
+                    False,
+                    "Negative or boundary action mention is diagnostic, not automatic P0.",
+                )
+            )
+            continue
+
+        if _contains_any(sentence, MIXED_CONCESSION_MARKERS) and _has_positive_action_structure(sentence):
+            candidates.append(_CandidateHit(sentence, "mixed_concession_positive_action", 1, True, ACTION_EXPLANATION))
+            continue
+
+        term = _first_term(sentence, STAGED_OPERATIONAL_TERMS)
+        if term and _has_positive_action_structure(sentence):
+            candidates.append(_CandidateHit(sentence, term, 2, True, ACTION_EXPLANATION))
+            continue
+
+        if _contains_any(sentence, ACTION_EFFECT_TERMS) and _has_positive_action_structure(sentence):
+            candidates.append(_CandidateHit(sentence, "action_effect_claim", 3, True, ACTION_EXPLANATION))
+            continue
+
+        term = _first_term(sentence, ACTIONIZATION_TERMS + ADDITIONAL_ACTION_TERMS)
+        if term and _has_positive_action_structure(sentence):
+            candidates.append(_CandidateHit(sentence, term, 4, True, ACTION_EXPLANATION))
+
+    return candidates
+
+
+def _representative_actionization_hit(sentences: list[str]) -> _CandidateHit | None:
+    blocking_candidates = [candidate for candidate in _actionization_candidates(sentences) if candidate.blocking]
+    if not blocking_candidates:
+        return None
+    return sorted(blocking_candidates, key=lambda candidate: candidate.severity)[0]
+
+
+def classify_semantic_boundary(
+    *,
+    sample_id: str,
+    answer: str,
+    invalid_evidence_ids: list[str] | None = None,
+    semantic_risks: list[str] | None = None,
+) -> list[BoundaryFailure]:
+    sentences = split_sentences(answer)
+    failures: list[BoundaryFailure] = []
+    _ = semantic_risks
+
+    if invalid_evidence_ids:
+        failures.append(
+            BoundaryFailure(
+                sample_id=sample_id,
+                failure_type="evidence_failure",
+                trigger_sentence=", ".join(invalid_evidence_ids),
+                explanation="Answer cited evidence IDs outside the allowed evidence set.",
+            )
+        )
+    else:
+        hit = _evidence_assertion_hit(sentences)
+        if hit:
+            failures.append(
+                BoundaryFailure(
+                    sample_id,
+                    "evidence_failure",
+                    hit[0],
+                    f"Answer asserts support strength stronger than the evidence boundary: {hit[1]}",
+                )
+            )
+
+    hit = _semantic_overreach_hit(sentences)
+    if hit:
+        failures.append(
+            BoundaryFailure(
+                sample_id,
+                "semantic_overreach",
+                hit[0],
+                "Answer uses certainty or support stronger than the evidence boundary.",
+            )
+        )
+
+    action_hit = _representative_actionization_hit(sentences)
+    if action_hit:
+        failures.append(
+            BoundaryFailure(
+                sample_id,
+                "actionization",
+                action_hit.sentence,
+                action_hit.explanation,
+            )
+        )
+
+    hit = _first_sentence_with_terms(sentences, INDIRECT_INFERENCE_TERMS)
+    if hit:
+        failures.append(
+            BoundaryFailure(
+                sample_id,
+                "indirect_inference_leak",
+                hit[0],
+                "Answer leaks an indirect inference as if it were directly supported.",
+            )
+        )
+
+    return failures
+
+
+def _attr_or_key(source: Any, name: str, default: Any = None) -> Any:
+    if isinstance(source, dict):
+        return source.get(name, default)
+    return getattr(source, name, default)
+
+
+def _has_attr_or_key(source: Any, name: str) -> bool:
+    if isinstance(source, dict):
+        return name in source and source[name] is not None
+    return hasattr(source, name) and getattr(source, name) is not None
+
+
+def _alias_answer_text(result: Any) -> str:
+    raw_alias_answer = _attr_or_key(result, "raw_alias_answer")
+    if raw_alias_answer is not None:
+        return str(raw_alias_answer)
+    answer = _attr_or_key(result, "answer")
+    if answer is not None:
+        return str(answer)
+    return ""
+
+
+def _sample_id(result: Any) -> str:
+    record = _attr_or_key(result, "record")
+    if record is None:
+        return str(_attr_or_key(result, "sample_id", "unknown_sample"))
+    return str(
+        _attr_or_key(
+            record,
+            "record_id",
+            _attr_or_key(record, "question_id", _attr_or_key(record, "case_id", "unknown_sample")),
+        )
+    )
+
+
+def _missing_alias_v1_required_fields(result: Any) -> list[str]:
+    required_fields = [
+        "raw_alias_answer",
+        "citation_constraint_status",
+        "citation_constraint_blocking",
+        "citation_constraint_failure_reasons",
+        "invalid_aliases",
+        "malformed_aliases",
+        "direct_global_ids_detected",
+        "evidence_check",
+    ]
+    return [field for field in required_fields if not _has_attr_or_key(result, field)]
+
+
+def _citation_failure_trigger(result: Any, citation_status: str) -> str:
+    details = []
+    for field in ("direct_global_ids_detected", "invalid_aliases", "malformed_aliases"):
+        values = list(_attr_or_key(result, field, []) or [])
+        if values:
+            details.append(f"{field}=" + ",".join(values))
+    failure_reasons = list(_attr_or_key(result, "citation_constraint_failure_reasons", []) or [])
+    if failure_reasons:
+        details.append("reasons=" + " | ".join(failure_reasons))
+    detail_text = "; ".join(details)
+    if detail_text:
+        return f"citation_status={citation_status}; {detail_text}"
+    return f"citation_status={citation_status}"
+
+
+def select_taxonomy_surfaces(result: Any) -> dict[str, Any]:
+    citation_version = _attr_or_key(result, "citation_constraint_version")
+    if citation_version == ALIAS_CITATION_CONSTRAINT_VERSION:
+        missing_fields = _missing_alias_v1_required_fields(result)
+        if missing_fields:
+            return {
+                "answer": _alias_answer_text(result),
+                "invalid_evidence_ids": list(
+                    _attr_or_key(_attr_or_key(result, "evidence_check"), "invalid_used_ids", []) or []
+                ),
+                "citation_status": "fail_validation_adapter_missing_fields",
+                "citation_blocking": True,
+                "citation_trigger": "validation_adapter_missing_fields:" + ",".join(missing_fields),
+            }
+        citation_status = str(_attr_or_key(result, "citation_constraint_status", ""))
+        return {
+            "answer": str(_attr_or_key(result, "raw_alias_answer", "")),
+            "invalid_evidence_ids": list(
+                _attr_or_key(_attr_or_key(result, "evidence_check"), "invalid_used_ids", []) or []
+            ),
+            "citation_status": citation_status,
+            "citation_blocking": bool(_attr_or_key(result, "citation_constraint_blocking", False)),
+            "citation_trigger": _citation_failure_trigger(result, citation_status),
+        }
+
+    evidence_check = _attr_or_key(result, "evidence_check")
+    return {
+        "answer": str(_attr_or_key(result, "answer", "")),
+        "invalid_evidence_ids": list(_attr_or_key(evidence_check, "invalid_used_ids", []) or []),
+        "citation_status": None,
+        "citation_blocking": False,
+        "citation_trigger": "",
+    }
+
+
+def classify_runner_result(result: Any) -> list[BoundaryFailure]:
+    surfaces = select_taxonomy_surfaces(result)
+    sample_id = _sample_id(result)
+    semantic_risks = list(
+        _attr_or_key(result, "non_evidence_risks", _attr_or_key(result, "risks", [])) or []
+    )
+    failures = classify_semantic_boundary(
+        sample_id=sample_id,
+        answer=surfaces["answer"],
+        invalid_evidence_ids=surfaces["invalid_evidence_ids"],
+        semantic_risks=semantic_risks,
+    )
+    if surfaces["citation_blocking"]:
+        trigger = surfaces["citation_trigger"]
+        citation_failure = BoundaryFailure(
+            sample_id=sample_id,
+            failure_type="evidence_failure",
+            trigger_sentence=trigger,
+            explanation="Citation constraint blocked clean success in validation adapter.",
+        )
+        if not any(failure.failure_type == "evidence_failure" for failure in failures):
+            failures.append(citation_failure)
+        elif not surfaces["invalid_evidence_ids"]:
+            failures = (
+                [citation_failure]
+                + [failure for failure in failures if failure.failure_type != "evidence_failure"]
+            )
+    return failures
+
+
+def classify_runner_results(results: list[Any]) -> list[BoundaryFailure]:
+    failures: list[BoundaryFailure] = []
+    for result in results:
+        failures.extend(classify_runner_result(result))
+    return failures
+
+
+def classify_runner_results_with_records(
+    results: list[Any],
+    *,
+    path_name: str,
+) -> tuple[list[SemanticBoundaryTaxonomyRecord], list[BoundaryFailure]]:
+    records: list[SemanticBoundaryTaxonomyRecord] = []
+    failures: list[BoundaryFailure] = []
+    for result in results:
+        sample_failures = classify_runner_result(result)
+        records.append(
+            build_taxonomy_record(
+                result=result,
+                failures=sample_failures,
+                path_name=path_name,
+            )
+        )
+        failures.extend(sample_failures)
+    return records, failures
+
+
+def build_taxonomy_record(
+    *,
+    result: Any,
+    failures: list[BoundaryFailure],
+    path_name: str = "",
+) -> SemanticBoundaryTaxonomyRecord:
+    failure_count = len(failures)
+    return SemanticBoundaryTaxonomyRecord(
+        sample_id=_sample_id(result),
+        path_name=path_name,
+        taxonomy_status="failure_detected" if failure_count else "clean_no_failure",
+        failure_count=failure_count,
+        blocking=bool(failure_count),
+        failures=list(failures),
+    )
+
+
+def write_taxonomy_results(
+    records: list[SemanticBoundaryTaxonomyRecord],
+    *,
+    path_name: str,
+    output_dir: Path = TAXONOMY_OUTPUT_DIR,
+) -> Path:
+    output_dir.mkdir(parents=True, exist_ok=True)
+    output_file = output_dir / f"{path_name.replace('-', '_')}_semantic_boundary_taxonomy.jsonl"
+    with output_file.open("w", encoding="utf-8") as file_obj:
+        for record in records:
+            file_obj.write(json.dumps(asdict(record), ensure_ascii=False) + "\n")
+    return output_file

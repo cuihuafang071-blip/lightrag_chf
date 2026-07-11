@@ -1,0 +1,190 @@
+{
+  "manifest_status": "provisional_pre_selective_commit",
+  "rc_identifier": "aquaculture-final-method-v1.0.0-rc1",
+  "commit_id": "PENDING_SELECTIVE_COMMIT",
+  "branch": "aquaculture-v2-experiments",
+  "current_head_before_selective_commit": "a81188f275052a43dd14dd953dd3f7ffba56fc4d",
+  "authority_file_count": 12,
+  "authority_files": [
+    {
+      "index": 1,
+      "path": "run_evidence_constrained_path_tests_v3.py",
+      "role": "evidence_constrained_rc1_runner",
+      "git_state": "tracked_modified",
+      "sha256": "19c198849571cc036e9d76e28ee4bc655ec47a82404afa33595303fe1e8e2c16",
+      "size_bytes": 311199
+    },
+    {
+      "index": 2,
+      "path": "run_structured_path_tests_v3.py",
+      "role": "direct_import_dependency_only",
+      "git_state": "tracked_modified",
+      "sha256": "c1ea5de5bd9a0e821d48ba500bcee9f2a07f53cd9fcc33f421e74e18f2ac39a4",
+      "size_bytes": 49549
+    },
+    {
+      "index": 3,
+      "path": "run_no_retrieval_tests_v3.py",
+      "role": "direct_import_dependency_only",
+      "git_state": "tracked_modified",
+      "sha256": "50848687f1e77505fb2aba71baaee5d0246d80f90788f3398b4adb7854284b95",
+      "size_bytes": 23337
+    },
+    {
+      "index": 4,
+      "path": "evidence_constrained_explanation_controller_v1.py",
+      "role": "final_method_controller",
+      "git_state": "untracked_authority",
+      "sha256": "58ef29c5956318eef97607620b95a14998e46ea75f5a52fc9387344a034d6468",
+      "size_bytes": 88455
+    },
+    {
+      "index": 5,
+      "path": "semantic_boundary_taxonomy.py",
+      "role": "semantic_boundary_taxonomy",
+      "git_state": "untracked_authority",
+      "sha256": "8e251dbbc20645a18bfb23d121688c34160cb563df857a46088985867f7c1d1e",
+      "size_bytes": 24521
+    },
+    {
+      "index": 6,
+      "path": "evaluation_engine_v1.py",
+      "role": "evaluation_authority",
+      "git_state": "untracked_authority",
+      "sha256": "a2d69d04e510ddf0040764ecb06a22b1d99ca19dd0f3c33e358a276559e1f114",
+      "size_bytes": 64887
+    },
+    {
+      "index": 7,
+      "path": "experimental_protocol_v1.py",
+      "role": "rc1_protocol_audit",
+      "git_state": "untracked_authority",
+      "sha256": "8c0db440eac97cb2e90d958a0d655ba1f672f3f92c2d0efa8bf576328429de86",
+      "size_bytes": 12426
+    },
+    {
+      "index": 8,
+      "path": "lightrag/llm/openai.py",
+      "role": "completion_wrapper_and_provider_request",
+      "git_state": "tracked_modified",
+      "sha256": "455ad445877b3b2d4e4d26ec3797715e88c634854fa5f85e5272175b4343cc95",
+      "size_bytes": 11343
+    },
+    {
+      "index": 9,
+      "path": "results_v3/final_min030_stage_result/v3_2_small_issue_focused_hold7_input.tsv",
+      "role": "frozen_hold7_input",
+      "git_state": "tracked_clean",
+      "sha256": "0bf7c8358238d4395c1ff257c9b80a9d39a8e50d0be8e51fd374fb92351811bf",
+      "size_bytes": 5569,
+      "line_count": 8,
+      "data_row_count": 7
+    },
+    {
+      "index": 10,
+      "path": "aquaculture_triples_v3.tsv",
+      "role": "frozen_triples",
+      "git_state": "tracked_clean",
+      "sha256": "17ec4c418d6be4b2454d378dbd6f8beb9882a366def88fbe8c4bc611517b7644",
+      "size_bytes": 25715,
+      "line_count": 79,
+      "data_row_count": 78
+    },
+    {
+      "index": 11,
+      "path": "aquaculture_reasoning_paths_v3.md",
+      "role": "frozen_reasoning_paths",
+      "git_state": "tracked_clean",
+      "sha256": "718934c94db880f80bae9b70543fa249d4a7ebd0d9808a6190ea2e6094700a69",
+      "size_bytes": 12735,
+      "line_count": 168
+    },
+    {
+      "index": 12,
+      "path": "results_v3/min_exec_v1/validate_bounded_final_method_controller_contract_alignment.py",
+      "role": "no_api_release_gate_harness",
+      "git_state": "untracked_authority",
+      "sha256": "2b2def9eb0e62cfc09c450577a255624227df1a35658b84816dd263a1fbfca24",
+      "size_bytes": 121538
+    }
+  ],
+  "prompt_authority": {
+    "generation_contract_sha256": "6363962481e1acd4e9ce0edddca0bf247c89de8a9f46f19a79be41e33cd2d489",
+    "build_prompt_source_sha256": "bcbca253ec24d423ea2e19625f4eaf89baefac2e2ac00b32af6f5347a375a052"
+  },
+  "execution_protocol": {
+    "protocol_version": "final_method_rc1_generation_protocol_v1",
+    "environment_bound_execution_protocol_sha256": "4ae2a15b26a81aa618325996330d892ff34e61c6084c1072b065bfec325bf8a5",
+    "model": "Qwen/Qwen2.5-14B-Instruct",
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "max_tokens": 2048,
+    "stream": false,
+    "requested_seed": 0,
+    "provider_determinism_not_guaranteed": true,
+    "frequency_penalty": 0.0,
+    "presence_penalty": 0.0,
+    "stop": null,
+    "n": 1,
+    "timeout_seconds": 180.0,
+    "sdk_retry_count": 0,
+    "wrapper_network_retry_count": 0,
+    "application_regeneration_count": 0,
+    "citation_retry_count": 0,
+    "concurrency": 1,
+    "cache_read_enabled": false,
+    "cache_write_enabled": false,
+    "fresh_output_required": true,
+    "sample_rerun_forbidden": true,
+    "wrapper_source_sha256": "455ad445877b3b2d4e4d26ec3797715e88c634854fa5f85e5272175b4343cc95",
+    "python_executable": "/Library/Frameworks/Python.framework/Versions/3.13/bin/python3",
+    "python_version": "3.13.7",
+    "openai_sdk_version": "2.31.0"
+  },
+  "fixed_sample_order": [
+    "P30_NEW_01",
+    "QV3_006",
+    "P30_NEW_04",
+    "QV3_013",
+    "P30_NEW_03",
+    "QV3_019",
+    "P30_NEW_05"
+  ],
+  "release_gates": {
+    "generation_protocol": "9/9",
+    "failure_atomicity": "6/6",
+    "invalid_surface_exclusion": "10/10",
+    "active_obligation": "19/19",
+    "canonical_provenance": "7/7",
+    "postposed_binding": "8/8",
+    "m18": "3/3",
+    "c01_c02": "2/2",
+    "synthetic_contract_cases": "35/35",
+    "method_contract_cases": "18/18",
+    "typed_safety": "10/10",
+    "protected_regressions": "86/86",
+    "immutable_stored_replay": "7/7 samples; 15/15 assertions",
+    "valid_manual_stored_object_replay": "7/7 samples; 8/8 assertions",
+    "first_mismatch": null
+  },
+  "no_secret_declaration": {
+    "credential_values_in_manifest": false,
+    "provider_endpoint_values_in_manifest": false,
+    "request_headers_in_manifest": false,
+    "local_secret_configuration_in_manifest": false
+  },
+  "known_limitations": [
+    "The manifest is provisional and intentionally records PENDING_SELECTIVE_COMMIT.",
+    "The execution protocol hash is environment-bound to the recorded Python executable/version and OpenAI SDK version.",
+    "Requested seed zero does not guarantee provider determinism.",
+    "RC1 authority covers only one fixed seven-sample evidence-constrained observation.",
+    "No current RC1 provider observation exists before a separate post-tag execution authorization."
+  ],
+  "historical_artifact_authority_exclusions": [
+    "historical API observations are not current RC1 results",
+    "dry-run outputs have no provider-observation authority",
+    "stored replay is compatibility evidence, not a fresh provider observation",
+    "synthetic and contract tests are validation evidence, not empirical provider output",
+    "historical v3.2, v3.3, and v3.4 outputs are excluded from RC1 result authority"
+  ]
+}

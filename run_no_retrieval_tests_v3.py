@@ -18,7 +18,10 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 
+from evaluation_engine_v1 import evaluate_runner_results, write_evaluation_scores
+from experimental_protocol_v1 import write_protocol_log
 from lightrag.llm.openai import openai_complete_if_cache
+from semantic_boundary_taxonomy import classify_runner_results, write_taxonomy_results
 
 
 TASKS = {"questions", "state_cases"}
@@ -31,6 +34,11 @@ DEFAULT_INPUTS = {
 DEFAULT_OUTPUTS = {
     "questions": Path("results_v3/question_no_retrieval_results_full.md"),
     "state_cases": Path("results_v3/state_case_no_retrieval_results_full.md"),
+}
+
+MIN_EXEC_DATASET_INPUTS = {
+    "hold7": Path("results_v3/final_min030_stage_result/v3_2_small_issue_focused_hold7_input.tsv"),
+    "sanity25": Path("results_v3/final_min030_stage_result/aquaculture_questions_v3_sanity25_candidate.tsv"),
 }
 
 QUESTION_VISIBLE_FIELDS = [
@@ -171,6 +179,30 @@ def parse_args() -> argparse.Namespace:
         "--dry-run",
         action="store_true",
         help="Build prompts and write output without calling the model API.",
+    )
+    parser.add_argument(
+        "--skip-dotenv",
+        action="store_true",
+        help="Do not load .env before checking required environment variables.",
+    )
+    parser.add_argument(
+        "--disable-validation-layer",
+        action="store_true",
+        help="Do not write validation-layer evaluation, taxonomy, and protocol logs.",
+    )
+    parser.add_argument(
+        "--enable-stability-controller",
+        action="store_true",
+        help=(
+            "Reserve this run for stability-controller coordination metadata. "
+            "Use run_stability_controller.py for actual N-run stability validation."
+        ),
+    )
+    parser.add_argument(
+        "--stability-runs",
+        type=int,
+        default=1,
+        help="Runner-level stability metadata only; default keeps the original single-run behavior.",
     )
     return parser.parse_args()
 
@@ -561,6 +593,63 @@ def write_results(
     output_file.write_text("\n".join(lines), encoding="utf-8")
 
 
+def write_validation_layer_outputs(results: list[RunResult]) -> dict[str, Path]:
+    path_name = "no-retrieval"
+    evaluation_scores = evaluate_runner_results(results, path_name=path_name)
+    taxonomy_failures = classify_runner_results(results)
+    evaluation_file = write_evaluation_scores(evaluation_scores, path_name=path_name)
+    taxonomy_file = write_taxonomy_results(taxonomy_failures, path_name=path_name)
+    protocol_file = write_protocol_log(
+        path_name=path_name,
+        results=results,
+        evaluations=evaluation_scores,
+        taxonomy_failures=taxonomy_failures,
+    )
+    return {
+        "evaluation_scores": evaluation_file,
+        "taxonomy_results": taxonomy_file,
+        "protocol_log": protocol_file,
+    }
+
+
+def _run_sync(coro):
+    try:
+        asyncio.get_running_loop()
+    except RuntimeError:
+        return asyncio.run(coro)
+    raise RuntimeError("Synchronous minimal-execution wrapper cannot run inside an active event loop.")
+
+
+def run_no_retrieval(
+    dataset: str,
+    *,
+    dry_run: bool = False,
+    skip_dotenv: bool = False,
+    dataset_split: str | None = None,
+    start_index: int = 1,
+    limit: int | None = None,
+) -> list[RunResult]:
+    """Minimal-execution callable wrapper for question-only no-retrieval runs."""
+
+    if dataset not in MIN_EXEC_DATASET_INPUTS:
+        raise ValueError(f"Unsupported minimal-execution dataset: {dataset}")
+    input_file = MIN_EXEC_DATASET_INPUTS[dataset]
+    records = read_input_records(
+        task="questions",
+        input_file=input_file,
+        start_index=start_index,
+        limit=limit,
+        dataset_split=dataset_split,
+    )
+    if records is None or not records:
+        return []
+    if not dry_run:
+        if not skip_dotenv:
+            load_dotenv()
+        require_env()
+    return _run_sync(run_records(task="questions", records=records, dry_run=dry_run))
+
+
 async def async_main() -> None:
     args = parse_args()
     input_file = args.input or DEFAULT_INPUTS[args.task]
@@ -577,7 +666,8 @@ async def async_main() -> None:
         return
 
     if not args.dry_run:
-        load_dotenv()
+        if not args.skip_dotenv:
+            load_dotenv()
         require_env()
 
     started_at = datetime.now()
@@ -598,6 +688,15 @@ async def async_main() -> None:
         dry_run=args.dry_run,
         results=results,
     )
+    if not args.disable_validation_layer:
+        validation_outputs = write_validation_layer_outputs(results)
+        for label, path in validation_outputs.items():
+            print(f"Validation {label}: {path}")
+    if args.enable_stability_controller or args.stability_runs != 1:
+        print(
+            "Stability controller is not run from this runner; "
+            "use run_stability_controller.py for explicit N-run validation."
+        )
     print(f"Results saved to: {output_file}")
 
 
