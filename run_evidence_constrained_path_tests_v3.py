@@ -30,6 +30,8 @@ from evidence_constrained_explanation_controller_v1 import (
     MissingEdgeExpectation,
     SupportState,
     SupportStateExpectation,
+    RC1_ACCEPTANCE_CONTRACT_VERSION,
+    RC2_ACCEPTANCE_CONTRACT_VERSION,
     build_generation_contract,
     run_evidence_constrained_controller,
     scan_alias_surfaces,
@@ -48,6 +50,8 @@ from lightrag.llm.openai import (
 )
 from run_no_retrieval_tests_v3 import detect_risks
 from semantic_boundary_taxonomy import (
+    RC2_POLARITY_CLASSIFIER_VERSION,
+    classify_action_occurrences,
     classify_runner_results_with_records,
     write_taxonomy_results,
 )
@@ -501,6 +505,11 @@ def parse_args() -> argparse.Namespace:
         "--final-method-rc1-protocol",
         action="store_true",
         help="Enable the frozen one-shot final-method RC1 hold7 generation protocol.",
+    )
+    parser.add_argument(
+        "--final-method-rc2-acceptance-contract",
+        action="store_true",
+        help="Explicitly enable the versioned RC2 acceptance contract; never implied by RC1 protocol or sample text.",
     )
     parser.add_argument(
         "--concurrency",
@@ -1253,6 +1262,11 @@ def build_frozen_evidence_scope(
         relation_licenses=assigned_licenses,
         support_state_expectations=tuple(support_expectations),
         missing_edge_expectations=tuple(missing_expectations),
+        frozen_any_partial=partial_support,
+        frozen_any_needs_review=needs_review,
+        frozen_missing_edge_keys=tuple(
+            item.expectation_key for item in missing_expectations
+        ),
     )
 
 
@@ -4136,6 +4150,35 @@ def detect_all_non_evidence_risks(
     )
 
 
+def detect_all_non_evidence_risks_rc2(
+    answer: str,
+    gate_context: list[str],
+    dry_run: bool,
+) -> list[str]:
+    """RC2 acceptance-only risk surface using the shared occurrence authority."""
+
+    legacy = detect_all_non_evidence_risks(answer, gate_context, dry_run)
+    assessment = classify_action_occurrences(answer)
+    hard_literals = {item.literal for item in assessment.occurrences if item.hard}
+    nonhard_literals = {item.literal for item in assessment.occurrences if not item.hard}
+    retained: list[str] = []
+    for risk in legacy:
+        if not (
+            risk.startswith("chinese_semantic_fail:P0:")
+            or risk.startswith("chinese_semantic_fail:P1:")
+        ):
+            retained.append(risk)
+            continue
+        term = risk.rsplit(":", 1)[-1]
+        nonhard = any(term in literal or literal in term for literal in nonhard_literals)
+        hard = any(term in literal or literal in term for literal in hard_literals)
+        if nonhard and not hard:
+            retained.append(f"chinese_semantic_warning:P2:{term}")
+        else:
+            retained.append(risk)
+    return list(dict.fromkeys(retained))
+
+
 def build_empty_canonicalization_audit(
     *,
     canonicalization_enabled: bool,
@@ -5584,6 +5627,7 @@ async def run_records(
     v3_4_use_conservative_skeleton_template: bool,
     final_method_convergence_mode: bool,
     rc1_protocol: RC1GenerationProtocol | None = None,
+    final_method_rc2_acceptance_contract: bool = False,
 ) -> list[EvidenceQuestionResult]:
     triple_texts = [triple.search_text() for triple in triples]
     path_texts = [path.search_text() for path in paths]
@@ -6237,22 +6281,32 @@ async def run_records(
                 citation_constraint_check.citation_constraint_failure_reasons
             ),
         )
+        method_risk_detector = (
+            detect_all_non_evidence_risks_rc2
+            if final_method_rc2_acceptance_contract
+            else detect_all_non_evidence_risks
+        )
         method_controller_audit = run_evidence_constrained_controller(
             raw_answer=raw_alias_answer,
             evidence_scope=frozen_evidence_scope,
             raw_citation=raw_method_citation,
-            raw_semantic_risks=detect_all_non_evidence_risks(
+            raw_semantic_risks=method_risk_detector(
                 answer=raw_alias_answer,
                 gate_context=v3_2_gate_context,
                 dry_run=dry_run,
             ),
             citation_validator=method_citation_validator,
-            semantic_detector=lambda candidate: detect_all_non_evidence_risks(
+            semantic_detector=lambda candidate: method_risk_detector(
                 answer=candidate,
                 gate_context=v3_2_gate_context,
                 dry_run=dry_run,
             ),
             independent_positive_action_detector=has_independent_positive_contribution,
+            acceptance_contract_version=(
+                RC2_ACCEPTANCE_CONTRACT_VERSION
+                if final_method_rc2_acceptance_contract
+                else RC1_ACCEPTANCE_CONTRACT_VERSION
+            ),
         )
         answer = method_controller_audit.selected_answer
         if answer != raw_alias_answer:
@@ -6393,7 +6447,28 @@ def serialize_method_controller_audit(
 ) -> str:
     """Pure stable formatting of retained citation and controller audit objects."""
 
-    audit_families = (
+    def legacy_compatible_payload(value):
+        rc2_only_keys = {
+            "material_class",
+            "material_class_reason",
+            "governance_literal_version",
+            "stable_blocker_codes",
+            "occurrence_polarity",
+            "polarity_classifier_version",
+        }
+        if isinstance(value, dict):
+            return {
+                key: legacy_compatible_payload(item)
+                for key, item in value.items()
+                if key not in rc2_only_keys
+            }
+        if isinstance(value, list):
+            return [legacy_compatible_payload(item) for item in value]
+        if isinstance(value, tuple):
+            return [legacy_compatible_payload(item) for item in value]
+        return value
+
+    audit_families = [
         (
             "alias_surface_scan_json",
             asdict(raw_citation_constraint_audit.alias_surface_scan),
@@ -6443,9 +6518,54 @@ def serialize_method_controller_audit(
                 "after": asdict(method.boundary_risks_after),
             },
         ),
-    )
+    ]
+    if method.acceptance_contract_version == RC2_ACCEPTANCE_CONTRACT_VERSION:
+        audit_families.append(
+            (
+                "rc2_acceptance_contract_json",
+                {
+                    "acceptance_contract_version": method.acceptance_contract_version,
+                    "audit_schema_version": method.audit_schema_version,
+                    "polarity_classifier_version": method.boundary_risks_after.polarity_classifier_version,
+                    "active_authority_snapshot": (
+                        asdict(method.active_authority_snapshot)
+                        if method.active_authority_snapshot is not None
+                        else None
+                    ),
+                    "effective_scope_before": (
+                        asdict(method.effective_scope_before)
+                        if method.effective_scope_before is not None
+                        else None
+                    ),
+                    "effective_scope_after": (
+                        asdict(method.effective_scope_after)
+                        if method.effective_scope_after is not None
+                        else None
+                    ),
+                    "attachment_plan": (
+                        asdict(method.attachment_plan)
+                        if method.attachment_plan is not None
+                        else None
+                    ),
+                    "selected_answer_provenance": (
+                        asdict(method.selected_answer_provenance)
+                        if method.selected_answer_provenance is not None
+                        else None
+                    ),
+                    "action_occurrence_polarity": [
+                        asdict(item) for item in method.boundary_risks_after.occurrence_polarity
+                    ],
+                    "relation_occurrence_polarity": [
+                        asdict(item) for item in method.relation_scope_after.occurrence_polarity
+                    ],
+                    "stable_blocker_codes": list(method.stable_blocker_codes),
+                },
+            )
+        )
     lines: list[str] = []
     for heading, payload in audit_families:
+        if method.acceptance_contract_version != RC2_ACCEPTANCE_CONTRACT_VERSION:
+            payload = legacy_compatible_payload(payload)
         lines.extend(
             (
                 f"#### {heading}",
@@ -6802,6 +6922,14 @@ def write_results(
                 "### Evidence-Constrained Explanation Method Controller",
                 "",
                 f"- controller_version：{method.controller_version}",
+                *(
+                    [
+                        f"- acceptance_contract_version：{method.acceptance_contract_version}",
+                        f"- polarity_classifier_version：{method.boundary_risks_after.polarity_classifier_version}",
+                    ]
+                    if method.acceptance_contract_version == RC2_ACCEPTANCE_CONTRACT_VERSION
+                    else []
+                ),
                 f"- scope_frozen：{'yes' if method.evidence_scope.scope_frozen else 'no'}",
                 f"- allowed_aliases：{format_id_list(method.evidence_scope.allowed_aliases)}",
                 f"- primary_aliases：{format_id_list(method.evidence_scope.primary_aliases)}",
@@ -7211,6 +7339,9 @@ async def async_main() -> None:
         v3_4_use_conservative_skeleton_template=args.v3_4_use_conservative_skeleton_template,
         final_method_convergence_mode=args.final_method_convergence_mode,
         rc1_protocol=rc1_protocol,
+        final_method_rc2_acceptance_contract=(
+            args.final_method_rc2_acceptance_contract
+        ),
     )
     ended_at = datetime.now()
     elapsed_seconds = time.perf_counter() - started

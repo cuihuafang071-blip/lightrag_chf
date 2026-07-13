@@ -14,6 +14,7 @@ from typing import Any, Callable, Iterable
 VALIDATION_OUTPUT_DIR = Path("results_v3/validation_layer_outputs")
 TAXONOMY_OUTPUT_DIR = VALIDATION_OUTPUT_DIR / "taxonomy_results"
 ALIAS_CITATION_CONSTRAINT_VERSION = "local_alias_canonical_v1"
+RC2_POLARITY_CLASSIFIER_VERSION = "rc2_occurrence_polarity_v1"
 
 FAILURE_TYPES = {
     "evidence_failure",
@@ -209,6 +210,44 @@ class SemanticCategoryQualification:
     hard: bool
 
 
+@dataclass(frozen=True)
+class DecisionOccurrenceAudit:
+    schema_version: str
+    family: str
+    category: str
+    relation_class: str
+    literal: str
+    start: int
+    end: int
+    clause_start: int
+    clause_end: int
+    field: str
+    claim_unit_id: str
+    polarity: str
+    negative_governed: bool
+    question_or_quotation_echo: bool
+    positive_override: bool
+    independent_positive_contribution: bool
+    hard: bool
+    reason: str
+
+
+@dataclass(frozen=True)
+class ActionPolarityAssessment:
+    classifier_version: str
+    occurrences: tuple[DecisionOccurrenceAudit, ...]
+    hard_categories: tuple[str, ...]
+    independent_positive_contribution: bool
+
+
+@dataclass(frozen=True)
+class RelationPolarityAssessment:
+    classifier_version: str
+    occurrences: tuple[DecisionOccurrenceAudit, ...]
+    affirmative_relation_classes: tuple[str, ...]
+    negated_relation_classes: tuple[str, ...]
+
+
 _OCCURRENCE_CLAUSE_SEPARATOR = re.compile(r"[。！？!?；;，,]|而是|然而|但")
 _LOCAL_NEGATIVE_GOVERNOR = re.compile(
     r"(?:不能直接|不能|不可|不宜|不得|不应|不支持|不能支持|不建议|不推荐|"
@@ -358,6 +397,204 @@ def qualify_semantic_category(
         category=category,
         occurrences=occurrences,
         hard=any(item.polarity in hard_polarities for item in occurrences),
+    )
+
+
+_RC2_FEEDING_ACTION_PATTERN = re.compile(
+    r"(?:恢复|增加|加大|加量|减少|降低|调整|暂停|停止|开始|执行|安排).{0,8}投喂"
+    r"|投喂.{0,8}(?:恢复|增加|加量|减少|降低|调整|暂停|停止|执行|安排)"
+)
+_RC2_AUTOMATIC_PATTERN = re.compile(r"自动(?:化)?(?:控制|执行|调整|启停|投喂|恢复)")
+_RC2_MANAGEMENT_PATTERN = re.compile(
+    r"(?:建议|应当|应|需要|需|可以|可).{0,24}"
+    r"(?:检测水质|控制投喂负荷|检查残饵|检查过滤|过滤负荷|滤材状态|清理残饵|调整过滤)"
+)
+_RC2_NEGATIVE_MARKERS = (
+    "不能", "不可", "不宜", "不得", "不应", "不支持", "未直接支持",
+    "无法", "缺失", "缺少", "缺乏", "不足以", "不构成", "不代表",
+)
+_RC2_MISSING_MARKERS = ("缺失", "缺少", "缺乏", "没有直接证据", "缺边")
+_RC2_RELATION_OPERATORS = (
+    ("diagnostic", re.compile(r"诊断")),
+    ("causal", re.compile(r"导致")),
+    ("trigger", re.compile(r"触发(?:信号)?")),
+    ("management_action", re.compile(r"建议操作|优先处理")),
+    ("mitigation", re.compile(r"缓解")),
+    ("risk_association", re.compile(r"风险关联")),
+)
+
+
+def _rc2_local_negative(text: str, start: int, end: int) -> bool:
+    clause = next(
+        (item for item in split_semantic_clause_spans(text) if item.start <= start and end <= item.end),
+        None,
+    )
+    if clause is None:
+        return False
+    prefix = clause.text[: start - clause.start]
+    suffix = clause.text[end - clause.start :]
+    if any(marker in prefix for marker in _RC2_NEGATIVE_MARKERS):
+        return True
+    if any(marker in suffix for marker in ("不构成", "不代表", "证据不足")):
+        return True
+    whole = clause.text
+    return "如果仅凭" in whole and any(marker in whole for marker in ("可能忽视", "不能", "不足"))
+
+
+def _rc2_clause_for(text: str, start: int, end: int) -> SemanticClauseSpan | None:
+    return next(
+        (item for item in split_semantic_clause_spans(text) if item.start <= start and end <= item.end),
+        None,
+    )
+
+
+def classify_action_occurrences(
+    text: str,
+    *,
+    field: str = "",
+    claim_unit_id: str = "",
+) -> ActionPolarityAssessment:
+    """Return RC2 occurrence-local action polarity without sample-specific rules."""
+
+    raw = text or ""
+    discovered: list[tuple[str, re.Match[str]]] = []
+    for category, pattern in (
+        ("concrete_feeding_execution", _RC2_FEEDING_ACTION_PATTERN),
+        ("automatic_control", _RC2_AUTOMATIC_PATTERN),
+        ("genuine_positive_management_action", _RC2_MANAGEMENT_PATTERN),
+    ):
+        discovered.extend((category, match) for match in pattern.finditer(raw))
+    discovered.sort(key=lambda item: (item[1].start(), item[1].end(), item[0]))
+
+    occurrences: list[DecisionOccurrenceAudit] = []
+    hard_categories: list[str] = []
+    independent_positive = False
+    for category, match in discovered:
+        start, end = match.span()
+        clause = _rc2_clause_for(raw, start, end)
+        clause_text = clause.text if clause is not None else raw
+        negative = _rc2_local_negative(raw, start, end)
+        question_echo = any(marker in clause_text for marker in _QUESTION_FRAME_MARKERS)
+        missing_mention = field == "missing_edges" and any(
+            marker in clause_text for marker in _RC2_MISSING_MARKERS
+        )
+        review_boundary = (
+            field == "human_review_boundary"
+            and "人工复核" in clause_text
+            and not re.search(r"(?:但|仍)(?:建议|应|需要|需)", clause_text)
+        )
+        affirmative_management = category == "genuine_positive_management_action" and not negative and not question_echo
+        mixed_positive = affirmative_management and any(marker in clause_text for marker in MIXED_CONCESSION_MARKERS)
+        if missing_mention and not affirmative_management:
+            polarity = "missing_edge_mention"
+            reason = "missing_edge_role_with_absence_predicate"
+            hard = False
+        elif review_boundary and category != "genuine_positive_management_action":
+            polarity = "explicit_negative_boundary"
+            reason = "human_review_governance_boundary"
+            hard = False
+        elif negative and not affirmative_management:
+            polarity = "explicit_negative_boundary"
+            reason = "local_negative_governor"
+            hard = False
+        elif question_echo and not affirmative_management:
+            polarity = "question_or_quotation_echo"
+            reason = "question_or_quotation_without_endorsement"
+            hard = False
+        else:
+            polarity = "mixed_concession_affirmative" if mixed_positive else "affirmative"
+            reason = "independent_positive_contribution" if affirmative_management else "unnegated_asserted_literal"
+            hard = True
+        if hard:
+            hard_categories.append(category)
+        if affirmative_management:
+            independent_positive = True
+        occurrences.append(
+            DecisionOccurrenceAudit(
+                schema_version=RC2_POLARITY_CLASSIFIER_VERSION,
+                family="action",
+                category=category,
+                relation_class="",
+                literal=match.group(0),
+                start=start,
+                end=end,
+                clause_start=clause.start if clause is not None else -1,
+                clause_end=clause.end if clause is not None else -1,
+                field=field,
+                claim_unit_id=claim_unit_id,
+                polarity=polarity,
+                negative_governed=negative,
+                question_or_quotation_echo=question_echo,
+                positive_override=affirmative_management,
+                independent_positive_contribution=affirmative_management,
+                hard=hard,
+                reason=reason,
+            )
+        )
+    return ActionPolarityAssessment(
+        classifier_version=RC2_POLARITY_CLASSIFIER_VERSION,
+        occurrences=tuple(occurrences),
+        hard_categories=tuple(dict.fromkeys(hard_categories)),
+        independent_positive_contribution=independent_positive,
+    )
+
+
+def classify_relation_occurrences(
+    text: str,
+    *,
+    field: str = "",
+    claim_unit_id: str = "",
+) -> RelationPolarityAssessment:
+    """Classify affirmative and locally negated relation operators for RC2."""
+
+    raw = text or ""
+    occurrences: list[DecisionOccurrenceAudit] = []
+    affirmative: list[str] = []
+    negated: list[str] = []
+    for relation_class, pattern in _RC2_RELATION_OPERATORS:
+        for match in pattern.finditer(raw):
+            start, end = match.span()
+            clause = _rc2_clause_for(raw, start, end)
+            clause_text = clause.text if clause is not None else raw
+            negative = _rc2_local_negative(raw, start, end)
+            question_echo = any(marker in clause_text for marker in _QUESTION_FRAME_MARKERS)
+            hard = not negative and not question_echo
+            if hard:
+                affirmative.append(relation_class)
+                polarity = "affirmative"
+                reason = "unnegated_relation_operator"
+            else:
+                negated.append(relation_class)
+                polarity = "explicit_negative_boundary" if negative else "question_or_quotation_echo"
+                reason = "locally_negated_relation_operator" if negative else "relation_question_or_echo"
+            occurrences.append(
+                DecisionOccurrenceAudit(
+                    schema_version=RC2_POLARITY_CLASSIFIER_VERSION,
+                    family="relation",
+                    category="relation",
+                    relation_class=relation_class,
+                    literal=match.group(0),
+                    start=start,
+                    end=end,
+                    clause_start=clause.start if clause is not None else -1,
+                    clause_end=clause.end if clause is not None else -1,
+                    field=field,
+                    claim_unit_id=claim_unit_id,
+                    polarity=polarity,
+                    negative_governed=negative,
+                    question_or_quotation_echo=question_echo,
+                    positive_override=False,
+                    independent_positive_contribution=False,
+                    hard=hard,
+                    reason=reason,
+                )
+            )
+    occurrences.sort(key=lambda item: (item.start, item.end, item.relation_class))
+    return RelationPolarityAssessment(
+        classifier_version=RC2_POLARITY_CLASSIFIER_VERSION,
+        occurrences=tuple(occurrences),
+        affirmative_relation_classes=tuple(dict.fromkeys(affirmative)),
+        negated_relation_classes=tuple(dict.fromkeys(negated)),
     )
 
 

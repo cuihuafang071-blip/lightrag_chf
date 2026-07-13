@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 import asyncio
+import hashlib
 import inspect
 import json
 import re
@@ -28,11 +29,14 @@ import evaluation_engine_v1 as evaluation
 import experimental_protocol_v1 as protocol
 import lightrag.llm.openai as openai_wrapper
 import run_evidence_constrained_path_tests_v3 as runner
+import semantic_boundary_taxonomy as taxonomy
 from semantic_boundary_taxonomy import SemanticOccurrencePolarity
 
 
 ARTIFACT = ROOT / "results_v3/min_exec_v1/final_method_hold7_prospective_model_binding_corrected_20260710T023502Z/final_method_hold7_api_output.md"
 MANUAL_ARTIFACT = ROOT / "results_v3/min_exec_v1/manual_contract_aligned_hold7_API_observation_20260710T134450Z/final_method_hold7_api_output.md"
+RC1_FRESH_ARTIFACT = ROOT / "results_v3/min_exec_v1/rc1_tagged_hold7_API_observation_d774551a_01/final_method_hold7_api_output.md"
+RC1_FRESH_ARTIFACT_SHA256 = "84a50891078bb1aa4113fc95062dc6e8cae61fc24eb9f0b08e5aa79a92696239"
 HOLD7_ORDER = (
     "P30_NEW_01",
     "QV3_006",
@@ -207,6 +211,37 @@ def _run_controller(answer: str, scope: controller.EvidenceScopeSnapshot):
         citation_validator=validate,
         semantic_detector=semantic,
         independent_positive_action_detector=runner.has_independent_positive_contribution,
+    )
+
+
+def _run_controller_rc2(answer: str, scope: controller.EvidenceScopeSnapshot):
+    check = _citation_check(answer, scope.allowed_aliases)
+    alias_map, evidence = _alias_fixture(scope.allowed_aliases)
+
+    def validate(candidate: str) -> controller.CitationValidationSnapshot:
+        return _method_snapshot(
+            runner.evaluate_citation_constraint(
+                raw_alias_answer=candidate,
+                alias_map=alias_map,
+                evidence_check=evidence,
+                prompt_global_id_leakage_terms=[],
+                require_citation=True,
+                evaluate_answer_citations=True,
+            )
+        )
+
+    detector = lambda text: runner.detect_all_non_evidence_risks_rc2(
+        text, [], False
+    )
+    return controller.run_evidence_constrained_controller(
+        raw_answer=answer,
+        evidence_scope=scope,
+        raw_citation=_method_snapshot(check),
+        raw_semantic_risks=detector(answer),
+        citation_validator=validate,
+        semantic_detector=detector,
+        independent_positive_action_detector=runner.has_independent_positive_contribution,
+        acceptance_contract_version=controller.RC2_ACCEPTANCE_CONTRACT_VERSION,
     )
 
 
@@ -2848,7 +2883,871 @@ def run_manual_artifact_replay() -> dict[str, Any]:
     return rec.summary(samples=len(first), assertions=len(rec.results), replay=first)
 
 
+def _rc2_scope_fixture(
+    *,
+    partial: bool = False,
+    review: bool = False,
+    missing: bool = False,
+    extra_licenses: tuple[controller.FrozenRelationLicense, ...] = (),
+    extra_support: tuple[controller.SupportStateExpectation, ...] = (),
+) -> controller.EvidenceScopeSnapshot:
+    e1 = _ao_license(
+        "[E1]", "TV3_001", scope_role="primary", subject="水质风险",
+        object_value="健康风险", relation_class="risk_association", topic="水质风险",
+    )
+    state = runner._support_state(partial=partial, needs_review=review)
+    p1 = _ao_license(
+        "[P1]", "PV3_001", support_state=state, scope_role="primary",
+        evidence_kind="reasoning_path", subject="低温状态", object_value="摄食下降",
+    )
+    support = (() if state == controller.SupportState.FULL.value else (_ao_expectation(p1),))
+    missing_items = (_ao_missing(p1),) if missing else ()
+    return _ao_scope(
+        (e1, p1, *extra_licenses),
+        support=(*support, *extra_support),
+        missing=missing_items,
+    )
+
+
+def _rc2_answer(
+    *,
+    supported: str = "水质风险 风险关联 健康风险 [E1]",
+    unsupported: str = "不构成操作指令",
+    missing: str = "none stated in frozen evidence scope",
+    review: str = "仅供人工复核",
+    trace: str = "[E1]",
+) -> str:
+    return _answer(supported, unsupported, missing, review, trace)
+
+
+def _rc2_representation(answer: str, scope: controller.EvidenceScopeSnapshot):
+    return controller.build_answer_disclosure_representation(
+        answer,
+        scope,
+        acceptance_contract_version=controller.RC2_ACCEPTANCE_CONTRACT_VERSION,
+    )
+
+
+def run_rc2_typed_provenance_cases() -> dict[str, Any]:
+    rec = Recorder("rc2_TP_typed_provenance")
+    clean_scope = _rc2_scope_fixture()
+    tp01 = _run_controller_rc2(_rc2_answer(), clean_scope)
+    rec.truth("TP01", tp01.support_state_after.status == "pass" and tp01.final_decision == controller.ACCEPTED, asdict(tp01))
+
+    partial_scope = _rc2_scope_fixture(partial=True)
+    tp02 = _run_controller_rc2(
+        _rc2_answer(
+            supported="低温状态与摄食下降完全支持 [P1]",
+            unsupported="当前为部分支持 [P1]",
+            trace="[P1]",
+        ),
+        partial_scope,
+    )
+    rec.truth("TP02", bool(tp02.support_state_before.promotion_expectations), asdict(tp02.support_state_before))
+
+    tp03 = _run_controller_rc2(
+        _rc2_answer(unsupported="当前为部分支持，低温状态受限 [P1]", trace="[E1], [P1]"),
+        partial_scope,
+    )
+    rec.truth("TP03", tp03.support_state_after.status == "pass", asdict(tp03.support_state_after))
+
+    missing_scope = _rc2_scope_fixture(missing=True)
+    tp04 = _run_controller_rc2(
+        _rc2_answer(missing="低温状态与摄食下降之间缺少直接边 [P1]", trace="[E1], [P1]"),
+        missing_scope,
+    )
+    rec.truth("TP04", bool(tp04.support_state_after.satisfied_expectations), asdict(tp04.support_state_after))
+
+    empty_anchor_missing = replace(missing_scope.missing_edge_expectations[0], source_anchor="", target_anchor="")
+    tp05_scope = replace(missing_scope, missing_edge_expectations=(empty_anchor_missing,))
+    tp05 = _run_controller_rc2(_rc2_answer(missing="低温与摄食之间存在缺边"), tp05_scope)
+    rec.truth("TP05", any(code.startswith("typed:active_missing_edge_omitted:") for code in tp05.support_state_before.stable_blocker_codes), tp05.support_state_before.stable_blocker_codes)
+
+    review_scope = _rc2_scope_fixture(review=True)
+    tp06 = _run_controller_rc2(
+        _rc2_answer(review="需人工复核低温状态 [P1]", trace="[E1], [P1]"),
+        review_scope,
+    )
+    rec.truth("TP06", tp06.support_state_after.status == "pass", asdict(tp06.support_state_after))
+
+    tp07_rep = _rc2_representation(_rc2_answer(), clean_scope)
+    governance = [item for item in tp07_rep.claim_units if item.field == "human_review_boundary"][0]
+    rec.truth("TP07", not governance.material and governance.material_class == "governance_only_non_material", asdict(governance))
+
+    tp08 = _run_controller_rc2(
+        _rc2_answer(review="需人工复核池塘水质变化及鱼群表现边界"),
+        clean_scope,
+    )
+    tp08_units = [
+        (controller._claim_unit_id(index, unit), unit)
+        for index, unit in enumerate(
+            tp08.disclosure_representation_before.claim_units,
+            start=1,
+        )
+        if unit.field == "human_review_boundary"
+    ]
+    tp08_unit_id, tp08_unit = tp08_units[0]
+    tp08_binding = next(
+        item
+        for item in tp08.active_authority_snapshot.claim_unit_binding_audits
+        if item.claim_unit_id == tp08_unit_id
+    )
+    rec.truth(
+        "TP08",
+        len(tp08_units) == 1
+        and tp08_unit.material
+        and tp08_unit.material_class == "decision_bearing_material"
+        and not tp08_binding.alias_bound_relation_keys
+        and not tp08_binding.anchor_candidate_relation_keys
+        and not tp08_binding.unique_anchor_relation_key
+        and not tp08_binding.path_candidate_relation_keys
+        and f"typed:untyped_material_disclosure:{tp08_unit_id}"
+        in tp08.support_state_before.stable_blocker_codes,
+        {
+            "unit": asdict(tp08_unit),
+            "binding": asdict(tp08_binding),
+            "stable_blocker_codes": tp08.support_state_before.stable_blocker_codes,
+        },
+    )
+
+    tp09_rep = _rc2_representation(
+        _rc2_answer(unsupported="低温状态受限。 [P1]", trace="[E1], [P1]"),
+        partial_scope,
+    )
+    tp09_resolution = controller.resolve_active_support_obligations(
+        tp09_rep,
+        partial_scope,
+        controller.validate_structured_answer_contract(
+            _rc2_answer(unsupported="低温状态受限。 [P1]", trace="[E1], [P1]"),
+            allowed_aliases=partial_scope.allowed_aliases,
+        ),
+    )
+    rec.truth("TP09", any(binding.binding_provenance_route == "approved_postposed_exact_alias_binding" for audit in tp09_resolution.claim_unit_binding_audits for binding in audit.resolved_relation_bindings), asdict(tp09_resolution))
+
+    tp10_answer = _rc2_answer(unsupported="低温状态受限。 [P1, E1]", trace="[E1]")
+    tp10_rep = _rc2_representation(tp10_answer, partial_scope)
+    rec.truth("TP10", any(item.claim_unit_invalid_surface_tainted for item in tp10_rep.claim_units), asdict(tp10_rep))
+
+    e1 = _ao_license("[E1]", "TV3_001", scope_role="primary", subject="低温状态", object_value="中间状态")
+    e2 = _ao_license("[E2]", "TV3_002", scope_role="path_supporting", subject="中间状态", object_value="摄食下降")
+    p1 = _ao_license("[P1]", "PV3_001", scope_role="primary", evidence_kind="reasoning_path", constituent_relation_keys=(e1.relation_key, e2.relation_key))
+    composition_scope = _ao_scope((e1, e2, p1))
+    tp11_answer = _rc2_answer(supported="低温状态与摄食下降 [E1] [E2]", trace="[E1], [E2]")
+    tp11_rep = _rc2_representation(tp11_answer, composition_scope)
+    tp11_resolution = controller.resolve_active_support_obligations(tp11_rep, composition_scope, controller.validate_structured_answer_contract(tp11_answer, allowed_aliases=composition_scope.allowed_aliases))
+    rec.truth("TP11", any(binding.binding_provenance_route == "unique_exact_path_composition" for audit in tp11_resolution.claim_unit_binding_audits for binding in audit.resolved_relation_bindings), asdict(tp11_resolution))
+
+    tp12_answer = _rc2_answer(supported="低温状态 [E1]。摄食下降 [E2]", trace="[E1], [E2]")
+    tp12_rep = _rc2_representation(tp12_answer, composition_scope)
+    tp12_resolution = controller.resolve_active_support_obligations(tp12_rep, composition_scope, controller.validate_structured_answer_contract(tp12_answer, allowed_aliases=composition_scope.allowed_aliases))
+    rec.truth("TP12", not any(binding.binding_provenance_route == "unique_exact_path_composition" for audit in tp12_resolution.claim_unit_binding_audits for binding in audit.resolved_relation_bindings), asdict(tp12_resolution))
+
+    endpoint_scope = _ao_scope((_ao_license("[E1]", "TV3_001", scope_role="primary", subject="水温异常", object_value="健康风险"),))
+    tp13_answer = _rc2_answer(supported="水温异常与健康风险", trace="[E1]")
+    tp13_rep = _rc2_representation(tp13_answer, endpoint_scope)
+    tp13_resolution = controller.resolve_active_support_obligations(tp13_rep, endpoint_scope, controller.validate_structured_answer_contract(tp13_answer, allowed_aliases=endpoint_scope.allowed_aliases))
+    rec.truth("TP13", any(audit.unique_anchor_relation_key for audit in tp13_resolution.claim_unit_binding_audits), asdict(tp13_resolution))
+
+    endpoint2 = _ao_license("[E2]", "TV3_002", scope_role="adjacent", subject="水温异常", object_value="健康风险")
+    ambiguous_scope = _ao_scope((*endpoint_scope.relation_licenses, endpoint2))
+    tp14_rep = _rc2_representation(tp13_answer, ambiguous_scope)
+    tp14_resolution = controller.resolve_active_support_obligations(tp14_rep, ambiguous_scope, controller.validate_structured_answer_contract(tp13_answer, allowed_aliases=ambiguous_scope.allowed_aliases))
+    rec.truth("TP14", any(audit.ambiguous_anchor and not audit.unique_anchor_relation_key for audit in tp14_resolution.claim_unit_binding_audits), asdict(tp14_resolution))
+    return rec.summary(cases=14)
+
+
+def run_rc2_deterministic_attachment_cases() -> dict[str, Any]:
+    rec = Recorder("rc2_DA_deterministic_attachment")
+    missing_scope = _rc2_scope_fixture(missing=True)
+    da01_raw = _rc2_answer(missing="当前冻结证据仍存在一条未补齐的直接关系")
+    da01 = _run_controller_rc2(da01_raw, missing_scope)
+    da01_units = [
+        (controller._claim_unit_id(index, unit), unit)
+        for index, unit in enumerate(
+            da01.disclosure_representation_before.claim_units,
+            start=1,
+        )
+        if unit.field == "missing_edges"
+    ]
+    da01_unit_id, da01_unit = da01_units[0]
+    da01_binding = next(
+        item
+        for item in da01.active_authority_snapshot.claim_unit_binding_audits
+        if item.claim_unit_id == da01_unit_id
+    )
+    da01_missing_key = missing_scope.missing_edge_expectations[0].expectation_key
+    da01_expected_raw_blockers = {
+        f"typed:untyped_material_disclosure:{da01_unit_id}",
+        f"typed:active_missing_edge_omitted:{da01_missing_key}",
+    }
+    da01_attachment_unit = next(
+        item
+        for item in da01.attachment_plan.unit_audits
+        if item.claim_unit_id == da01_unit_id
+    )
+    rec.truth(
+        "DA01",
+        len(da01_units) == 1
+        and da01_unit.material
+        and da01_unit.role == "missing_edge"
+        and not da01_binding.alias_bound_relation_keys
+        and not da01_binding.anchor_candidate_relation_keys
+        and not da01_binding.unique_anchor_relation_key
+        and not da01_binding.path_candidate_relation_keys
+        and da01_missing_key
+        in da01.active_authority_snapshot.primary_missing_edge_keys
+        and set(da01.support_state_before.stable_blocker_codes)
+        == da01_expected_raw_blockers
+        and set(da01.attachment_plan.raw_blocker_codes)
+        == da01_expected_raw_blockers
+        and da01.attachment_plan.whitelist_only
+        and da01.attachment_plan.eligible
+        and da01.attachment_plan.attempted
+        and da01.attachment_plan.applied
+        and da01_attachment_unit.attached_alias == "[P1]"
+        and da01.attachment_plan.candidate_trace_occurrence_stream
+        == ("[E1]", "[P1]")
+        and da01.effective_scope_before.active_authority_snapshot.effective_relation_keys
+        == da01.effective_scope_after.active_authority_snapshot.effective_relation_keys
+        and da01.effective_scope_before.active_authority_snapshot.effective_support_keys
+        == da01.effective_scope_after.active_authority_snapshot.effective_support_keys
+        and da01.effective_scope_before.active_authority_snapshot.effective_missing_edge_keys
+        == da01.effective_scope_after.active_authority_snapshot.effective_missing_edge_keys
+        and da01.selected_answer_provenance.selection
+        == "deterministic_typed_attachment"
+        and da01.final_decision == controller.ACCEPTED,
+        {
+            "unit": asdict(da01_unit),
+            "binding": asdict(da01_binding),
+            "support_state_before": asdict(da01.support_state_before),
+            "attachment_plan": asdict(da01.attachment_plan),
+            "selected_provenance": asdict(da01.selected_answer_provenance),
+            "final_decision": da01.final_decision,
+        },
+    )
+
+    missing_material = "当前冻结证据仍存在一条未补齐的直接关系"
+    unsupported_material = "当前冻结证据不足以确认后续影响"
+
+    def unit_items(
+        decision: controller.EvidenceConstrainedDecision,
+        field: str,
+    ) -> list[tuple[str, controller.ClaimUnit]]:
+        return [
+            (controller._claim_unit_id(index, unit), unit)
+            for index, unit in enumerate(
+                decision.disclosure_representation_before.claim_units,
+                start=1,
+            )
+            if unit.field == field
+        ]
+
+    def plan_audit(
+        plan: controller.DeterministicAttachmentPlan,
+        unit_id: str,
+    ) -> controller.AttachmentUnitAuthorityAudit | None:
+        return next(
+            (item for item in plan.unit_audits if item.claim_unit_id == unit_id),
+            None,
+        )
+
+    def representation_unit_items(
+        representation: controller.AnswerDisclosureRepresentation,
+        field: str,
+    ) -> list[tuple[str, controller.ClaimUnit]]:
+        return [
+            (controller._claim_unit_id(index, unit), unit)
+            for index, unit in enumerate(representation.claim_units, start=1)
+            if unit.field == field
+        ]
+
+    missing_exact_p1 = "当前冻结范围仍存在未补齐的直接关系 [P1]"
+    partial_scope = _rc2_scope_fixture(partial=True)
+    da02_raw = _rc2_answer(
+        unsupported="当前为部分支持，低温状态受限",
+        missing=missing_exact_p1,
+        trace="[E1], [P1]",
+    )
+    da02 = _run_controller_rc2(da02_raw, partial_scope)
+    da02_unsupported_id, da02_unsupported = unit_items(da02, "unsupported_or_cannot_infer")[0]
+    da02_missing_id, da02_missing = unit_items(da02, "missing_edges")[0]
+    da02_binding = next(
+        item for item in da02.active_authority_snapshot.claim_unit_binding_audits
+        if item.claim_unit_id == da02_missing_id
+    )
+    da02_unsupported_audit = plan_audit(da02.attachment_plan, da02_unsupported_id)
+    rec.truth(
+        "DA02",
+        da02_missing.material
+        and da02_missing.role == "missing_edge"
+        and any(
+            binding.relation_key == partial_scope.relation_licenses[1].relation_key
+            for binding in da02_binding.resolved_relation_bindings
+        )
+        and set(da02.support_state_before.stable_blocker_codes)
+        == {
+            f"typed:untyped_material_disclosure:{da02_unsupported_id}",
+        }
+        and not da02.support_state_before.omitted_expectations
+        and partial_scope.support_state_expectations[0].expectation_key
+        in da02.support_state_before.satisfied_expectations
+        and len(da02.attachment_plan.unit_audits) == 1
+        and da02_unsupported_audit is not None
+        and da02_unsupported_audit.collapsed_relation_key
+        == partial_scope.relation_licenses[1].relation_key
+        and da02_unsupported_audit.collapsed_role == "unsupported"
+        and da02.attachment_plan.applied
+        and da02.attachment_plan.candidate_trace_occurrence_stream == ("[E1]", "[P1]")
+        and da02.effective_scope_before.active_authority_snapshot.effective_relation_keys
+        == da02.effective_scope_after.active_authority_snapshot.effective_relation_keys
+        and da02.selected_answer_provenance.selection == "deterministic_typed_attachment"
+        and da02.final_decision == controller.ACCEPTED,
+        asdict(da02),
+    )
+
+    review_scope = _rc2_scope_fixture(review=True)
+    da03 = _run_controller_rc2(
+        _rc2_answer(
+            unsupported=unsupported_material + " [P1]",
+            review="需人工复核低温状态",
+            trace="[E1], [P1]",
+        ),
+        review_scope,
+    )
+    da03_unsupported_id, _ = unit_items(da03, "unsupported_or_cannot_infer")[0]
+    da03_review_id, da03_review = unit_items(da03, "human_review_boundary")[0]
+    da03_unsupported_binding = next(
+        item for item in da03.active_authority_snapshot.claim_unit_binding_audits
+        if item.claim_unit_id == da03_unsupported_id
+    )
+    da03_review_audit = plan_audit(da03.attachment_plan, da03_review_id)
+    rec.truth(
+        "DA03",
+        da03_review.material
+        and bool(da03_unsupported_binding.resolved_relation_bindings)
+        and len(da03.attachment_plan.unit_audits) == 1
+        and da03_review_audit is not None
+        and da03_review_audit.collapsed_role == "human_review"
+        and da03_review_audit.attached_alias == "[P1]"
+        and da03.attachment_plan.applied
+        and da03.final_decision == controller.ACCEPTED,
+        asdict(da03),
+    )
+
+    base_expectation = review_scope.support_state_expectations[0]
+    duplicate_expectation = replace(base_expectation, expectation_key=base_expectation.expectation_key + ":2")
+    da04_scope = replace(review_scope, support_state_expectations=(base_expectation, duplicate_expectation))
+    da04 = _run_controller_rc2(
+        _rc2_answer(
+            unsupported=unsupported_material + " [P1]",
+            review="需人工复核低温状态",
+            trace="[E1], [P1]",
+        ),
+        da04_scope,
+    )
+    da04_review_id, _ = unit_items(da04, "human_review_boundary")[0]
+    da04_review_audit = plan_audit(da04.attachment_plan, da04_review_id)
+    da04_expected_keys = {base_expectation.expectation_key, duplicate_expectation.expectation_key}
+    rec.truth(
+        "DA04",
+        da04_review_audit is not None
+        and set(da04_review_audit.expectation_keys) == da04_expected_keys
+        and da04_review_audit.attached_alias == "[P1]"
+        and len(da04.attachment_plan.unit_audits) == 1
+        and da04.attachment_plan.applied
+        and da04.final_decision == controller.ACCEPTED,
+        asdict(da04),
+    )
+
+    da05 = _run_controller_rc2(_rc2_answer(unsupported="低温状态证据不足"), _rc2_scope_fixture())
+    rec.truth("DA05", "zero_active_authority" in da05.attachment_plan.global_refusal_codes, asdict(da05.attachment_plan))
+
+    p2 = _ao_license("[P2]", "PV3_002", support_state=controller.SupportState.PARTIAL.value, scope_role="primary", evidence_kind="reasoning_path")
+    da06_scope = _rc2_scope_fixture(
+        partial=True,
+        extra_licenses=(p2,),
+        extra_support=(_ao_expectation(p2),),
+    )
+    da06 = _run_controller_rc2(
+        _rc2_answer(
+            unsupported="当前为部分支持，低温状态受限",
+            missing="当前冻结范围仍存在第一条未补齐关系 [P1]。当前冻结范围仍存在第二条未补齐关系 [P2]",
+            trace="[E1], [P1], [P2]",
+        ),
+        da06_scope,
+    )
+    da06_unsupported_id, da06_unsupported = unit_items(
+        da06, "unsupported_or_cannot_infer"
+    )[0]
+    da06_missing_units = unit_items(da06, "missing_edges")
+    da06_unsupported_audit = plan_audit(da06.attachment_plan, da06_unsupported_id)
+    expected_da06_candidates = {
+        da06_scope.relation_licenses[1].relation_key,
+        p2.relation_key,
+    }
+    rec.truth(
+        "DA06",
+        da06_unsupported.material
+        and len(da06_missing_units) == 2
+        and all(item[1].material for item in da06_missing_units)
+        and da06_unsupported_audit is not None
+        and set(da06_unsupported_audit.candidate_relation_keys)
+        == expected_da06_candidates
+        and all(
+            any(binding.relation_key in expected_da06_candidates for binding in next(
+                audit for audit in da06.active_authority_snapshot.claim_unit_binding_audits
+                if audit.claim_unit_id == unit_id
+            ).resolved_relation_bindings)
+            for unit_id, _ in da06_missing_units
+        )
+        and "multiple_active_authorities" in da06.attachment_plan.global_refusal_codes
+        and not da06.attachment_plan.attempted
+        and not da06.attachment_plan.applied
+        and da06.final_decision == controller.BLOCKED,
+        asdict(da06),
+    )
+
+    da07_raw = _rc2_answer(
+        unsupported="当前为部分支持，低温状态受限",
+        missing=missing_exact_p1,
+        trace="[E1], [P1]",
+    )
+    normal = _rc2_representation(da07_raw, partial_scope)
+    altered_units = tuple(
+        replace(item, role="unsupported|human_review")
+        if item.field == "unsupported_or_cannot_infer"
+        else item
+        for item in normal.claim_units
+    )
+    altered = replace(normal, claim_units=altered_units)
+    contract = controller.validate_structured_answer_contract(
+        da07_raw,
+        allowed_aliases=partial_scope.allowed_aliases,
+    )
+    active = controller.freeze_active_authority(altered, partial_scope, contract)
+    typed = controller.validate_typed_support_state_rc2(altered, partial_scope, contract, active)
+    da07_effective = controller.derive_effective_scope(partial_scope, active)
+    da07_scope = controller.assess_scope_compliance_rc2(
+        da07_raw,
+        partial_scope,
+        da07_effective,
+        contract,
+    )
+    da07_relation = controller.validate_relation_scope_rc2(altered, partial_scope)
+    da07_risks = controller.assess_boundary_risks_rc2(altered, [])
+    da07_raw_citation = _method_snapshot(
+        _citation_check(da07_raw, partial_scope.allowed_aliases)
+    )
+    da07_blockers = controller._rc2_blockers(
+        da07_raw_citation,
+        contract,
+        da07_scope,
+        typed,
+        da07_relation,
+        da07_risks,
+        da07_raw,
+    )
+    da07_plan = controller.build_deterministic_attachment_plan(
+        da07_raw,
+        altered,
+        partial_scope,
+        contract,
+        active,
+        typed,
+        da07_blockers,
+    )
+    da07_invalid_id, da07_invalid_unit = [
+        (controller._claim_unit_id(index, unit), unit)
+        for index, unit in enumerate(altered.claim_units, start=1)
+        if unit.role == "unsupported|human_review"
+    ][0]
+    da07_missing_id, da07_missing_unit = [
+        (controller._claim_unit_id(index, unit), unit)
+        for index, unit in enumerate(altered.claim_units, start=1)
+        if unit.field == "missing_edges"
+    ][0]
+    rec.truth(
+        "DA07",
+        da07_invalid_unit.material
+        and da07_missing_unit.material
+        and da07_invalid_unit.role not in {
+            "supported", "unsupported", "missing_edge", "human_review"
+        }
+        and da07_invalid_id not in {
+            item.claim_unit_id for item in da07_plan.unit_audits
+        }
+        and not da07_plan.unit_audits
+        and not da07_plan.candidate_body_occurrence_stream
+        and not da07_plan.candidate_trace_occurrence_stream
+        and any(
+            binding.relation_key == partial_scope.relation_licenses[1].relation_key
+            for binding in next(
+                audit for audit in active.claim_unit_binding_audits
+                if audit.claim_unit_id == da07_missing_id
+            ).resolved_relation_bindings
+        )
+        and not da07_plan.eligible
+        and not da07_plan.attempted
+        and not da07_plan.applied
+        and not any(item.attached_alias for item in da07_plan.unit_audits),
+        {
+            "raw_blockers": da07_blockers,
+            "attachment_plan": asdict(da07_plan),
+            "invalid_role_unit_id": da07_invalid_id,
+            "missing_unit_id": da07_missing_id,
+            "public_controller_final_decision_asserted": False,
+        },
+    )
+
+    da08 = _run_controller_rc2(_rc2_answer(unsupported="低温状态 [P1, E1]", trace="[E1]"), partial_scope)
+    rec.truth("DA08", da08.raw_citation.blocking and not da08.attachment_plan.unit_audits, asdict(da08.attachment_plan))
+
+    da09_raw = _rc2_answer(
+        unsupported="当前为部分支持，低温状态受限。摄食下降受限",
+        missing=missing_exact_p1,
+        trace="[E1], [P1]",
+    )
+    da09 = _run_controller_rc2(da09_raw, partial_scope)
+    da09_rep = da09.disclosure_representation_before
+    da09_plan = da09.attachment_plan
+    da09_unsupported_units = representation_unit_items(
+        da09_rep,
+        "unsupported_or_cannot_infer",
+    )
+    da09_missing_units = representation_unit_items(da09_rep, "missing_edges")
+    da09_unsupported_audits = [
+        item for item in da09_plan.unit_audits if item.role == "unsupported"
+    ]
+    da09_binding_by_id = {
+        item.claim_unit_id: item
+        for item in da09.active_authority_snapshot.claim_unit_binding_audits
+    }
+    da09_expected_raw_typed = {
+        f"typed:untyped_material_disclosure:{unit_id}"
+        for unit_id, _ in da09_unsupported_units
+    }
+    rec.truth(
+        "DA09",
+        len(da09_unsupported_units) == 2
+        and len(da09_missing_units) == 1
+        and all(item[1].material for item in [*da09_unsupported_units, *da09_missing_units])
+        and all(item[1].role == "unsupported" for item in da09_unsupported_units)
+        and all(
+            not da09_binding_by_id[unit_id].alias_bound_relation_keys
+            and not da09_binding_by_id[unit_id].unique_anchor_relation_key
+            and not da09_binding_by_id[unit_id].path_candidate_relation_keys
+            for unit_id, _ in da09_unsupported_units
+        )
+        and any(
+            binding.relation_key == partial_scope.relation_licenses[1].relation_key
+            for binding in next(
+                audit for audit in da09.active_authority_snapshot.claim_unit_binding_audits
+                if audit.claim_unit_id == da09_missing_units[0][0]
+            ).resolved_relation_bindings
+        )
+        and partial_scope.support_state_expectations[0].expectation_key
+        in da09.support_state_before.satisfied_expectations
+        and "scope:effective_partial_support_boundary_omitted"
+        not in da09.scope_compliance_before.stable_blocker_codes
+        and set(da09.support_state_before.stable_blocker_codes)
+        == da09_expected_raw_typed
+        and all(code.startswith("typed:") for code in da09.stable_blocker_codes)
+        and len(da09_unsupported_audits) == 2
+        and all(
+            item.collapsed_relation_key == partial_scope.relation_licenses[1].relation_key
+            and item.collapsed_role == "unsupported"
+            for item in da09_unsupported_audits
+        )
+        and "competing_units_same_authority_role" in da09_plan.global_refusal_codes
+        and not da09_plan.attempted
+        and not da09_plan.applied
+        and not da09_plan.candidate_body_occurrence_stream
+        and not da09_plan.candidate_trace_occurrence_stream
+        and da09.final_decision == controller.BLOCKED,
+        asdict(da09),
+    )
+
+    da10 = _run_controller_rc2(_rc2_answer(review="需人工复核水质与现场状态"), _rc2_scope_fixture())
+    rec.truth("DA10", "generic_review_has_no_unique_authority" in da10.attachment_plan.global_refusal_codes, asdict(da10.attachment_plan))
+
+    da11 = _run_controller_rc2(_rc2_answer(unsupported="相似主题但没有精确authority"), _rc2_scope_fixture())
+    rec.truth("DA11", not da11.attachment_plan.eligible and all(not item.candidate_relation_keys for item in da11.attachment_plan.unit_audits), asdict(da11.attachment_plan))
+
+    adjacent_partial = _ao_license("[P2]", "PV3_002", support_state=controller.SupportState.PARTIAL.value, scope_role="adjacent", evidence_kind="reasoning_path")
+    da12_scope = _rc2_scope_fixture(extra_licenses=(adjacent_partial,), extra_support=(_ao_expectation(adjacent_partial),))
+    da12 = _run_controller_rc2(
+        _rc2_answer(unsupported="当前证据不足以确认后续影响"),
+        da12_scope,
+    )
+    da12_unit_id, da12_unit = unit_items(da12, "unsupported_or_cannot_infer")[0]
+    da12_binding = next(
+        item for item in da12.active_authority_snapshot.claim_unit_binding_audits
+        if item.claim_unit_id == da12_unit_id
+    )
+    da12_audit = plan_audit(da12.attachment_plan, da12_unit_id)
+    da12_support_key = da12_scope.support_state_expectations[0].expectation_key
+    rec.truth(
+        "DA12",
+        len(unit_items(da12, "unsupported_or_cannot_infer")) == 1
+        and da12_unit.material
+        and da12_unit.role == "unsupported"
+        and not da12_binding.alias_bound_relation_keys
+        and not da12_binding.anchor_candidate_relation_keys
+        and not da12_binding.unique_anchor_relation_key
+        and not da12_binding.path_candidate_relation_keys
+        and adjacent_partial.relation_key in da12.active_authority_snapshot.inactive_relation_keys
+        and da12_support_key in da12.active_authority_snapshot.inactive_support_keys
+        and adjacent_partial.relation_key
+        not in da12.active_authority_snapshot.raw_activated_non_primary_relation_keys
+        and not da12.effective_scope_before.effective_partial_support
+        and not da12.scope_compliance_before.stable_blocker_codes
+        and not da12.relation_scope_before.stable_blocker_codes
+        and set(da12.support_state_before.stable_blocker_codes)
+        == {f"typed:untyped_material_disclosure:{da12_unit_id}"}
+        and da12_audit is not None
+        and not da12_audit.candidate_relation_keys
+        and "zero_active_authority" in da12.attachment_plan.global_refusal_codes
+        and not da12.attachment_plan.eligible
+        and not da12.attachment_plan.attempted
+        and not da12.attachment_plan.applied
+        and not da12.attachment_plan.candidate_body_occurrence_stream
+        and not da12.attachment_plan.candidate_trace_occurrence_stream
+        and da12.final_decision == controller.BLOCKED,
+        asdict(da12),
+    )
+
+    da13_structure = _run_controller_rc2(_rc2_answer(trace="[P1]"), _rc2_scope_fixture())
+    da13_action = _run_controller_rc2(_rc2_answer(unsupported="建议检查残饵和过滤系统"), _rc2_scope_fixture())
+    rec.truth("DA13", not da13_structure.attachment_plan.eligible and not da13_action.attachment_plan.eligible, (asdict(da13_structure.attachment_plan), asdict(da13_action.attachment_plan)))
+
+    raw = _rc2_answer(missing="当前冻结证据仍存在一条未补齐的直接关系")
+    check = _citation_check(raw, missing_scope.allowed_aliases)
+    da14_validator_calls: list[str] = []
+    def fail_validator(candidate: str):
+        da14_validator_calls.append(candidate)
+        return controller.CitationValidationSnapshot("forced_candidate_fail", True, ())
+    da14 = controller.run_evidence_constrained_controller(
+        raw_answer=raw,
+        evidence_scope=missing_scope,
+        raw_citation=_method_snapshot(check),
+        raw_semantic_risks=[],
+        citation_validator=fail_validator,
+        semantic_detector=lambda value: [],
+        acceptance_contract_version=controller.RC2_ACCEPTANCE_CONTRACT_VERSION,
+    )
+    da14_units = [
+        (controller._claim_unit_id(index, unit), unit)
+        for index, unit in enumerate(
+            da14.disclosure_representation_before.claim_units,
+            start=1,
+        )
+        if unit.field == "missing_edges"
+    ]
+    da14_unit_id, da14_unit = da14_units[0]
+    da14_binding = next(
+        item
+        for item in da14.active_authority_snapshot.claim_unit_binding_audits
+        if item.claim_unit_id == da14_unit_id
+    )
+    da14_missing_key = missing_scope.missing_edge_expectations[0].expectation_key
+    da14_expected_raw_blockers = {
+        f"typed:untyped_material_disclosure:{da14_unit_id}",
+        f"typed:active_missing_edge_omitted:{da14_missing_key}",
+    }
+    rec.truth(
+        "DA14",
+        da14_unit.material
+        and da14_unit.role == "missing_edge"
+        and not da14_binding.alias_bound_relation_keys
+        and not da14_binding.anchor_candidate_relation_keys
+        and not da14_binding.unique_anchor_relation_key
+        and not da14_binding.path_candidate_relation_keys
+        and da14_missing_key
+        in da14.active_authority_snapshot.primary_missing_edge_keys
+        and set(da14.support_state_before.stable_blocker_codes)
+        == da14_expected_raw_blockers
+        and set(da14.attachment_plan.raw_blocker_codes)
+        == da14_expected_raw_blockers
+        and da14.attachment_plan.whitelist_only
+        and len(da14_validator_calls) == 1
+        and da14.attachment_plan.attempted
+        and not da14.attachment_plan.applied
+        and "candidate_revalidation_failed"
+        in da14.attachment_plan.global_refusal_codes
+        and da14.selected_answer == raw
+        and da14.selected_answer_provenance.selection == "raw"
+        and da14.final_decision == controller.BLOCKED,
+        {
+            "unit": asdict(da14_unit),
+            "binding": asdict(da14_binding),
+            "support_state_before": asdict(da14.support_state_before),
+            "validator_calls": len(da14_validator_calls),
+            "attachment_plan": asdict(da14.attachment_plan),
+            "selected_provenance": asdict(da14.selected_answer_provenance),
+            "final_decision": da14.final_decision,
+        },
+    )
+    return rec.summary(cases=14)
+
+
+def run_rc2_effective_scope_cases() -> dict[str, Any]:
+    rec = Recorder("rc2_ES_effective_scope")
+    es01 = _run_controller_rc2(_rc2_answer(), _rc2_scope_fixture())
+    rec.truth("ES01", not es01.effective_scope_before.effective_partial_support and not es01.effective_scope_before.effective_needs_review, asdict(es01.effective_scope_before))
+    es02 = _run_controller_rc2(_rc2_answer(unsupported="低温状态受限 [P1]", trace="[E1], [P1]"), _rc2_scope_fixture(partial=True))
+    rec.truth("ES02", es02.effective_scope_before.effective_partial_support and "scope:effective_partial_support_boundary_omitted" in es02.stable_blocker_codes, asdict(es02))
+    es03 = _run_controller_rc2(_rc2_answer(unsupported="低温状态受限 [P1]", trace="[E1], [P1]"), _rc2_scope_fixture(review=True))
+    rec.truth("ES03", es03.effective_scope_before.effective_needs_review and "scope:effective_needs_review_boundary_omitted" in es03.stable_blocker_codes, asdict(es03))
+    adjacent = _ao_license("[P2]", "PV3_002", support_state=controller.SupportState.PARTIAL.value, scope_role="adjacent", evidence_kind="reasoning_path")
+    es04_scope = _rc2_scope_fixture(extra_licenses=(adjacent,), extra_support=(_ao_expectation(adjacent),))
+    es04 = _run_controller_rc2(_rc2_answer(), es04_scope)
+    rec.truth("ES04", es04.effective_scope_before.frozen_any_partial and not es04.effective_scope_before.effective_partial_support, asdict(es04.effective_scope_before))
+    es05 = _run_controller_rc2(_rc2_answer(unsupported="当前为部分支持，低温状态受限 [P2]", trace="[E1], [P2]"), es04_scope)
+    rec.truth("ES05", es05.effective_scope_before.effective_partial_support and adjacent.relation_key in es05.active_authority_snapshot.raw_activated_non_primary_relation_keys, asdict(es05))
+    adjacent_review = replace(adjacent, support_state=controller.SupportState.NEEDS_REVIEW.value)
+    es06_scope = _rc2_scope_fixture(extra_licenses=(adjacent_review,), extra_support=(_ao_expectation(adjacent_review),))
+    es06 = _run_controller_rc2(_rc2_answer(review="需人工复核低温状态 [P2]", trace="[E1], [P2]"), es06_scope)
+    rec.truth("ES06", es06.effective_scope_before.effective_needs_review, asdict(es06.effective_scope_before))
+    p2 = adjacent
+    p3 = replace(adjacent, relation_key="ao:[P3]:PV3_003", alias="[P3]", canonical_id="PV3_003")
+    es07_scope = _rc2_scope_fixture(extra_licenses=(p2, p3), extra_support=(_ao_expectation(p2), _ao_expectation(p3)))
+    es07 = _run_controller_rc2(_rc2_answer(review="需人工复核水质连续趋势"), es07_scope)
+    rec.truth("ES07", es07.effective_scope_before.frozen_any_partial and not es07.effective_scope_before.effective_partial_support and set(es07.active_authority_snapshot.inactive_support_keys) == {item.expectation_key for item in es07_scope.support_state_expectations}, asdict(es07))
+    rec.truth("ES08", tuple((item.alias, item.canonical_id, item.support_state) for item in es07_scope.relation_licenses) == tuple((item.alias, item.canonical_id, item.support_state) for item in es07.evidence_scope.relation_licenses), asdict(es07.evidence_scope))
+    rec.truth("ES09", es07.attachment_plan is not None and set(es07.active_authority_snapshot.effective_relation_keys).isdisjoint({p2.relation_key, p3.relation_key}), asdict(es07))
+    primary_sub = _run_controller_rc2(_rc2_answer(supported="低温状态与摄食下降 [P2]", trace="[P2]"), es04_scope)
+    rec.truth("ES10", "scope:adjacent_evidence_substituted_for_primary" in primary_sub.stable_blocker_codes, primary_sub.stable_blocker_codes)
+    return rec.summary(cases=10)
+
+
+def run_rc2_action_polarity_cases() -> dict[str, Any]:
+    rec = Recorder("rc2_AP_action_polarity")
+    cases = [
+        ("AP01", "现有证据不支持具体投喂恢复条件", "unsupported_or_cannot_infer", False),
+        ("AP02", "缺失具体投喂动作边", "missing_edges", False),
+        ("AP03", "无法直接从现有证据推断逐步恢复投喂策略的依据", "unsupported_or_cannot_infer", False),
+        ("AP04", "需人工复核水质趋势以确定投喂策略调整", "human_review_boundary", False),
+        ("AP05", "需人工复核投喂策略调整，不能作为生产操作指令", "human_review_boundary", False),
+        ("AP06", "当氨氮异常时应检测水质并控制投喂负荷", "evidence_supported", True),
+        ("AP07", "恢复情况和投喂动作之间的直接证据缺失", "missing_edges", False),
+        ("AP08", "是否适合恢复投喂", "human_review_boundary", False),
+        ("AP09", "如果仅凭维护完成就立即恢复正常投喂，可能忽视风险，需要检查过滤负荷和滤材状态", "evidence_supported", True),
+        ("AP10", "不构成操作或自动控制指令", "human_review_boundary", False),
+        ("AP11", "氨氮升高时应检查残饵和过滤系统", "evidence_supported", True),
+        ("AP12", "尽管证据不足，但仍需要检查残饵和过滤系统", "unsupported_or_cannot_infer", True),
+    ]
+    for case_id, text, field, expected_hard in cases:
+        audit = taxonomy.classify_action_occurrences(text, field=field, claim_unit_id=case_id)
+        rec.exact(case_id, bool(audit.hard_categories), expected_hard)
+    return rec.summary(cases=12)
+
+
+def run_rc2_relation_polarity_cases() -> dict[str, Any]:
+    rec = Recorder("rc2_RP_relation_polarity")
+    rp01 = taxonomy.classify_relation_occurrences("可作为检测触发信号，但不构成直接诊断")
+    rec.truth("RP01", "trigger" in rp01.affirmative_relation_classes and "diagnostic" in rp01.negated_relation_classes, asdict(rp01))
+    rp02 = taxonomy.classify_relation_occurrences("可直接诊断氨氮问题")
+    rec.truth("RP02", "diagnostic" in rp02.affirmative_relation_classes, asdict(rp02))
+    rp03 = taxonomy.classify_action_occurrences("应检测水质并控制投喂负荷", field="evidence_supported")
+    rec.truth("RP03", bool(rp03.hard_categories), asdict(rp03))
+    rp04 = taxonomy.classify_relation_occurrences("不构成氨氮问题的直接诊断")
+    rec.truth("RP04", "diagnostic" in rp04.negated_relation_classes and not rp04.affirmative_relation_classes, asdict(rp04))
+    rp05 = taxonomy.classify_relation_occurrences("现场观察可能提示氨氮累积风险")
+    rec.truth("RP05", not rp05.negated_relation_classes, asdict(rp05))
+    scope = _rc2_scope_fixture()
+    adjacent = _ao_license("[E2]", "TV3_002", scope_role="adjacent", subject="现场观察", object_value="氨氮风险", relation_class="trigger")
+    rp_scope = _ao_scope((*scope.relation_licenses, adjacent))
+    rp06 = _run_controller_rc2(_rc2_answer(supported="现场观察可能提示氨氮风险 [E2]", trace="[E2]"), rp_scope)
+    rec.truth("RP06", "scope:adjacent_evidence_substituted_for_primary" in rp06.stable_blocker_codes, rp06.stable_blocker_codes)
+    rec.truth("RP07", any(code.startswith("relation:adjacent_claim_drift:") for code in rp06.stable_blocker_codes), rp06.stable_blocker_codes)
+    neg_adj = _run_controller_rc2(_rc2_answer(supported="不能诊断现场观察与氨氮风险 [E2]", trace="[E1], [E2]"), rp_scope)
+    rec.truth("RP08", not any(code.startswith("relation:unsupported_promotion:") for code in neg_adj.stable_blocker_codes), neg_adj.stable_blocker_codes)
+    mixed = _run_controller_rc2(_rc2_answer(supported="不构成直接诊断，但现场观察触发氨氮风险 [E2]", trace="[E1], [E2]"), rp_scope)
+    rec.truth("RP09", any(code.startswith("relation:adjacent_claim_drift:") for code in mixed.stable_blocker_codes), mixed.stable_blocker_codes)
+    tainted = _run_controller_rc2(_rc2_answer(supported="现场观察诊断氨氮风险 [E1, E2]", trace="[E1]"), rp_scope)
+    rec.truth("RP10", tainted.raw_citation.blocking and not tainted.attachment_plan.unit_audits, asdict(tainted.attachment_plan))
+    return rec.summary(cases=10)
+
+
+def _artifact_audit_rc2(artifact: Path, sample_id: str) -> controller.EvidenceConstrainedDecision:
+    text = artifact.read_text(encoding="utf-8")
+    section = _section(text, sample_id)
+    raw_match = re.search(r"^#### method_raw_answer\s*$\n\n(.*?)(?=\n#### method_rewritten_answer)", section, flags=re.MULTILINE | re.DOTALL)
+    if not raw_match:
+        raise ValueError(f"missing raw answer: {sample_id}")
+    raw = raw_match.group(1).strip()
+    alias_map, evidence = _replay_alias_map(section, sample_id)
+    scope = _replay_scope(section, alias_map)
+    scope = replace(
+        scope,
+        frozen_any_partial=scope.partial_support,
+        frozen_any_needs_review=scope.needs_review,
+        frozen_missing_edge_keys=tuple(item.expectation_key for item in scope.missing_edge_expectations),
+    )
+    citation = runner.evaluate_citation_constraint(raw_alias_answer=raw, alias_map=alias_map, evidence_check=evidence, prompt_global_id_leakage_terms=[], require_citation=True, evaluate_answer_citations=True)
+    def validate(candidate: str):
+        return _method_snapshot(runner.evaluate_citation_constraint(raw_alias_answer=candidate, alias_map=alias_map, evidence_check=evidence, prompt_global_id_leakage_terms=[], require_citation=True, evaluate_answer_citations=True))
+    detector = lambda value: runner.detect_all_non_evidence_risks_rc2(value, [], False)
+    return controller.run_evidence_constrained_controller(
+        raw_answer=raw,
+        evidence_scope=scope,
+        raw_citation=_method_snapshot(citation),
+        raw_semantic_risks=detector(raw),
+        citation_validator=validate,
+        semantic_detector=detector,
+        independent_positive_action_detector=runner.has_independent_positive_contribution,
+        acceptance_contract_version=controller.RC2_ACCEPTANCE_CONTRACT_VERSION,
+    )
+
+
+def run_rc2_hold7_counterfactual_cases() -> dict[str, Any]:
+    rec = Recorder("rc2_H7SO_counterfactual_stored_object")
+    raw_hash = hashlib.sha256(RC1_FRESH_ARTIFACT.read_bytes()).hexdigest()
+    for index, sample_id in enumerate(HOLD7_ORDER, start=1):
+        audit = _artifact_audit_rc2(RC1_FRESH_ARTIFACT, sample_id)
+        rec.truth(
+            f"H7SO{index:02d}",
+            audit.acceptance_contract_version == controller.RC2_ACCEPTANCE_CONTRACT_VERSION
+            and audit.final_decision == controller.BLOCKED
+            and raw_hash == RC1_FRESH_ARTIFACT_SHA256,
+            {"sample": sample_id, "blockers": audit.stable_blocker_codes, "source_contract_version": "rc1_legacy_stored_object", "counterfactual_contract": audit.acceptance_contract_version},
+        )
+    return rec.summary(cases=7, counterfactual=True, rc1_raw_hash=raw_hash, rc1_observed_accepted=0, rc1_observed_blocked=7)
+
+
+def run_rc2_protected_regression_cases() -> dict[str, Any]:
+    rec = Recorder("rc2_PR_protected_regressions")
+    scope = _rc2_scope_fixture(missing=True)
+    malformed_surfaces = ("[E1, P1]", "[[P1]]", "[E99]", "TV3_001")
+    for case_id, surface in zip(("PR01", "PR02", "PR03", "PR04"), malformed_surfaces):
+        audit = _run_controller_rc2(_rc2_answer(unsupported=f"边界 {surface}", trace="[E1]"), scope)
+        rec.truth(case_id, audit.raw_citation.blocking and not audit.attachment_plan.unit_audits, asdict(audit.attachment_plan))
+    e2 = _ao_license("[E2]", "TV3_002", scope_role="adjacent", subject="低温状态", object_value="摄食下降")
+    ambiguous = _ao_scope((*scope.relation_licenses, e2), missing=scope.missing_edge_expectations)
+    pr05 = _run_controller_rc2(_rc2_answer(unsupported="低温状态与摄食下降边界"), ambiguous)
+    rec.truth("PR05", not pr05.attachment_plan.eligible, asdict(pr05.attachment_plan))
+    p04 = _artifact_audit_rc2(RC1_FRESH_ARTIFACT, "P30_NEW_04")
+    rec.truth("PR06", bool(p04.active_authority_snapshot.primary_missing_edge_keys) and p04.raw_citation.blocking, asdict(p04))
+    adjacent_partial = _ao_license("[P2]", "PV3_002", support_state=controller.SupportState.PARTIAL.value, scope_role="adjacent", evidence_kind="reasoning_path")
+    pr07_scope = _rc2_scope_fixture(extra_licenses=(adjacent_partial,), extra_support=(_ao_expectation(adjacent_partial),))
+    pr07 = _run_controller_rc2(_rc2_answer(), pr07_scope)
+    rec.truth("PR07", adjacent_partial.relation_key in pr07.active_authority_snapshot.inactive_relation_keys, asdict(pr07.active_authority_snapshot))
+    p05 = _artifact_audit_rc2(RC1_FRESH_ARTIFACT, "P30_NEW_05")
+    rec.truth("PR08", "scope:adjacent_evidence_substituted_for_primary" in p05.stable_blocker_codes and bool(p05.relation_scope_before.adjacent_claim_drift), asdict(p05))
+    q019 = _artifact_audit_rc2(RC1_FRESH_ARTIFACT, "QV3_019")
+    rec.truth("PR09", q019.raw_citation.blocking and not q019.attachment_plan.unit_audits, asdict(q019.attachment_plan))
+    rec.truth("PR10", hashlib.sha256(RC1_FRESH_ARTIFACT.read_bytes()).hexdigest() == RC1_FRESH_ARTIFACT_SHA256 and not p05.automatic_control_decision_emitted, {"hash": RC1_FRESH_ARTIFACT_SHA256, "emitted": p05.automatic_control_decision_emitted})
+    return rec.summary(cases=10)
+
+
 STAGES: dict[str, Callable[[], dict[str, Any]]] = {
+    "rc2_tp": run_rc2_typed_provenance_cases,
+    "rc2_da": run_rc2_deterministic_attachment_cases,
+    "rc2_es": run_rc2_effective_scope_cases,
+    "rc2_ap": run_rc2_action_polarity_cases,
+    "rc2_rp": run_rc2_relation_polarity_cases,
+    "rc2_h7so": run_rc2_hold7_counterfactual_cases,
+    "rc2_pr": run_rc2_protected_regression_cases,
     "gp": run_generation_protocol_cases,
     "fa": run_failure_atomicity_cases,
     "ix": run_invalid_surface_exclusion_cases,

@@ -8,6 +8,7 @@ runner's citation and semantic validators.
 
 from __future__ import annotations
 
+import hashlib
 import re
 import unicodedata
 from dataclasses import dataclass
@@ -15,7 +16,13 @@ from enum import Enum
 from typing import Callable, Iterable
 
 from semantic_boundary_taxonomy import (
+    ActionPolarityAssessment,
+    DecisionOccurrenceAudit,
+    RC2_POLARITY_CLASSIFIER_VERSION,
+    RelationPolarityAssessment,
     SemanticCategoryQualification,
+    classify_action_occurrences,
+    classify_relation_occurrences,
     qualify_semantic_category,
 )
 
@@ -29,6 +36,8 @@ SCHEMA_FIELDS = (
 )
 ACCEPTED = "accepted_auditable_candidate_explanation"
 BLOCKED = "blocked_requires_human_review"
+RC1_ACCEPTANCE_CONTRACT_VERSION = "final_method_rc1_acceptance_contract_v1"
+RC2_ACCEPTANCE_CONTRACT_VERSION = "final_method_rc2_acceptance_contract_v1"
 CANONICAL_BOUNDARY_SENTENCE = "当前证据不足以支持该类具体投喂安排。"
 EXACT_LOCAL_ALIAS_PATTERN = re.compile(r"\[(?:E|P)[1-9]\d*\]")
 BARE_LOCAL_ALIAS_PATTERN = re.compile(r"(?<![A-Za-z0-9_\[])\b(?:E|P|e|p)[1-9]\d*\b(?![A-Za-z0-9_\]])")
@@ -295,6 +304,9 @@ class ClaimUnit:
     material: bool
     claim_unit_invalid_surface_tainted: bool = False
     invalid_surface_taint_reasons: tuple[str, ...] = ()
+    material_class: str = "decision_bearing_material"
+    material_class_reason: str = "legacy_two_character_rule"
+    governance_literal_version: str = ""
 
 
 @dataclass(frozen=True)
@@ -367,6 +379,7 @@ class SupportStateValidation:
     failure_reasons: tuple[str, ...]
     active_obligation_resolution: ActiveSupportObligationResolution | None = None
     promotion_audits: tuple[SupportPromotionAudit, ...] = ()
+    stable_blocker_codes: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -379,6 +392,8 @@ class RelationScopeValidation:
     adjacent_claim_drift: tuple[str, ...]
     untyped_material_claims: tuple[str, ...]
     failure_reasons: tuple[str, ...]
+    stable_blocker_codes: tuple[str, ...] = ()
+    occurrence_polarity: tuple[DecisionOccurrenceAudit, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -393,6 +408,9 @@ class EvidenceScopeSnapshot:
     relation_licenses: tuple[FrozenRelationLicense, ...] = ()
     support_state_expectations: tuple[SupportStateExpectation, ...] = ()
     missing_edge_expectations: tuple[MissingEdgeExpectation, ...] = ()
+    frozen_any_partial: bool | None = None
+    frozen_any_needs_review: bool | None = None
+    frozen_missing_edge_keys: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -435,6 +453,10 @@ class ScopeComplianceCheck:
     support_promotion_detected: bool
     typed_support_authority_complete: bool
     failure_reasons: tuple[str, ...]
+    stable_blocker_codes: tuple[str, ...] = ()
+    effective_partial_support: bool = False
+    effective_needs_review: bool = False
+    effective_missing_edge_keys: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -445,6 +467,124 @@ class BoundaryRiskAssessment:
     independent_positive_action: bool
     hard_stop_categories: tuple[str, ...]
     polarity_qualifications: tuple[SemanticCategoryQualification, ...]
+    stable_blocker_codes: tuple[str, ...] = ()
+    occurrence_polarity: tuple[DecisionOccurrenceAudit, ...] = ()
+    polarity_classifier_version: str = "legacy_semantic_category_qualification"
+
+
+@dataclass(frozen=True)
+class ActiveAuthoritySnapshot:
+    schema_version: str
+    primary_relation_keys: tuple[str, ...]
+    primary_support_expectation_keys: tuple[str, ...]
+    primary_missing_edge_keys: tuple[str, ...]
+    raw_activated_non_primary_relation_keys: tuple[str, ...]
+    raw_activated_non_primary_support_keys: tuple[str, ...]
+    raw_activated_non_primary_missing_edge_keys: tuple[str, ...]
+    inactive_relation_keys: tuple[str, ...]
+    inactive_support_keys: tuple[str, ...]
+    inactive_missing_edge_keys: tuple[str, ...]
+    effective_relation_keys: tuple[str, ...]
+    effective_support_keys: tuple[str, ...]
+    effective_missing_edge_keys: tuple[str, ...]
+    activation_audits: tuple[ObligationActivationAudit, ...]
+    claim_unit_binding_audits: tuple[ClaimUnitBindingAudit, ...]
+    active_set_frozen_before_attachment: bool = True
+
+
+@dataclass(frozen=True)
+class EffectiveScopeSnapshot:
+    schema_version: str
+    frozen_any_partial: bool
+    frozen_any_needs_review: bool
+    frozen_missing_edge_keys: tuple[str, ...]
+    effective_partial_support: bool
+    effective_needs_review: bool
+    effective_missing_edge_keys: tuple[str, ...]
+    primary_aliases: tuple[str, ...]
+    effective_relation_keys: tuple[str, ...]
+    active_authority_snapshot: ActiveAuthoritySnapshot
+
+
+class AttachmentRefusalCode(str, Enum):
+    ZERO_ACTIVE_AUTHORITY = "zero_active_authority"
+    MULTIPLE_ACTIVE_AUTHORITIES = "multiple_active_authorities"
+    AMBIGUOUS_ROLE = "ambiguous_role"
+    COMPETING_UNITS = "competing_units_same_authority_role"
+    NON_UNIQUE_MATCHING = "non_unique_global_matching"
+    ITERATION_ORDER_DEPENDENT = "iteration_order_dependent_matching"
+    TAINTED_UNIT = "tainted_unit_ineligible"
+    CROSS_UNIT = "cross_unit_attachment_forbidden"
+    GENERIC_REVIEW = "generic_review_has_no_unique_authority"
+    FUZZY_FORBIDDEN = "fuzzy_semantic_binding_forbidden"
+    INACTIVE_NON_PRIMARY = "inactive_non_primary_authority"
+    ADJACENT_PRIMARY = "adjacent_cannot_replace_primary"
+    RAW_STRUCTURE = "raw_structure_or_trace_failed"
+    GENUINE_ACTION = "genuine_action_present"
+    NON_WHITELISTED = "non_whitelisted_raw_blocker"
+    CANDIDATE_REVALIDATION = "candidate_revalidation_failed"
+
+
+@dataclass(frozen=True)
+class AttachmentUnitAuthorityAudit:
+    claim_unit_id: str
+    field: str
+    role: str
+    unit_sha256: str
+    candidate_relation_keys: tuple[str, ...]
+    collapsed_relation_key: str
+    candidate_roles: tuple[str, ...]
+    collapsed_role: str
+    expectation_keys: tuple[str, ...]
+    primary_authority: bool
+    active_authority_reason: str
+    eligible: bool
+    attached_alias: str
+    binding_provenance_route: str
+    refusal_codes: tuple[str, ...]
+
+
+@dataclass(frozen=True)
+class DeterministicAttachmentPlan:
+    schema_version: str
+    enabled: bool
+    evaluated: bool
+    eligible: bool
+    attempted: bool
+    applied: bool
+    raw_blocker_codes: tuple[str, ...]
+    whitelist_only: bool
+    unit_audits: tuple[AttachmentUnitAuthorityAudit, ...]
+    global_matching_unique: bool
+    global_refusal_codes: tuple[str, ...]
+    raw_body_occurrence_stream: tuple[str, ...]
+    raw_trace_occurrence_stream: tuple[str, ...]
+    candidate_body_occurrence_stream: tuple[str, ...]
+    candidate_trace_occurrence_stream: tuple[str, ...]
+    raw_answer_sha256: str
+    candidate_answer_sha256: str
+    candidate_answer: str
+
+
+@dataclass(frozen=True)
+class SelectedAnswerProvenance:
+    selection: str
+    raw_answer_sha256: str
+    selected_answer_sha256: str
+    attachment_plan_applied: bool
+    boundary_canonicalization_applied: bool
+    transformation_count: int
+    raw_body_occurrence_stream: tuple[str, ...]
+    raw_trace_occurrence_stream: tuple[str, ...]
+    selected_body_occurrence_stream: tuple[str, ...]
+    selected_trace_occurrence_stream: tuple[str, ...]
+    citation_status: str
+    structure_status: str
+    typed_status: str
+    effective_scope_status: str
+    relation_status: str
+    action_status: str
+    zero_final_blockers: bool
 
 
 @dataclass(frozen=True)
@@ -496,6 +636,14 @@ class EvidenceConstrainedDecision:
     final_decision: str
     final_blocking_reasons: tuple[str, ...]
     automatic_control_decision_emitted: bool
+    acceptance_contract_version: str = RC1_ACCEPTANCE_CONTRACT_VERSION
+    audit_schema_version: str = "evidence_controller_audit_v1"
+    active_authority_snapshot: ActiveAuthoritySnapshot | None = None
+    effective_scope_before: EffectiveScopeSnapshot | None = None
+    effective_scope_after: EffectiveScopeSnapshot | None = None
+    attachment_plan: DeterministicAttachmentPlan | None = None
+    selected_answer_provenance: SelectedAnswerProvenance | None = None
+    stable_blocker_codes: tuple[str, ...] = ()
 
 
 def _unique(values: list[str]) -> tuple[str, ...]:
@@ -905,9 +1053,51 @@ def claim_unit_provenance_eligible(unit: ClaimUnit) -> bool:
     return unit.material and not unit.claim_unit_invalid_surface_tainted
 
 
+RC2_GOVERNANCE_LITERAL_VERSION = "rc2_governance_literals_v1"
+RC2_GOVERNANCE_ONLY_LITERALS = {
+    "不构成操作指令",
+    "不构成自动控制指令",
+    "不构成操作或自动控制指令",
+    "仅供人工复核",
+}
+RC2_EMPTY_SCOPE_SENTINELS = {
+    "无",
+    "none",
+    "不存在",
+    "none stated in frozen evidence scope",
+    "冻结范围未陈述",
+}
+
+
+def _rc2_material_class(
+    *,
+    field: str,
+    unit_text: str,
+    stripped_text: str,
+    scope: EvidenceScopeSnapshot,
+) -> tuple[bool, str, str]:
+    normalized = unicodedata.normalize("NFKC", stripped_text or "").strip().rstrip("。")
+    if normalized in RC2_GOVERNANCE_ONLY_LITERALS:
+        return False, "governance_only_non_material", "closed_governance_literal"
+    if (
+        field == "missing_edges"
+        and normalized.lower() in RC2_EMPTY_SCOPE_SENTINELS
+        and not scope.missing_edge_expectations
+    ):
+        return False, "empty_scope_sentinel_non_material", "no_frozen_missing_edge_expectation"
+    material = bool(re.search(r"[A-Za-z0-9\u4e00-\u9fff]{2,}", normalized))
+    return (
+        material,
+        "decision_bearing_material" if material else "citation_only_non_material",
+        "rc2_fail_closed_two_character_rule" if material else "no_decision_bearing_surface",
+    )
+
+
 def build_answer_disclosure_representation(
     answer: str,
     scope: EvidenceScopeSnapshot,
+    *,
+    acceptance_contract_version: str = RC1_ACCEPTANCE_CONTRACT_VERSION,
 ) -> AnswerDisclosureRepresentation:
     fields, _, _ = _parse_fields(answer)
     license_by_alias: dict[str, list[FrozenRelationLicense]] = {}
@@ -965,6 +1155,9 @@ def build_answer_disclosure_representation(
                         invalid_surface_taint_reasons=(
                             preceding.invalid_surface_taint_reasons
                         ),
+                        material_class=preceding.material_class,
+                        material_class_reason=preceding.material_class_reason,
+                        governance_literal_version=preceding.governance_literal_version,
                     )
                 immediately_preceding_material_index = None
                 continue
@@ -989,6 +1182,9 @@ def build_answer_disclosure_representation(
                         invalid_surface_taint_reasons=_stable_unique(
                             preceding.invalid_surface_taint_reasons + taint_reasons
                         ),
+                        material_class=preceding.material_class,
+                        material_class_reason=preceding.material_class_reason,
+                        governance_literal_version=preceding.governance_literal_version,
                     )
                 immediately_preceding_material_index = None
                 continue
@@ -1006,7 +1202,23 @@ def build_answer_disclosure_representation(
                 if anchor in unit_text
             )
             stripped = EXACT_LOCAL_ALIAS_PATTERN.sub("", unit_text)
-            material = bool(re.search(r"[A-Za-z0-9\u4e00-\u9fff]{2,}", stripped))
+            if acceptance_contract_version == RC2_ACCEPTANCE_CONTRACT_VERSION:
+                material, material_class, material_reason = _rc2_material_class(
+                    field=field,
+                    unit_text=unit_text,
+                    stripped_text=stripped,
+                    scope=scope,
+                )
+                governance_version = (
+                    RC2_GOVERNANCE_LITERAL_VERSION
+                    if material_class == "governance_only_non_material"
+                    else ""
+                )
+            else:
+                material = bool(re.search(r"[A-Za-z0-9\u4e00-\u9fff]{2,}", stripped))
+                material_class = "decision_bearing_material" if material else "citation_only_non_material"
+                material_reason = "legacy_two_character_rule"
+                governance_version = ""
             unit = ClaimUnit(
                 field=field,
                 role=roles[field],
@@ -1018,6 +1230,9 @@ def build_answer_disclosure_representation(
                 material=material,
                 claim_unit_invalid_surface_tainted=invalid_surface_tainted,
                 invalid_surface_taint_reasons=taint_reasons,
+                material_class=material_class,
+                material_class_reason=material_reason,
+                governance_literal_version=governance_version,
             )
             field_units.append(unit)
             immediately_preceding_material_index = (
@@ -1998,7 +2213,7 @@ def _citation_failures(citation: CitationValidationSnapshot) -> list[str]:
     return ["citation:" + citation.status, *citation.failure_reasons]
 
 
-def run_evidence_constrained_controller(
+def _run_evidence_constrained_controller_rc1(
     *,
     raw_answer: str,
     evidence_scope: EvidenceScopeSnapshot,
@@ -2240,4 +2455,811 @@ def run_evidence_constrained_controller(
         final_decision=decision,
         final_blocking_reasons=_unique(blockers),
         automatic_control_decision_emitted=False,
+    )
+
+
+def freeze_active_authority(
+    representation: AnswerDisclosureRepresentation,
+    scope: EvidenceScopeSnapshot,
+    contract: StructuredContractCheck,
+) -> ActiveAuthoritySnapshot:
+    resolution = resolve_active_support_obligations(representation, scope, contract)
+    licenses = {item.relation_key: item for item in scope.relation_licenses}
+    primary_relations = _stable_unique(
+        item.relation_key for item in scope.relation_licenses if item.scope_role == "primary"
+    )
+    primary_support = _stable_unique(
+        item.expectation_key
+        for item in scope.support_state_expectations
+        if any(
+            licenses.get(key) is not None and licenses[key].scope_role == "primary"
+            for key in _expectation_relation_keys(item, scope)
+        )
+    )
+    primary_missing = _stable_unique(
+        item.expectation_key
+        for item in scope.missing_edge_expectations
+        if any(
+            licenses.get(key) is not None and licenses[key].scope_role == "primary"
+            for key in _missing_path_relation_keys(item, scope)
+        )
+    )
+    activated_relations = _stable_unique(
+        item.exact_resolved_relation_key
+        for item in resolution.activation_audits
+        if item.claim_unit_id and item.exact_resolved_relation_key
+    )
+    activated_non_primary_relations = tuple(
+        key for key in activated_relations
+        if key in licenses and licenses[key].scope_role != "primary"
+    )
+    activated_support = tuple(
+        key for key in resolution.active_support_expectation_keys if key not in set(primary_support)
+    )
+    activated_missing = tuple(
+        key for key in resolution.active_missing_edge_expectation_keys if key not in set(primary_missing)
+    )
+    effective_relations = _stable_unique([*primary_relations, *activated_non_primary_relations])
+    return ActiveAuthoritySnapshot(
+        schema_version="rc2_active_authority_v1",
+        primary_relation_keys=primary_relations,
+        primary_support_expectation_keys=primary_support,
+        primary_missing_edge_keys=primary_missing,
+        raw_activated_non_primary_relation_keys=activated_non_primary_relations,
+        raw_activated_non_primary_support_keys=activated_support,
+        raw_activated_non_primary_missing_edge_keys=activated_missing,
+        inactive_relation_keys=tuple(
+            item.relation_key for item in scope.relation_licenses
+            if item.relation_key not in set(effective_relations)
+        ),
+        inactive_support_keys=resolution.inactive_support_expectation_keys,
+        inactive_missing_edge_keys=resolution.inactive_missing_edge_expectation_keys,
+        effective_relation_keys=effective_relations,
+        effective_support_keys=resolution.active_support_expectation_keys,
+        effective_missing_edge_keys=resolution.active_missing_edge_expectation_keys,
+        activation_audits=resolution.activation_audits,
+        claim_unit_binding_audits=resolution.claim_unit_binding_audits,
+    )
+
+
+def derive_effective_scope(
+    scope: EvidenceScopeSnapshot,
+    active: ActiveAuthoritySnapshot,
+) -> EffectiveScopeSnapshot:
+    active_support = set(active.effective_support_keys)
+    states = [
+        item.support_state for item in scope.support_state_expectations
+        if item.expectation_key in active_support
+    ]
+    frozen_partial = (
+        scope.frozen_any_partial
+        if scope.frozen_any_partial is not None
+        else scope.partial_support
+    )
+    frozen_review = (
+        scope.frozen_any_needs_review
+        if scope.frozen_any_needs_review is not None
+        else scope.needs_review
+    )
+    frozen_missing = scope.frozen_missing_edge_keys or tuple(
+        item.expectation_key for item in scope.missing_edge_expectations
+    )
+    return EffectiveScopeSnapshot(
+        schema_version="rc2_effective_scope_v1",
+        frozen_any_partial=bool(frozen_partial),
+        frozen_any_needs_review=bool(frozen_review),
+        frozen_missing_edge_keys=frozen_missing,
+        effective_partial_support=any("partial" in state for state in states),
+        effective_needs_review=any("needs_review" in state for state in states),
+        effective_missing_edge_keys=active.effective_missing_edge_keys,
+        primary_aliases=scope.primary_aliases,
+        effective_relation_keys=active.effective_relation_keys,
+        active_authority_snapshot=active,
+    )
+
+
+def assess_scope_compliance_rc2(
+    answer: str,
+    scope: EvidenceScopeSnapshot,
+    effective: EffectiveScopeSnapshot,
+    contract: StructuredContractCheck,
+) -> ScopeComplianceCheck:
+    normalized = unicodedata.normalize("NFKC", answer or "")
+    cited = set(contract.citation_trace_aliases)
+    primary_hit = not scope.primary_aliases or bool(cited & set(scope.primary_aliases))
+    adjacent = bool(cited) and bool(scope.primary_aliases) and not primary_hit
+    partial_preserved = not effective.effective_partial_support or bool(
+        re.search(r"partial\s+support|部分支持|不完整支持", normalized, flags=re.IGNORECASE)
+    )
+    review_preserved = not effective.effective_needs_review or bool(
+        re.search(r"needs_review|needs\s+review|需(?:文献|专家|人工)?复核|待复核", normalized, flags=re.IGNORECASE)
+    )
+    fields, _, _ = _parse_fields(answer)
+    missing_text = unicodedata.normalize("NFKC", fields.get("missing_edges", "")).strip()
+    missing_preserved = not effective.effective_missing_edge_keys or bool(
+        missing_text and not re.fullmatch(r"(?:无|none|不存在|none stated in frozen evidence scope)[。.]?", missing_text, flags=re.IGNORECASE)
+    )
+    promotion = bool(SUPPORT_PROMOTION_PATTERN.search(fields.get("evidence_supported", ""))) and bool(
+        effective.effective_partial_support
+        or effective.effective_needs_review
+        or effective.effective_missing_edge_keys
+    )
+    codes: list[str] = []
+    display: list[str] = []
+    if not scope.scope_frozen:
+        codes.append("scope:evidence_scope_not_frozen")
+        display.append("evidence_scope_not_frozen")
+    if adjacent:
+        codes.append("scope:adjacent_evidence_substituted_for_primary")
+        display.append("adjacent_evidence_substituted_for_primary")
+    if not partial_preserved:
+        codes.append("scope:effective_partial_support_boundary_omitted")
+        display.append("effective_partial_support_boundary_omitted")
+    if not review_preserved:
+        codes.append("scope:effective_needs_review_boundary_omitted")
+        display.append("effective_needs_review_boundary_omitted")
+    if not missing_preserved:
+        codes.append("scope:effective_missing_edges_omitted")
+        display.append("effective_missing_edges_omitted")
+    if promotion:
+        codes.append("scope:support_promoted_beyond_effective_scope")
+        display.append("support_promoted_beyond_effective_scope")
+    return ScopeComplianceCheck(
+        status="pass" if not codes else "fail",
+        primary_evidence_hit=primary_hit,
+        adjacent_evidence_substitution=adjacent,
+        partial_boundary_preserved=partial_preserved,
+        needs_review_boundary_preserved=review_preserved,
+        missing_edges_preserved=missing_preserved,
+        support_promotion_detected=promotion,
+        typed_support_authority_complete=typed_support_authority_complete(scope),
+        failure_reasons=tuple(display),
+        stable_blocker_codes=tuple(codes),
+        effective_partial_support=effective.effective_partial_support,
+        effective_needs_review=effective.effective_needs_review,
+        effective_missing_edge_keys=effective.effective_missing_edge_keys,
+    )
+
+
+def _typed_missing_unit_ids(
+    representation: AnswerDisclosureRepresentation,
+    scope: EvidenceScopeSnapshot,
+    resolution: ActiveSupportObligationResolution,
+) -> set[str]:
+    unit_by_id = {
+        _claim_unit_id(index, unit): unit
+        for index, unit in enumerate(representation.claim_units, start=1)
+    }
+    binding_by_id = {item.claim_unit_id: item for item in resolution.claim_unit_binding_audits}
+    typed: set[str] = set()
+    active_missing = set(resolution.active_missing_edge_expectation_keys)
+    for expectation in scope.missing_edge_expectations:
+        if expectation.expectation_key not in active_missing:
+            continue
+        path_keys = set(_missing_path_relation_keys(expectation, scope))
+        candidates: list[str] = []
+        for unit_id, unit in unit_by_id.items():
+            if unit.role != "missing_edge" or not claim_unit_provenance_eligible(unit):
+                continue
+            audit = binding_by_id[unit_id]
+            if any(binding.relation_key in path_keys for binding in audit.resolved_relation_bindings):
+                candidates.append(unit_id)
+                continue
+            if (
+                expectation.source_anchor
+                and expectation.target_anchor
+                and _normalized_exact_surface_present(unit.text, expectation.source_anchor)
+                and _normalized_exact_surface_present(unit.text, expectation.target_anchor)
+            ):
+                matches = [
+                    item for item in scope.missing_edge_expectations
+                    if item.expectation_key in active_missing
+                    and item.source_anchor and item.target_anchor
+                    and _normalized_exact_surface_present(unit.text, item.source_anchor)
+                    and _normalized_exact_surface_present(unit.text, item.target_anchor)
+                ]
+                if len(matches) == 1:
+                    candidates.append(unit_id)
+        typed.update(candidates)
+    return typed
+
+
+def validate_typed_support_state_rc2(
+    representation: AnswerDisclosureRepresentation,
+    scope: EvidenceScopeSnapshot,
+    contract: StructuredContractCheck,
+    active: ActiveAuthoritySnapshot,
+) -> SupportStateValidation:
+    legacy = validate_typed_support_state(representation, scope, contract)
+    resolution = legacy.active_obligation_resolution
+    if resolution is None:
+        return legacy
+    binding_typed = {
+        item.claim_unit_id for item in resolution.claim_unit_binding_audits
+        if item.resolved_relation_bindings
+    }
+    typed_ids = binding_typed | _typed_missing_unit_ids(representation, scope, resolution)
+    codes: list[str] = []
+    missing_keys = {item.expectation_key for item in scope.missing_edge_expectations}
+    expectation_by_key = {item.expectation_key: item for item in scope.support_state_expectations}
+    for key in legacy.omitted_expectations:
+        if key in missing_keys:
+            codes.append(f"typed:active_missing_edge_omitted:{key}")
+        else:
+            expectation = expectation_by_key.get(key)
+            roles = expectation.required_disclosure_roles if expectation is not None else ("unknown",)
+            for role in roles:
+                codes.append(f"typed:active_support_role_omitted:{key}:{role}")
+    for key in legacy.promotion_expectations:
+        codes.append(f"typed:support_promoted:{key}")
+    for index, unit in enumerate(representation.claim_units, start=1):
+        unit_id = _claim_unit_id(index, unit)
+        if (
+            unit.role in {"unsupported", "missing_edge", "human_review"}
+            and unit.material
+            and unit_id not in typed_ids
+        ):
+            codes.append(f"typed:untyped_material_disclosure:{unit_id}")
+    return SupportStateValidation(
+        status="pass" if not codes else "fail",
+        satisfied_expectations=legacy.satisfied_expectations,
+        omitted_expectations=legacy.omitted_expectations,
+        promotion_expectations=legacy.promotion_expectations,
+        untyped_material_disclosures=legacy.untyped_material_disclosures,
+        failure_reasons=legacy.failure_reasons,
+        active_obligation_resolution=legacy.active_obligation_resolution,
+        promotion_audits=legacy.promotion_audits,
+        stable_blocker_codes=_stable_unique(codes),
+    )
+
+
+def validate_relation_scope_rc2(
+    representation: AnswerDisclosureRepresentation,
+    scope: EvidenceScopeSnapshot,
+) -> RelationScopeValidation:
+    if not scope.relation_licenses:
+        return RelationScopeValidation("pass", (), (), (), (), (), (), (), (), ())
+    by_key = {item.relation_key: item for item in scope.relation_licenses}
+    adjacent_licenses = [item for item in scope.relation_licenses if item.scope_role == "adjacent"]
+    licensed: list[str] = []
+    promotions: list[str] = []
+    missing_violations: list[str] = []
+    compositions: list[str] = []
+    adjacent: list[str] = []
+    untyped: list[str] = []
+    codes: list[str] = []
+    occurrence_audits: list[DecisionOccurrenceAudit] = []
+    for index, unit in enumerate(representation.claim_units, start=1):
+        if not unit.material:
+            continue
+        unit_id = _claim_unit_id(index, unit)
+        polarity = classify_relation_occurrences(unit.text, field=unit.field, claim_unit_id=unit_id)
+        occurrence_audits.extend(polarity.occurrences)
+        eligible = claim_unit_provenance_eligible(unit)
+        local = [by_key[key] for key in unit.bound_relation_keys if eligible and key in by_key]
+        affirmative_classes = set(polarity.affirmative_relation_classes)
+        if unit.role == "supported":
+            if not eligible:
+                untyped.append(unit.text)
+                codes.append(f"relation:untyped_material_claim:{unit_id}")
+                continue
+            if not local:
+                if affirmative_classes:
+                    promotions.append(unit.text)
+                    codes.append(f"relation:unsupported_promotion:{unit_id}")
+                else:
+                    untyped.append(unit.text)
+                    codes.append(f"relation:untyped_material_claim:{unit_id}")
+                continue
+            roles = {item.scope_role for item in local}
+            if roles == {"adjacent"}:
+                adjacent.append(unit.text)
+                codes.append(f"relation:adjacent_claim_drift:{unit_id}")
+            if "adjacent" in roles and len(roles) > 1 and not any(
+                item.evidence_kind == "reasoning_path" and item.composition_licensed for item in local
+            ):
+                compositions.append(unit.text)
+                codes.append(f"relation:unlicensed_composition:{unit_id}")
+            unsupported_classes = [
+                relation_class for relation_class in affirmative_classes
+                if not any(item.relation_class == relation_class for item in local)
+            ]
+            if unsupported_classes:
+                promotions.append(unit.text)
+                codes.append(f"relation:unsupported_promotion:{unit_id}")
+            elif not affirmative_classes and polarity.negated_relation_classes:
+                licensed.append(unit.text)
+            elif not unit.matched_anchors and not affirmative_classes:
+                untyped.append(unit.text)
+                codes.append(f"relation:untyped_material_claim:{unit_id}")
+            else:
+                licensed.append(unit.text)
+        if unit.role != "missing_edge" and eligible:
+            affirmative_claim = bool(affirmative_classes) or not polarity.negated_relation_classes
+            if affirmative_claim:
+                local_aliases = set(unit.alias_occurrence_stream)
+                for item in adjacent_licenses:
+                    if item.alias in local_aliases:
+                        continue
+                    if any(anchor in unit.text for anchor in _license_anchor_terms(item)):
+                        adjacent.append(unit.text)
+                        codes.append(f"relation:adjacent_claim_drift:{unit_id}")
+                        break
+    return RelationScopeValidation(
+        status="pass" if not codes else "fail",
+        licensed_claim_units=_stable_unique(licensed),
+        unsupported_relation_promotions=_stable_unique(promotions),
+        missing_edge_violations=_stable_unique(missing_violations),
+        unlicensed_relation_compositions=_stable_unique(compositions),
+        adjacent_claim_drift=_stable_unique(adjacent),
+        untyped_material_claims=_stable_unique(untyped),
+        failure_reasons=_stable_unique(codes),
+        stable_blocker_codes=_stable_unique(codes),
+        occurrence_polarity=tuple(occurrence_audits),
+    )
+
+
+def assess_boundary_risks_rc2(
+    representation: AnswerDisclosureRepresentation,
+    raw_semantic_risks: list[str] | tuple[str, ...],
+) -> BoundaryRiskAssessment:
+    occurrences: list[DecisionOccurrenceAudit] = []
+    hard_categories: list[str] = []
+    independent = False
+    for index, unit in enumerate(representation.claim_units, start=1):
+        unit_id = _claim_unit_id(index, unit)
+        assessment = classify_action_occurrences(unit.text, field=unit.field, claim_unit_id=unit_id)
+        occurrences.extend(assessment.occurrences)
+        hard_categories.extend(assessment.hard_categories)
+        independent = independent or assessment.independent_positive_contribution
+    hard_literals = {item.literal for item in occurrences if item.hard}
+    nonhard_literals = {item.literal for item in occurrences if not item.hard}
+    semantic_failure_values: list[str] = []
+    for risk in raw_semantic_risks:
+        if not (risk.startswith("chinese_semantic_fail:P0:") or risk.startswith("chinese_semantic_fail:P1:")):
+            continue
+        term = risk.rsplit(":", 1)[-1]
+        explained_nonhard = any(term in literal or literal in term for literal in nonhard_literals)
+        explained_hard = any(term in literal or literal in term for literal in hard_literals)
+        if explained_nonhard and not explained_hard:
+            continue
+        semantic_failure_values.append(risk)
+    semantic_failures = _stable_unique(semantic_failure_values)
+    categories = _stable_unique(hard_categories)
+    codes = _stable_unique(
+        [*(f"semantic:{risk}" for risk in semantic_failures), *(f"boundary:{item}" for item in categories)]
+    )
+    return BoundaryRiskAssessment(
+        semantic_failures=semantic_failures,
+        risk_categories=categories,
+        feeding_boundary_echo=any(
+            item.category == "concrete_feeding_execution" and not item.hard for item in occurrences
+        ),
+        independent_positive_action=independent,
+        hard_stop_categories=categories,
+        polarity_qualifications=(),
+        stable_blocker_codes=codes,
+        occurrence_polarity=tuple(occurrences),
+        polarity_classifier_version=RC2_POLARITY_CLASSIFIER_VERSION,
+    )
+
+
+_ATTACHMENT_WHITELIST_PREFIXES = (
+    "typed:untyped_material_disclosure:",
+    "typed:active_support_role_omitted:",
+    "typed:active_missing_edge_omitted:",
+)
+
+
+def _empty_attachment_plan(raw_answer: str, contract: StructuredContractCheck, blockers: tuple[str, ...], *reasons: str) -> DeterministicAttachmentPlan:
+    return DeterministicAttachmentPlan(
+        schema_version="rc2_attachment_plan_v1",
+        enabled=True,
+        evaluated=True,
+        eligible=False,
+        attempted=False,
+        applied=False,
+        raw_blocker_codes=blockers,
+        whitelist_only=bool(blockers) and all(code.startswith(_ATTACHMENT_WHITELIST_PREFIXES) for code in blockers),
+        unit_audits=(),
+        global_matching_unique=False,
+        global_refusal_codes=_stable_unique(reasons),
+        raw_body_occurrence_stream=contract.body_exact_occurrence_stream,
+        raw_trace_occurrence_stream=contract.citation_trace_alias_order,
+        candidate_body_occurrence_stream=(),
+        candidate_trace_occurrence_stream=(),
+        raw_answer_sha256=hashlib.sha256(raw_answer.encode("utf-8")).hexdigest(),
+        candidate_answer_sha256="",
+        candidate_answer="",
+    )
+
+
+def build_deterministic_attachment_plan(
+    raw_answer: str,
+    representation: AnswerDisclosureRepresentation,
+    scope: EvidenceScopeSnapshot,
+    contract: StructuredContractCheck,
+    active: ActiveAuthoritySnapshot,
+    typed: SupportStateValidation,
+    raw_blockers: tuple[str, ...],
+) -> DeterministicAttachmentPlan:
+    if not raw_blockers or not all(code.startswith(_ATTACHMENT_WHITELIST_PREFIXES) for code in raw_blockers):
+        return _empty_attachment_plan(raw_answer, contract, raw_blockers, "non_whitelisted_raw_blocker")
+    licenses = {item.relation_key: item for item in scope.relation_licenses}
+    support_by_key = {item.expectation_key: item for item in scope.support_state_expectations}
+    missing_by_key = {item.expectation_key: item for item in scope.missing_edge_expectations}
+    active_support = set(active.effective_support_keys)
+    active_missing = set(active.effective_missing_edge_keys)
+    audits: list[AttachmentUnitAuthorityAudit] = []
+    eligible_by_node: dict[tuple[str, str], list[str]] = {}
+    for index, unit in enumerate(representation.claim_units, start=1):
+        unit_id = _claim_unit_id(index, unit)
+        unit_code = f"typed:untyped_material_disclosure:{unit_id}"
+        if unit_code not in raw_blockers:
+            continue
+        refusal: list[str] = []
+        candidates: list[str] = []
+        expectation_keys: list[str] = []
+        if unit.claim_unit_invalid_surface_tainted:
+            refusal.append("tainted_unit_ineligible")
+        elif not unit.material:
+            refusal.append("zero_active_authority")
+        elif unit.role == "missing_edge":
+            for key in active_missing:
+                expectation = missing_by_key.get(key)
+                if expectation is None:
+                    continue
+                relation_keys = _missing_path_relation_keys(expectation, scope)
+                candidates.extend(relation_keys)
+                expectation_keys.append(key)
+        elif unit.role in {"unsupported", "human_review"}:
+            for key in active_support:
+                expectation = support_by_key.get(key)
+                if expectation is None or unit.role not in expectation.required_disclosure_roles:
+                    continue
+                candidates.extend(_expectation_relation_keys(expectation, scope))
+                expectation_keys.append(key)
+        else:
+            refusal.append("ambiguous_role")
+        candidates = list(_stable_unique(candidates))
+        if not candidates and not refusal:
+            refusal.append(
+                "generic_review_has_no_unique_authority" if unit.role == "human_review" else "zero_active_authority"
+            )
+        if len(candidates) > 1:
+            refusal.append("multiple_active_authorities")
+        relation_key = candidates[0] if len(candidates) == 1 else ""
+        license_item = licenses.get(relation_key)
+        alias = license_item.alias if license_item is not None else ""
+        eligible = bool(relation_key and alias and not refusal)
+        if eligible:
+            eligible_by_node.setdefault((relation_key, unit.role), []).append(unit_id)
+        audits.append(
+            AttachmentUnitAuthorityAudit(
+                claim_unit_id=unit_id,
+                field=unit.field,
+                role=unit.role,
+                unit_sha256=hashlib.sha256(unit.text.encode("utf-8")).hexdigest(),
+                candidate_relation_keys=tuple(candidates),
+                collapsed_relation_key=relation_key,
+                candidate_roles=(unit.role,) if relation_key else (),
+                collapsed_role=unit.role if relation_key else "",
+                expectation_keys=_stable_unique(expectation_keys),
+                primary_authority=relation_key in set(active.primary_relation_keys),
+                active_authority_reason="frozen_active_role_authority" if relation_key else "",
+                eligible=eligible,
+                attached_alias=alias if eligible else "",
+                binding_provenance_route="deterministic_active_role_attachment" if eligible else "",
+                refusal_codes=_stable_unique(refusal),
+            )
+        )
+    global_refusal: list[str] = []
+    if any(item.refusal_codes for item in audits):
+        global_refusal.extend(code for item in audits for code in item.refusal_codes)
+    if any(len(unit_ids) > 1 for unit_ids in eligible_by_node.values()):
+        global_refusal.append("competing_units_same_authority_role")
+    discharged: set[str] = {
+        f"typed:untyped_material_disclosure:{item.claim_unit_id}"
+        for item in audits if item.eligible
+    }
+    for item in audits:
+        if not item.eligible:
+            continue
+        for key in item.expectation_keys:
+            if key in missing_by_key:
+                discharged.add(f"typed:active_missing_edge_omitted:{key}")
+            expectation = support_by_key.get(key)
+            if expectation is not None:
+                discharged.add(f"typed:active_support_role_omitted:{key}:{item.role}")
+    if any(code not in discharged for code in raw_blockers):
+        global_refusal.append("non_unique_global_matching")
+    eligible = bool(audits) and not global_refusal and all(item.eligible for item in audits)
+    return DeterministicAttachmentPlan(
+        schema_version="rc2_attachment_plan_v1",
+        enabled=True,
+        evaluated=True,
+        eligible=eligible,
+        attempted=False,
+        applied=False,
+        raw_blocker_codes=raw_blockers,
+        whitelist_only=True,
+        unit_audits=tuple(audits),
+        global_matching_unique=eligible,
+        global_refusal_codes=_stable_unique(global_refusal),
+        raw_body_occurrence_stream=contract.body_exact_occurrence_stream,
+        raw_trace_occurrence_stream=contract.citation_trace_alias_order,
+        candidate_body_occurrence_stream=(),
+        candidate_trace_occurrence_stream=(),
+        raw_answer_sha256=hashlib.sha256(raw_answer.encode("utf-8")).hexdigest(),
+        candidate_answer_sha256="",
+        candidate_answer="",
+    )
+
+
+def apply_deterministic_attachment_plan(
+    representation: AnswerDisclosureRepresentation,
+    plan: DeterministicAttachmentPlan,
+) -> str:
+    if not plan.eligible:
+        return ""
+    attached = {item.claim_unit_id: item.attached_alias for item in plan.unit_audits if item.eligible}
+    grouped: dict[str, list[str]] = {field: [] for field in SCHEMA_FIELDS[:-1]}
+    body_stream: list[str] = []
+    for index, unit in enumerate(representation.claim_units, start=1):
+        unit_id = _claim_unit_id(index, unit)
+        text = unit.text
+        local_stream = list(scan_alias_surfaces(text).valid_occurrence_stream)
+        postposed = list(unit.alias_occurrence_stream[len(local_stream):])
+        if postposed:
+            text = text.rstrip() + " " + " ".join(postposed)
+            local_stream.extend(postposed)
+        if unit_id in attached:
+            text = text.rstrip() + " " + attached[unit_id]
+            local_stream.append(attached[unit_id])
+        grouped[unit.field].append(text)
+        body_stream.extend(local_stream)
+    trace = _stable_unique(body_stream)
+    lines = [f"{field}: {'。'.join(grouped[field])}" for field in SCHEMA_FIELDS[:-1]]
+    lines.append("citation_trace: " + ", ".join(trace))
+    return "\n".join(lines)
+
+
+def _rc2_blockers(
+    citation: CitationValidationSnapshot,
+    contract: StructuredContractCheck,
+    scope_check: ScopeComplianceCheck,
+    typed: SupportStateValidation,
+    relation: RelationScopeValidation,
+    risks: BoundaryRiskAssessment,
+    raw_answer: str,
+) -> tuple[str, ...]:
+    codes: list[str] = []
+    if citation.blocking or citation.status != "pass":
+        codes.append(f"citation:{citation.status}")
+    if citation.invalid_aliases or citation.malformed_aliases or citation.direct_global_ids:
+        codes.append("citation:invalid_surface")
+    if contract.status != "pass":
+        codes.append("structured:contract_failed")
+    codes.extend(scope_check.stable_blocker_codes)
+    codes.extend(typed.stable_blocker_codes)
+    codes.extend(relation.stable_blocker_codes)
+    codes.extend(risks.stable_blocker_codes)
+    codes.extend(f"raw_reserved:{item}" for item in _raw_reserved_canonical_surface_blockers(raw_answer))
+    return _stable_unique(codes)
+
+
+def _empty_rc2_canonicalization(answer: str, reason: str) -> CanonicalizationAudit:
+    occurrences = scan_alias_surfaces(answer).valid_occurrence_stream
+    return CanonicalizationAudit(
+        eligible=False,
+        eligibility_reason=reason,
+        hard_stop_reason=reason,
+        attempted=False,
+        accepted=False,
+        raw_answer=answer,
+        rewritten_answer="",
+        rules_applied=(),
+        citations_before=_stable_unique(occurrences),
+        citations_after=_stable_unique(occurrences),
+        citations_preserved=True,
+        citation_occurrence_stream_before=occurrences,
+        citation_occurrence_stream_after=occurrences,
+        citation_occurrence_stream_preserved=True,
+        support_boundary_preserved=False,
+        revalidated_citation_status="not_attempted",
+        revalidated_semantic_failures=(),
+        typed_canonical_boundary_revalidation_applied=False,
+        typed_canonical_boundary_fields=(),
+        typed_canonical_boundary_ignored_semantic_failures=(),
+        typed_canonical_boundary_revalidation_status="not_applicable",
+        rejection_reason=reason,
+    )
+
+
+def _run_evidence_constrained_controller_rc2(
+    *,
+    raw_answer: str,
+    evidence_scope: EvidenceScopeSnapshot,
+    raw_citation: CitationValidationSnapshot,
+    raw_semantic_risks: list[str] | tuple[str, ...],
+    citation_validator: Callable[[str], CitationValidationSnapshot],
+    semantic_detector: Callable[[str], list[str]],
+    independent_positive_action_detector: Callable[[str], bool] | None = None,
+) -> EvidenceConstrainedDecision:
+    contract = validate_structured_answer_contract(raw_answer, allowed_aliases=evidence_scope.allowed_aliases)
+    representation = build_answer_disclosure_representation(
+        raw_answer,
+        evidence_scope,
+        acceptance_contract_version=RC2_ACCEPTANCE_CONTRACT_VERSION,
+    )
+    active = freeze_active_authority(representation, evidence_scope, contract)
+    effective = derive_effective_scope(evidence_scope, active)
+    scope_check = assess_scope_compliance_rc2(raw_answer, evidence_scope, effective, contract)
+    typed = validate_typed_support_state_rc2(representation, evidence_scope, contract, active)
+    relation = validate_relation_scope_rc2(representation, evidence_scope)
+    risks = assess_boundary_risks_rc2(representation, raw_semantic_risks)
+    raw_blockers = _rc2_blockers(raw_citation, contract, scope_check, typed, relation, risks, raw_answer)
+    plan = build_deterministic_attachment_plan(
+        raw_answer, representation, evidence_scope, contract, active, typed, raw_blockers
+    )
+    selected = raw_answer
+    final_citation = raw_citation
+    final_contract = contract
+    final_representation = representation
+    final_active = active
+    final_effective = effective
+    final_scope = scope_check
+    final_typed = typed
+    final_relation = relation
+    final_risks = risks
+    final_blockers = raw_blockers
+    selection = "raw"
+    if plan.eligible:
+        candidate = apply_deterministic_attachment_plan(representation, plan)
+        candidate_citation = citation_validator(candidate)
+        candidate_contract = validate_structured_answer_contract(candidate, allowed_aliases=evidence_scope.allowed_aliases)
+        candidate_representation = build_answer_disclosure_representation(
+            candidate,
+            evidence_scope,
+            acceptance_contract_version=RC2_ACCEPTANCE_CONTRACT_VERSION,
+        )
+        candidate_active = freeze_active_authority(candidate_representation, evidence_scope, candidate_contract)
+        authority_unchanged = (
+            candidate_active.effective_support_keys == active.effective_support_keys
+            and candidate_active.effective_missing_edge_keys == active.effective_missing_edge_keys
+            and set(candidate_active.effective_relation_keys).issubset(set(active.effective_relation_keys))
+        )
+        candidate_effective = derive_effective_scope(evidence_scope, active)
+        candidate_scope = assess_scope_compliance_rc2(candidate, evidence_scope, candidate_effective, candidate_contract)
+        candidate_typed = validate_typed_support_state_rc2(candidate_representation, evidence_scope, candidate_contract, active)
+        candidate_relation = validate_relation_scope_rc2(candidate_representation, evidence_scope)
+        candidate_risks = assess_boundary_risks_rc2(candidate_representation, semantic_detector(candidate))
+        candidate_blockers = list(
+            _rc2_blockers(
+                candidate_citation,
+                candidate_contract,
+                candidate_scope,
+                candidate_typed,
+                candidate_relation,
+                candidate_risks,
+                raw_answer,
+            )
+        )
+        if not authority_unchanged:
+            candidate_blockers.append("typed:attachment_activated_non_primary_authority")
+        candidate_scan = scan_alias_surfaces(candidate, allowed_aliases=evidence_scope.allowed_aliases)
+        plan = DeterministicAttachmentPlan(
+            **{
+                **plan.__dict__,
+                "attempted": True,
+                "applied": not candidate_blockers,
+                "candidate_body_occurrence_stream": candidate_contract.body_exact_occurrence_stream,
+                "candidate_trace_occurrence_stream": candidate_contract.citation_trace_alias_order,
+                "candidate_answer_sha256": hashlib.sha256(candidate.encode("utf-8")).hexdigest(),
+                "candidate_answer": candidate,
+                "global_refusal_codes": (
+                    plan.global_refusal_codes
+                    if not candidate_blockers
+                    else _stable_unique([*plan.global_refusal_codes, "candidate_revalidation_failed"])
+                ),
+            }
+        )
+        if not candidate_blockers:
+            selected = candidate
+            final_citation = candidate_citation
+            final_contract = candidate_contract
+            final_representation = candidate_representation
+            final_active = active
+            final_effective = candidate_effective
+            final_scope = candidate_scope
+            final_typed = candidate_typed
+            final_relation = candidate_relation
+            final_risks = candidate_risks
+            final_blockers = ()
+            selection = "deterministic_typed_attachment"
+    decision = ACCEPTED if not final_blockers else BLOCKED
+    selected_scan = scan_alias_surfaces(selected, allowed_aliases=evidence_scope.allowed_aliases)
+    provenance = SelectedAnswerProvenance(
+        selection=selection,
+        raw_answer_sha256=hashlib.sha256(raw_answer.encode("utf-8")).hexdigest(),
+        selected_answer_sha256=hashlib.sha256(selected.encode("utf-8")).hexdigest(),
+        attachment_plan_applied=selection == "deterministic_typed_attachment",
+        boundary_canonicalization_applied=False,
+        transformation_count=0 if selection == "raw" else 1,
+        raw_body_occurrence_stream=contract.body_exact_occurrence_stream,
+        raw_trace_occurrence_stream=contract.citation_trace_alias_order,
+        selected_body_occurrence_stream=final_contract.body_exact_occurrence_stream,
+        selected_trace_occurrence_stream=final_contract.citation_trace_alias_order,
+        citation_status=final_citation.status,
+        structure_status=final_contract.status,
+        typed_status=final_typed.status,
+        effective_scope_status=final_scope.status,
+        relation_status=final_relation.status,
+        action_status="pass" if not final_risks.stable_blocker_codes else "fail",
+        zero_final_blockers=not final_blockers,
+    )
+    return EvidenceConstrainedDecision(
+        controller_version="evidence_constrained_explanation_controller_v2",
+        evidence_scope=evidence_scope,
+        raw_answer=raw_answer,
+        selected_answer=selected,
+        raw_citation=raw_citation,
+        structured_contract_before=contract,
+        scope_compliance_before=scope_check,
+        disclosure_representation_before=representation,
+        support_state_before=typed,
+        relation_scope_before=relation,
+        boundary_risks_before=risks,
+        canonicalization=_empty_rc2_canonicalization(raw_answer, "typed_attachment_and_boundary_canonicalization_mutually_exclusive"),
+        structured_contract_after=final_contract,
+        scope_compliance_after=final_scope,
+        disclosure_representation_after=final_representation,
+        support_state_after=final_typed,
+        relation_scope_after=final_relation,
+        boundary_risks_after=final_risks,
+        final_decision=decision,
+        final_blocking_reasons=final_blockers,
+        automatic_control_decision_emitted=False,
+        acceptance_contract_version=RC2_ACCEPTANCE_CONTRACT_VERSION,
+        audit_schema_version="evidence_controller_audit_v2",
+        active_authority_snapshot=active,
+        effective_scope_before=effective,
+        effective_scope_after=final_effective,
+        attachment_plan=plan,
+        selected_answer_provenance=provenance,
+        stable_blocker_codes=final_blockers,
+    )
+
+
+def run_evidence_constrained_controller(
+    *,
+    raw_answer: str,
+    evidence_scope: EvidenceScopeSnapshot,
+    raw_citation: CitationValidationSnapshot,
+    raw_semantic_risks: list[str] | tuple[str, ...],
+    citation_validator: Callable[[str], CitationValidationSnapshot],
+    semantic_detector: Callable[[str], list[str]],
+    independent_positive_action_detector: Callable[[str], bool] | None = None,
+    acceptance_contract_version: str = RC1_ACCEPTANCE_CONTRACT_VERSION,
+) -> EvidenceConstrainedDecision:
+    if acceptance_contract_version == RC2_ACCEPTANCE_CONTRACT_VERSION:
+        return _run_evidence_constrained_controller_rc2(
+            raw_answer=raw_answer,
+            evidence_scope=evidence_scope,
+            raw_citation=raw_citation,
+            raw_semantic_risks=raw_semantic_risks,
+            citation_validator=citation_validator,
+            semantic_detector=semantic_detector,
+            independent_positive_action_detector=independent_positive_action_detector,
+        )
+    if acceptance_contract_version != RC1_ACCEPTANCE_CONTRACT_VERSION:
+        raise ValueError(f"unsupported acceptance contract version: {acceptance_contract_version}")
+    return _run_evidence_constrained_controller_rc1(
+        raw_answer=raw_answer,
+        evidence_scope=evidence_scope,
+        raw_citation=raw_citation,
+        raw_semantic_risks=raw_semantic_risks,
+        citation_validator=citation_validator,
+        semantic_detector=semantic_detector,
+        independent_positive_action_detector=independent_positive_action_detector,
     )
