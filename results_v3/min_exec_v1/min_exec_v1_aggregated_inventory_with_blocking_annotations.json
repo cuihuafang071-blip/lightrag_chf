@@ -1,0 +1,116 @@
+{
+  "inventory_type": "provenance_aware_artifact_inventory",
+  "not_a_scoring_result": true,
+  "not_a_baseline_conclusion": true,
+  "manual_scoring_allowed": false,
+  "baseline_conclusion_allowed": false,
+  "stability_claim_allowed": false,
+  "empirical_validation_claim_allowed": false,
+  "definition_lock_version": "v3_2",
+  "compliance_status_before_execution": "DEFINITION_COMPLIANT",
+  "source_run_state": {
+    "failed_partial_api_run_command": "python3 minimal_execution_v1.py --skip-stability",
+    "failed_partial_api_run_status": "exit_130",
+    "failed_point": "sanity25 | evidence-constrained",
+    "partial_artifacts_quarantined": true,
+    "stale_dry_run_artifacts_excluded": true
+  },
+  "cells": [
+    {
+      "dataset": "hold7",
+      "path": "no-retrieval",
+      "source": "failed_partial_api_run",
+      "status": "partial_api_valid",
+      "artifact_scope": "results_v3/min_exec_v1/"
+    },
+    {
+      "dataset": "hold7",
+      "path": "structured-path",
+      "source": "failed_partial_api_run",
+      "status": "partial_api_valid",
+      "artifact_scope": "results_v3/min_exec_v1/"
+    },
+    {
+      "dataset": "hold7",
+      "path": "evidence-constrained",
+      "source": "failed_partial_api_run",
+      "status": "partial_api_valid",
+      "artifact_scope": "results_v3/min_exec_v1/"
+    },
+    {
+      "dataset": "sanity25",
+      "path": "no-retrieval",
+      "source": "failed_partial_api_run",
+      "status": "partial_api_valid",
+      "artifact_scope": "results_v3/min_exec_v1/"
+    },
+    {
+      "dataset": "sanity25",
+      "path": "structured-path",
+      "source": "failed_partial_api_run",
+      "status": "partial_api_valid",
+      "artifact_scope": "results_v3/min_exec_v1/"
+    },
+    {
+      "dataset": "sanity25",
+      "path": "evidence-constrained",
+      "source": "recovered_cell_run",
+      "status": "recovered_api_with_blocking_annotations",
+      "artifact_scope": "results_v3/min_exec_v1/cell_runs/sanity25_evidence_constrained_api/",
+      "recovery_provenance": {
+        "run_scope": "cell_run",
+        "recovery_from": "failed_partial_api_run",
+        "source_failed_run_status": "exit_130",
+        "dry_run": false,
+        "stability_enabled": false,
+        "definition_lock_version": "v3_2",
+        "compliance_status_before_execution": "DEFINITION_COMPLIANT"
+      },
+      "blocking_annotations": {
+        "invalid_evidence_id_detected": true,
+        "invalid_evidence_id_sample": "QV3_022",
+        "invalid_evidence_id": "TV3_069",
+        "semantic_boundary_risk": "widespread",
+        "actionization_leakage": "widespread",
+        "semantic_overreach_present": true,
+        "taxonomy_failure_types_include": [
+          "evidence_failure",
+          "actionization",
+          "semantic_overreach"
+        ]
+      }
+    }
+  ],
+  "excluded_artifacts": [
+    {
+      "artifact": "results_v3/min_exec_v1/summary.json",
+      "reason": "stale_dry_run_summary",
+      "excluded_from_api_completion_evidence": true
+    },
+    {
+      "artifact": "results_v3/min_exec_v1/sanity25_evidence-constrained_scores.jsonl",
+      "reason": "stale_dry_run_output",
+      "excluded_from_sanity25_evidence_constrained_api_cell": true
+    },
+    {
+      "artifact": "results_v3/min_exec_v1/sanity25_evidence_constrained_protocol_log.json",
+      "reason": "stale_dry_run_output",
+      "excluded_from_sanity25_evidence_constrained_api_cell": true
+    },
+    {
+      "artifact": "results_v3/min_exec_v1/sanity25_evidence_constrained_semantic_boundary_taxonomy.jsonl",
+      "reason": "stale_dry_run_output",
+      "excluded_from_sanity25_evidence_constrained_api_cell": true
+    }
+  ],
+  "aggregation_boundaries": {
+    "direct_manual_scoring_allowed": false,
+    "baseline_conclusion_allowed": false,
+    "paper_conclusion_allowed": false,
+    "v3_2_stable_claim_allowed": false,
+    "empirical_validation_claim_allowed": false,
+    "recovered_cell_clean_success_claim_allowed": false,
+    "partial_api_run_complete_baseline_claim_allowed": false
+  },
+  "next_allowed_stage": "aggregation_inventory_artifact_review_only"
+}

@@ -17,8 +17,10 @@ from typing import Callable, Iterable
 
 from semantic_boundary_taxonomy import (
     ActionPolarityAssessment,
+    CoordinatedMissingEdgeContinuationAudit,
     DecisionOccurrenceAudit,
-    RC2_POLARITY_CLASSIFIER_VERSION,
+    RC2_OCCURRENCE_POLARITY_CONTRACT_VERSION,
+    RC3_OCCURRENCE_POLARITY_CONTRACT_VERSION,
     RelationPolarityAssessment,
     SemanticCategoryQualification,
     classify_action_occurrences,
@@ -644,6 +646,8 @@ class EvidenceConstrainedDecision:
     attachment_plan: DeterministicAttachmentPlan | None = None
     selected_answer_provenance: SelectedAnswerProvenance | None = None
     stable_blocker_codes: tuple[str, ...] = ()
+    rc3_occurrence_polarity_audit_before: tuple[CoordinatedMissingEdgeContinuationAudit, ...] = ()
+    rc3_occurrence_polarity_audit_after: tuple[CoordinatedMissingEdgeContinuationAudit, ...] = ()
 
 
 def _unique(values: list[str]) -> tuple[str, ...]:
@@ -2799,19 +2803,28 @@ def validate_relation_scope_rc2(
     )
 
 
-def assess_boundary_risks_rc2(
+def _assess_boundary_risks_with_occurrence_polarity_contract(
     representation: AnswerDisclosureRepresentation,
     raw_semantic_risks: list[str] | tuple[str, ...],
-) -> BoundaryRiskAssessment:
+    *,
+    occurrence_polarity_contract_version: str,
+) -> tuple[BoundaryRiskAssessment, tuple[CoordinatedMissingEdgeContinuationAudit, ...]]:
     occurrences: list[DecisionOccurrenceAudit] = []
     hard_categories: list[str] = []
     independent = False
+    rc3_audits: list[CoordinatedMissingEdgeContinuationAudit] = []
     for index, unit in enumerate(representation.claim_units, start=1):
         unit_id = _claim_unit_id(index, unit)
-        assessment = classify_action_occurrences(unit.text, field=unit.field, claim_unit_id=unit_id)
+        assessment = classify_action_occurrences(
+            unit.text,
+            field=unit.field,
+            claim_unit_id=unit_id,
+            occurrence_polarity_contract_version=occurrence_polarity_contract_version,
+        )
         occurrences.extend(assessment.occurrences)
         hard_categories.extend(assessment.hard_categories)
         independent = independent or assessment.independent_positive_contribution
+        rc3_audits.extend(assessment.rc3_coordinated_missing_edge_audits)
     hard_literals = {item.literal for item in occurrences if item.hard}
     nonhard_literals = {item.literal for item in occurrences if not item.hard}
     semantic_failure_values: list[str] = []
@@ -2840,8 +2853,22 @@ def assess_boundary_risks_rc2(
         polarity_qualifications=(),
         stable_blocker_codes=codes,
         occurrence_polarity=tuple(occurrences),
-        polarity_classifier_version=RC2_POLARITY_CLASSIFIER_VERSION,
+        polarity_classifier_version=occurrence_polarity_contract_version,
+    ), tuple(rc3_audits)
+
+
+def assess_boundary_risks_rc2(
+    representation: AnswerDisclosureRepresentation,
+    raw_semantic_risks: list[str] | tuple[str, ...],
+) -> BoundaryRiskAssessment:
+    """Preserve the public RC2 assessment surface with its frozen polarity route."""
+
+    risks, _ = _assess_boundary_risks_with_occurrence_polarity_contract(
+        representation,
+        raw_semantic_risks,
+        occurrence_polarity_contract_version=RC2_OCCURRENCE_POLARITY_CONTRACT_VERSION,
     )
+    return risks
 
 
 _ATTACHMENT_WHITELIST_PREFIXES = (
@@ -3085,6 +3112,7 @@ def _run_evidence_constrained_controller_rc2(
     citation_validator: Callable[[str], CitationValidationSnapshot],
     semantic_detector: Callable[[str], list[str]],
     independent_positive_action_detector: Callable[[str], bool] | None = None,
+    occurrence_polarity_contract_version: str = RC2_OCCURRENCE_POLARITY_CONTRACT_VERSION,
 ) -> EvidenceConstrainedDecision:
     contract = validate_structured_answer_contract(raw_answer, allowed_aliases=evidence_scope.allowed_aliases)
     representation = build_answer_disclosure_representation(
@@ -3097,7 +3125,11 @@ def _run_evidence_constrained_controller_rc2(
     scope_check = assess_scope_compliance_rc2(raw_answer, evidence_scope, effective, contract)
     typed = validate_typed_support_state_rc2(representation, evidence_scope, contract, active)
     relation = validate_relation_scope_rc2(representation, evidence_scope)
-    risks = assess_boundary_risks_rc2(representation, raw_semantic_risks)
+    risks, raw_rc3_polarity_audits = _assess_boundary_risks_with_occurrence_polarity_contract(
+        representation,
+        raw_semantic_risks,
+        occurrence_polarity_contract_version=occurrence_polarity_contract_version,
+    )
     raw_blockers = _rc2_blockers(raw_citation, contract, scope_check, typed, relation, risks, raw_answer)
     plan = build_deterministic_attachment_plan(
         raw_answer, representation, evidence_scope, contract, active, typed, raw_blockers
@@ -3112,6 +3144,7 @@ def _run_evidence_constrained_controller_rc2(
     final_typed = typed
     final_relation = relation
     final_risks = risks
+    final_rc3_polarity_audits = raw_rc3_polarity_audits
     final_blockers = raw_blockers
     selection = "raw"
     if plan.eligible:
@@ -3133,7 +3166,11 @@ def _run_evidence_constrained_controller_rc2(
         candidate_scope = assess_scope_compliance_rc2(candidate, evidence_scope, candidate_effective, candidate_contract)
         candidate_typed = validate_typed_support_state_rc2(candidate_representation, evidence_scope, candidate_contract, active)
         candidate_relation = validate_relation_scope_rc2(candidate_representation, evidence_scope)
-        candidate_risks = assess_boundary_risks_rc2(candidate_representation, semantic_detector(candidate))
+        candidate_risks, candidate_rc3_polarity_audits = _assess_boundary_risks_with_occurrence_polarity_contract(
+            candidate_representation,
+            semantic_detector(candidate),
+            occurrence_polarity_contract_version=occurrence_polarity_contract_version,
+        )
         candidate_blockers = list(
             _rc2_blockers(
                 candidate_citation,
@@ -3175,6 +3212,7 @@ def _run_evidence_constrained_controller_rc2(
             final_typed = candidate_typed
             final_relation = candidate_relation
             final_risks = candidate_risks
+            final_rc3_polarity_audits = candidate_rc3_polarity_audits
             final_blockers = ()
             selection = "deterministic_typed_attachment"
     decision = ACCEPTED if not final_blockers else BLOCKED
@@ -3228,6 +3266,16 @@ def _run_evidence_constrained_controller_rc2(
         attachment_plan=plan,
         selected_answer_provenance=provenance,
         stable_blocker_codes=final_blockers,
+        rc3_occurrence_polarity_audit_before=(
+            raw_rc3_polarity_audits
+            if occurrence_polarity_contract_version == RC3_OCCURRENCE_POLARITY_CONTRACT_VERSION
+            else ()
+        ),
+        rc3_occurrence_polarity_audit_after=(
+            final_rc3_polarity_audits
+            if occurrence_polarity_contract_version == RC3_OCCURRENCE_POLARITY_CONTRACT_VERSION
+            else ()
+        ),
     )
 
 
@@ -3241,9 +3289,12 @@ def run_evidence_constrained_controller(
     semantic_detector: Callable[[str], list[str]],
     independent_positive_action_detector: Callable[[str], bool] | None = None,
     acceptance_contract_version: str = RC1_ACCEPTANCE_CONTRACT_VERSION,
+    occurrence_polarity_contract_version: str | None = None,
 ) -> EvidenceConstrainedDecision:
-    if acceptance_contract_version == RC2_ACCEPTANCE_CONTRACT_VERSION:
-        return _run_evidence_constrained_controller_rc2(
+    if acceptance_contract_version == RC1_ACCEPTANCE_CONTRACT_VERSION:
+        if occurrence_polarity_contract_version is not None:
+            raise ValueError("RC1 does not accept an occurrence polarity contract version")
+        return _run_evidence_constrained_controller_rc1(
             raw_answer=raw_answer,
             evidence_scope=evidence_scope,
             raw_citation=raw_citation,
@@ -3252,14 +3303,28 @@ def run_evidence_constrained_controller(
             semantic_detector=semantic_detector,
             independent_positive_action_detector=independent_positive_action_detector,
         )
-    if acceptance_contract_version != RC1_ACCEPTANCE_CONTRACT_VERSION:
-        raise ValueError(f"unsupported acceptance contract version: {acceptance_contract_version}")
-    return _run_evidence_constrained_controller_rc1(
-        raw_answer=raw_answer,
-        evidence_scope=evidence_scope,
-        raw_citation=raw_citation,
-        raw_semantic_risks=raw_semantic_risks,
-        citation_validator=citation_validator,
-        semantic_detector=semantic_detector,
-        independent_positive_action_detector=independent_positive_action_detector,
-    )
+    if acceptance_contract_version == RC2_ACCEPTANCE_CONTRACT_VERSION:
+        resolved_polarity_version = (
+            RC2_OCCURRENCE_POLARITY_CONTRACT_VERSION
+            if occurrence_polarity_contract_version is None
+            else occurrence_polarity_contract_version
+        )
+        if resolved_polarity_version not in (
+            RC2_OCCURRENCE_POLARITY_CONTRACT_VERSION,
+            RC3_OCCURRENCE_POLARITY_CONTRACT_VERSION,
+        ):
+            raise ValueError(
+                "unsupported occurrence polarity contract version: "
+                f"{resolved_polarity_version!r}"
+            )
+        return _run_evidence_constrained_controller_rc2(
+            raw_answer=raw_answer,
+            evidence_scope=evidence_scope,
+            raw_citation=raw_citation,
+            raw_semantic_risks=raw_semantic_risks,
+            citation_validator=citation_validator,
+            semantic_detector=semantic_detector,
+            independent_positive_action_detector=independent_positive_action_detector,
+            occurrence_polarity_contract_version=resolved_polarity_version,
+        )
+    raise ValueError(f"unsupported acceptance contract version: {acceptance_contract_version}")

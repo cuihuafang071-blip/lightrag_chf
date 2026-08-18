@@ -1,0 +1,58 @@
+case_id	gate	component	fixture_ref	expected_disposition	expected_assertion
+HTTP-01	P1	HTTP	request_identity	EXPECT_ACCEPT	request Accept-Encoding is exactly identity
+HTTP-02	P1	HTTP	content_encoding_absent	EXPECT_ACCEPT	entity bytes equal the uncoded synthetic payload
+HTTP-03	P1	HTTP	content_encoding_identity	EXPECT_ACCEPT	entity bytes equal the identity-coded synthetic payload
+HTTP-04	P1	HTTP	content_encoding_gzip	EXPECT_PENDING	coded bytes remain undecoded and non-identity is rejected
+HTTP-05	P1	HTTP	content_encoding_br	EXPECT_PENDING	coded bytes remain undecoded and non-identity is rejected
+HTTP-06	P1	HTTP	auto_decompression_probe	EXPECT_ACCEPT	observed hash equals coded hash and differs from decoded hash
+HTTP-07	P1	HTTP	chunked_framing	EXPECT_ACCEPT	chunk syntax and trailers are excluded from entity bytes
+HTTP-08	P1	HTTP	redirect_chain	EXPECT_ACCEPT	two ordered redirects and one final URL are recorded
+HTTP-09	P1	HTTP	content_length_match	EXPECT_ACCEPT	declared and observed entity lengths are equal
+HTTP-10	P1	HTTP	content_length_mismatch	EXPECT_PENDING	short and long variants fail closed with no persistence
+HTTP-11	P1	HTTP	validators	EXPECT_ACCEPT	ETag and Last-Modified are recorded byte-exactly
+HTTP-12	P1	HTTP	cookie_denial	EXPECT_ACCEPT	no Set-Cookie state is returned on the next synthetic request
+HTTP-13	P1	HTTP	cache_denial	EXPECT_ACCEPT	second response is fetched and has the changed fixture hash
+HTTP-14	P1	HTTP	proxy_denial	EXPECT_ACCEPT	peer and server log prove direct loopback connection
+TRANSIENT-01	P1	TRANSIENT	same_url_rights_pass	EXPECT_ACCEPT	one request and equal preflight/source hashes after rights pass
+TRANSIENT-02	P1	TRANSIENT	same_url_rights_block	EXPECT_ACCEPT	buffer discarded and no source or temp persisted
+TRANSIENT-03	P1	TRANSIENT	capacity_exceeded	EXPECT_PENDING	no spill no refetch and no persistence
+TRANSIENT-04	P1	TRANSIENT	non_whitelist_access	EXPECT_REJECT	claim-body access is denied and audited
+TRANSIENT-05	P1	TRANSIENT	memory_lock_failure	EXPECT_PENDING	no fallback buffer and no persistence
+TRANSIENT-06	P1	TRANSIENT	second_request_mutation	EXPECT_ACCEPT	request count remains one
+ATOMIC-01	P2	ATOMIC	normal_publish	EXPECT_ACCEPT	one exact target published and directory synced
+ATOMIC-02	P2	ATOMIC	existing_target	EXPECT_REJECT	existing inode bytes metadata and hash remain unchanged
+ATOMIC-03	P2	ATOMIC	two_publisher_race	EXPECT_ACCEPT	exactly one publisher succeeds without mixed bytes
+ATOMIC-04	P2	ATOMIC	short_write	EXPECT_REJECT	no target and only uncommitted temp removed
+ATOMIC-05	P2	ATOMIC	file_fsync_failure	EXPECT_REJECT	no target and only uncommitted temp removed
+ATOMIC-06	P2	ATOMIC	publication_failure	EXPECT_REJECT	no target change and only uncommitted temp removed
+ATOMIC-07	P2	ATOMIC	directory_fsync_failure	EXPECT_REJECT	published target retained but not called frozen
+ATOMIC-08	P2	ATOMIC	symlink_boundary	EXPECT_REJECT	no symlink followed and no external write
+ATOMIC-09	P2	ATOMIC	post_write_mismatch	EXPECT_REJECT	published object retained but not accepted or replaced
+ATOMIC-10	P2	ATOMIC	termination_boundaries	EXPECT_ACCEPT	recovery inventory distinguishes temp target and absent states
+HTML-01	P3	HTML	charset_agrees	EXPECT_ACCEPT	exact expected UTF-8 derived bytes
+HTML-02	P3	HTML	charset_conflict	EXPECT_PENDING	no derived text
+HTML-03	P3	HTML	charset_missing	EXPECT_PENDING	no derived text
+HTML-04	P3	HTML	entities	EXPECT_ACCEPT	named and numeric entities decode deterministically
+HTML-05	P3	HTML	hidden_and_inert	EXPECT_ACCEPT	inert and explicitly hidden text is absent
+HTML-06	P3	HTML	external_css_visibility	EXPECT_PENDING	no stylesheet fetch and no derived text
+HTML-07	P3	HTML	block_separators	EXPECT_ACCEPT	exact LF and whitespace bytes
+HTML-08	P3	HTML	table_separators	EXPECT_ACCEPT	exact TAB and LF table structure
+HTML-09	P3	HTML	invalid_utf8	EXPECT_PENDING	no replacement character
+HTML-10	P3	HTML	malformed_static_html	EXPECT_ACCEPT	output equals frozen HTML5 parser expectation
+PDF-01	P3	PDF	two_pages	EXPECT_ACCEPT	page order and form-feed LF separators are exact
+PDF-02	P3	PDF	two_columns	EXPECT_ACCEPT	physical-layout token order equals the frozen expectation
+PDF-03	P3	PDF	line_hyphen	EXPECT_ACCEPT	hyphen and newline are preserved without repair
+PDF-04	P3	PDF	native_table	EXPECT_ACCEPT	table bytes equal the frozen native-text expectation
+PDF-05	P3	PDF	no_text_layer	EXPECT_PENDING	OCR is not invoked
+PDF-06	P3	PDF	garbled_mapping	EXPECT_PENDING	no alternate tool or repair
+PDF-07	P3	PDF	mixed_fonts_unicode	EXPECT_ACCEPT	exact expected UTF-8 bytes
+LINEAGE-01	P3	LINEAGE	multibyte_offsets	EXPECT_ACCEPT	half-open UTF-8 byte offsets reslice to the excerpt hash
+LINEAGE-02	P3	LINEAGE	edited_excerpt	EXPECT_REJECT	whitespace punctuation or hyphen edit fails equality
+LINEAGE-03	P3	LINEAGE	disjoint_passages	EXPECT_REJECT	noncontiguous passages cannot form one excerpt
+COVERAGE-01	P3	COVERAGE	complete_intervals	EXPECT_ACCEPT	complete canonical interval ledger validates structurally
+COVERAGE-02	P3	COVERAGE	unexamined_interval	EXPECT_PENDING	incomplete read remains pending
+COVERAGE-03	P3	COVERAGE	search_only	EXPECT_PENDING	search terms are navigation and not evidence
+MUTATION-01	P3	MUTATION	extractor_hash_change	EXPECT_REJECT	extraction stops before tool invocation
+MUTATION-02	P3	MUTATION	argument_dependency_change	EXPECT_REJECT	extraction stops before tool invocation
+REPEAT-01	P3	REPEAT	html_clean_processes	EXPECT_ACCEPT	all HTML bytes and manifests are exactly equal
+REPEAT-02	P3	REPEAT	pdf_clean_processes	EXPECT_ACCEPT	all PDF bytes and manifests are exactly equal

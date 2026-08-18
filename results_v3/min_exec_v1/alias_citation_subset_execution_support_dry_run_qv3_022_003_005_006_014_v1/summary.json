@@ -1,0 +1,43 @@
+{
+  "run_scope": "cell_run",
+  "cell_run_intent": "fresh_bounded_cell",
+  "is_recovery": false,
+  "dataset": "sanity25",
+  "path": "evidence-constrained",
+  "outputs": {
+    "sanity25": {
+      "evidence-constrained": {
+        "eval_path": "results_v3/min_exec_v1/alias_citation_subset_execution_support_dry_run_qv3_022_003_005_006_014_v1/sanity25_evidence-constrained_scores.jsonl",
+        "taxonomy_path": "results_v3/min_exec_v1/alias_citation_subset_execution_support_dry_run_qv3_022_003_005_006_014_v1/sanity25_evidence_constrained_semantic_boundary_taxonomy.jsonl",
+        "protocol_path": "results_v3/min_exec_v1/alias_citation_subset_execution_support_dry_run_qv3_022_003_005_006_014_v1/sanity25_evidence_constrained_protocol_log.json"
+      }
+    }
+  },
+  "recovery_from": null,
+  "source_failed_run_status": null,
+  "sample_selection_mode": "fixed_sample_ids",
+  "requested_sample_ids": [
+    "QV3_022",
+    "QV3_003",
+    "QV3_005",
+    "QV3_006",
+    "QV3_014"
+  ],
+  "executed_sample_ids": [
+    "QV3_022",
+    "QV3_003",
+    "QV3_005",
+    "QV3_006",
+    "QV3_014"
+  ],
+  "sample_count": 5,
+  "dry_run": true,
+  "stability_enabled": false,
+  "stability_path": "",
+  "structured_path_mode": "clean_lexical_baseline",
+  "structured_lexical_baseline_lock": true,
+  "legacy_structured_path_used": false,
+  "definition_lock_version": "v3_2",
+  "compliance_status_before_execution": "DEFINITION_COMPLIANT",
+  "note": "Fresh bounded cell-run artifact. No stability or aggregation performed."
+}

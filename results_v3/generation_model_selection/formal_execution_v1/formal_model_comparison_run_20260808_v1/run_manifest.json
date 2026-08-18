@@ -1,0 +1,13 @@
+{
+  "adapter_sha256": "eb4e8c19f87c3165e327fbed5ce728724860d240682f40872c94d8f3d0a89f94",
+  "endpoint_persisted": false,
+  "execution_package_sha256": "aa273dcf55b15d25feeb065fddef85f6cd3fe1ca96eab09593a8d67166b9c8e9",
+  "preauthorization_candidate_sha256": "fae460dd760fb50c8e59e616bc72ae4c269a1166983ca63c137f5992ec0e44a3",
+  "provider": "siliconflow",
+  "regeneration": 0,
+  "retry": 0,
+  "run_id": "23f43084-cadc-4007-8001-55dfc744b753",
+  "schedule_rows": 108,
+  "secret_persisted": false,
+  "status": "STARTED"
+}

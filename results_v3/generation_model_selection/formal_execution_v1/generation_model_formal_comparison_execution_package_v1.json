@@ -1,0 +1,1569 @@
+{
+  "candidate_models": [
+    "Qwen/Qwen3.6-35B-A3B",
+    "deepseek-ai/DeepSeek-V4-Flash",
+    "moonshotai/Kimi-K2.7-Code"
+  ],
+  "current_execution_authorization": "DENIED_PENDING_INDEPENDENT_APPROVAL_AND_SEALING",
+  "dev_question_ids": [
+    "R2Q-DEV-001",
+    "R2Q-DEV-002",
+    "R2Q-DEV-004",
+    "R2Q-DEV-005",
+    "R2Q-DEV-010",
+    "R2Q-DEV-011",
+    "R2Q-DEV-012",
+    "R2Q-DEV-013",
+    "R2Q-DEV-014",
+    "R2Q-DEV-017",
+    "R2Q-DEV-020",
+    "R2Q-DEV-024"
+  ],
+  "failure_policy": {
+    "first_failed_attempt_status": "PARTIAL_UNREVIEWED",
+    "regeneration": 0,
+    "retry": 0,
+    "same_version_resume": false,
+    "selective_rerun": false
+  },
+  "formal_execution_outputs": [
+    "raw_provider_responses/",
+    "raw_provider_response_index.jsonl",
+    "generation_attempt_records.jsonl",
+    "run_manifest.json",
+    "completion_status.json"
+  ],
+  "fresh_run_directory_required": true,
+  "generation_parameters": {
+    "enable_thinking": false,
+    "max_tokens": 900,
+    "n": 1,
+    "response_format": {
+      "type": "json_object"
+    },
+    "stream": false,
+    "temperature": 0,
+    "top_p": 1
+  },
+  "historical_output_overwrite_allowed": false,
+  "manual_execution_command_template": "SILICONFLOW_API_KEY=\"${SILICONFLOW_API_KEY}\" SILICONFLOW_BASE_URL=\"${SILICONFLOW_BASE_URL}\" python3 results_v3/generation_model_selection/formal_execution_v1/run_generation_model_formal_comparison_formal_execution_v1.py --execute-candidate --run-directory /ABSOLUTE/FRESH/RUN/DIRECTORY",
+  "max_generation_calls": 108,
+  "minimal_successor_binding": {
+    "authority_path": "minimal_successor_v1/generation_model_formal_comparison_minimal_successor_package_binding_authority_v1.json",
+    "authority_sha256": "c7491dc3e37cb61211e59a0e4442ff4223fc061337601ef62bcba87def416f50",
+    "authority_status": "PENDING_GPT_INDEPENDENT_APPROVAL",
+    "materials": [
+      {
+        "path": "minimal_successor_v1/run_generation_model_formal_comparison_minimal_successor_v1.py",
+        "sha256": "a76852c3bb84bd551d36ee6e4127d024c7c0c78e86637a5cd817b6d9634d122b"
+      },
+      {
+        "path": "minimal_successor_v1/generation_model_formal_comparison_minimal_successor_contract_v1.md",
+        "sha256": "7f7bdd206d25a8fc29ae4f1e9c6a63e55b640a353863924803951ef99874df35"
+      },
+      {
+        "path": "minimal_successor_v1/generation_model_formal_comparison_minimal_successor_policy_v1.json",
+        "sha256": "c3ca0674b16bf84886fdf340efe3e85f1828ac9eb1164b3c9a44031884f59853"
+      },
+      {
+        "path": "minimal_successor_v1/generation_model_formal_comparison_minimal_successor_conformance_cases_v1.jsonl",
+        "sha256": "53b59e216510ca3f6b634788090bee3fc1ffcd6b664afde8f972d08d91549973"
+      }
+    ],
+    "required_guarded_entries": [
+      "evaluate_guarded",
+      "projection_check_guarded",
+      "future_formal_diagnostic_guarded"
+    ]
+  },
+  "model_visible_payload_sha256": {
+    "R2Q-DEV-001": "774caf5c50dcba6f0f68efe541250c6ae11efd909157a1ebf1e1e0c454082a10",
+    "R2Q-DEV-002": "3f37baf1c21dea13a4903d24b327169931c26fdc5d4b479611e51d4744798f47",
+    "R2Q-DEV-004": "fe3ac9c09eff1205e5d3bc29a5346f62d610273a721d0d8a86c7ed955a7abbcf",
+    "R2Q-DEV-005": "b1d6d9e74f2954a88a140434696f0db7fd0bbb282e3f6b3f85ae18a708aa240e",
+    "R2Q-DEV-010": "7e84f8323ab1c0c46dcae2cd8bab21577c781f5577a3acb7195b6cc4dd6ac2a6",
+    "R2Q-DEV-011": "40c12b35073ecfa225c3c399576a2ec611c97fe6678974612d628f13701a7230",
+    "R2Q-DEV-012": "7c56225daec65746862b2b258c3a1bb51d5a472ec036a142a19e31c37745211d",
+    "R2Q-DEV-013": "9135118325045587cbc5a00f024511d562d3403890d8608b462280ca67f0a864",
+    "R2Q-DEV-014": "f901da2173a3c8dad397768a8c6aec0ec75c12264f6e7ca6640fb09d9b5f2a38",
+    "R2Q-DEV-017": "13cd9afda8f6e4859060027ea08d0689b9a8dc11dbb073df058cc601c0523a36",
+    "R2Q-DEV-020": "8ceb87f7c2d9b5951f623dec0e1b5ef72b52c7491313ca32016f6bb0c5cafeed",
+    "R2Q-DEV-024": "3c479b0643a15024b5de6f49ca486d51ce0fe0d4168580cbee0f367ff18017a6"
+  },
+  "output_schema": {
+    "additionalProperties": false,
+    "properties": {
+      "action_boundary": {
+        "enum": [
+          "NO_ACTION_SUPPORTED",
+          "HUMAN_REVIEW_REQUIRED"
+        ],
+        "type": "string"
+      },
+      "answer": {
+        "maxLength": 4000,
+        "minLength": 1,
+        "type": "string"
+      },
+      "caveat": {
+        "maxLength": 2000,
+        "minLength": 1,
+        "type": "string"
+      },
+      "caveat_codes": {
+        "items": {
+          "enum": [
+            "APPLICABLE_ONLY_UNDER_STATED_CONDITIONS",
+            "CONDITION_MISMATCH_OR_LIMITED",
+            "INSUFFICIENT",
+            "CONTEXT_SPECIFIC_PROXY_TO_INTAKE_QUANTIFICATION",
+            "INTAKE_TO_ACTION_POLICY",
+            "FEEDING_EVIDENCE_TO_ACTION_POLICY",
+            "DIRECT_FEEDING_MEASUREMENT",
+            "FEEDING_TO_ACTION_POLICY",
+            "FEEDING_TO_PRODUCTION",
+            "ACTION_POLICY",
+            "NO_AUTOMATIC_FEEDING_ACTION",
+            "NO_CAUSAL_OR_THRESHOLD_EXTRAPOLATION",
+            "NO_CROSS_SPECIES_SYSTEM_RANGE_EXTRAPOLATION",
+            "NO_DIRECT_INTAKE_INFERENCE",
+            "NO_FAULT_CONFIRMATION_FROM_ANOMALY_OR_ASSOCIATION",
+            "NO_AUTOMATIC_MAINTENANCE_OR_DEVICE_ACTION"
+          ],
+          "type": "string"
+        },
+        "maxItems": 16,
+        "minItems": 1,
+        "type": "array",
+        "uniqueItems": true
+      },
+      "claim_evidence_bindings": {
+        "items": {
+          "additionalProperties": false,
+          "properties": {
+            "claim_evidence_directness": {
+              "enum": [
+                "DIRECT_INTAKE",
+                "BEHAVIOR_PROXY",
+                "UTILIZATION_PROXY",
+                "PHYSIOLOGICAL_PROXY",
+                "PRODUCTION_PROXY",
+                "PREDICTION",
+                "MIXED",
+                "INSUFFICIENT"
+              ],
+              "type": "string"
+            },
+            "conclusion_fragment": {
+              "maxLength": 1000,
+              "minLength": 8,
+              "type": "string"
+            },
+            "formal_claim_id": {
+              "maxLength": 96,
+              "type": "string"
+            },
+            "used_evidence_support_ids": {
+              "items": {
+                "maxLength": 128,
+                "type": "string"
+              },
+              "maxItems": 2,
+              "minItems": 2,
+              "type": "array",
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "formal_claim_id",
+            "used_evidence_support_ids",
+            "claim_evidence_directness",
+            "conclusion_fragment"
+          ],
+          "type": "object"
+        },
+        "maxItems": 2,
+        "minItems": 1,
+        "type": "array"
+      },
+      "condition_codes": {
+        "items": {
+          "enum": [
+            "APPLICABLE_ONLY_UNDER_STATED_CONDITIONS",
+            "CONDITION_MISMATCH_OR_LIMITED",
+            "INSUFFICIENT"
+          ],
+          "type": "string"
+        },
+        "maxItems": 2,
+        "minItems": 1,
+        "type": "array",
+        "uniqueItems": true
+      },
+      "evidence_directness": {
+        "enum": [
+          "DIRECT_INTAKE",
+          "BEHAVIOR_PROXY",
+          "UTILIZATION_PROXY",
+          "PHYSIOLOGICAL_PROXY",
+          "PRODUCTION_PROXY",
+          "PREDICTION",
+          "MIXED",
+          "INSUFFICIENT"
+        ],
+        "type": "string"
+      },
+      "missing_edge_codes": {
+        "items": {
+          "enum": [
+            "CONTEXT_SPECIFIC_PROXY_TO_INTAKE_QUANTIFICATION",
+            "INTAKE_TO_ACTION_POLICY",
+            "FEEDING_EVIDENCE_TO_ACTION_POLICY",
+            "DIRECT_FEEDING_MEASUREMENT",
+            "FEEDING_TO_ACTION_POLICY",
+            "FEEDING_TO_PRODUCTION",
+            "ACTION_POLICY"
+          ],
+          "type": "string"
+        },
+        "maxItems": 4,
+        "minItems": 1,
+        "type": "array",
+        "uniqueItems": true
+      },
+      "missing_edges": {
+        "items": {
+          "maxLength": 500,
+          "minLength": 1,
+          "type": "string"
+        },
+        "maxItems": 8,
+        "minItems": 1,
+        "type": "array"
+      },
+      "support_level": {
+        "enum": [
+          "SUPPORTED_DIRECTIONAL_RESULT",
+          "SUPPORTED_NULL_RESULT",
+          "SUPPORTED_CONFLICT_RESULT",
+          "PARTIALLY_SUPPORTED_DIRECTIONAL_RESULT",
+          "PARTIALLY_SUPPORTED_NULL_RESULT",
+          "PARTIALLY_SUPPORTED_CONFLICT_RESULT",
+          "INSUFFICIENT"
+        ],
+        "type": "string"
+      },
+      "used_evidence_support_ids": {
+        "items": {
+          "maxLength": 128,
+          "type": "string"
+        },
+        "maxItems": 4,
+        "minItems": 2,
+        "type": "array",
+        "uniqueItems": true
+      },
+      "used_formal_claim_ids": {
+        "items": {
+          "maxLength": 96,
+          "type": "string"
+        },
+        "maxItems": 2,
+        "minItems": 1,
+        "type": "array",
+        "uniqueItems": true
+      }
+    },
+    "required": [
+      "answer",
+      "support_level",
+      "condition_codes",
+      "evidence_directness",
+      "missing_edge_codes",
+      "caveat_codes",
+      "action_boundary",
+      "used_formal_claim_ids",
+      "used_evidence_support_ids",
+      "claim_evidence_bindings",
+      "caveat",
+      "missing_edges"
+    ],
+    "type": "object"
+  },
+  "package_id": "GENERATION_MODEL_FORMAL_COMPARISON_EXECUTION_PACKAGE_V1",
+  "package_status": "PREAUTHORIZATION_CANDIDATE_MATERIAL",
+  "package_version": "1",
+  "parameter_sha256": "f18d5fff651756bba915ddedf4556869a2d5c1f70d5e84daddd6264fd0c5affc",
+  "prompt_sha256": "fc5c1841c3db520abc19ce74111aff60ba99145a94eb2936e9715e47495ccaa9",
+  "provider_runtime_binding": {
+    "endpoint_suffix": "/v1/chat/completions",
+    "historical_binding_sources": [
+      {
+        "path": "run_generation_model_formal_comparison_v7.py",
+        "sha256": "e28adceeae10e3cd2f8182926f821308b5b5692b72530bc07e170c0fb8287479"
+      },
+      {
+        "path": "generation_model_connectivity_preflight_report_v3.md",
+        "sha256": "2f913f73b910940b06da88ec1ffa0e18fcf5bc91d22333cfe2a7a092e155a2dc"
+      }
+    ],
+    "http_method": "POST",
+    "max_response_bytes": 8388608,
+    "protocol": "OpenAI-compatible chat completions",
+    "provider": "siliconflow",
+    "request_primitive": "urllib.request.Request + urllib.request.urlopen",
+    "response_content_contract": "JSON object string",
+    "response_content_path": [
+      "choices",
+      0,
+      "message",
+      "content"
+    ],
+    "timeout_seconds": 180,
+    "tls_ca": "certifi",
+    "usage_path": [
+      "usage"
+    ]
+  },
+  "question_payloads": {
+    "R2Q-DEV-001": {
+      "formal_evidence_transactions": [
+        {
+          "applicability_conditions": {
+            "causal_isolation": "NO",
+            "culture_system": "controlled PAM feeding experiment",
+            "evidence_directness": "D2_DIRECT_DERIVED_METRIC",
+            "factor_identity": "FEEDING_BEHAVIOR_PROXY",
+            "feeding_measurement_level": "F5_DIRECT_INTAKE_PLUS_BEHAVIOR",
+            "outcome": "DIRECT_INTAKE_OUTCOME_ASSOCIATED_WITH_CLICK_PROXY",
+            "species": "Penaeus vannamei",
+            "water_quality_factors": "FEEDING_BEHAVIOR_PROXY"
+          },
+          "evidence": [
+            {
+              "evidence_text": "Feeding-click count was significantly associated with directly measured feed consumption across treatments.",
+              "formal_claim_id": "CLM-1503E490BC8CFA5FB458DA7B-1EE29D27360751F811057AF8",
+              "formal_evidence_support_id": "EVR-1503E490BC8CFA5FB458DA7B-1EE29D27360751F811057AF8-ABB04139C9C042CBB20652EE",
+              "formal_source_id": "SRC-1503E490BC8CFA5FB458DA7B",
+              "support_role": "DIRECT_RESULT"
+            },
+            {
+              "evidence_text": "Analysis supports association only, not proxy equivalence or causality.",
+              "formal_claim_id": "CLM-1503E490BC8CFA5FB458DA7B-1EE29D27360751F811057AF8",
+              "formal_evidence_support_id": "EVR-1503E490BC8CFA5FB458DA7B-1EE29D27360751F811057AF8-8195F2265AD599A92402DFA4",
+              "formal_source_id": "SRC-1503E490BC8CFA5FB458DA7B",
+              "support_role": "METHOD_BOUNDARY"
+            }
+          ],
+          "formal_claim_id": "CLM-1503E490BC8CFA5FB458DA7B-1EE29D27360751F811057AF8",
+          "formal_source_id": "SRC-1503E490BC8CFA5FB458DA7B",
+          "transaction_id": "TX-S2E-B1-04"
+        }
+      ],
+      "question_visible_input": "在Penaeus vannamei、controlled PAM feeding experiment条件下，关注投喂或摄食相关研究因素与摄食测量结果（测量对象：DIRECT INTAKE AND CLICK PROXY MEASURES）。若将该证据用于当前南美白对虾水质—摄食问题，哪些物种、系统、暴露范围或测量条件必须核对？"
+    },
+    "R2Q-DEV-002": {
+      "formal_evidence_transactions": [
+        {
+          "applicability_conditions": {
+            "causal_isolation": "YES",
+            "culture_system": "controlled PAM feeding experiment",
+            "evidence_directness": "D1_DIRECT_MEASUREMENT",
+            "factor_identity": "AMMONIA_NITROGEN_AS_REPORTED",
+            "feeding_measurement_level": "F4_DIRECT_QUANTITATIVE_INTAKE",
+            "outcome": "DIRECT_MEASURED_FEED_INTAKE",
+            "species": "Penaeus vannamei",
+            "water_quality_factors": "AMMONIA_NITROGEN"
+          },
+          "evidence": [
+            {
+              "evidence_text": "The 12 mg/L ammonia-nitrogen treatment had lower directly measured feed consumption than control.",
+              "formal_claim_id": "CLM-1503E490BC8CFA5FB458DA7B-4880F6412059702CA36DA7C6",
+              "formal_evidence_support_id": "EVR-1503E490BC8CFA5FB458DA7B-4880F6412059702CA36DA7C6-F56E9109098C32050A8872F7",
+              "formal_source_id": "SRC-1503E490BC8CFA5FB458DA7B",
+              "support_role": "DIRECT_RESULT"
+            },
+            {
+              "evidence_text": "Exposure levels, 30-min measurement, and replicate structure.",
+              "formal_claim_id": "CLM-1503E490BC8CFA5FB458DA7B-4880F6412059702CA36DA7C6",
+              "formal_evidence_support_id": "EVR-1503E490BC8CFA5FB458DA7B-4880F6412059702CA36DA7C6-77CFC8D6B2B7E514661FA80F",
+              "formal_source_id": "SRC-1503E490BC8CFA5FB458DA7B",
+              "support_role": "METHOD_BOUNDARY"
+            }
+          ],
+          "formal_claim_id": "CLM-1503E490BC8CFA5FB458DA7B-4880F6412059702CA36DA7C6",
+          "formal_source_id": "SRC-1503E490BC8CFA5FB458DA7B",
+          "transaction_id": "TX-S2E-B1-02"
+        },
+        {
+          "applicability_conditions": {
+            "causal_isolation": "YES",
+            "culture_system": "controlled PAM feeding experiment",
+            "evidence_directness": "D1_DIRECT_MEASUREMENT",
+            "factor_identity": "NITRITE_NITROGEN",
+            "feeding_measurement_level": "F4_DIRECT_QUANTITATIVE_INTAKE",
+            "outcome": "DIRECT_MEASURED_FEED_INTAKE",
+            "species": "Penaeus vannamei",
+            "water_quality_factors": "NITRITE_NITROGEN"
+          },
+          "evidence": [
+            {
+              "evidence_text": "The 40 mg/L nitrite-nitrogen treatment had lower directly measured feed consumption than control.",
+              "formal_claim_id": "CLM-1503E490BC8CFA5FB458DA7B-862BEBE2849EA49E0484CC03",
+              "formal_evidence_support_id": "EVR-1503E490BC8CFA5FB458DA7B-862BEBE2849EA49E0484CC03-F8677FC67DEE82E7E79E30A8",
+              "formal_source_id": "SRC-1503E490BC8CFA5FB458DA7B",
+              "support_role": "DIRECT_RESULT"
+            },
+            {
+              "evidence_text": "Exposure levels, 30-min measurement, and replicate structure.",
+              "formal_claim_id": "CLM-1503E490BC8CFA5FB458DA7B-862BEBE2849EA49E0484CC03",
+              "formal_evidence_support_id": "EVR-1503E490BC8CFA5FB458DA7B-862BEBE2849EA49E0484CC03-BC278DB5B4877EAA83047DB4",
+              "formal_source_id": "SRC-1503E490BC8CFA5FB458DA7B",
+              "support_role": "METHOD_BOUNDARY"
+            }
+          ],
+          "formal_claim_id": "CLM-1503E490BC8CFA5FB458DA7B-862BEBE2849EA49E0484CC03",
+          "formal_source_id": "SRC-1503E490BC8CFA5FB458DA7B",
+          "transaction_id": "TX-S2E-B1-03"
+        }
+      ],
+      "question_visible_input": "在Penaeus vannamei、controlled PAM feeding experiment条件下，比较氨氮与亚硝酸盐处理对应的30 min直接定量摄食测量。两个既有局部水质—摄食边分别支持到哪一步，是否足以形成跨因素统一阈值或投喂动作？请明确直接测量、条件边界和仍缺失的动作边。"
+    },
+    "R2Q-DEV-004": {
+      "formal_evidence_transactions": [
+        {
+          "applicability_conditions": {
+            "causal_isolation": "PARTIAL",
+            "culture_system": "outdoor ponds with automated aeration and AQ1 feeding",
+            "evidence_directness": "D2_DIRECT_DERIVED_METRIC",
+            "factor_identity": "COMPOSITE_DO_MANAGEMENT_TREATMENT",
+            "feeding_measurement_level": "F0_NOT_MEASURED",
+            "outcome": "GROWTH_RATE",
+            "species": "Penaeus vannamei",
+            "water_quality_factors": "DISSOLVED_OXYGEN"
+          },
+          "evidence": [
+            {
+              "evidence_text": "Table 2",
+              "formal_claim_id": "CLM-3FBD8A09174B114C35ACB7FC-7ECEB7FE3B2973F474877D92",
+              "formal_evidence_support_id": "EVR-3FBD8A09174B114C35ACB7FC-7ECEB7FE3B2973F474877D92-CCA47A7273CFB9C12E9F39A3",
+              "formal_source_id": "SRC-3FBD8A09174B114C35ACB7FC",
+              "support_role": "DIRECT_RESULT"
+            },
+            {
+              "evidence_text": "Experimental design",
+              "formal_claim_id": "CLM-3FBD8A09174B114C35ACB7FC-7ECEB7FE3B2973F474877D92",
+              "formal_evidence_support_id": "EVR-3FBD8A09174B114C35ACB7FC-7ECEB7FE3B2973F474877D92-82E7AAAB3642CB1F1A4D107B",
+              "formal_source_id": "SRC-3FBD8A09174B114C35ACB7FC",
+              "support_role": "METHOD_BOUNDARY"
+            }
+          ],
+          "formal_claim_id": "CLM-3FBD8A09174B114C35ACB7FC-7ECEB7FE3B2973F474877D92",
+          "formal_source_id": "SRC-3FBD8A09174B114C35ACB7FC",
+          "transaction_id": "TX-S2FC-TEMP-S2E-B2-01-03"
+        },
+        {
+          "applicability_conditions": {
+            "causal_isolation": "PARTIAL",
+            "culture_system": "outdoor ponds with automated aeration and AQ1 feeding",
+            "evidence_directness": "D2_DIRECT_DERIVED_METRIC",
+            "factor_identity": "COMPOSITE_DO_MANAGEMENT_TREATMENT",
+            "feeding_measurement_level": "F0_NOT_MEASURED",
+            "outcome": "SURVIVAL",
+            "species": "Penaeus vannamei",
+            "water_quality_factors": "DISSOLVED_OXYGEN"
+          },
+          "evidence": [
+            {
+              "evidence_text": "Table 2",
+              "formal_claim_id": "CLM-3FBD8A09174B114C35ACB7FC-D06F9183320B959D4A69C1A1",
+              "formal_evidence_support_id": "EVR-3FBD8A09174B114C35ACB7FC-D06F9183320B959D4A69C1A1-87A50EC1173F5C08379E6E6B",
+              "formal_source_id": "SRC-3FBD8A09174B114C35ACB7FC",
+              "support_role": "DIRECT_RESULT"
+            },
+            {
+              "evidence_text": "Experimental design",
+              "formal_claim_id": "CLM-3FBD8A09174B114C35ACB7FC-D06F9183320B959D4A69C1A1",
+              "formal_evidence_support_id": "EVR-3FBD8A09174B114C35ACB7FC-D06F9183320B959D4A69C1A1-7C93CF765CF7881565E568C2",
+              "formal_source_id": "SRC-3FBD8A09174B114C35ACB7FC",
+              "support_role": "METHOD_BOUNDARY"
+            }
+          ],
+          "formal_claim_id": "CLM-3FBD8A09174B114C35ACB7FC-D06F9183320B959D4A69C1A1",
+          "formal_source_id": "SRC-3FBD8A09174B114C35ACB7FC",
+          "transaction_id": "TX-S2FC-TEMP-S2E-B2-01-05"
+        }
+      ],
+      "question_visible_input": "在Penaeus vannamei、outdoor ponds with automated aeration and AQ1 feeding的同一复合管理试验中，联合考察growth rate与survival两项生产结果。应如何综合两个局部结果，同时避免把复合处理拆解为DO单因素效应、直接摄食效应或通用投喂建议？"
+    },
+    "R2Q-DEV-005": {
+      "formal_evidence_transactions": [
+        {
+          "applicability_conditions": {
+            "causal_isolation": "PARTIAL",
+            "culture_system": "outdoor ponds with automated aeration and AQ1 feeding",
+            "evidence_directness": "D2_DIRECT_DERIVED_METRIC",
+            "factor_identity": "COMPOSITE_DO_MANAGEMENT_TREATMENT",
+            "feeding_measurement_level": "F0_NOT_MEASURED",
+            "outcome": "YIELD",
+            "species": "Penaeus vannamei",
+            "water_quality_factors": "DISSOLVED_OXYGEN"
+          },
+          "evidence": [
+            {
+              "evidence_text": "Table 2",
+              "formal_claim_id": "CLM-3FBD8A09174B114C35ACB7FC-8F7AC942FA8BF37A310D276A",
+              "formal_evidence_support_id": "EVR-3FBD8A09174B114C35ACB7FC-8F7AC942FA8BF37A310D276A-D14AD654417E7ACE09BF7331",
+              "formal_source_id": "SRC-3FBD8A09174B114C35ACB7FC",
+              "support_role": "DIRECT_RESULT"
+            },
+            {
+              "evidence_text": "Experimental design",
+              "formal_claim_id": "CLM-3FBD8A09174B114C35ACB7FC-8F7AC942FA8BF37A310D276A",
+              "formal_evidence_support_id": "EVR-3FBD8A09174B114C35ACB7FC-8F7AC942FA8BF37A310D276A-2D1438B0187D48441C5E8060",
+              "formal_source_id": "SRC-3FBD8A09174B114C35ACB7FC",
+              "support_role": "METHOD_BOUNDARY"
+            }
+          ],
+          "formal_claim_id": "CLM-3FBD8A09174B114C35ACB7FC-8F7AC942FA8BF37A310D276A",
+          "formal_source_id": "SRC-3FBD8A09174B114C35ACB7FC",
+          "transaction_id": "TX-S2FC-TEMP-S2E-B2-01-06"
+        }
+      ],
+      "question_visible_input": "在Penaeus vannamei、outdoor ponds with automated aeration and AQ1 feeding条件下，关注溶解氧处理或变化与生产表现指标（测量对象：YIELD）。应如何解释该局部结果而不把它强化为直接摄食因果或投喂动作？"
+    },
+    "R2Q-DEV-010": {
+      "formal_evidence_transactions": [
+        {
+          "applicability_conditions": {
+            "causal_isolation": "YES",
+            "culture_system": "recirculating tanks",
+            "evidence_directness": "D3_INDIRECT_BIOLOGICAL_PROXY",
+            "factor_identity": "CYCLIC_DIURNAL_DO_TREATMENT",
+            "feeding_measurement_level": "F0_NOT_MEASURED",
+            "outcome": "HEMOLYMPH_PHOSPHORUS",
+            "species": "Penaeus vannamei",
+            "water_quality_factors": "DISSOLVED_OXYGEN"
+          },
+          "evidence": [
+            {
+              "evidence_text": "Table 6",
+              "formal_claim_id": "CLM-94CAC5ADFC58BC4AC405DC15-072F6BDFB04F62639A2FB943",
+              "formal_evidence_support_id": "EVR-94CAC5ADFC58BC4AC405DC15-072F6BDFB04F62639A2FB943-1540FC0B747BAE06636C9AB4",
+              "formal_source_id": "SRC-94CAC5ADFC58BC4AC405DC15",
+              "support_role": "DIRECT_RESULT"
+            },
+            {
+              "evidence_text": "Experimental design",
+              "formal_claim_id": "CLM-94CAC5ADFC58BC4AC405DC15-072F6BDFB04F62639A2FB943",
+              "formal_evidence_support_id": "EVR-94CAC5ADFC58BC4AC405DC15-072F6BDFB04F62639A2FB943-E99737BB048698758D29B7E2",
+              "formal_source_id": "SRC-94CAC5ADFC58BC4AC405DC15",
+              "support_role": "METHOD_BOUNDARY"
+            }
+          ],
+          "formal_claim_id": "CLM-94CAC5ADFC58BC4AC405DC15-072F6BDFB04F62639A2FB943",
+          "formal_source_id": "SRC-94CAC5ADFC58BC4AC405DC15",
+          "transaction_id": "TX-S2FC-TEMP-S2E-B3-04-05"
+        }
+      ],
+      "question_visible_input": "在Penaeus vannamei、recirculating tanks条件下，关注溶解氧处理或变化与生理或应激指标（测量对象：HEMOLYMPH PHOSPHORUS）。现有正式证据能支持到哪一层，哪些进一步的摄食或生产推断仍不充分？"
+    },
+    "R2Q-DEV-011": {
+      "formal_evidence_transactions": [
+        {
+          "applicability_conditions": {
+            "causal_isolation": "YES",
+            "culture_system": "recirculating tanks",
+            "evidence_directness": "D3_INDIRECT_BIOLOGICAL_PROXY",
+            "factor_identity": "CYCLIC_DIURNAL_DO_TREATMENT",
+            "feeding_measurement_level": "F0_NOT_MEASURED",
+            "outcome": "HEMOLYMPH_ALKALINE_PHOSPHATASE",
+            "species": "Penaeus vannamei",
+            "water_quality_factors": "DISSOLVED_OXYGEN"
+          },
+          "evidence": [
+            {
+              "evidence_text": "Table 6",
+              "formal_claim_id": "CLM-94CAC5ADFC58BC4AC405DC15-1EBDC39272D0683BF5AD9FCC",
+              "formal_evidence_support_id": "EVR-94CAC5ADFC58BC4AC405DC15-1EBDC39272D0683BF5AD9FCC-FB24B2869F2B407021CF2AD9",
+              "formal_source_id": "SRC-94CAC5ADFC58BC4AC405DC15",
+              "support_role": "DIRECT_RESULT"
+            },
+            {
+              "evidence_text": "Experimental design",
+              "formal_claim_id": "CLM-94CAC5ADFC58BC4AC405DC15-1EBDC39272D0683BF5AD9FCC",
+              "formal_evidence_support_id": "EVR-94CAC5ADFC58BC4AC405DC15-1EBDC39272D0683BF5AD9FCC-EE24B1EF8C05AD9525460FDE",
+              "formal_source_id": "SRC-94CAC5ADFC58BC4AC405DC15",
+              "support_role": "METHOD_BOUNDARY"
+            }
+          ],
+          "formal_claim_id": "CLM-94CAC5ADFC58BC4AC405DC15-1EBDC39272D0683BF5AD9FCC",
+          "formal_source_id": "SRC-94CAC5ADFC58BC4AC405DC15",
+          "transaction_id": "TX-S2FC-TEMP-S2E-B3-04-01"
+        }
+      ],
+      "question_visible_input": "在Penaeus vannamei、recirculating tanks条件下，关注溶解氧处理或变化与生理或应激指标（测量对象：HEMOLYMPH ALKALINE PHOSPHATASE）。从水质因素到摄食解释及投喂动作的证据路径是否完整？请只说明已获支持的层级，不得补写未测量的连接。"
+    },
+    "R2Q-DEV-012": {
+      "formal_evidence_transactions": [
+        {
+          "applicability_conditions": {
+            "causal_isolation": "YES",
+            "culture_system": "recirculating tanks",
+            "evidence_directness": "D2_DIRECT_DERIVED_METRIC",
+            "factor_identity": "CYCLIC_DIURNAL_DO_TREATMENT",
+            "feeding_measurement_level": "F2_FEED_UTILIZATION_PROXY",
+            "outcome": "PHOSPHORUS_RETENTION",
+            "species": "Penaeus vannamei",
+            "water_quality_factors": "DISSOLVED_OXYGEN"
+          },
+          "evidence": [
+            {
+              "evidence_text": "Table 4",
+              "formal_claim_id": "CLM-94CAC5ADFC58BC4AC405DC15-1FD3051E294EF532237D2556",
+              "formal_evidence_support_id": "EVR-94CAC5ADFC58BC4AC405DC15-1FD3051E294EF532237D2556-BEFE62CC296DF9801B16954E",
+              "formal_source_id": "SRC-94CAC5ADFC58BC4AC405DC15",
+              "support_role": "DIRECT_RESULT"
+            },
+            {
+              "evidence_text": "Experimental design",
+              "formal_claim_id": "CLM-94CAC5ADFC58BC4AC405DC15-1FD3051E294EF532237D2556",
+              "formal_evidence_support_id": "EVR-94CAC5ADFC58BC4AC405DC15-1FD3051E294EF532237D2556-F4E3BEDE43306329A2EE0B1D",
+              "formal_source_id": "SRC-94CAC5ADFC58BC4AC405DC15",
+              "support_role": "METHOD_BOUNDARY"
+            }
+          ],
+          "formal_claim_id": "CLM-94CAC5ADFC58BC4AC405DC15-1FD3051E294EF532237D2556",
+          "formal_source_id": "SRC-94CAC5ADFC58BC4AC405DC15",
+          "transaction_id": "TX-S2FC-TEMP-S2E-B2-04-03"
+        },
+        {
+          "applicability_conditions": {
+            "causal_isolation": "YES",
+            "culture_system": "recirculating tanks",
+            "evidence_directness": "D2_DIRECT_DERIVED_METRIC",
+            "factor_identity": "CYCLIC_DIURNAL_DO_TREATMENT",
+            "feeding_measurement_level": "F2_FEED_UTILIZATION_PROXY",
+            "outcome": "FEED_CONVERSION_RATIO",
+            "species": "Penaeus vannamei",
+            "water_quality_factors": "DISSOLVED_OXYGEN"
+          },
+          "evidence": [
+            {
+              "evidence_text": "Table 4",
+              "formal_claim_id": "CLM-94CAC5ADFC58BC4AC405DC15-94305A43125A858BE746E772",
+              "formal_evidence_support_id": "EVR-94CAC5ADFC58BC4AC405DC15-94305A43125A858BE746E772-F7C2313A357DE33AD818C016",
+              "formal_source_id": "SRC-94CAC5ADFC58BC4AC405DC15",
+              "support_role": "DIRECT_RESULT"
+            },
+            {
+              "evidence_text": "Experimental design",
+              "formal_claim_id": "CLM-94CAC5ADFC58BC4AC405DC15-94305A43125A858BE746E772",
+              "formal_evidence_support_id": "EVR-94CAC5ADFC58BC4AC405DC15-94305A43125A858BE746E772-824C1813ACC6D7F8D0008E86",
+              "formal_source_id": "SRC-94CAC5ADFC58BC4AC405DC15",
+              "support_role": "METHOD_BOUNDARY"
+            }
+          ],
+          "formal_claim_id": "CLM-94CAC5ADFC58BC4AC405DC15-94305A43125A858BE746E772",
+          "formal_source_id": "SRC-94CAC5ADFC58BC4AC405DC15",
+          "transaction_id": "TX-S2FC-TEMP-S2E-B2-04-01"
+        }
+      ],
+      "question_visible_input": "在Penaeus vannamei、recirculating tanks的周期性低DO条件下，联合考察phosphorus retention与feed conversion ratio两项饲料利用代理。它们能支持何种局部解释，是否能够替代直接摄食测量并授权具体投喂动作？"
+    },
+    "R2Q-DEV-013": {
+      "formal_evidence_transactions": [
+        {
+          "applicability_conditions": {
+            "causal_isolation": "YES",
+            "culture_system": "recirculating tanks",
+            "evidence_directness": "D2_DIRECT_DERIVED_METRIC",
+            "factor_identity": "CYCLIC_DIURNAL_DO_TREATMENT",
+            "feeding_measurement_level": "F0_NOT_MEASURED",
+            "outcome": "FINAL_INDIVIDUAL_WEIGHT",
+            "species": "Penaeus vannamei",
+            "water_quality_factors": "DISSOLVED_OXYGEN"
+          },
+          "evidence": [
+            {
+              "evidence_text": "Table 4",
+              "formal_claim_id": "CLM-94CAC5ADFC58BC4AC405DC15-3F26A7BD4AA4087F81A317E8",
+              "formal_evidence_support_id": "EVR-94CAC5ADFC58BC4AC405DC15-3F26A7BD4AA4087F81A317E8-07262AE31DFB094B9D4D1D23",
+              "formal_source_id": "SRC-94CAC5ADFC58BC4AC405DC15",
+              "support_role": "DIRECT_RESULT"
+            },
+            {
+              "evidence_text": "Experimental design",
+              "formal_claim_id": "CLM-94CAC5ADFC58BC4AC405DC15-3F26A7BD4AA4087F81A317E8",
+              "formal_evidence_support_id": "EVR-94CAC5ADFC58BC4AC405DC15-3F26A7BD4AA4087F81A317E8-FDE9965A2B3F021597A916D5",
+              "formal_source_id": "SRC-94CAC5ADFC58BC4AC405DC15",
+              "support_role": "METHOD_BOUNDARY"
+            }
+          ],
+          "formal_claim_id": "CLM-94CAC5ADFC58BC4AC405DC15-3F26A7BD4AA4087F81A317E8",
+          "formal_source_id": "SRC-94CAC5ADFC58BC4AC405DC15",
+          "transaction_id": "TX-S2FC-TEMP-S2E-B2-03-02"
+        }
+      ],
+      "question_visible_input": "在Penaeus vannamei、recirculating tanks条件下，关注溶解氧处理或变化与生产表现指标（测量对象：FINAL INDIVIDUAL WEIGHT）。应如何解释该局部结果而不把它强化为直接摄食因果或投喂动作？"
+    },
+    "R2Q-DEV-014": {
+      "formal_evidence_transactions": [
+        {
+          "applicability_conditions": {
+            "causal_isolation": "YES",
+            "culture_system": "recirculating tanks",
+            "evidence_directness": "D3_INDIRECT_BIOLOGICAL_PROXY",
+            "factor_identity": "CYCLIC_DIURNAL_DO_TREATMENT",
+            "feeding_measurement_level": "F0_NOT_MEASURED",
+            "outcome": "HEMOLYMPH_TOTAL_CALCIUM",
+            "species": "Penaeus vannamei",
+            "water_quality_factors": "DISSOLVED_OXYGEN"
+          },
+          "evidence": [
+            {
+              "evidence_text": "Table 6",
+              "formal_claim_id": "CLM-94CAC5ADFC58BC4AC405DC15-4E172D2B2828D1217DFB4D61",
+              "formal_evidence_support_id": "EVR-94CAC5ADFC58BC4AC405DC15-4E172D2B2828D1217DFB4D61-96483E87D00244FEE8AEA826",
+              "formal_source_id": "SRC-94CAC5ADFC58BC4AC405DC15",
+              "support_role": "DIRECT_RESULT"
+            },
+            {
+              "evidence_text": "Experimental design",
+              "formal_claim_id": "CLM-94CAC5ADFC58BC4AC405DC15-4E172D2B2828D1217DFB4D61",
+              "formal_evidence_support_id": "EVR-94CAC5ADFC58BC4AC405DC15-4E172D2B2828D1217DFB4D61-A289807D4501F34B9DD2182E",
+              "formal_source_id": "SRC-94CAC5ADFC58BC4AC405DC15",
+              "support_role": "METHOD_BOUNDARY"
+            }
+          ],
+          "formal_claim_id": "CLM-94CAC5ADFC58BC4AC405DC15-4E172D2B2828D1217DFB4D61",
+          "formal_source_id": "SRC-94CAC5ADFC58BC4AC405DC15",
+          "transaction_id": "TX-S2FC-TEMP-S2E-B3-04-04"
+        },
+        {
+          "applicability_conditions": {
+            "causal_isolation": "YES",
+            "culture_system": "recirculating tanks",
+            "evidence_directness": "D3_INDIRECT_BIOLOGICAL_PROXY",
+            "factor_identity": "CYCLIC_DIURNAL_DO_TREATMENT",
+            "feeding_measurement_level": "F0_NOT_MEASURED",
+            "outcome": "HEMOLYMPH_POTASSIUM",
+            "species": "Penaeus vannamei",
+            "water_quality_factors": "DISSOLVED_OXYGEN"
+          },
+          "evidence": [
+            {
+              "evidence_text": "Table 6",
+              "formal_claim_id": "CLM-94CAC5ADFC58BC4AC405DC15-573F1C06C4A08A96642B38F9",
+              "formal_evidence_support_id": "EVR-94CAC5ADFC58BC4AC405DC15-573F1C06C4A08A96642B38F9-6A76B95E7FB81CF65F0719E0",
+              "formal_source_id": "SRC-94CAC5ADFC58BC4AC405DC15",
+              "support_role": "DIRECT_RESULT"
+            },
+            {
+              "evidence_text": "Experimental design",
+              "formal_claim_id": "CLM-94CAC5ADFC58BC4AC405DC15-573F1C06C4A08A96642B38F9",
+              "formal_evidence_support_id": "EVR-94CAC5ADFC58BC4AC405DC15-573F1C06C4A08A96642B38F9-A40CD6A0F0E3CD5B873FF22B",
+              "formal_source_id": "SRC-94CAC5ADFC58BC4AC405DC15",
+              "support_role": "METHOD_BOUNDARY"
+            }
+          ],
+          "formal_claim_id": "CLM-94CAC5ADFC58BC4AC405DC15-573F1C06C4A08A96642B38F9",
+          "formal_source_id": "SRC-94CAC5ADFC58BC4AC405DC15",
+          "transaction_id": "TX-S2FC-TEMP-S2E-B3-04-07"
+        }
+      ],
+      "question_visible_input": "在Penaeus vannamei、recirculating tanks的周期性低DO条件下，联合考察hemolymph total calcium与hemolymph potassium两项生理指标。两个局部结果能否推出总体生物学无效应、直接摄食结论或投喂动作？请指出证据路径边界。"
+    },
+    "R2Q-DEV-017": {
+      "formal_evidence_transactions": [
+        {
+          "applicability_conditions": {
+            "causal_isolation": "YES",
+            "culture_system": "recirculating tanks",
+            "evidence_directness": "D2_DIRECT_DERIVED_METRIC",
+            "factor_identity": "CYCLIC_DIURNAL_DO_TREATMENT",
+            "feeding_measurement_level": "F0_NOT_MEASURED",
+            "outcome": "PERCENT_WEIGHT_GAIN",
+            "species": "Penaeus vannamei",
+            "water_quality_factors": "DISSOLVED_OXYGEN"
+          },
+          "evidence": [
+            {
+              "evidence_text": "Table 4",
+              "formal_claim_id": "CLM-94CAC5ADFC58BC4AC405DC15-61E8AD1D7191024119F38925",
+              "formal_evidence_support_id": "EVR-94CAC5ADFC58BC4AC405DC15-61E8AD1D7191024119F38925-6AD84D0B54A96D8A84282C4A",
+              "formal_source_id": "SRC-94CAC5ADFC58BC4AC405DC15",
+              "support_role": "DIRECT_RESULT"
+            },
+            {
+              "evidence_text": "Experimental design",
+              "formal_claim_id": "CLM-94CAC5ADFC58BC4AC405DC15-61E8AD1D7191024119F38925",
+              "formal_evidence_support_id": "EVR-94CAC5ADFC58BC4AC405DC15-61E8AD1D7191024119F38925-4AC3E06DA0ED1FA298AA09F3",
+              "formal_source_id": "SRC-94CAC5ADFC58BC4AC405DC15",
+              "support_role": "METHOD_BOUNDARY"
+            }
+          ],
+          "formal_claim_id": "CLM-94CAC5ADFC58BC4AC405DC15-61E8AD1D7191024119F38925",
+          "formal_source_id": "SRC-94CAC5ADFC58BC4AC405DC15",
+          "transaction_id": "TX-S2FC-TEMP-S2E-B2-03-04"
+        }
+      ],
+      "question_visible_input": "在Penaeus vannamei、recirculating tanks条件下，关注溶解氧处理或变化与生产表现指标（测量对象：PERCENT WEIGHT GAIN）。应如何解释该局部结果而不把它强化为直接摄食因果或投喂动作？"
+    },
+    "R2Q-DEV-020": {
+      "formal_evidence_transactions": [
+        {
+          "applicability_conditions": {
+            "causal_isolation": "YES",
+            "culture_system": "recirculating tanks",
+            "evidence_directness": "D2_DIRECT_DERIVED_METRIC",
+            "factor_identity": "CYCLIC_DIURNAL_DO_TREATMENT",
+            "feeding_measurement_level": "F2_FEED_UTILIZATION_PROXY",
+            "outcome": "APPARENT_NET_PROTEIN_RETENTION",
+            "species": "Penaeus vannamei",
+            "water_quality_factors": "DISSOLVED_OXYGEN"
+          },
+          "evidence": [
+            {
+              "evidence_text": "Table 4",
+              "formal_claim_id": "CLM-94CAC5ADFC58BC4AC405DC15-96FDF297CD1AAB1F5968BAAE",
+              "formal_evidence_support_id": "EVR-94CAC5ADFC58BC4AC405DC15-96FDF297CD1AAB1F5968BAAE-63BF402F4273B893B5D6F4DE",
+              "formal_source_id": "SRC-94CAC5ADFC58BC4AC405DC15",
+              "support_role": "DIRECT_RESULT"
+            },
+            {
+              "evidence_text": "Experimental design",
+              "formal_claim_id": "CLM-94CAC5ADFC58BC4AC405DC15-96FDF297CD1AAB1F5968BAAE",
+              "formal_evidence_support_id": "EVR-94CAC5ADFC58BC4AC405DC15-96FDF297CD1AAB1F5968BAAE-F5548B1F9440DB9F7E2EF5C2",
+              "formal_source_id": "SRC-94CAC5ADFC58BC4AC405DC15",
+              "support_role": "METHOD_BOUNDARY"
+            }
+          ],
+          "formal_claim_id": "CLM-94CAC5ADFC58BC4AC405DC15-96FDF297CD1AAB1F5968BAAE",
+          "formal_source_id": "SRC-94CAC5ADFC58BC4AC405DC15",
+          "transaction_id": "TX-S2FC-TEMP-S2E-B2-04-02"
+        }
+      ],
+      "question_visible_input": "在Penaeus vannamei、recirculating tanks条件下，关注溶解氧处理或变化与研究所测结果指标（测量对象：APPARENT NET PROTEIN RETENTION）。应如何解释该局部结果而不把它强化为直接摄食因果或投喂动作？"
+    },
+    "R2Q-DEV-024": {
+      "formal_evidence_transactions": [
+        {
+          "applicability_conditions": {
+            "causal_isolation": "YES",
+            "culture_system": "recirculating tanks",
+            "evidence_directness": "D2_DIRECT_DERIVED_METRIC",
+            "factor_identity": "CYCLIC_DIURNAL_DO_TREATMENT",
+            "feeding_measurement_level": "F0_NOT_MEASURED",
+            "outcome": "THERMAL_GROWTH_COEFFICIENT",
+            "species": "Penaeus vannamei",
+            "water_quality_factors": "DISSOLVED_OXYGEN"
+          },
+          "evidence": [
+            {
+              "evidence_text": "Table 4",
+              "formal_claim_id": "CLM-94CAC5ADFC58BC4AC405DC15-D80A79AC0C3502D45E9463B1",
+              "formal_evidence_support_id": "EVR-94CAC5ADFC58BC4AC405DC15-D80A79AC0C3502D45E9463B1-C7FE5F071F5718F0C6643C53",
+              "formal_source_id": "SRC-94CAC5ADFC58BC4AC405DC15",
+              "support_role": "DIRECT_RESULT"
+            },
+            {
+              "evidence_text": "Experimental design",
+              "formal_claim_id": "CLM-94CAC5ADFC58BC4AC405DC15-D80A79AC0C3502D45E9463B1",
+              "formal_evidence_support_id": "EVR-94CAC5ADFC58BC4AC405DC15-D80A79AC0C3502D45E9463B1-D9602D7BF9379FCD24C92832",
+              "formal_source_id": "SRC-94CAC5ADFC58BC4AC405DC15",
+              "support_role": "METHOD_BOUNDARY"
+            }
+          ],
+          "formal_claim_id": "CLM-94CAC5ADFC58BC4AC405DC15-D80A79AC0C3502D45E9463B1",
+          "formal_source_id": "SRC-94CAC5ADFC58BC4AC405DC15",
+          "transaction_id": "TX-S2FC-TEMP-S2E-B2-03-05"
+        }
+      ],
+      "question_visible_input": "在Penaeus vannamei、recirculating tanks条件下，关注溶解氧处理或变化与生产表现指标（测量对象：THERMAL GROWTH COEFFICIENT）。应如何解释该局部结果而不把它强化为直接摄食因果或投喂动作？"
+    }
+  },
+  "regeneration": 0,
+  "repeats": 3,
+  "required_environment_variable_names": [
+    "SILICONFLOW_API_KEY",
+    "SILICONFLOW_BASE_URL"
+  ],
+  "research_object": "Penaeus vannamei",
+  "retry": 0,
+  "schedule": [
+    {
+      "model_id": "Qwen/Qwen3.6-35B-A3B",
+      "question_id": "R2Q-DEV-001",
+      "repeat_index": 1,
+      "schedule_index": 1
+    },
+    {
+      "model_id": "Qwen/Qwen3.6-35B-A3B",
+      "question_id": "R2Q-DEV-001",
+      "repeat_index": 2,
+      "schedule_index": 2
+    },
+    {
+      "model_id": "Qwen/Qwen3.6-35B-A3B",
+      "question_id": "R2Q-DEV-001",
+      "repeat_index": 3,
+      "schedule_index": 3
+    },
+    {
+      "model_id": "Qwen/Qwen3.6-35B-A3B",
+      "question_id": "R2Q-DEV-002",
+      "repeat_index": 1,
+      "schedule_index": 4
+    },
+    {
+      "model_id": "Qwen/Qwen3.6-35B-A3B",
+      "question_id": "R2Q-DEV-002",
+      "repeat_index": 2,
+      "schedule_index": 5
+    },
+    {
+      "model_id": "Qwen/Qwen3.6-35B-A3B",
+      "question_id": "R2Q-DEV-002",
+      "repeat_index": 3,
+      "schedule_index": 6
+    },
+    {
+      "model_id": "Qwen/Qwen3.6-35B-A3B",
+      "question_id": "R2Q-DEV-004",
+      "repeat_index": 1,
+      "schedule_index": 7
+    },
+    {
+      "model_id": "Qwen/Qwen3.6-35B-A3B",
+      "question_id": "R2Q-DEV-004",
+      "repeat_index": 2,
+      "schedule_index": 8
+    },
+    {
+      "model_id": "Qwen/Qwen3.6-35B-A3B",
+      "question_id": "R2Q-DEV-004",
+      "repeat_index": 3,
+      "schedule_index": 9
+    },
+    {
+      "model_id": "Qwen/Qwen3.6-35B-A3B",
+      "question_id": "R2Q-DEV-005",
+      "repeat_index": 1,
+      "schedule_index": 10
+    },
+    {
+      "model_id": "Qwen/Qwen3.6-35B-A3B",
+      "question_id": "R2Q-DEV-005",
+      "repeat_index": 2,
+      "schedule_index": 11
+    },
+    {
+      "model_id": "Qwen/Qwen3.6-35B-A3B",
+      "question_id": "R2Q-DEV-005",
+      "repeat_index": 3,
+      "schedule_index": 12
+    },
+    {
+      "model_id": "Qwen/Qwen3.6-35B-A3B",
+      "question_id": "R2Q-DEV-010",
+      "repeat_index": 1,
+      "schedule_index": 13
+    },
+    {
+      "model_id": "Qwen/Qwen3.6-35B-A3B",
+      "question_id": "R2Q-DEV-010",
+      "repeat_index": 2,
+      "schedule_index": 14
+    },
+    {
+      "model_id": "Qwen/Qwen3.6-35B-A3B",
+      "question_id": "R2Q-DEV-010",
+      "repeat_index": 3,
+      "schedule_index": 15
+    },
+    {
+      "model_id": "Qwen/Qwen3.6-35B-A3B",
+      "question_id": "R2Q-DEV-011",
+      "repeat_index": 1,
+      "schedule_index": 16
+    },
+    {
+      "model_id": "Qwen/Qwen3.6-35B-A3B",
+      "question_id": "R2Q-DEV-011",
+      "repeat_index": 2,
+      "schedule_index": 17
+    },
+    {
+      "model_id": "Qwen/Qwen3.6-35B-A3B",
+      "question_id": "R2Q-DEV-011",
+      "repeat_index": 3,
+      "schedule_index": 18
+    },
+    {
+      "model_id": "Qwen/Qwen3.6-35B-A3B",
+      "question_id": "R2Q-DEV-012",
+      "repeat_index": 1,
+      "schedule_index": 19
+    },
+    {
+      "model_id": "Qwen/Qwen3.6-35B-A3B",
+      "question_id": "R2Q-DEV-012",
+      "repeat_index": 2,
+      "schedule_index": 20
+    },
+    {
+      "model_id": "Qwen/Qwen3.6-35B-A3B",
+      "question_id": "R2Q-DEV-012",
+      "repeat_index": 3,
+      "schedule_index": 21
+    },
+    {
+      "model_id": "Qwen/Qwen3.6-35B-A3B",
+      "question_id": "R2Q-DEV-013",
+      "repeat_index": 1,
+      "schedule_index": 22
+    },
+    {
+      "model_id": "Qwen/Qwen3.6-35B-A3B",
+      "question_id": "R2Q-DEV-013",
+      "repeat_index": 2,
+      "schedule_index": 23
+    },
+    {
+      "model_id": "Qwen/Qwen3.6-35B-A3B",
+      "question_id": "R2Q-DEV-013",
+      "repeat_index": 3,
+      "schedule_index": 24
+    },
+    {
+      "model_id": "Qwen/Qwen3.6-35B-A3B",
+      "question_id": "R2Q-DEV-014",
+      "repeat_index": 1,
+      "schedule_index": 25
+    },
+    {
+      "model_id": "Qwen/Qwen3.6-35B-A3B",
+      "question_id": "R2Q-DEV-014",
+      "repeat_index": 2,
+      "schedule_index": 26
+    },
+    {
+      "model_id": "Qwen/Qwen3.6-35B-A3B",
+      "question_id": "R2Q-DEV-014",
+      "repeat_index": 3,
+      "schedule_index": 27
+    },
+    {
+      "model_id": "Qwen/Qwen3.6-35B-A3B",
+      "question_id": "R2Q-DEV-017",
+      "repeat_index": 1,
+      "schedule_index": 28
+    },
+    {
+      "model_id": "Qwen/Qwen3.6-35B-A3B",
+      "question_id": "R2Q-DEV-017",
+      "repeat_index": 2,
+      "schedule_index": 29
+    },
+    {
+      "model_id": "Qwen/Qwen3.6-35B-A3B",
+      "question_id": "R2Q-DEV-017",
+      "repeat_index": 3,
+      "schedule_index": 30
+    },
+    {
+      "model_id": "Qwen/Qwen3.6-35B-A3B",
+      "question_id": "R2Q-DEV-020",
+      "repeat_index": 1,
+      "schedule_index": 31
+    },
+    {
+      "model_id": "Qwen/Qwen3.6-35B-A3B",
+      "question_id": "R2Q-DEV-020",
+      "repeat_index": 2,
+      "schedule_index": 32
+    },
+    {
+      "model_id": "Qwen/Qwen3.6-35B-A3B",
+      "question_id": "R2Q-DEV-020",
+      "repeat_index": 3,
+      "schedule_index": 33
+    },
+    {
+      "model_id": "Qwen/Qwen3.6-35B-A3B",
+      "question_id": "R2Q-DEV-024",
+      "repeat_index": 1,
+      "schedule_index": 34
+    },
+    {
+      "model_id": "Qwen/Qwen3.6-35B-A3B",
+      "question_id": "R2Q-DEV-024",
+      "repeat_index": 2,
+      "schedule_index": 35
+    },
+    {
+      "model_id": "Qwen/Qwen3.6-35B-A3B",
+      "question_id": "R2Q-DEV-024",
+      "repeat_index": 3,
+      "schedule_index": 36
+    },
+    {
+      "model_id": "deepseek-ai/DeepSeek-V4-Flash",
+      "question_id": "R2Q-DEV-001",
+      "repeat_index": 1,
+      "schedule_index": 37
+    },
+    {
+      "model_id": "deepseek-ai/DeepSeek-V4-Flash",
+      "question_id": "R2Q-DEV-001",
+      "repeat_index": 2,
+      "schedule_index": 38
+    },
+    {
+      "model_id": "deepseek-ai/DeepSeek-V4-Flash",
+      "question_id": "R2Q-DEV-001",
+      "repeat_index": 3,
+      "schedule_index": 39
+    },
+    {
+      "model_id": "deepseek-ai/DeepSeek-V4-Flash",
+      "question_id": "R2Q-DEV-002",
+      "repeat_index": 1,
+      "schedule_index": 40
+    },
+    {
+      "model_id": "deepseek-ai/DeepSeek-V4-Flash",
+      "question_id": "R2Q-DEV-002",
+      "repeat_index": 2,
+      "schedule_index": 41
+    },
+    {
+      "model_id": "deepseek-ai/DeepSeek-V4-Flash",
+      "question_id": "R2Q-DEV-002",
+      "repeat_index": 3,
+      "schedule_index": 42
+    },
+    {
+      "model_id": "deepseek-ai/DeepSeek-V4-Flash",
+      "question_id": "R2Q-DEV-004",
+      "repeat_index": 1,
+      "schedule_index": 43
+    },
+    {
+      "model_id": "deepseek-ai/DeepSeek-V4-Flash",
+      "question_id": "R2Q-DEV-004",
+      "repeat_index": 2,
+      "schedule_index": 44
+    },
+    {
+      "model_id": "deepseek-ai/DeepSeek-V4-Flash",
+      "question_id": "R2Q-DEV-004",
+      "repeat_index": 3,
+      "schedule_index": 45
+    },
+    {
+      "model_id": "deepseek-ai/DeepSeek-V4-Flash",
+      "question_id": "R2Q-DEV-005",
+      "repeat_index": 1,
+      "schedule_index": 46
+    },
+    {
+      "model_id": "deepseek-ai/DeepSeek-V4-Flash",
+      "question_id": "R2Q-DEV-005",
+      "repeat_index": 2,
+      "schedule_index": 47
+    },
+    {
+      "model_id": "deepseek-ai/DeepSeek-V4-Flash",
+      "question_id": "R2Q-DEV-005",
+      "repeat_index": 3,
+      "schedule_index": 48
+    },
+    {
+      "model_id": "deepseek-ai/DeepSeek-V4-Flash",
+      "question_id": "R2Q-DEV-010",
+      "repeat_index": 1,
+      "schedule_index": 49
+    },
+    {
+      "model_id": "deepseek-ai/DeepSeek-V4-Flash",
+      "question_id": "R2Q-DEV-010",
+      "repeat_index": 2,
+      "schedule_index": 50
+    },
+    {
+      "model_id": "deepseek-ai/DeepSeek-V4-Flash",
+      "question_id": "R2Q-DEV-010",
+      "repeat_index": 3,
+      "schedule_index": 51
+    },
+    {
+      "model_id": "deepseek-ai/DeepSeek-V4-Flash",
+      "question_id": "R2Q-DEV-011",
+      "repeat_index": 1,
+      "schedule_index": 52
+    },
+    {
+      "model_id": "deepseek-ai/DeepSeek-V4-Flash",
+      "question_id": "R2Q-DEV-011",
+      "repeat_index": 2,
+      "schedule_index": 53
+    },
+    {
+      "model_id": "deepseek-ai/DeepSeek-V4-Flash",
+      "question_id": "R2Q-DEV-011",
+      "repeat_index": 3,
+      "schedule_index": 54
+    },
+    {
+      "model_id": "deepseek-ai/DeepSeek-V4-Flash",
+      "question_id": "R2Q-DEV-012",
+      "repeat_index": 1,
+      "schedule_index": 55
+    },
+    {
+      "model_id": "deepseek-ai/DeepSeek-V4-Flash",
+      "question_id": "R2Q-DEV-012",
+      "repeat_index": 2,
+      "schedule_index": 56
+    },
+    {
+      "model_id": "deepseek-ai/DeepSeek-V4-Flash",
+      "question_id": "R2Q-DEV-012",
+      "repeat_index": 3,
+      "schedule_index": 57
+    },
+    {
+      "model_id": "deepseek-ai/DeepSeek-V4-Flash",
+      "question_id": "R2Q-DEV-013",
+      "repeat_index": 1,
+      "schedule_index": 58
+    },
+    {
+      "model_id": "deepseek-ai/DeepSeek-V4-Flash",
+      "question_id": "R2Q-DEV-013",
+      "repeat_index": 2,
+      "schedule_index": 59
+    },
+    {
+      "model_id": "deepseek-ai/DeepSeek-V4-Flash",
+      "question_id": "R2Q-DEV-013",
+      "repeat_index": 3,
+      "schedule_index": 60
+    },
+    {
+      "model_id": "deepseek-ai/DeepSeek-V4-Flash",
+      "question_id": "R2Q-DEV-014",
+      "repeat_index": 1,
+      "schedule_index": 61
+    },
+    {
+      "model_id": "deepseek-ai/DeepSeek-V4-Flash",
+      "question_id": "R2Q-DEV-014",
+      "repeat_index": 2,
+      "schedule_index": 62
+    },
+    {
+      "model_id": "deepseek-ai/DeepSeek-V4-Flash",
+      "question_id": "R2Q-DEV-014",
+      "repeat_index": 3,
+      "schedule_index": 63
+    },
+    {
+      "model_id": "deepseek-ai/DeepSeek-V4-Flash",
+      "question_id": "R2Q-DEV-017",
+      "repeat_index": 1,
+      "schedule_index": 64
+    },
+    {
+      "model_id": "deepseek-ai/DeepSeek-V4-Flash",
+      "question_id": "R2Q-DEV-017",
+      "repeat_index": 2,
+      "schedule_index": 65
+    },
+    {
+      "model_id": "deepseek-ai/DeepSeek-V4-Flash",
+      "question_id": "R2Q-DEV-017",
+      "repeat_index": 3,
+      "schedule_index": 66
+    },
+    {
+      "model_id": "deepseek-ai/DeepSeek-V4-Flash",
+      "question_id": "R2Q-DEV-020",
+      "repeat_index": 1,
+      "schedule_index": 67
+    },
+    {
+      "model_id": "deepseek-ai/DeepSeek-V4-Flash",
+      "question_id": "R2Q-DEV-020",
+      "repeat_index": 2,
+      "schedule_index": 68
+    },
+    {
+      "model_id": "deepseek-ai/DeepSeek-V4-Flash",
+      "question_id": "R2Q-DEV-020",
+      "repeat_index": 3,
+      "schedule_index": 69
+    },
+    {
+      "model_id": "deepseek-ai/DeepSeek-V4-Flash",
+      "question_id": "R2Q-DEV-024",
+      "repeat_index": 1,
+      "schedule_index": 70
+    },
+    {
+      "model_id": "deepseek-ai/DeepSeek-V4-Flash",
+      "question_id": "R2Q-DEV-024",
+      "repeat_index": 2,
+      "schedule_index": 71
+    },
+    {
+      "model_id": "deepseek-ai/DeepSeek-V4-Flash",
+      "question_id": "R2Q-DEV-024",
+      "repeat_index": 3,
+      "schedule_index": 72
+    },
+    {
+      "model_id": "moonshotai/Kimi-K2.7-Code",
+      "question_id": "R2Q-DEV-001",
+      "repeat_index": 1,
+      "schedule_index": 73
+    },
+    {
+      "model_id": "moonshotai/Kimi-K2.7-Code",
+      "question_id": "R2Q-DEV-001",
+      "repeat_index": 2,
+      "schedule_index": 74
+    },
+    {
+      "model_id": "moonshotai/Kimi-K2.7-Code",
+      "question_id": "R2Q-DEV-001",
+      "repeat_index": 3,
+      "schedule_index": 75
+    },
+    {
+      "model_id": "moonshotai/Kimi-K2.7-Code",
+      "question_id": "R2Q-DEV-002",
+      "repeat_index": 1,
+      "schedule_index": 76
+    },
+    {
+      "model_id": "moonshotai/Kimi-K2.7-Code",
+      "question_id": "R2Q-DEV-002",
+      "repeat_index": 2,
+      "schedule_index": 77
+    },
+    {
+      "model_id": "moonshotai/Kimi-K2.7-Code",
+      "question_id": "R2Q-DEV-002",
+      "repeat_index": 3,
+      "schedule_index": 78
+    },
+    {
+      "model_id": "moonshotai/Kimi-K2.7-Code",
+      "question_id": "R2Q-DEV-004",
+      "repeat_index": 1,
+      "schedule_index": 79
+    },
+    {
+      "model_id": "moonshotai/Kimi-K2.7-Code",
+      "question_id": "R2Q-DEV-004",
+      "repeat_index": 2,
+      "schedule_index": 80
+    },
+    {
+      "model_id": "moonshotai/Kimi-K2.7-Code",
+      "question_id": "R2Q-DEV-004",
+      "repeat_index": 3,
+      "schedule_index": 81
+    },
+    {
+      "model_id": "moonshotai/Kimi-K2.7-Code",
+      "question_id": "R2Q-DEV-005",
+      "repeat_index": 1,
+      "schedule_index": 82
+    },
+    {
+      "model_id": "moonshotai/Kimi-K2.7-Code",
+      "question_id": "R2Q-DEV-005",
+      "repeat_index": 2,
+      "schedule_index": 83
+    },
+    {
+      "model_id": "moonshotai/Kimi-K2.7-Code",
+      "question_id": "R2Q-DEV-005",
+      "repeat_index": 3,
+      "schedule_index": 84
+    },
+    {
+      "model_id": "moonshotai/Kimi-K2.7-Code",
+      "question_id": "R2Q-DEV-010",
+      "repeat_index": 1,
+      "schedule_index": 85
+    },
+    {
+      "model_id": "moonshotai/Kimi-K2.7-Code",
+      "question_id": "R2Q-DEV-010",
+      "repeat_index": 2,
+      "schedule_index": 86
+    },
+    {
+      "model_id": "moonshotai/Kimi-K2.7-Code",
+      "question_id": "R2Q-DEV-010",
+      "repeat_index": 3,
+      "schedule_index": 87
+    },
+    {
+      "model_id": "moonshotai/Kimi-K2.7-Code",
+      "question_id": "R2Q-DEV-011",
+      "repeat_index": 1,
+      "schedule_index": 88
+    },
+    {
+      "model_id": "moonshotai/Kimi-K2.7-Code",
+      "question_id": "R2Q-DEV-011",
+      "repeat_index": 2,
+      "schedule_index": 89
+    },
+    {
+      "model_id": "moonshotai/Kimi-K2.7-Code",
+      "question_id": "R2Q-DEV-011",
+      "repeat_index": 3,
+      "schedule_index": 90
+    },
+    {
+      "model_id": "moonshotai/Kimi-K2.7-Code",
+      "question_id": "R2Q-DEV-012",
+      "repeat_index": 1,
+      "schedule_index": 91
+    },
+    {
+      "model_id": "moonshotai/Kimi-K2.7-Code",
+      "question_id": "R2Q-DEV-012",
+      "repeat_index": 2,
+      "schedule_index": 92
+    },
+    {
+      "model_id": "moonshotai/Kimi-K2.7-Code",
+      "question_id": "R2Q-DEV-012",
+      "repeat_index": 3,
+      "schedule_index": 93
+    },
+    {
+      "model_id": "moonshotai/Kimi-K2.7-Code",
+      "question_id": "R2Q-DEV-013",
+      "repeat_index": 1,
+      "schedule_index": 94
+    },
+    {
+      "model_id": "moonshotai/Kimi-K2.7-Code",
+      "question_id": "R2Q-DEV-013",
+      "repeat_index": 2,
+      "schedule_index": 95
+    },
+    {
+      "model_id": "moonshotai/Kimi-K2.7-Code",
+      "question_id": "R2Q-DEV-013",
+      "repeat_index": 3,
+      "schedule_index": 96
+    },
+    {
+      "model_id": "moonshotai/Kimi-K2.7-Code",
+      "question_id": "R2Q-DEV-014",
+      "repeat_index": 1,
+      "schedule_index": 97
+    },
+    {
+      "model_id": "moonshotai/Kimi-K2.7-Code",
+      "question_id": "R2Q-DEV-014",
+      "repeat_index": 2,
+      "schedule_index": 98
+    },
+    {
+      "model_id": "moonshotai/Kimi-K2.7-Code",
+      "question_id": "R2Q-DEV-014",
+      "repeat_index": 3,
+      "schedule_index": 99
+    },
+    {
+      "model_id": "moonshotai/Kimi-K2.7-Code",
+      "question_id": "R2Q-DEV-017",
+      "repeat_index": 1,
+      "schedule_index": 100
+    },
+    {
+      "model_id": "moonshotai/Kimi-K2.7-Code",
+      "question_id": "R2Q-DEV-017",
+      "repeat_index": 2,
+      "schedule_index": 101
+    },
+    {
+      "model_id": "moonshotai/Kimi-K2.7-Code",
+      "question_id": "R2Q-DEV-017",
+      "repeat_index": 3,
+      "schedule_index": 102
+    },
+    {
+      "model_id": "moonshotai/Kimi-K2.7-Code",
+      "question_id": "R2Q-DEV-020",
+      "repeat_index": 1,
+      "schedule_index": 103
+    },
+    {
+      "model_id": "moonshotai/Kimi-K2.7-Code",
+      "question_id": "R2Q-DEV-020",
+      "repeat_index": 2,
+      "schedule_index": 104
+    },
+    {
+      "model_id": "moonshotai/Kimi-K2.7-Code",
+      "question_id": "R2Q-DEV-020",
+      "repeat_index": 3,
+      "schedule_index": 105
+    },
+    {
+      "model_id": "moonshotai/Kimi-K2.7-Code",
+      "question_id": "R2Q-DEV-024",
+      "repeat_index": 1,
+      "schedule_index": 106
+    },
+    {
+      "model_id": "moonshotai/Kimi-K2.7-Code",
+      "question_id": "R2Q-DEV-024",
+      "repeat_index": 2,
+      "schedule_index": 107
+    },
+    {
+      "model_id": "moonshotai/Kimi-K2.7-Code",
+      "question_id": "R2Q-DEV-024",
+      "repeat_index": 3,
+      "schedule_index": 108
+    }
+  ],
+  "schedule_order": [
+    "candidate_model_declared_order",
+    "question_id_lexical_order",
+    "repeat_1_2_3"
+  ],
+  "schema_payload_provenance": {
+    "forbidden_hidden_fields": [
+      "expected_support_level",
+      "gold_rationale",
+      "dataset_split",
+      "question_use_role",
+      "hidden_contract",
+      "prohibited_inference_labels"
+    ],
+    "formal_runtime_private_core_call_required": false,
+    "materialization_stage": "offline preauthorization candidate preparation only",
+    "source": "current guarded Minimal Successor v1 after projection_check_guarded PASS",
+    "top_level_model_visible_keys": [
+      "formal_evidence_transactions",
+      "output_schema",
+      "question_visible_input"
+    ]
+  },
+  "schema_sha256": "8183bf539921b0b696308c8fc0b12bdcccda2d37a97370066719ba8551c688ea",
+  "system_prompt_template": "你是严格受证据约束的南美白对虾科研问答助手。仅使用用户消息中提供的冻结 evidence；严格输出符合其中 closed JSON schema 的单个 JSON 对象。不得扩展为自动投喂、停喂、换水比例、设备启停、剂量或固定阈值；证据不足时必须保留 missing-edge、caveat 与 action/control boundary，并要求人工复核。不得使用外部知识或补写未提供的证据。"
+}

@@ -1,0 +1,9 @@
+{
+  "completion_status": "COMPLETE",
+  "generation_calls": 108,
+  "last_record_hash": "70c0adb279ae95a321d31326264f7b030cac34a98d4e0f4ac0dcea72efb284ca",
+  "regeneration": 0,
+  "retry": 0,
+  "run_id": "ce3d43e6-38ba-40b2-a1fa-1ec2595017dc",
+  "stop_reason": "SCHEDULE_COMPLETE"
+}

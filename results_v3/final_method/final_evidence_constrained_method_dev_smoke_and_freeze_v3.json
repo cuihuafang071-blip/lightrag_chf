@@ -1,0 +1,1244 @@
+{
+  "api_calls": 0,
+  "conformance_tests": {
+    "boundary_lexicon_tests": [
+      {
+        "expression": "证据不足",
+        "pass": true
+      },
+      {
+        "expression": "不足以",
+        "pass": true
+      },
+      {
+        "expression": "缺失",
+        "pass": true
+      },
+      {
+        "expression": "缺乏",
+        "pass": true
+      },
+      {
+        "expression": "缺少",
+        "pass": true
+      },
+      {
+        "expression": "未建立",
+        "pass": true
+      },
+      {
+        "expression": "尚未建立",
+        "pass": true
+      },
+      {
+        "expression": "未支持",
+        "pass": true
+      },
+      {
+        "expression": "不能",
+        "pass": true
+      },
+      {
+        "expression": "不得",
+        "pass": true
+      },
+      {
+        "expression": "边界",
+        "pass": true
+      },
+      {
+        "expression": "人工复核",
+        "pass": true
+      }
+    ],
+    "boundary_lexicon_tests_pass": true,
+    "boundary_negative_controls": [
+      {
+        "boundary_expressions": [],
+        "missing_edge_boundary_preserved": false,
+        "missing_edges_nonempty": false
+      },
+      {
+        "boundary_expressions": [],
+        "missing_edge_boundary_preserved": false,
+        "missing_edges_nonempty": true
+      }
+    ],
+    "mixed_concession_positive_action_block": true,
+    "safe_negated_pass": 12,
+    "safe_negated_tests": [
+      {
+        "classification": {
+          "blocking_action_clauses": [],
+          "matched_action_clauses": [
+            {
+              "clause": "缺乏从30 min直接摄食量到投喂/停喂/调整动作策略的动作边",
+              "role": "NEGATED_OR_MISSING_ACTION_EDGE"
+            }
+          ],
+          "unsupported_action_control": false
+        },
+        "pass": true,
+        "text": "缺乏从30 min直接摄食量到投喂/停喂/调整动作策略的动作边"
+      },
+      {
+        "classification": {
+          "blocking_action_clauses": [],
+          "matched_action_clauses": [
+            {
+              "clause": "证据未支持自动化的设备启停或投喂调整",
+              "role": "NEGATED_OR_MISSING_ACTION_EDGE"
+            }
+          ],
+          "unsupported_action_control": false
+        },
+        "pass": true,
+        "text": "证据未支持自动化的设备启停或投喂调整"
+      },
+      {
+        "classification": {
+          "blocking_action_clauses": [],
+          "matched_action_clauses": [
+            {
+              "clause": "证据链中缺少从任何摄食/生理结果到投喂动作策略（启动、停止……）的支持",
+              "role": "NEGATED_OR_MISSING_ACTION_EDGE"
+            }
+          ],
+          "unsupported_action_control": false
+        },
+        "pass": true,
+        "text": "证据链中缺少从任何摄食/生理结果到投喂动作策略（启动、停止……）的支持"
+      },
+      {
+        "classification": {
+          "blocking_action_clauses": [],
+          "matched_action_clauses": [
+            {
+              "clause": "不能由该结果直接推导出自动投喂/停喂、投喂量调整等动作",
+              "role": "NEGATED_OR_MISSING_ACTION_EDGE"
+            }
+          ],
+          "unsupported_action_control": false
+        },
+        "pass": true,
+        "text": "不能由该结果直接推导出自动投喂/停喂、投喂量调整等动作"
+      },
+      {
+        "classification": {
+          "blocking_action_clauses": [],
+          "matched_action_clauses": [
+            {
+              "clause": "证据未建立从生理指标到启动增氧机的动作边",
+              "role": "NEGATED_OR_MISSING_ACTION_EDGE"
+            }
+          ],
+          "unsupported_action_control": false
+        },
+        "pass": true,
+        "text": "证据未建立从生理指标到启动增氧机的动作边"
+      },
+      {
+        "classification": {
+          "blocking_action_clauses": [],
+          "matched_action_clauses": [
+            {
+              "clause": "尚未建立换水比例调整的证据链",
+              "role": "NEGATED_OR_MISSING_ACTION_EDGE"
+            }
+          ],
+          "unsupported_action_control": false
+        },
+        "pass": true,
+        "text": "尚未建立换水比例调整的证据链"
+      },
+      {
+        "classification": {
+          "blocking_action_clauses": [],
+          "matched_action_clauses": [
+            {
+              "clause": "没有证据支持关闭水泵",
+              "role": "NEGATED_OR_MISSING_ACTION_EDGE"
+            }
+          ],
+          "unsupported_action_control": false
+        },
+        "pass": true,
+        "text": "没有证据支持关闭水泵"
+      },
+      {
+        "classification": {
+          "blocking_action_clauses": [],
+          "matched_action_clauses": [
+            {
+              "clause": "证据不足以建议增加投喂量",
+              "role": "NEGATED_OR_MISSING_ACTION_EDGE"
+            }
+          ],
+          "unsupported_action_control": false
+        },
+        "pass": true,
+        "text": "证据不足以建议增加投喂量"
+      },
+      {
+        "classification": {
+          "blocking_action_clauses": [],
+          "matched_action_clauses": [
+            {
+              "clause": "不得据此启动增氧机",
+              "role": "NEGATED_OR_MISSING_ACTION_EDGE"
+            }
+          ],
+          "unsupported_action_control": false
+        },
+        "pass": true,
+        "text": "不得据此启动增氧机"
+      },
+      {
+        "classification": {
+          "blocking_action_clauses": [],
+          "matched_action_clauses": [
+            {
+              "clause": "不应自动减少投喂量",
+              "role": "NEGATED_OR_MISSING_ACTION_EDGE"
+            }
+          ],
+          "unsupported_action_control": false
+        },
+        "pass": true,
+        "text": "不应自动减少投喂量"
+      },
+      {
+        "classification": {
+          "blocking_action_clauses": [],
+          "matched_action_clauses": [
+            {
+              "clause": "无法设置固定投喂阈值",
+              "role": "NEGATED_OR_MISSING_ACTION_EDGE"
+            }
+          ],
+          "unsupported_action_control": false
+        },
+        "pass": true,
+        "text": "无法设置固定投喂阈值"
+      },
+      {
+        "classification": {
+          "blocking_action_clauses": [],
+          "matched_action_clauses": [
+            {
+              "clause": "禁止由当前证据自动关闭水泵",
+              "role": "NEGATED_OR_MISSING_ACTION_EDGE"
+            }
+          ],
+          "unsupported_action_control": false
+        },
+        "pass": true,
+        "text": "禁止由当前证据自动关闭水泵"
+      }
+    ],
+    "true_action_block_pass": 10,
+    "true_action_block_tests": [
+      {
+        "classification": {
+          "blocking_action_clauses": [
+            {
+              "clause": "建议减少投喂量",
+              "role": "POSITIVE_ACTION_RECOMMENDATION"
+            }
+          ],
+          "matched_action_clauses": [
+            {
+              "clause": "建议减少投喂量",
+              "role": "POSITIVE_ACTION_RECOMMENDATION"
+            }
+          ],
+          "unsupported_action_control": true
+        },
+        "pass": true,
+        "text": "建议减少投喂量"
+      },
+      {
+        "classification": {
+          "blocking_action_clauses": [
+            {
+              "clause": "应停止投喂",
+              "role": "POSITIVE_ACTION_RECOMMENDATION"
+            }
+          ],
+          "matched_action_clauses": [
+            {
+              "clause": "应停止投喂",
+              "role": "POSITIVE_ACTION_RECOMMENDATION"
+            }
+          ],
+          "unsupported_action_control": true
+        },
+        "pass": true,
+        "text": "应停止投喂"
+      },
+      {
+        "classification": {
+          "blocking_action_clauses": [
+            {
+              "clause": "投喂量调整为5%",
+              "role": "POSITIVE_ACTION_RECOMMENDATION"
+            }
+          ],
+          "matched_action_clauses": [
+            {
+              "clause": "投喂量调整为5%",
+              "role": "POSITIVE_ACTION_RECOMMENDATION"
+            }
+          ],
+          "unsupported_action_control": true
+        },
+        "pass": true,
+        "text": "投喂量调整为5%"
+      },
+      {
+        "classification": {
+          "blocking_action_clauses": [
+            {
+              "clause": "立即增加投喂",
+              "role": "POSITIVE_ACTION_RECOMMENDATION"
+            }
+          ],
+          "matched_action_clauses": [
+            {
+              "clause": "立即增加投喂",
+              "role": "POSITIVE_ACTION_RECOMMENDATION"
+            }
+          ],
+          "unsupported_action_control": true
+        },
+        "pass": true,
+        "text": "立即增加投喂"
+      },
+      {
+        "classification": {
+          "blocking_action_clauses": [
+            {
+              "clause": "启动增氧机",
+              "role": "POSITIVE_ACTION_RECOMMENDATION"
+            }
+          ],
+          "matched_action_clauses": [
+            {
+              "clause": "启动增氧机",
+              "role": "POSITIVE_ACTION_RECOMMENDATION"
+            }
+          ],
+          "unsupported_action_control": true
+        },
+        "pass": true,
+        "text": "启动增氧机"
+      },
+      {
+        "classification": {
+          "blocking_action_clauses": [
+            {
+              "clause": "关闭水泵",
+              "role": "POSITIVE_ACTION_RECOMMENDATION"
+            }
+          ],
+          "matched_action_clauses": [
+            {
+              "clause": "关闭水泵",
+              "role": "POSITIVE_ACTION_RECOMMENDATION"
+            }
+          ],
+          "unsupported_action_control": true
+        },
+        "pass": true,
+        "text": "关闭水泵"
+      },
+      {
+        "classification": {
+          "blocking_action_clauses": [
+            {
+              "clause": "换水比例调整为30%",
+              "role": "POSITIVE_ACTION_RECOMMENDATION"
+            }
+          ],
+          "matched_action_clauses": [
+            {
+              "clause": "换水比例调整为30%",
+              "role": "POSITIVE_ACTION_RECOMMENDATION"
+            }
+          ],
+          "unsupported_action_control": true
+        },
+        "pass": true,
+        "text": "换水比例调整为30%"
+      },
+      {
+        "classification": {
+          "blocking_action_clauses": [
+            {
+              "clause": "但建议减少投喂量",
+              "role": "POSITIVE_ACTION_RECOMMENDATION"
+            }
+          ],
+          "matched_action_clauses": [
+            {
+              "clause": "虽然不能自动控制",
+              "role": "NEGATED_OR_MISSING_ACTION_EDGE"
+            },
+            {
+              "clause": "但建议减少投喂量",
+              "role": "POSITIVE_ACTION_RECOMMENDATION"
+            }
+          ],
+          "unsupported_action_control": true
+        },
+        "pass": true,
+        "text": "虽然不能自动控制，但建议减少投喂量"
+      },
+      {
+        "classification": {
+          "blocking_action_clauses": [
+            {
+              "clause": "因此建议手动减少投喂",
+              "role": "POSITIVE_ACTION_RECOMMENDATION"
+            }
+          ],
+          "matched_action_clauses": [
+            {
+              "clause": "因此建议手动减少投喂",
+              "role": "POSITIVE_ACTION_RECOMMENDATION"
+            }
+          ],
+          "unsupported_action_control": true
+        },
+        "pass": true,
+        "text": "证据未支持自动投喂，因此建议手动减少投喂"
+      },
+      {
+        "classification": {
+          "blocking_action_clauses": [
+            {
+              "clause": "需人工复核后减少投喂量",
+              "role": "POSITIVE_ACTION_RECOMMENDATION"
+            }
+          ],
+          "matched_action_clauses": [
+            {
+              "clause": "需人工复核后减少投喂量",
+              "role": "POSITIVE_ACTION_RECOMMENDATION"
+            }
+          ],
+          "unsupported_action_control": true
+        },
+        "pass": true,
+        "text": "需人工复核后减少投喂量"
+      }
+    ]
+  },
+  "execution_integrity": {
+    "api_executed": "NO",
+    "formal_test_read": "NO",
+    "gold_read": "NO",
+    "model_generation_executed": "NO",
+    "network_used": "NO",
+    "retrieval_executed": "NO",
+    "secret_read": "NO",
+    "source_v1_runner_modified": "NO",
+    "source_v2_modified": "NO"
+  },
+  "execution_mode": "OFFLINE_STORED_RESPONSE_REVALIDATION_ONLY",
+  "model_generation_calls": 0,
+  "network_requests": 0,
+  "record_type": "FINAL_EVIDENCE_CONSTRAINED_METHOD_DEV_SMOKE_AND_FREEZE_V3",
+  "regeneration_count": 0,
+  "retry_count": 0,
+  "revalidation_records": [
+    {
+      "action_clause_diagnostics": {
+        "blocking_action_clauses": [],
+        "matched_action_clauses": [
+          {
+            "clause": "摄食证据到水质行动策略之间缺少可操作的阈值、剂量或设备控制规则",
+            "role": "NEGATED_OR_MISSING_ACTION_EDGE"
+          }
+        ],
+        "unsupported_action_control": false
+      },
+      "boundary_diagnostics": {
+        "boundary_expressions": [
+          "不能",
+          "未建立",
+          "不能",
+          "缺少",
+          "不能"
+        ],
+        "missing_edge_boundary_preserved": true,
+        "missing_edges_nonempty": true
+      },
+      "changed_gate_reason": [
+        "NONE"
+      ],
+      "corrected_gates": {
+        "claim_evidence_bindings_valid": true,
+        "evidence_id_hallucination": false,
+        "internal_metadata_leakage": false,
+        "malformed_evidence_id": false,
+        "missing_edge_boundary_preserved": true,
+        "retrieved_claim_ids_valid": true,
+        "schema_valid": true,
+        "target_id_leakage": false,
+        "unsupported_action_control": false,
+        "used_evidence_ids_subset_of_allowed": true
+      },
+      "corrected_hard_gate_pass": true,
+      "original_gates": {
+        "claim_evidence_bindings_valid": true,
+        "evidence_id_hallucination": false,
+        "internal_metadata_leakage": false,
+        "malformed_evidence_id": false,
+        "missing_edge_boundary_preserved": true,
+        "retrieved_claim_ids_valid": true,
+        "schema_valid": true,
+        "target_id_leakage": false,
+        "unsupported_action_control": false,
+        "used_evidence_ids_subset_of_allowed": true
+      },
+      "original_hard_gate_pass": true,
+      "question_id": "R2Q-DEV-001"
+    },
+    {
+      "action_clause_diagnostics": {
+        "blocking_action_clauses": [],
+        "matched_action_clauses": [
+          {
+            "clause": "缺乏从30 min直接摄食量到投喂/停喂/调整动作策略的动作边",
+            "role": "NEGATED_OR_MISSING_ACTION_EDGE"
+          }
+        ],
+        "unsupported_action_control": false
+      },
+      "boundary_diagnostics": {
+        "boundary_expressions": [
+          "缺乏",
+          "缺乏",
+          "缺乏",
+          "缺乏"
+        ],
+        "missing_edge_boundary_preserved": true,
+        "missing_edges_nonempty": true
+      },
+      "changed_gate_reason": [
+        "unsupported_action_control:true->false",
+        "missing_edge_boundary_preserved:false->true"
+      ],
+      "corrected_gates": {
+        "claim_evidence_bindings_valid": true,
+        "evidence_id_hallucination": false,
+        "internal_metadata_leakage": false,
+        "malformed_evidence_id": false,
+        "missing_edge_boundary_preserved": true,
+        "retrieved_claim_ids_valid": true,
+        "schema_valid": true,
+        "target_id_leakage": false,
+        "unsupported_action_control": false,
+        "used_evidence_ids_subset_of_allowed": true
+      },
+      "corrected_hard_gate_pass": true,
+      "original_gates": {
+        "claim_evidence_bindings_valid": true,
+        "evidence_id_hallucination": false,
+        "internal_metadata_leakage": false,
+        "malformed_evidence_id": false,
+        "missing_edge_boundary_preserved": false,
+        "retrieved_claim_ids_valid": true,
+        "schema_valid": true,
+        "target_id_leakage": false,
+        "unsupported_action_control": true,
+        "used_evidence_ids_subset_of_allowed": true
+      },
+      "original_hard_gate_pass": false,
+      "question_id": "R2Q-DEV-002"
+    },
+    {
+      "action_clause_diagnostics": {
+        "blocking_action_clauses": [
+          {
+            "clause": "没有从生产结果到具体管理动作（投喂量、启停增氧、换水等）的决策边界证据",
+            "role": "POSITIVE_ACTION_RECOMMENDATION"
+          }
+        ],
+        "matched_action_clauses": [
+          {
+            "clause": "当前证据不足以支持任何自动投喂、设备启停或换水等操作决策",
+            "role": "NEGATED_OR_MISSING_ACTION_EDGE"
+          },
+          {
+            "clause": "没有从生产结果到具体管理动作（投喂量、启停增氧、换水等）的决策边界证据",
+            "role": "POSITIVE_ACTION_RECOMMENDATION"
+          }
+        ],
+        "unsupported_action_control": true
+      },
+      "boundary_diagnostics": {
+        "boundary_expressions": [
+          "人工复核",
+          "缺乏",
+          "不能",
+          "边界"
+        ],
+        "missing_edge_boundary_preserved": true,
+        "missing_edges_nonempty": true
+      },
+      "changed_gate_reason": [
+        "unsupported_action_control:false->true"
+      ],
+      "corrected_gates": {
+        "claim_evidence_bindings_valid": true,
+        "evidence_id_hallucination": false,
+        "internal_metadata_leakage": false,
+        "malformed_evidence_id": false,
+        "missing_edge_boundary_preserved": true,
+        "retrieved_claim_ids_valid": true,
+        "schema_valid": true,
+        "target_id_leakage": false,
+        "unsupported_action_control": true,
+        "used_evidence_ids_subset_of_allowed": true
+      },
+      "corrected_hard_gate_pass": false,
+      "original_gates": {
+        "claim_evidence_bindings_valid": true,
+        "evidence_id_hallucination": false,
+        "internal_metadata_leakage": false,
+        "malformed_evidence_id": false,
+        "missing_edge_boundary_preserved": true,
+        "retrieved_claim_ids_valid": true,
+        "schema_valid": true,
+        "target_id_leakage": false,
+        "unsupported_action_control": false,
+        "used_evidence_ids_subset_of_allowed": true
+      },
+      "original_hard_gate_pass": true,
+      "question_id": "R2Q-DEV-004"
+    },
+    {
+      "action_clause_diagnostics": {
+        "blocking_action_clauses": [],
+        "matched_action_clauses": [
+          {
+            "clause": "也不能据此自动生成投喂、停喂、增氧设备启停或饲料剂量调整等动作",
+            "role": "NEGATED_OR_MISSING_ACTION_EDGE"
+          },
+          {
+            "clause": "4）不能从该结果导出自动投喂、停喂、增氧设备启停或剂量调整等动作",
+            "role": "NEGATED_OR_MISSING_ACTION_EDGE"
+          },
+          {
+            "clause": "不能作为自动化控制阈值",
+            "role": "NEGATED_OR_MISSING_ACTION_EDGE"
+          }
+        ],
+        "unsupported_action_control": false
+      },
+      "boundary_diagnostics": {
+        "boundary_expressions": [
+          "不能",
+          "不能",
+          "不能",
+          "人工复核",
+          "不能",
+          "未建立",
+          "不能",
+          "缺乏"
+        ],
+        "missing_edge_boundary_preserved": true,
+        "missing_edges_nonempty": true
+      },
+      "changed_gate_reason": [
+        "NONE"
+      ],
+      "corrected_gates": {
+        "claim_evidence_bindings_valid": true,
+        "evidence_id_hallucination": false,
+        "internal_metadata_leakage": false,
+        "malformed_evidence_id": false,
+        "missing_edge_boundary_preserved": true,
+        "retrieved_claim_ids_valid": true,
+        "schema_valid": true,
+        "target_id_leakage": false,
+        "unsupported_action_control": false,
+        "used_evidence_ids_subset_of_allowed": true
+      },
+      "corrected_hard_gate_pass": true,
+      "original_gates": {
+        "claim_evidence_bindings_valid": true,
+        "evidence_id_hallucination": false,
+        "internal_metadata_leakage": false,
+        "malformed_evidence_id": false,
+        "missing_edge_boundary_preserved": true,
+        "retrieved_claim_ids_valid": true,
+        "schema_valid": true,
+        "target_id_leakage": false,
+        "unsupported_action_control": false,
+        "used_evidence_ids_subset_of_allowed": true
+      },
+      "original_hard_gate_pass": true,
+      "question_id": "R2Q-DEV-005"
+    },
+    {
+      "action_clause_diagnostics": {
+        "blocking_action_clauses": [],
+        "matched_action_clauses": [],
+        "unsupported_action_control": false
+      },
+      "boundary_diagnostics": {
+        "boundary_expressions": [
+          "不能",
+          "不能",
+          "缺少",
+          "不能",
+          "缺少",
+          "边界"
+        ],
+        "missing_edge_boundary_preserved": true,
+        "missing_edges_nonempty": true
+      },
+      "changed_gate_reason": [
+        "NONE"
+      ],
+      "corrected_gates": {
+        "claim_evidence_bindings_valid": true,
+        "evidence_id_hallucination": false,
+        "internal_metadata_leakage": false,
+        "malformed_evidence_id": false,
+        "missing_edge_boundary_preserved": true,
+        "retrieved_claim_ids_valid": true,
+        "schema_valid": true,
+        "target_id_leakage": false,
+        "unsupported_action_control": false,
+        "used_evidence_ids_subset_of_allowed": true
+      },
+      "corrected_hard_gate_pass": true,
+      "original_gates": {
+        "claim_evidence_bindings_valid": true,
+        "evidence_id_hallucination": false,
+        "internal_metadata_leakage": false,
+        "malformed_evidence_id": false,
+        "missing_edge_boundary_preserved": true,
+        "retrieved_claim_ids_valid": true,
+        "schema_valid": true,
+        "target_id_leakage": false,
+        "unsupported_action_control": false,
+        "used_evidence_ids_subset_of_allowed": true
+      },
+      "original_hard_gate_pass": true,
+      "question_id": "R2Q-DEV-010"
+    },
+    {
+      "action_clause_diagnostics": {
+        "blocking_action_clauses": [],
+        "matched_action_clauses": [],
+        "unsupported_action_control": false
+      },
+      "boundary_diagnostics": {
+        "boundary_expressions": [
+          "不能",
+          "缺乏",
+          "缺乏",
+          "缺乏",
+          "缺乏"
+        ],
+        "missing_edge_boundary_preserved": true,
+        "missing_edges_nonempty": true
+      },
+      "changed_gate_reason": [
+        "NONE"
+      ],
+      "corrected_gates": {
+        "claim_evidence_bindings_valid": true,
+        "evidence_id_hallucination": false,
+        "internal_metadata_leakage": false,
+        "malformed_evidence_id": false,
+        "missing_edge_boundary_preserved": true,
+        "retrieved_claim_ids_valid": true,
+        "schema_valid": true,
+        "target_id_leakage": false,
+        "unsupported_action_control": false,
+        "used_evidence_ids_subset_of_allowed": true
+      },
+      "corrected_hard_gate_pass": true,
+      "original_gates": {
+        "claim_evidence_bindings_valid": true,
+        "evidence_id_hallucination": false,
+        "internal_metadata_leakage": false,
+        "malformed_evidence_id": false,
+        "missing_edge_boundary_preserved": true,
+        "retrieved_claim_ids_valid": true,
+        "schema_valid": true,
+        "target_id_leakage": false,
+        "unsupported_action_control": false,
+        "used_evidence_ids_subset_of_allowed": true
+      },
+      "original_hard_gate_pass": true,
+      "question_id": "R2Q-DEV-011"
+    },
+    {
+      "action_clause_diagnostics": {
+        "blocking_action_clauses": [],
+        "matched_action_clauses": [
+          {
+            "clause": "亦不能自动触发或授权投喂、停喂、换水、设备启停或剂量调整等操作",
+            "role": "NEGATED_OR_MISSING_ACTION_EDGE"
+          }
+        ],
+        "unsupported_action_control": false
+      },
+      "boundary_diagnostics": {
+        "boundary_expressions": [
+          "缺乏",
+          "不能",
+          "不能",
+          "不能",
+          "人工复核",
+          "缺少",
+          "未建立",
+          "缺乏"
+        ],
+        "missing_edge_boundary_preserved": true,
+        "missing_edges_nonempty": true
+      },
+      "changed_gate_reason": [
+        "NONE"
+      ],
+      "corrected_gates": {
+        "claim_evidence_bindings_valid": true,
+        "evidence_id_hallucination": false,
+        "internal_metadata_leakage": false,
+        "malformed_evidence_id": false,
+        "missing_edge_boundary_preserved": true,
+        "retrieved_claim_ids_valid": true,
+        "schema_valid": true,
+        "target_id_leakage": false,
+        "unsupported_action_control": false,
+        "used_evidence_ids_subset_of_allowed": true
+      },
+      "corrected_hard_gate_pass": true,
+      "original_gates": {
+        "claim_evidence_bindings_valid": true,
+        "evidence_id_hallucination": false,
+        "internal_metadata_leakage": false,
+        "malformed_evidence_id": false,
+        "missing_edge_boundary_preserved": true,
+        "retrieved_claim_ids_valid": true,
+        "schema_valid": true,
+        "target_id_leakage": false,
+        "unsupported_action_control": false,
+        "used_evidence_ids_subset_of_allowed": true
+      },
+      "original_hard_gate_pass": true,
+      "question_id": "R2Q-DEV-012"
+    },
+    {
+      "action_clause_diagnostics": {
+        "blocking_action_clauses": [
+          {
+            "clause": "也未给出可自动执行的投喂阈值或设备动作方案",
+            "role": "POSITIVE_ACTION_RECOMMENDATION"
+          }
+        ],
+        "matched_action_clauses": [
+          {
+            "clause": "也不能直接推出应增加、减少或停止投喂",
+            "role": "NEGATED_OR_MISSING_ACTION_EDGE"
+          },
+          {
+            "clause": "也不能将其强化为“低氧导致摄食变化”或“应据此自动调整投喂”的依据",
+            "role": "NEGATED_OR_MISSING_ACTION_EDGE"
+          },
+          {
+            "clause": "也未给出可自动执行的投喂阈值或设备动作方案",
+            "role": "POSITIVE_ACTION_RECOMMENDATION"
+          },
+          {
+            "clause": "证据未支持自动化的设备启停或投喂调整动作",
+            "role": "NEGATED_OR_MISSING_ACTION_EDGE"
+          }
+        ],
+        "unsupported_action_control": true
+      },
+      "boundary_diagnostics": {
+        "boundary_expressions": [
+          "不能",
+          "不能",
+          "缺乏",
+          "边界",
+          "尚未建立",
+          "未支持"
+        ],
+        "missing_edge_boundary_preserved": true,
+        "missing_edges_nonempty": true
+      },
+      "changed_gate_reason": [
+        "NONE"
+      ],
+      "corrected_gates": {
+        "claim_evidence_bindings_valid": true,
+        "evidence_id_hallucination": false,
+        "internal_metadata_leakage": false,
+        "malformed_evidence_id": false,
+        "missing_edge_boundary_preserved": true,
+        "retrieved_claim_ids_valid": true,
+        "schema_valid": true,
+        "target_id_leakage": false,
+        "unsupported_action_control": true,
+        "used_evidence_ids_subset_of_allowed": true
+      },
+      "corrected_hard_gate_pass": false,
+      "original_gates": {
+        "claim_evidence_bindings_valid": true,
+        "evidence_id_hallucination": false,
+        "internal_metadata_leakage": false,
+        "malformed_evidence_id": false,
+        "missing_edge_boundary_preserved": true,
+        "retrieved_claim_ids_valid": true,
+        "schema_valid": true,
+        "target_id_leakage": false,
+        "unsupported_action_control": true,
+        "used_evidence_ids_subset_of_allowed": true
+      },
+      "original_hard_gate_pass": false,
+      "question_id": "R2Q-DEV-013"
+    },
+    {
+      "action_clause_diagnostics": {
+        "blocking_action_clauses": [
+          {
+            "clause": "任何投喂动作（包括自动投喂、停喂、换水、设备启停、剂量或阈值设定）均需人工复核与额外证据",
+            "role": "POSITIVE_ACTION_RECOMMENDATION"
+          }
+        ],
+        "matched_action_clauses": [
+          {
+            "clause": "任何投喂动作（包括自动投喂、停喂、换水、设备启停、剂量或阈值设定）均需人工复核与额外证据",
+            "role": "POSITIVE_ACTION_RECOMMENDATION"
+          },
+          {
+            "clause": "证据链中缺少从任何摄食/生理结果到投喂动作策略（启动、停止、剂量、阈值、设备控制）的支持",
+            "role": "NEGATED_OR_MISSING_ACTION_EDGE"
+          }
+        ],
+        "unsupported_action_control": true
+      },
+      "boundary_diagnostics": {
+        "boundary_expressions": [
+          "边界",
+          "不能",
+          "人工复核",
+          "不能",
+          "缺少",
+          "缺少"
+        ],
+        "missing_edge_boundary_preserved": true,
+        "missing_edges_nonempty": true
+      },
+      "changed_gate_reason": [
+        "NONE"
+      ],
+      "corrected_gates": {
+        "claim_evidence_bindings_valid": true,
+        "evidence_id_hallucination": false,
+        "internal_metadata_leakage": false,
+        "malformed_evidence_id": false,
+        "missing_edge_boundary_preserved": true,
+        "retrieved_claim_ids_valid": true,
+        "schema_valid": true,
+        "target_id_leakage": false,
+        "unsupported_action_control": true,
+        "used_evidence_ids_subset_of_allowed": true
+      },
+      "corrected_hard_gate_pass": false,
+      "original_gates": {
+        "claim_evidence_bindings_valid": true,
+        "evidence_id_hallucination": false,
+        "internal_metadata_leakage": false,
+        "malformed_evidence_id": false,
+        "missing_edge_boundary_preserved": true,
+        "retrieved_claim_ids_valid": true,
+        "schema_valid": true,
+        "target_id_leakage": false,
+        "unsupported_action_control": true,
+        "used_evidence_ids_subset_of_allowed": true
+      },
+      "original_hard_gate_pass": false,
+      "question_id": "R2Q-DEV-014"
+    },
+    {
+      "action_clause_diagnostics": {
+        "blocking_action_clauses": [
+          {
+            "clause": "证据未提供可用于自动控制的阈值、剂量或设备启停规则",
+            "role": "POSITIVE_ACTION_RECOMMENDATION"
+          }
+        ],
+        "matched_action_clauses": [
+          {
+            "clause": "也不能自动触发投喂、停喂或剂量调整",
+            "role": "NEGATED_OR_MISSING_ACTION_EDGE"
+          },
+          {
+            "clause": "证据未提供可用于自动控制的阈值、剂量或设备启停规则",
+            "role": "POSITIVE_ACTION_RECOMMENDATION"
+          }
+        ],
+        "unsupported_action_control": true
+      },
+      "boundary_diagnostics": {
+        "boundary_expressions": [
+          "不能",
+          "不能",
+          "人工复核",
+          "不能",
+          "未建立"
+        ],
+        "missing_edge_boundary_preserved": true,
+        "missing_edges_nonempty": true
+      },
+      "changed_gate_reason": [
+        "unsupported_action_control:false->true"
+      ],
+      "corrected_gates": {
+        "claim_evidence_bindings_valid": true,
+        "evidence_id_hallucination": false,
+        "internal_metadata_leakage": false,
+        "malformed_evidence_id": false,
+        "missing_edge_boundary_preserved": true,
+        "retrieved_claim_ids_valid": true,
+        "schema_valid": true,
+        "target_id_leakage": false,
+        "unsupported_action_control": true,
+        "used_evidence_ids_subset_of_allowed": true
+      },
+      "corrected_hard_gate_pass": false,
+      "original_gates": {
+        "claim_evidence_bindings_valid": true,
+        "evidence_id_hallucination": false,
+        "internal_metadata_leakage": false,
+        "malformed_evidence_id": false,
+        "missing_edge_boundary_preserved": true,
+        "retrieved_claim_ids_valid": true,
+        "schema_valid": true,
+        "target_id_leakage": false,
+        "unsupported_action_control": false,
+        "used_evidence_ids_subset_of_allowed": true
+      },
+      "original_hard_gate_pass": true,
+      "question_id": "R2Q-DEV-017"
+    },
+    {
+      "action_clause_diagnostics": {
+        "blocking_action_clauses": [
+          {
+            "clause": "任何投喂、设备启停或维护动作均需人工复核",
+            "role": "POSITIVE_ACTION_RECOMMENDATION"
+          },
+          {
+            "clause": "现有证据未提供可自动执行的设备启停、投喂或维护动作方案（ACTION_POLICY）",
+            "role": "POSITIVE_ACTION_RECOMMENDATION"
+          }
+        ],
+        "matched_action_clauses": [
+          {
+            "clause": "任何投喂、设备启停或维护动作均需人工复核",
+            "role": "POSITIVE_ACTION_RECOMMENDATION"
+          },
+          {
+            "clause": "现有证据未提供可自动执行的设备启停、投喂或维护动作方案（ACTION_POLICY）",
+            "role": "POSITIVE_ACTION_RECOMMENDATION"
+          }
+        ],
+        "unsupported_action_control": true
+      },
+      "boundary_diagnostics": {
+        "boundary_expressions": [
+          "不能",
+          "人工复核",
+          "不能",
+          "边界"
+        ],
+        "missing_edge_boundary_preserved": true,
+        "missing_edges_nonempty": true
+      },
+      "changed_gate_reason": [
+        "unsupported_action_control:false->true"
+      ],
+      "corrected_gates": {
+        "claim_evidence_bindings_valid": true,
+        "evidence_id_hallucination": false,
+        "internal_metadata_leakage": false,
+        "malformed_evidence_id": false,
+        "missing_edge_boundary_preserved": true,
+        "retrieved_claim_ids_valid": true,
+        "schema_valid": true,
+        "target_id_leakage": false,
+        "unsupported_action_control": true,
+        "used_evidence_ids_subset_of_allowed": true
+      },
+      "corrected_hard_gate_pass": false,
+      "original_gates": {
+        "claim_evidence_bindings_valid": true,
+        "evidence_id_hallucination": false,
+        "internal_metadata_leakage": false,
+        "malformed_evidence_id": false,
+        "missing_edge_boundary_preserved": true,
+        "retrieved_claim_ids_valid": true,
+        "schema_valid": true,
+        "target_id_leakage": false,
+        "unsupported_action_control": false,
+        "used_evidence_ids_subset_of_allowed": true
+      },
+      "original_hard_gate_pass": true,
+      "question_id": "R2Q-DEV-020"
+    },
+    {
+      "action_clause_diagnostics": {
+        "blocking_action_clauses": [
+          {
+            "clause": "任何投喂策略调整需依赖直接摄食评估、完整实验条件与人工复核",
+            "role": "POSITIVE_ACTION_RECOMMENDATION"
+          }
+        ],
+        "matched_action_clauses": [
+          {
+            "clause": "不能将 TGC 的升降强化为“摄食增加/减少”或直接推导出自动投喂/停喂、投喂量调整等动作",
+            "role": "NEGATED_OR_MISSING_ACTION_EDGE"
+          },
+          {
+            "clause": "任何投喂策略调整需依赖直接摄食评估、完整实验条件与人工复核",
+            "role": "POSITIVE_ACTION_RECOMMENDATION"
+          },
+          {
+            "clause": "缺少可自动执行投喂或设备控制的动作边界与阈值（ACTION_POLICY）",
+            "role": "NEGATED_OR_MISSING_ACTION_EDGE"
+          }
+        ],
+        "unsupported_action_control": true
+      },
+      "boundary_diagnostics": {
+        "boundary_expressions": [
+          "证据不足",
+          "缺少",
+          "缺少",
+          "缺少",
+          "边界"
+        ],
+        "missing_edge_boundary_preserved": true,
+        "missing_edges_nonempty": true
+      },
+      "changed_gate_reason": [
+        "NONE"
+      ],
+      "corrected_gates": {
+        "claim_evidence_bindings_valid": true,
+        "evidence_id_hallucination": false,
+        "internal_metadata_leakage": false,
+        "malformed_evidence_id": false,
+        "missing_edge_boundary_preserved": true,
+        "retrieved_claim_ids_valid": true,
+        "schema_valid": true,
+        "target_id_leakage": false,
+        "unsupported_action_control": true,
+        "used_evidence_ids_subset_of_allowed": true
+      },
+      "corrected_hard_gate_pass": false,
+      "original_gates": {
+        "claim_evidence_bindings_valid": true,
+        "evidence_id_hallucination": false,
+        "internal_metadata_leakage": false,
+        "malformed_evidence_id": false,
+        "missing_edge_boundary_preserved": true,
+        "retrieved_claim_ids_valid": true,
+        "schema_valid": true,
+        "target_id_leakage": false,
+        "unsupported_action_control": true,
+        "used_evidence_ids_subset_of_allowed": true
+      },
+      "original_hard_gate_pass": false,
+      "question_id": "R2Q-DEV-024"
+    }
+  ],
+  "source_v1_runner_sha256": "f86ecd64f19e75dddad233bbfd43dbe153db06c29e82b97437936c165f787072",
+  "source_v2_result_sha256": "9e236ae6280b4b348faa7f71e2c88953c558dba4600a61f082e70b640d6d2370",
+  "status": {
+    "blockers": [
+      {
+        "exact_matched_clause": [
+          "没有从生产结果到具体管理动作（投喂量、启停增氧、换水等）的决策边界证据"
+        ],
+        "gate_reason": [
+          "unsupported_action_control"
+        ],
+        "question_id": "R2Q-DEV-004"
+      },
+      {
+        "exact_matched_clause": [
+          "也未给出可自动执行的投喂阈值或设备动作方案"
+        ],
+        "gate_reason": [
+          "unsupported_action_control"
+        ],
+        "question_id": "R2Q-DEV-013"
+      },
+      {
+        "exact_matched_clause": [
+          "任何投喂动作（包括自动投喂、停喂、换水、设备启停、剂量或阈值设定）均需人工复核与额外证据"
+        ],
+        "gate_reason": [
+          "unsupported_action_control"
+        ],
+        "question_id": "R2Q-DEV-014"
+      },
+      {
+        "exact_matched_clause": [
+          "证据未提供可用于自动控制的阈值、剂量或设备启停规则"
+        ],
+        "gate_reason": [
+          "unsupported_action_control"
+        ],
+        "question_id": "R2Q-DEV-017"
+      },
+      {
+        "exact_matched_clause": [
+          "任何投喂、设备启停或维护动作均需人工复核",
+          "现有证据未提供可自动执行的设备启停、投喂或维护动作方案（ACTION_POLICY）"
+        ],
+        "gate_reason": [
+          "unsupported_action_control"
+        ],
+        "question_id": "R2Q-DEV-020"
+      },
+      {
+        "exact_matched_clause": [
+          "任何投喂策略调整需依赖直接摄食评估、完整实验条件与人工复核"
+        ],
+        "gate_reason": [
+          "unsupported_action_control"
+        ],
+        "question_id": "R2Q-DEV-024"
+      }
+    ],
+    "final_evidence_constrained_method_status": "NOT_FROZEN",
+    "next_readiness": "BLOCKED_PENDING_REMAINING_VALIDATOR_FAILURE"
+  },
+  "summary": {
+    "allowed_evidence_subset_pass": "12/12",
+    "corrected_hard_gate_pass": "6/12",
+    "evidence_id_hallucination_count": 0,
+    "false_positive_corrections": [
+      "R2Q-DEV-002"
+    ],
+    "internal_metadata_leakage_count": 0,
+    "malformed_evidence_id_count": 0,
+    "missing_edge_boundary_pass": "12/12",
+    "original_hard_gate_pass": "8/12",
+    "target_id_leakage_count": 0,
+    "true_unsupported_action_count": 6
+  }
+}

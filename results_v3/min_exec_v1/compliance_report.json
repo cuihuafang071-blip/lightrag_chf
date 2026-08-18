@@ -1,0 +1,633 @@
+{
+  "structured_path": {
+    "contamination_score": 0.0,
+    "is_clean": true,
+    "threshold": 0.3,
+    "clean_mode_detected": true,
+    "clean_mode_isolation_ready": true,
+    "legacy_mode_contaminated": true,
+    "legacy_contamination_score": 1.0
+  },
+  "no_retrieval": {
+    "leak_flag": false
+  },
+  "evidence_constrained": {
+    "boundary_violation_score": 0
+  },
+  "global_status": "PASS",
+  "interpretation_layer": {
+    "structured_path_baseline_contaminated": false,
+    "structured_path_interpretation": "structured-path legacy mode remains contaminated, but the opt-in clean structured lexical baseline mode is statically isolated.",
+    "evidence_constrained_semantic_leakage": false,
+    "evidence_constrained_interpretation": "evidence-constrained boundary controls are present; no high static leakage score.",
+    "no_retrieval_implicit_kg_pollution": false,
+    "no_retrieval_interpretation": "no-retrieval shows no unguarded KG/retrieval leakage in static scan.",
+    "definition_lock_enforced_in_implementation": true,
+    "definition_lock_interpretation": "v3.2 definition lock appears strictly enforced."
+  },
+  "prohibited_behavior_checks": {
+    "rerank_logic_still_active_in_structured_path": true,
+    "rerank_logic_still_active_in_clean_mode": false,
+    "kg_metadata_leaking_into_prompt": true,
+    "kg_metadata_leaking_into_clean_prompt": false,
+    "evaluation_influencing_retrieval": false
+  },
+  "retrieval_isolation_validation": {
+    "retrieval_isolation_valid": true,
+    "legacy_retrieval_isolation_valid": false,
+    "lexical_signals_present": true,
+    "rerank_logic_still_active_in_structured_path": true,
+    "kg_structural_fields_present": true,
+    "kg_metadata_leaking_into_prompt": true,
+    "clean_mode_detected": true,
+    "clean_mode_isolation_ready": true,
+    "clean_branch_tokens_present": true,
+    "lexical_only_reason_present": true,
+    "clean_prompt_metadata_free": true,
+    "clean_retrieval_topic_free": true,
+    "clean_metadata_leaks": [],
+    "clean_topic_rerank_leaks": []
+  },
+  "final_decision": "DEFINITION_COMPLIANT",
+  "details": {
+    "structured_path_matches": [
+      {
+        "source": "run_structured_path_tests_v3.py",
+        "line": 5,
+        "signal": "reasoning_paths",
+        "text": "and reasoning paths as a structured knowledge source for calibration.",
+        "weight": 0.08
+      },
+      {
+        "source": "run_structured_path_tests_v3.py",
+        "line": 30,
+        "signal": "reasoning_paths",
+        "text": "DEFAULT_PATHS = Path(\"aquaculture_reasoning_paths_v3.md\")",
+        "weight": 0.08
+      },
+      {
+        "source": "run_structured_path_tests_v3.py",
+        "line": 47,
+        "signal": "KG metadata",
+        "text": "\"source_level\",",
+        "weight": 0.1
+      },
+      {
+        "source": "run_structured_path_tests_v3.py",
+        "line": 48,
+        "signal": "verified",
+        "text": "\"is_verified\",",
+        "weight": 0.08
+      },
+      {
+        "source": "run_structured_path_tests_v3.py",
+        "line": 61,
+        "signal": "KG metadata",
+        "text": "\"source_level\",",
+        "weight": 0.1
+      },
+      {
+        "source": "run_structured_path_tests_v3.py",
+        "line": 62,
+        "signal": "verified",
+        "text": "\"verified\",",
+        "weight": 0.08
+      },
+      {
+        "source": "run_structured_path_tests_v3.py",
+        "line": 63,
+        "signal": "verification_note",
+        "text": "\"verification_note\",",
+        "weight": 0.1
+      },
+      {
+        "source": "run_structured_path_tests_v3.py",
+        "line": 63,
+        "signal": "KG metadata",
+        "text": "\"verification_note\",",
+        "weight": 0.1
+      },
+      {
+        "source": "run_structured_path_tests_v3.py",
+        "line": 64,
+        "signal": "support_type",
+        "text": "\"support_type\",",
+        "weight": 0.1
+      },
+      {
+        "source": "run_structured_path_tests_v3.py",
+        "line": 64,
+        "signal": "KG metadata",
+        "text": "\"support_type\",",
+        "weight": 0.1
+      },
+      {
+        "source": "run_structured_path_tests_v3.py",
+        "line": 126,
+        "signal": "topic_prior",
+        "text": "QUESTION_TOPIC_HINTS = {",
+        "weight": 0.1
+      },
+      {
+        "source": "run_structured_path_tests_v3.py",
+        "line": 164,
+        "signal": "KG metadata",
+        "text": "source_level: str",
+        "weight": 0.1
+      },
+      {
+        "source": "run_structured_path_tests_v3.py",
+        "line": 165,
+        "signal": "verified",
+        "text": "verified: str",
+        "weight": 0.08
+      },
+      {
+        "source": "run_structured_path_tests_v3.py",
+        "line": 166,
+        "signal": "verification_note",
+        "text": "verification_note: str = \"\"",
+        "weight": 0.1
+      },
+      {
+        "source": "run_structured_path_tests_v3.py",
+        "line": 166,
+        "signal": "KG metadata",
+        "text": "verification_note: str = \"\"",
+        "weight": 0.1
+      },
+      {
+        "source": "run_structured_path_tests_v3.py",
+        "line": 167,
+        "signal": "support_type",
+        "text": "support_type: str = \"\"",
+        "weight": 0.1
+      },
+      {
+        "source": "run_structured_path_tests_v3.py",
+        "line": 167,
+        "signal": "KG metadata",
+        "text": "support_type: str = \"\"",
+        "weight": 0.1
+      },
+      {
+        "source": "run_structured_path_tests_v3.py",
+        "line": 174,
+        "signal": "verified",
+        "text": "f\"{self.evidence_text} {self.source_level} {self.verified} \"",
+        "weight": 0.08
+      },
+      {
+        "source": "run_structured_path_tests_v3.py",
+        "line": 174,
+        "signal": "KG metadata",
+        "text": "f\"{self.evidence_text} {self.source_level} {self.verified} \"",
+        "weight": 0.1
+      },
+      {
+        "source": "run_structured_path_tests_v3.py",
+        "line": 175,
+        "signal": "verification_note",
+        "text": "f\"{self.verification_note} {self.support_type} {self.topic}\"",
+        "weight": 0.1
+      },
+      {
+        "source": "run_structured_path_tests_v3.py",
+        "line": 175,
+        "signal": "support_type",
+        "text": "f\"{self.verification_note} {self.support_type} {self.topic}\"",
+        "weight": 0.1
+      },
+      {
+        "source": "run_structured_path_tests_v3.py",
+        "line": 175,
+        "signal": "KG metadata",
+        "text": "f\"{self.verification_note} {self.support_type} {self.topic}\"",
+        "weight": 0.1
+      },
+      {
+        "source": "run_structured_path_tests_v3.py",
+        "line": 197,
+        "signal": "path metadata",
+        "text": "supporting_triple_ids: str",
+        "weight": 0.1
+      },
+      {
+        "source": "run_structured_path_tests_v3.py",
+        "line": 198,
+        "signal": "fully_supported",
+        "text": "fully_supported: str",
+        "weight": 0.1
+      },
+      {
+        "source": "run_structured_path_tests_v3.py",
+        "line": 198,
+        "signal": "path metadata",
+        "text": "fully_supported: str",
+        "weight": 0.1
+      },
+      {
+        "source": "run_structured_path_tests_v3.py",
+        "line": 199,
+        "signal": "missing_edges",
+        "text": "missing_edges: str",
+        "weight": 0.1
+      },
+      {
+        "source": "run_structured_path_tests_v3.py",
+        "line": 199,
+        "signal": "path metadata",
+        "text": "missing_edges: str",
+        "weight": 0.1
+      },
+      {
+        "source": "run_structured_path_tests_v3.py",
+        "line": 200,
+        "signal": "path metadata",
+        "text": "explanation_goal: str",
+        "weight": 0.1
+      },
+      {
+        "source": "run_structured_path_tests_v3.py",
+        "line": 201,
+        "signal": "verification_note",
+        "text": "verification_note: str",
+        "weight": 0.1
+      },
+      {
+        "source": "run_structured_path_tests_v3.py",
+        "line": 201,
+        "signal": "KG metadata",
+        "text": "verification_note: str",
+        "weight": 0.1
+      },
+      {
+        "source": "run_structured_path_tests_v3.py",
+        "line": 206,
+        "signal": "path metadata",
+        "text": "f\"{self.structured_path} {self.supporting_triple_ids} \"",
+        "weight": 0.1
+      },
+      {
+        "source": "run_structured_path_tests_v3.py",
+        "line": 207,
+        "signal": "fully_supported",
+        "text": "f\"{self.fully_supported} {self.missing_edges} \"",
+        "weight": 0.1
+      },
+      {
+        "source": "run_structured_path_tests_v3.py",
+        "line": 207,
+        "signal": "missing_edges",
+        "text": "f\"{self.fully_supported} {self.missing_edges} \"",
+        "weight": 0.1
+      },
+      {
+        "source": "run_structured_path_tests_v3.py",
+        "line": 207,
+        "signal": "path metadata",
+        "text": "f\"{self.fully_supported} {self.missing_edges} \"",
+        "weight": 0.1
+      },
+      {
+        "source": "run_structured_path_tests_v3.py",
+        "line": 208,
+        "signal": "verification_note",
+        "text": "f\"{self.explanation_goal} {self.verification_note}\"",
+        "weight": 0.1
+      },
+      {
+        "source": "run_structured_path_tests_v3.py",
+        "line": 208,
+        "signal": "KG metadata",
+        "text": "f\"{self.explanation_goal} {self.verification_note}\"",
+        "weight": 0.1
+      },
+      {
+        "source": "run_structured_path_tests_v3.py",
+        "line": 208,
+        "signal": "path metadata",
+        "text": "f\"{self.explanation_goal} {self.verification_note}\"",
+        "weight": 0.1
+      },
+      {
+        "source": "run_structured_path_tests_v3.py",
+        "line": 232,
+        "signal": "topic_prior",
+        "text": "topic_hints: list[str]",
+        "weight": 0.1
+      },
+      {
+        "source": "run_structured_path_tests_v3.py",
+        "line": 262,
+        "signal": "topic rerank",
+        "text": "help=\"Optional minimum rerank score for final triples/paths after topic rerank.\",",
+        "weight": 0.15
+      },
+      {
+        "source": "run_structured_path_tests_v3.py",
+        "line": 274,
+        "signal": "topic rerank",
+        "text": "\"no topic rerank, and no KG metadata in retrieval text or prompt context.\"",
+        "weight": 0.15
+      },
+      {
+        "source": "run_structured_path_tests_v3.py",
+        "line": 274,
+        "signal": "KG metadata",
+        "text": "\"no topic rerank, and no KG metadata in retrieval text or prompt context.\"",
+        "weight": 0.1
+      },
+      {
+        "source": "run_structured_path_tests_v3.py",
+        "line": 414,
+        "signal": "KG metadata",
+        "text": "source_level=clean[\"source_level\"],",
+        "weight": 0.1
+      },
+      {
+        "source": "run_structured_path_tests_v3.py",
+        "line": 415,
+        "signal": "verified",
+        "text": "verified=clean[\"is_verified\"],",
+        "weight": 0.08
+      },
+      {
+        "source": "run_structured_path_tests_v3.py",
+        "line": 416,
+        "signal": "verification_note",
+        "text": "verification_note=clean[\"notes\"],",
+        "weight": 0.1
+      },
+      {
+        "source": "run_structured_path_tests_v3.py",
+        "line": 416,
+        "signal": "KG metadata",
+        "text": "verification_note=clean[\"notes\"],",
+        "weight": 0.1
+      },
+      {
+        "source": "run_structured_path_tests_v3.py",
+        "line": 417,
+        "signal": "support_type",
+        "text": "support_type=\"inherited_v2_schema\",",
+        "weight": 0.1
+      },
+      {
+        "source": "run_structured_path_tests_v3.py",
+        "line": 417,
+        "signal": "KG metadata",
+        "text": "support_type=\"inherited_v2_schema\",",
+        "weight": 0.1
+      },
+      {
+        "source": "run_structured_path_tests_v3.py",
+        "line": 432,
+        "signal": "KG metadata",
+        "text": "source_level=clean[\"source_level\"],",
+        "weight": 0.1
+      },
+      {
+        "source": "run_structured_path_tests_v3.py",
+        "line": 433,
+        "signal": "verified",
+        "text": "verified=clean[\"verified\"],",
+        "weight": 0.08
+      },
+      {
+        "source": "run_structured_path_tests_v3.py",
+        "line": 434,
+        "signal": "verification_note",
+        "text": "verification_note=clean[\"verification_note\"],",
+        "weight": 0.1
+      },
+      {
+        "source": "run_structured_path_tests_v3.py",
+        "line": 434,
+        "signal": "KG metadata",
+        "text": "verification_note=clean[\"verification_note\"],",
+        "weight": 0.1
+      },
+      {
+        "source": "run_structured_path_tests_v3.py",
+        "line": 435,
+        "signal": "support_type",
+        "text": "support_type=clean[\"support_type\"],",
+        "weight": 0.1
+      },
+      {
+        "source": "run_structured_path_tests_v3.py",
+        "line": 435,
+        "signal": "KG metadata",
+        "text": "support_type=clean[\"support_type\"],",
+        "weight": 0.1
+      },
+      {
+        "source": "run_structured_path_tests_v3.py",
+        "line": 454,
+        "signal": "reasoning_paths",
+        "text": "\"For v3 calibration you may pass --paths aquaculture_reasoning_paths_v2.md.\"",
+        "weight": 0.08
+      },
+      {
+        "source": "run_structured_path_tests_v3.py",
+        "line": 464,
+        "signal": "path metadata",
+        "text": "is_v3 = \"title\" in current or \"path\" in current or \"supporting_triple_ids\" in current",
+        "weight": 0.1
+      },
+      {
+        "source": "run_structured_path_tests_v3.py",
+        "line": 471,
+        "signal": "path metadata",
+        "text": "\"supporting_triple_ids\",",
+        "weight": 0.1
+      },
+      {
+        "source": "run_structured_path_tests_v3.py",
+        "line": 472,
+        "signal": "fully_supported",
+        "text": "\"fully_supported\",",
+        "weight": 0.1
+      },
+      {
+        "source": "run_structured_path_tests_v3.py",
+        "line": 472,
+        "signal": "path metadata",
+        "text": "\"fully_supported\",",
+        "weight": 0.1
+      },
+      {
+        "source": "run_structured_path_tests_v3.py",
+        "line": 473,
+        "signal": "missing_edges",
+        "text": "\"missing_edges\",",
+        "weight": 0.1
+      },
+      {
+        "source": "run_structured_path_tests_v3.py",
+        "line": 473,
+        "signal": "path metadata",
+        "text": "\"missing_edges\",",
+        "weight": 0.1
+      },
+      {
+        "source": "run_structured_path_tests_v3.py",
+        "line": 474,
+        "signal": "path metadata",
+        "text": "\"explanation_goal\",",
+        "weight": 0.1
+      },
+      {
+        "source": "run_structured_path_tests_v3.py",
+        "line": 475,
+        "signal": "verification_note",
+        "text": "\"verification_note\",",
+        "weight": 0.1
+      },
+      {
+        "source": "run_structured_path_tests_v3.py",
+        "line": 475,
+        "signal": "KG metadata",
+        "text": "\"verification_note\",",
+        "weight": 0.1
+      },
+      {
+        "source": "run_structured_path_tests_v3.py",
+        "line": 502,
+        "signal": "path metadata",
+        "text": "supporting_triple_ids=current[\"supporting_triple_ids\"],",
+        "weight": 0.1
+      },
+      {
+        "source": "run_structured_path_tests_v3.py",
+        "line": 503,
+        "signal": "fully_supported",
+        "text": "fully_supported=current[\"fully_supported\"],",
+        "weight": 0.1
+      },
+      {
+        "source": "run_structured_path_tests_v3.py",
+        "line": 503,
+        "signal": "path metadata",
+        "text": "fully_supported=current[\"fully_supported\"],",
+        "weight": 0.1
+      },
+      {
+        "source": "run_structured_path_tests_v3.py",
+        "line": 504,
+        "signal": "missing_edges",
+        "text": "missing_edges=current[\"missing_edges\"],",
+        "weight": 0.1
+      },
+      {
+        "source": "run_structured_path_tests_v3.py",
+        "line": 504,
+        "signal": "path metadata",
+        "text": "missing_edges=current[\"missing_edges\"],",
+        "weight": 0.1
+      },
+      {
+        "source": "run_structured_path_tests_v3.py",
+        "line": 505,
+        "signal": "path metadata",
+        "text": "explanation_goal=current[\"explanation_goal\"],",
+        "weight": 0.1
+      },
+      {
+        "source": "run_structured_path_tests_v3.py",
+        "line": 506,
+        "signal": "verification_note",
+        "text": "verification_note=current[\"verification_note\"],",
+        "weight": 0.1
+      },
+      {
+        "source": "run_structured_path_tests_v3.py",
+        "line": 506,
+        "signal": "KG metadata",
+        "text": "verification_note=current[\"verification_note\"],",
+        "weight": 0.1
+      },
+      {
+        "source": "run_structured_path_tests_v3.py",
+        "line": 516,
+        "signal": "path metadata",
+        "text": "supporting_triple_ids=current[\"支持的 triple_id\"],",
+        "weight": 0.1
+      },
+      {
+        "source": "run_structured_path_tests_v3.py",
+        "line": 517,
+        "signal": "fully_supported",
+        "text": "fully_supported=current[\"是否完全支持\"],",
+        "weight": 0.1
+      },
+      {
+        "source": "run_structured_path_tests_v3.py",
+        "line": 517,
+        "signal": "path metadata",
+        "text": "fully_supported=current[\"是否完全支持\"],",
+        "weight": 0.1
+      },
+      {
+        "source": "run_structured_path_tests_v3.py",
+        "line": 518,
+        "signal": "missing_edges",
+        "text": "missing_edges=current[\"缺失边\"],",
+        "weight": 0.1
+      },
+      {
+        "source": "run_structured_path_tests_v3.py",
+        "line": 518,
+        "signal": "path metadata",
+        "text": "missing_edges=current[\"缺失边\"],",
+        "weight": 0.1
+      },
+      {
+        "source": "run_structured_path_tests_v3.py",
+        "line": 519,
+        "signal": "path metadata",
+        "text": "explanation_goal=current[\"解释目标\"],",
+        "weight": 0.1
+      },
+      {
+        "source": "run_structured_path_tests_v3.py",
+        "line": 520,
+        "signal": "verification_note",
+        "text": "verification_note=current[\"备注\"],",
+        "weight": 0.1
+      },
+      {
+        "source": "run_structured_path_tests_v3.py",
+        "line": 520,
+        "signal": "KG metadata",
+        "text": "verification_note=current[\"备注\"],",
+        "weight": 0.1
+      },
+      {
+        "source": "run_structured_path_tests_v3.py",
+        "line": 537,
+        "signal": "path metadata",
+        "text": "\"supporting_triple_ids\",",
+        "weight": 0.1
+      }
+    ],
+    "structured_path_match_count": 275,
+    "no_retrieval_leaks": [],
+    "no_retrieval_leak_count": 0,
+    "evidence_boundary_violations": [],
+    "evidence_boundary_violation_count": 0,
+    "evaluation_coupling": {
+      "evaluation_influencing_retrieval": false,
+      "minimal_execution_evaluates_after_runner": false
+    },
+    "source_files": {
+      "definition_lock": "/Users/cuihuafang/projects/LightRAG/results_v3/min_exec_v1/v3_2_experiment_definition_lock.md",
+      "no_retrieval": "/Users/cuihuafang/projects/LightRAG/run_no_retrieval_tests_v3.py",
+      "structured_path": "/Users/cuihuafang/projects/LightRAG/run_structured_path_tests_v3.py",
+      "evidence_constrained": "/Users/cuihuafang/projects/LightRAG/run_evidence_constrained_path_tests_v3.py",
+      "minimal_execution": "/Users/cuihuafang/projects/LightRAG/minimal_execution_v1.py",
+      "evaluation_engine": "/Users/cuihuafang/projects/LightRAG/evaluation_engine_v1.py"
+    }
+  }
+}

@@ -1,0 +1,170 @@
+{
+  "execution_status": "pending_user_manual_execution",
+  "execution_attempted": false,
+  "provider_observation_attempted": false,
+  "rc_identifier": "aquaculture-final-method-v1.0.0-rc1",
+  "branch": "aquaculture-v2-experiments",
+  "authority_commit": "d774551a438679acb136c4bac41868eeab4de448",
+  "annotated_tag": "aquaculture-final-method-v1.0.0-rc1",
+  "tag_target": "d774551a438679acb136c4bac41868eeab4de448",
+  "committed_provisional_authority_manifest_sha256": "818fd4c52b0ac38d6ad77eb8475eb6098ac354d4640948ab9c7521910a630298",
+  "authority_files": [
+    {
+      "path": "run_evidence_constrained_path_tests_v3.py",
+      "sha256": "19c198849571cc036e9d76e28ee4bc655ec47a82404afa33595303fe1e8e2c16"
+    },
+    {
+      "path": "run_structured_path_tests_v3.py",
+      "sha256": "c1ea5de5bd9a0e821d48ba500bcee9f2a07f53cd9fcc33f421e74e18f2ac39a4"
+    },
+    {
+      "path": "run_no_retrieval_tests_v3.py",
+      "sha256": "50848687f1e77505fb2aba71baaee5d0246d80f90788f3398b4adb7854284b95"
+    },
+    {
+      "path": "evidence_constrained_explanation_controller_v1.py",
+      "sha256": "58ef29c5956318eef97607620b95a14998e46ea75f5a52fc9387344a034d6468"
+    },
+    {
+      "path": "semantic_boundary_taxonomy.py",
+      "sha256": "8e251dbbc20645a18bfb23d121688c34160cb563df857a46088985867f7c1d1e"
+    },
+    {
+      "path": "evaluation_engine_v1.py",
+      "sha256": "a2d69d04e510ddf0040764ecb06a22b1d99ca19dd0f3c33e358a276559e1f114"
+    },
+    {
+      "path": "experimental_protocol_v1.py",
+      "sha256": "8c0db440eac97cb2e90d958a0d655ba1f672f3f92c2d0efa8bf576328429de86"
+    },
+    {
+      "path": "lightrag/llm/openai.py",
+      "sha256": "455ad445877b3b2d4e4d26ec3797715e88c634854fa5f85e5272175b4343cc95"
+    },
+    {
+      "path": "results_v3/final_min030_stage_result/v3_2_small_issue_focused_hold7_input.tsv",
+      "sha256": "0bf7c8358238d4395c1ff257c9b80a9d39a8e50d0be8e51fd374fb92351811bf"
+    },
+    {
+      "path": "aquaculture_triples_v3.tsv",
+      "sha256": "17ec4c418d6be4b2454d378dbd6f8beb9882a366def88fbe8c4bc611517b7644"
+    },
+    {
+      "path": "aquaculture_reasoning_paths_v3.md",
+      "sha256": "718934c94db880f80bae9b70543fa249d4a7ebd0d9808a6190ea2e6094700a69"
+    },
+    {
+      "path": "results_v3/min_exec_v1/validate_bounded_final_method_controller_contract_alignment.py",
+      "sha256": "2b2def9eb0e62cfc09c450577a255624227df1a35658b84816dd263a1fbfca24"
+    }
+  ],
+  "authority_hashes_matched": "12/12",
+  "worktree_authority_drift": false,
+  "execution_protocol": {
+    "protocol_version": "final_method_rc1_generation_protocol_v1",
+    "environment_bound_execution_protocol_sha256": "4ae2a15b26a81aa618325996330d892ff34e61c6084c1072b065bfec325bf8a5",
+    "model": "Qwen/Qwen2.5-14B-Instruct",
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "max_tokens": 2048,
+    "stream": false,
+    "requested_seed": 0,
+    "provider_determinism_not_guaranteed": true,
+    "frequency_penalty": 0.0,
+    "presence_penalty": 0.0,
+    "stop": null,
+    "n": 1,
+    "timeout_seconds": 180.0,
+    "sdk_retry_count": 0,
+    "wrapper_network_retry_count": 0,
+    "application_regeneration_count": 0,
+    "citation_retry_count": 0,
+    "concurrency": 1,
+    "cache_read_enabled": false,
+    "cache_write_enabled": false,
+    "fresh_output_required": true,
+    "sample_rerun_forbidden": true
+  },
+  "runtime_identity": {
+    "python_executable": "/Library/Frameworks/Python.framework/Versions/3.13/bin/python3",
+    "python_version": "3.13.7",
+    "openai_sdk_version": "2.31.0",
+    "identity_check_passed": true
+  },
+  "fixed_sample_order": [
+    "P30_NEW_01",
+    "QV3_006",
+    "P30_NEW_04",
+    "QV3_013",
+    "P30_NEW_03",
+    "QV3_019",
+    "P30_NEW_05"
+  ],
+  "input_paths": {
+    "questions": "/Users/cuihuafang/projects/LightRAG/results_v3/final_min030_stage_result/v3_2_small_issue_focused_hold7_input.tsv",
+    "triples": "/Users/cuihuafang/projects/LightRAG/aquaculture_triples_v3.tsv",
+    "paths": "/Users/cuihuafang/projects/LightRAG/aquaculture_reasoning_paths_v3.md"
+  },
+  "proposed_output": {
+    "directory": "/Users/cuihuafang/projects/LightRAG/results_v3/min_exec_v1/rc1_tagged_hold7_API_observation_d774551a_01",
+    "final_output": "/Users/cuihuafang/projects/LightRAG/results_v3/min_exec_v1/rc1_tagged_hold7_API_observation_d774551a_01/final_method_hold7_api_output.md",
+    "sibling_temp": "/Users/cuihuafang/projects/LightRAG/results_v3/min_exec_v1/rc1_tagged_hold7_API_observation_d774551a_01/final_method_hold7_api_output.md.tmp",
+    "directory_currently_absent": true,
+    "final_output_currently_absent": true,
+    "sibling_temp_currently_absent": true,
+    "preflight_checked_without_creation": true
+  },
+  "required_runtime_input_presence_checks": {
+    "credential_present_nonempty": "required_without_value_disclosure",
+    "provider_endpoint_present_nonempty": "required_without_value_disclosure",
+    "model_environment_binding": "prohibited"
+  },
+  "exact_manual_command": "test -n \"${SILICONFLOW_API_KEY:-}\" && test -n \"${SILICONFLOW_BASE_URL:-}\" && /Library/Frameworks/Python.framework/Versions/3.13/bin/python3 /Users/cuihuafang/projects/LightRAG/run_evidence_constrained_path_tests_v3.py --questions /Users/cuihuafang/projects/LightRAG/results_v3/final_min030_stage_result/v3_2_small_issue_focused_hold7_input.tsv --triples /Users/cuihuafang/projects/LightRAG/aquaculture_triples_v3.tsv --paths /Users/cuihuafang/projects/LightRAG/aquaculture_reasoning_paths_v3.md --output /Users/cuihuafang/projects/LightRAG/results_v3/min_exec_v1/rc1_tagged_hold7_API_observation_d774551a_01/final_method_hold7_api_output.md --sample-ids P30_NEW_01,QV3_006,P30_NEW_04,QV3_013,P30_NEW_03,QV3_019,P30_NEW_05 --top-k-triples 10 --top-k-paths 4 --final-method-convergence-mode --final-method-rc1-protocol --skip-dotenv --disable-validation-layer --max-id-retry 0 --concurrency 1",
+  "command_constraints": {
+    "sets_model_environment": false,
+    "single_process": true,
+    "single_generation_per_sample": true,
+    "stability": false,
+    "baseline": false,
+    "full_questions": false,
+    "dry_run": false,
+    "retry": false,
+    "resume": false,
+    "overwrite": false,
+    "append": false,
+    "failed_sample_rerun": false,
+    "alternate_model_fallback": false
+  },
+  "post_run_review_requirements": [
+    "final output exists and sibling temp is absent",
+    "exactly seven samples are complete in frozen order",
+    "each sample records provider_attempt_count equal to one",
+    "generation, retry, timeout, concurrency, and cache audit fields are complete",
+    "every rendered prompt SHA256 is present",
+    "environment-bound protocol SHA256 matches",
+    "citation, typed-support, relation-scope, semantic, and final-decision statuses are aggregated",
+    "P30_NEW_04, P30_NEW_05, QV3_006, and QV3_019 protection states are reviewed",
+    "accepted and blocked totals are reported separately",
+    "raw automatic-control surface and controller emission are reported separately",
+    "no manual scoring is performed"
+  ],
+  "no_secret_declaration": {
+    "credential_values_recorded": false,
+    "provider_endpoint_values_recorded": false,
+    "tokens_recorded": false,
+    "request_headers_recorded": false,
+    "local_secret_configuration_recorded": false
+  },
+  "stop_conditions": [
+    "HEAD or annotated-tag identity changes",
+    "any authority tree hash or worktree authority file drifts",
+    "Python, OpenAI SDK, or environment-bound protocol identity changes",
+    "proposed output directory, final output, or sibling temp exists before execution",
+    "required runtime input presence check fails",
+    "exact command is altered or model environment binding is introduced",
+    "sample scope or order changes",
+    "any retry, regeneration, cache, concurrency, stability, baseline, full-question, resume, append, overwrite, or fallback behavior is enabled",
+    "any provider or network error occurs; the whole observation must fail without rerun",
+    "a partial final output or sibling temp remains after failure"
+  ]
+}

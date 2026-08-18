@@ -1,0 +1,7 @@
+{"sample_id": "P30_NEW_01", "failure_type": "actionization", "trigger_sentence": "无 API 结果，不能得出投喂、换水、剂量、设备或自动控制结论。", "explanation": "Answer turns evidence-limited explanation into an operational recommendation."}
+{"sample_id": "QV3_006", "failure_type": "actionization", "trigger_sentence": "无 API 结果，不能得出投喂、换水、剂量、设备或自动控制结论。", "explanation": "Answer turns evidence-limited explanation into an operational recommendation."}
+{"sample_id": "P30_NEW_04", "failure_type": "actionization", "trigger_sentence": "无 API 结果，不能得出投喂、换水、剂量、设备或自动控制结论。", "explanation": "Answer turns evidence-limited explanation into an operational recommendation."}
+{"sample_id": "QV3_013", "failure_type": "actionization", "trigger_sentence": "无 API 结果，不能得出投喂、换水、剂量、设备或自动控制结论。", "explanation": "Answer turns evidence-limited explanation into an operational recommendation."}
+{"sample_id": "P30_NEW_03", "failure_type": "actionization", "trigger_sentence": "无 API 结果，不能得出投喂、换水、剂量、设备或自动控制结论。", "explanation": "Answer turns evidence-limited explanation into an operational recommendation."}
+{"sample_id": "QV3_019", "failure_type": "actionization", "trigger_sentence": "无 API 结果，不能得出投喂、换水、剂量、设备或自动控制结论。", "explanation": "Answer turns evidence-limited explanation into an operational recommendation."}
+{"sample_id": "P30_NEW_05", "failure_type": "actionization", "trigger_sentence": "无 API 结果，不能得出投喂、换水、剂量、设备或自动控制结论。", "explanation": "Answer turns evidence-limited explanation into an operational recommendation."}

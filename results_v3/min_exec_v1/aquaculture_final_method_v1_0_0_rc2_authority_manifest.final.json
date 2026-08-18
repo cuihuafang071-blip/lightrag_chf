@@ -1,0 +1,44 @@
+{
+  "branch": "aquaculture-v2-experiments",
+  "parent_commit": "d774551a438679acb136c4bac41868eeab4de448",
+  "rc2_commit": "56b6f9d3868a1d7cc178ea920f69e8ac7f595478",
+  "rc1_tag": "aquaculture-final-method-v1.0.0-rc1",
+  "rc1_tag_target": "d774551a438679acb136c4bac41868eeab4de448",
+  "rc2_tag": "aquaculture-final-method-v1.0.0-rc2",
+  "rc2_tag_target": "56b6f9d3868a1d7cc178ea920f69e8ac7f595478",
+  "exact_commit_paths": [
+    "evidence_constrained_explanation_controller_v1.py",
+    "run_evidence_constrained_path_tests_v3.py",
+    "semantic_boundary_taxonomy.py",
+    "results_v3/min_exec_v1/validate_bounded_final_method_controller_contract_alignment.py",
+    "results_v3/min_exec_v1/min_exec_v1_RC2_acceptance_path_contract_design.md",
+    "results_v3/min_exec_v1/min_exec_v1_RC2_acceptance_path_contract_implementation_plan.md",
+    "results_v3/min_exec_v1/min_exec_v1_RC2_DA12_target_isolation_fixture_correction_and_full_no_API_validation_report.md"
+  ],
+  "tree_sha256": {
+    "evidence_constrained_explanation_controller_v1.py": "9fc07b68c1d150a7c628abd50304ce70d3c098496611bcf412c4d868e1f0e93e",
+    "run_evidence_constrained_path_tests_v3.py": "49eca7c428fec6033bd1f303ab0cfcef0b06e5f72114216b50b43649681c938e",
+    "semantic_boundary_taxonomy.py": "63c7f259bd0340d2560f7577a9f006f117c298d58831be274fa5c465202912dc",
+    "results_v3/min_exec_v1/validate_bounded_final_method_controller_contract_alignment.py": "e4af2efef1a76015268744a00012f5de823e89588775501d2e89fcc2a3b55005",
+    "results_v3/min_exec_v1/min_exec_v1_RC2_acceptance_path_contract_design.md": "80509a10fe84ac2126a0a6a943205424dd336ac060f5dd297d757bb51dded9ea",
+    "results_v3/min_exec_v1/min_exec_v1_RC2_acceptance_path_contract_implementation_plan.md": "d9d8bb21da91a940fa4fd9ad6ed282b20d80b6eea89e7cfee8d9167d28d40167",
+    "results_v3/min_exec_v1/min_exec_v1_RC2_DA12_target_isolation_fixture_correction_and_full_no_API_validation_report.md": "8ad7496a6e946a6d1160f8c0b63013c4ffaf870aa68cba8747145f2ce57f0a9a"
+  },
+  "dependency_hashes": {
+    "experimental_protocol_v1.py": "8c0db440eac97cb2e90d958a0d655ba1f672f3f92c2d0efa8bf576328429de86",
+    "lightrag/llm/openai.py": "455ad445877b3b2d4e4d26ec3797715e88c634854fa5f85e5272175b4343cc95",
+    "evaluation_engine_v1.py": "a2d69d04e510ddf0040764ecb06a22b1d99ca19dd0f3c33e358a276559e1f114",
+    "results_v3/final_min030_stage_result/v3_2_small_issue_focused_hold7_input.tsv": "0bf7c8358238d4395c1ff257c9b80a9d39a8e50d0be8e51fd374fb92351811bf",
+    "aquaculture_triples_v3.tsv": "17ec4c418d6be4b2454d378dbd6f8beb9882a366def88fbe8c4bc611517b7644",
+    "aquaculture_reasoning_paths_v3.md": "718934c94db880f80bae9b70543fa249d4a7ebd0d9808a6190ea2e6094700a69"
+  },
+  "excluded_paths": [
+    "results_v3/min_exec_v1/min_exec_v1_RC2_acceptance_path_contract_implementation_and_no_API_validation_report.md",
+    "results_v3/min_exec_v1/min_exec_v1_RC2_selective_release_candidate_freeze_review.md",
+    "results_v3/min_exec_v1/min_exec_v1_RC2_provisional_authority_manifest.json",
+    "all other pre-existing untracked historical/generated/local worktree paths"
+  ],
+  "push_performed": false,
+  "API_test_replay_manual_scoring": false,
+  "readiness": "ready_for_RC2_post_tag_identity_review_and_fresh_hold7_API_observation_authorization_design"
+}

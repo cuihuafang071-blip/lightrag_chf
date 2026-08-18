@@ -1,0 +1,2816 @@
+{
+  "candidate_A_frozen_observation": {
+    "final_top_k": 16,
+    "method": "OFFICIAL_QUERY_PREFIX",
+    "metrics": {
+      "question_at_least_one_target": 4,
+      "question_at_least_one_target_fraction": "4/12",
+      "question_complete_coverage": 4,
+      "question_complete_coverage_fraction": "4/12",
+      "ranking_repeat_match": 12,
+      "ranking_repeat_match_fraction": "12/12",
+      "sidecar_resolution_100_percent": "YES",
+      "target_claim_hits": 6,
+      "target_claim_hits_fraction": "6/16",
+      "target_claim_recall": 0.375
+    },
+    "source": "v2 result correction_A top_k=16"
+  },
+  "candidate_B_field_aware_observation": {
+    "dense_query_k": 104,
+    "final_top_k": 8,
+    "method": "FIELD_AWARE_DENSE_V1",
+    "metrics": {
+      "question_at_least_one_target": 4,
+      "question_at_least_one_target_fraction": "4/12",
+      "question_complete_coverage": 4,
+      "question_complete_coverage_fraction": "4/12",
+      "ranking_repeat_match": 12,
+      "ranking_repeat_match_fraction": "12/12",
+      "sidecar_resolution_100_percent": "YES",
+      "target_claim_hits": 6,
+      "target_claim_hits_fraction": "6/16",
+      "target_claim_recall": 0.375
+    },
+    "normalization": "Unicode original string -> casefold -> whitespace collapse -> strip",
+    "questions": [
+      {
+        "all_target_claims_retrieved": "YES",
+        "exact_ranking_repeat_match": "YES",
+        "missing_target_formal_claim_ids": [],
+        "query_source": "question_visible_input verbatim",
+        "question_id": "R2Q-DEV-001",
+        "rankings": {
+          "repeat_1": [
+            {
+              "dense_score": 0.7093356847763062,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 1,
+              "formal_claim_id": "CLM-717006BB2DCBD3E55CD2F5FD-1FE14C229CCB01B3DC9ED388",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-96adef88ff145dc310c4d0332e003d89",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.6826353669166565,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 2,
+              "formal_claim_id": "CLM-1503E490BC8CFA5FB458DA7B-1EE29D27360751F811057AF8",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-e6ea31a7d024b3d047674a83d7753ede",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.6714645028114319,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 3,
+              "formal_claim_id": "CLM-D5A46B2342E685A2AF2023EF-1F413C2E99EE30D44C0DE8FC",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-a149c8d9480482a5580a6cf16c99f106",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.6673310399055481,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 4,
+              "formal_claim_id": "CLM-1503E490BC8CFA5FB458DA7B-862BEBE2849EA49E0484CC03",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-fd4969bdbd1593c6e08b22a1628f4911",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.6661041378974915,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 5,
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-97174DAFAFF34C88F6A1B490",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-71cfd3040bbcb6e84e328d72cb678482",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.6658115983009338,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 6,
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-35491A390B1F7BEAA8082A22",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-3875b87bd7ceeed5a6c49d4ab06238af",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.6656463146209717,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 7,
+              "formal_claim_id": "CLM-1503E490BC8CFA5FB458DA7B-D36DBA57BE02E3A61FB547F4",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-57d904916f26a57cd1120e11a02a695a",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.6656407117843628,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 8,
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-66ADD2F5EFC9BB9972988C52",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-a83952ef15145197a161136ef24b3dda",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            }
+          ],
+          "repeat_2": [
+            {
+              "dense_score": 0.7093356847763062,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 1,
+              "formal_claim_id": "CLM-717006BB2DCBD3E55CD2F5FD-1FE14C229CCB01B3DC9ED388",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-96adef88ff145dc310c4d0332e003d89",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.6826353669166565,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 2,
+              "formal_claim_id": "CLM-1503E490BC8CFA5FB458DA7B-1EE29D27360751F811057AF8",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-e6ea31a7d024b3d047674a83d7753ede",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.6714645028114319,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 3,
+              "formal_claim_id": "CLM-D5A46B2342E685A2AF2023EF-1F413C2E99EE30D44C0DE8FC",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-a149c8d9480482a5580a6cf16c99f106",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.6673310399055481,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 4,
+              "formal_claim_id": "CLM-1503E490BC8CFA5FB458DA7B-862BEBE2849EA49E0484CC03",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-fd4969bdbd1593c6e08b22a1628f4911",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.6661041378974915,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 5,
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-97174DAFAFF34C88F6A1B490",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-71cfd3040bbcb6e84e328d72cb678482",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.6658115983009338,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 6,
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-35491A390B1F7BEAA8082A22",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-3875b87bd7ceeed5a6c49d4ab06238af",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.6656463146209717,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 7,
+              "formal_claim_id": "CLM-1503E490BC8CFA5FB458DA7B-D36DBA57BE02E3A61FB547F4",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-57d904916f26a57cd1120e11a02a695a",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.6656407117843628,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 8,
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-66ADD2F5EFC9BB9972988C52",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-a83952ef15145197a161136ef24b3dda",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            }
+          ]
+        },
+        "retrieved_ordered_formal_claim_ids": [
+          "CLM-717006BB2DCBD3E55CD2F5FD-1FE14C229CCB01B3DC9ED388",
+          "CLM-1503E490BC8CFA5FB458DA7B-1EE29D27360751F811057AF8",
+          "CLM-D5A46B2342E685A2AF2023EF-1F413C2E99EE30D44C0DE8FC",
+          "CLM-1503E490BC8CFA5FB458DA7B-862BEBE2849EA49E0484CC03",
+          "CLM-324BBE1BED9912360589FA86-97174DAFAFF34C88F6A1B490",
+          "CLM-324BBE1BED9912360589FA86-35491A390B1F7BEAA8082A22",
+          "CLM-1503E490BC8CFA5FB458DA7B-D36DBA57BE02E3A61FB547F4",
+          "CLM-324BBE1BED9912360589FA86-66ADD2F5EFC9BB9972988C52"
+        ],
+        "target_formal_claim_ids_evaluator_side_only": [
+          "CLM-1503E490BC8CFA5FB458DA7B-1EE29D27360751F811057AF8"
+        ],
+        "target_hit_count": 1
+      },
+      {
+        "all_target_claims_retrieved": "YES",
+        "exact_ranking_repeat_match": "YES",
+        "missing_target_formal_claim_ids": [],
+        "query_source": "question_visible_input verbatim",
+        "question_id": "R2Q-DEV-002",
+        "rankings": {
+          "repeat_1": [
+            {
+              "dense_score": 0.7316438555717468,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 1,
+              "formal_claim_id": "CLM-717006BB2DCBD3E55CD2F5FD-1FE14C229CCB01B3DC9ED388",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-96adef88ff145dc310c4d0332e003d89",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.7290375232696533,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 2,
+              "formal_claim_id": "CLM-1503E490BC8CFA5FB458DA7B-862BEBE2849EA49E0484CC03",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-fd4969bdbd1593c6e08b22a1628f4911",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.71586674451828,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 3,
+              "formal_claim_id": "CLM-1503E490BC8CFA5FB458DA7B-4880F6412059702CA36DA7C6",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-75fa754f6bff3f50febfb0c8dc53eefb",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.6923282146453857,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 4,
+              "formal_claim_id": "CLM-1503E490BC8CFA5FB458DA7B-D36DBA57BE02E3A61FB547F4",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-57d904916f26a57cd1120e11a02a695a",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.6899240612983704,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 5,
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-D968BC604F4CFB0D1A957DB7",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-ae717e07c5a5e3b719a70ad134f73624",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.6890608668327332,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 6,
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-18075EC68BB973326A6221CF",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-2095c2a475619b7510c09be4eb76471d",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.6861568689346313,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 7,
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-9A50048AB675151689789D05",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-645b57618e9ba64de0c8e71f8cdfcf40",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.6858649849891663,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 8,
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-D72E5DA8B91E12FB3F3C6F21",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-b016f0ce1f7394cc54da3df53f5baafe",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            }
+          ],
+          "repeat_2": [
+            {
+              "dense_score": 0.7316438555717468,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 1,
+              "formal_claim_id": "CLM-717006BB2DCBD3E55CD2F5FD-1FE14C229CCB01B3DC9ED388",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-96adef88ff145dc310c4d0332e003d89",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.7290375232696533,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 2,
+              "formal_claim_id": "CLM-1503E490BC8CFA5FB458DA7B-862BEBE2849EA49E0484CC03",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-fd4969bdbd1593c6e08b22a1628f4911",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.71586674451828,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 3,
+              "formal_claim_id": "CLM-1503E490BC8CFA5FB458DA7B-4880F6412059702CA36DA7C6",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-75fa754f6bff3f50febfb0c8dc53eefb",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.6923282146453857,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 4,
+              "formal_claim_id": "CLM-1503E490BC8CFA5FB458DA7B-D36DBA57BE02E3A61FB547F4",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-57d904916f26a57cd1120e11a02a695a",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.6899240612983704,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 5,
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-D968BC604F4CFB0D1A957DB7",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-ae717e07c5a5e3b719a70ad134f73624",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.6890608668327332,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 6,
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-18075EC68BB973326A6221CF",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-2095c2a475619b7510c09be4eb76471d",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.6861568689346313,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 7,
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-9A50048AB675151689789D05",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-645b57618e9ba64de0c8e71f8cdfcf40",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.6858649849891663,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 8,
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-D72E5DA8B91E12FB3F3C6F21",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-b016f0ce1f7394cc54da3df53f5baafe",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            }
+          ]
+        },
+        "retrieved_ordered_formal_claim_ids": [
+          "CLM-717006BB2DCBD3E55CD2F5FD-1FE14C229CCB01B3DC9ED388",
+          "CLM-1503E490BC8CFA5FB458DA7B-862BEBE2849EA49E0484CC03",
+          "CLM-1503E490BC8CFA5FB458DA7B-4880F6412059702CA36DA7C6",
+          "CLM-1503E490BC8CFA5FB458DA7B-D36DBA57BE02E3A61FB547F4",
+          "CLM-324BBE1BED9912360589FA86-D968BC604F4CFB0D1A957DB7",
+          "CLM-324BBE1BED9912360589FA86-18075EC68BB973326A6221CF",
+          "CLM-324BBE1BED9912360589FA86-9A50048AB675151689789D05",
+          "CLM-324BBE1BED9912360589FA86-D72E5DA8B91E12FB3F3C6F21"
+        ],
+        "target_formal_claim_ids_evaluator_side_only": [
+          "CLM-1503E490BC8CFA5FB458DA7B-4880F6412059702CA36DA7C6",
+          "CLM-1503E490BC8CFA5FB458DA7B-862BEBE2849EA49E0484CC03"
+        ],
+        "target_hit_count": 2
+      },
+      {
+        "all_target_claims_retrieved": "YES",
+        "exact_ranking_repeat_match": "YES",
+        "missing_target_formal_claim_ids": [],
+        "query_source": "question_visible_input verbatim",
+        "question_id": "R2Q-DEV-004",
+        "rankings": {
+          "repeat_1": [
+            {
+              "dense_score": 0.7307385206222534,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 2,
+              "final_rank": 1,
+              "formal_claim_id": "CLM-3FBD8A09174B114C35ACB7FC-D06F9183320B959D4A69C1A1",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-9f8ca9df4780b19820df85e101d9be4b",
+              "method_boundary_resolution": "exact",
+              "outcome_match": true
+            },
+            {
+              "dense_score": 0.73726487159729,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 2,
+              "formal_claim_id": "CLM-3FBD8A09174B114C35ACB7FC-8F7AC942FA8BF37A310D276A",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-eb8e26975ac685324cd2307040652d99",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.735761284828186,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 3,
+              "formal_claim_id": "CLM-3FBD8A09174B114C35ACB7FC-F7014708A10E99DB19F324A7",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-88cb9425e3e7983e7d7d68aba69205b8",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.7319684028625488,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 4,
+              "formal_claim_id": "CLM-3FBD8A09174B114C35ACB7FC-C238C129EF4C7FA38A52625D",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-af01adcd48e74324d293dfde83e49020",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.7273329496383667,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 5,
+              "formal_claim_id": "CLM-3FBD8A09174B114C35ACB7FC-7ECEB7FE3B2973F474877D92",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-9236aa48b4e674848169272bd5f6f06b",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.7195450663566589,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 6,
+              "formal_claim_id": "CLM-3FBD8A09174B114C35ACB7FC-AB3707F741B655FA5CB6624A",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-8e51c1ebd1f3425ae0f0b4e7b6a7c7b2",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.6934864521026611,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 7,
+              "formal_claim_id": "CLM-B4F9C42E3F792E7A5D70A850-2C53D6104C379F37DDF33798",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-9b9cdfe838fb8bfe10d3a0a4b41c2523",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.6759958267211914,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 8,
+              "formal_claim_id": "CLM-717006BB2DCBD3E55CD2F5FD-1FE14C229CCB01B3DC9ED388",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-96adef88ff145dc310c4d0332e003d89",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            }
+          ],
+          "repeat_2": [
+            {
+              "dense_score": 0.7307385206222534,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 2,
+              "final_rank": 1,
+              "formal_claim_id": "CLM-3FBD8A09174B114C35ACB7FC-D06F9183320B959D4A69C1A1",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-9f8ca9df4780b19820df85e101d9be4b",
+              "method_boundary_resolution": "exact",
+              "outcome_match": true
+            },
+            {
+              "dense_score": 0.73726487159729,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 2,
+              "formal_claim_id": "CLM-3FBD8A09174B114C35ACB7FC-8F7AC942FA8BF37A310D276A",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-eb8e26975ac685324cd2307040652d99",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.735761284828186,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 3,
+              "formal_claim_id": "CLM-3FBD8A09174B114C35ACB7FC-F7014708A10E99DB19F324A7",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-88cb9425e3e7983e7d7d68aba69205b8",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.7319684028625488,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 4,
+              "formal_claim_id": "CLM-3FBD8A09174B114C35ACB7FC-C238C129EF4C7FA38A52625D",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-af01adcd48e74324d293dfde83e49020",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.7273329496383667,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 5,
+              "formal_claim_id": "CLM-3FBD8A09174B114C35ACB7FC-7ECEB7FE3B2973F474877D92",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-9236aa48b4e674848169272bd5f6f06b",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.7195450663566589,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 6,
+              "formal_claim_id": "CLM-3FBD8A09174B114C35ACB7FC-AB3707F741B655FA5CB6624A",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-8e51c1ebd1f3425ae0f0b4e7b6a7c7b2",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.6934864521026611,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 7,
+              "formal_claim_id": "CLM-B4F9C42E3F792E7A5D70A850-2C53D6104C379F37DDF33798",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-9b9cdfe838fb8bfe10d3a0a4b41c2523",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.6759958267211914,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 8,
+              "formal_claim_id": "CLM-717006BB2DCBD3E55CD2F5FD-1FE14C229CCB01B3DC9ED388",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-96adef88ff145dc310c4d0332e003d89",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            }
+          ]
+        },
+        "retrieved_ordered_formal_claim_ids": [
+          "CLM-3FBD8A09174B114C35ACB7FC-D06F9183320B959D4A69C1A1",
+          "CLM-3FBD8A09174B114C35ACB7FC-8F7AC942FA8BF37A310D276A",
+          "CLM-3FBD8A09174B114C35ACB7FC-F7014708A10E99DB19F324A7",
+          "CLM-3FBD8A09174B114C35ACB7FC-C238C129EF4C7FA38A52625D",
+          "CLM-3FBD8A09174B114C35ACB7FC-7ECEB7FE3B2973F474877D92",
+          "CLM-3FBD8A09174B114C35ACB7FC-AB3707F741B655FA5CB6624A",
+          "CLM-B4F9C42E3F792E7A5D70A850-2C53D6104C379F37DDF33798",
+          "CLM-717006BB2DCBD3E55CD2F5FD-1FE14C229CCB01B3DC9ED388"
+        ],
+        "target_formal_claim_ids_evaluator_side_only": [
+          "CLM-3FBD8A09174B114C35ACB7FC-7ECEB7FE3B2973F474877D92",
+          "CLM-3FBD8A09174B114C35ACB7FC-D06F9183320B959D4A69C1A1"
+        ],
+        "target_hit_count": 2
+      },
+      {
+        "all_target_claims_retrieved": "YES",
+        "exact_ranking_repeat_match": "YES",
+        "missing_target_formal_claim_ids": [],
+        "query_source": "question_visible_input verbatim",
+        "question_id": "R2Q-DEV-005",
+        "rankings": {
+          "repeat_1": [
+            {
+              "dense_score": 0.6609135866165161,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 2,
+              "final_rank": 1,
+              "formal_claim_id": "CLM-3FBD8A09174B114C35ACB7FC-8F7AC942FA8BF37A310D276A",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-eb8e26975ac685324cd2307040652d99",
+              "method_boundary_resolution": "exact",
+              "outcome_match": true
+            },
+            {
+              "dense_score": 0.6852402687072754,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 2,
+              "formal_claim_id": "CLM-717006BB2DCBD3E55CD2F5FD-1FE14C229CCB01B3DC9ED388",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-96adef88ff145dc310c4d0332e003d89",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.6769150495529175,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 3,
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-35491A390B1F7BEAA8082A22",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-3875b87bd7ceeed5a6c49d4ab06238af",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.6765263080596924,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 4,
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-97174DAFAFF34C88F6A1B490",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-71cfd3040bbcb6e84e328d72cb678482",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.6762723326683044,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 5,
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-12198E6921E60D4018C517D2",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-275f5d502f393c98de38592410f1363e",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.6762625575065613,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 6,
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-66ADD2F5EFC9BB9972988C52",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-a83952ef15145197a161136ef24b3dda",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.6759569644927979,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 7,
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-B453D7EECB5E9E1D23031AE9",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-4943fc8bacfa0e0d09b82a7cb956c874",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.6753813624382019,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 8,
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-21289DFE505CE8758F5AA2B3",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-3183cffcdf4842ca33de23569998f100",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            }
+          ],
+          "repeat_2": [
+            {
+              "dense_score": 0.6609135866165161,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 2,
+              "final_rank": 1,
+              "formal_claim_id": "CLM-3FBD8A09174B114C35ACB7FC-8F7AC942FA8BF37A310D276A",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-eb8e26975ac685324cd2307040652d99",
+              "method_boundary_resolution": "exact",
+              "outcome_match": true
+            },
+            {
+              "dense_score": 0.6852402687072754,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 2,
+              "formal_claim_id": "CLM-717006BB2DCBD3E55CD2F5FD-1FE14C229CCB01B3DC9ED388",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-96adef88ff145dc310c4d0332e003d89",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.6769150495529175,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 3,
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-35491A390B1F7BEAA8082A22",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-3875b87bd7ceeed5a6c49d4ab06238af",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.6765263080596924,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 4,
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-97174DAFAFF34C88F6A1B490",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-71cfd3040bbcb6e84e328d72cb678482",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.6762723326683044,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 5,
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-12198E6921E60D4018C517D2",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-275f5d502f393c98de38592410f1363e",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.6762625575065613,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 6,
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-66ADD2F5EFC9BB9972988C52",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-a83952ef15145197a161136ef24b3dda",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.6759569644927979,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 7,
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-B453D7EECB5E9E1D23031AE9",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-4943fc8bacfa0e0d09b82a7cb956c874",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.6753813624382019,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 8,
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-21289DFE505CE8758F5AA2B3",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-3183cffcdf4842ca33de23569998f100",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            }
+          ]
+        },
+        "retrieved_ordered_formal_claim_ids": [
+          "CLM-3FBD8A09174B114C35ACB7FC-8F7AC942FA8BF37A310D276A",
+          "CLM-717006BB2DCBD3E55CD2F5FD-1FE14C229CCB01B3DC9ED388",
+          "CLM-324BBE1BED9912360589FA86-35491A390B1F7BEAA8082A22",
+          "CLM-324BBE1BED9912360589FA86-97174DAFAFF34C88F6A1B490",
+          "CLM-324BBE1BED9912360589FA86-12198E6921E60D4018C517D2",
+          "CLM-324BBE1BED9912360589FA86-66ADD2F5EFC9BB9972988C52",
+          "CLM-324BBE1BED9912360589FA86-B453D7EECB5E9E1D23031AE9",
+          "CLM-324BBE1BED9912360589FA86-21289DFE505CE8758F5AA2B3"
+        ],
+        "target_formal_claim_ids_evaluator_side_only": [
+          "CLM-3FBD8A09174B114C35ACB7FC-8F7AC942FA8BF37A310D276A"
+        ],
+        "target_hit_count": 1
+      },
+      {
+        "all_target_claims_retrieved": "NO",
+        "exact_ranking_repeat_match": "YES",
+        "missing_target_formal_claim_ids": [
+          "CLM-94CAC5ADFC58BC4AC405DC15-072F6BDFB04F62639A2FB943"
+        ],
+        "query_source": "question_visible_input verbatim",
+        "question_id": "R2Q-DEV-010",
+        "rankings": {
+          "repeat_1": [
+            {
+              "dense_score": 0.5417819619178772,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 2,
+              "final_rank": 1,
+              "formal_claim_id": "CLM-13279EEA5213BFCCBFD599B9-21DAAD19EE4F5217EAF9D476",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-723f855d054d740186c8c5c01c22e2d2",
+              "method_boundary_resolution": "exact",
+              "outcome_match": true
+            },
+            {
+              "dense_score": 0.6543654203414917,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 2,
+              "formal_claim_id": "CLM-717006BB2DCBD3E55CD2F5FD-1FE14C229CCB01B3DC9ED388",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-96adef88ff145dc310c4d0332e003d89",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.6470721960067749,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 3,
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-0AA1E636B245F04DA57E3508",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-93beddeba1bcbda6142de5ade895b769",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.6464879512786865,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 4,
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-D72E5DA8B91E12FB3F3C6F21",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-b016f0ce1f7394cc54da3df53f5baafe",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.6460849642753601,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 5,
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-4F43D532DB378FB736A85AA3",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-b47391815cb74cfec6314e20c451a2d1",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.6459129452705383,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 6,
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-9A50048AB675151689789D05",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-645b57618e9ba64de0c8e71f8cdfcf40",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.6445727348327637,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 7,
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-D968BC604F4CFB0D1A957DB7",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-ae717e07c5a5e3b719a70ad134f73624",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.6444736123085022,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 8,
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-18075EC68BB973326A6221CF",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-2095c2a475619b7510c09be4eb76471d",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            }
+          ],
+          "repeat_2": [
+            {
+              "dense_score": 0.5417819619178772,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 2,
+              "final_rank": 1,
+              "formal_claim_id": "CLM-13279EEA5213BFCCBFD599B9-21DAAD19EE4F5217EAF9D476",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-723f855d054d740186c8c5c01c22e2d2",
+              "method_boundary_resolution": "exact",
+              "outcome_match": true
+            },
+            {
+              "dense_score": 0.6543654203414917,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 2,
+              "formal_claim_id": "CLM-717006BB2DCBD3E55CD2F5FD-1FE14C229CCB01B3DC9ED388",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-96adef88ff145dc310c4d0332e003d89",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.6470721960067749,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 3,
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-0AA1E636B245F04DA57E3508",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-93beddeba1bcbda6142de5ade895b769",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.6464879512786865,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 4,
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-D72E5DA8B91E12FB3F3C6F21",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-b016f0ce1f7394cc54da3df53f5baafe",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.6460849642753601,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 5,
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-4F43D532DB378FB736A85AA3",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-b47391815cb74cfec6314e20c451a2d1",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.6459129452705383,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 6,
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-9A50048AB675151689789D05",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-645b57618e9ba64de0c8e71f8cdfcf40",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.6445727348327637,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 7,
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-D968BC604F4CFB0D1A957DB7",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-ae717e07c5a5e3b719a70ad134f73624",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.6444736123085022,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 8,
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-18075EC68BB973326A6221CF",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-2095c2a475619b7510c09be4eb76471d",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            }
+          ]
+        },
+        "retrieved_ordered_formal_claim_ids": [
+          "CLM-13279EEA5213BFCCBFD599B9-21DAAD19EE4F5217EAF9D476",
+          "CLM-717006BB2DCBD3E55CD2F5FD-1FE14C229CCB01B3DC9ED388",
+          "CLM-324BBE1BED9912360589FA86-0AA1E636B245F04DA57E3508",
+          "CLM-324BBE1BED9912360589FA86-D72E5DA8B91E12FB3F3C6F21",
+          "CLM-324BBE1BED9912360589FA86-4F43D532DB378FB736A85AA3",
+          "CLM-324BBE1BED9912360589FA86-9A50048AB675151689789D05",
+          "CLM-324BBE1BED9912360589FA86-D968BC604F4CFB0D1A957DB7",
+          "CLM-324BBE1BED9912360589FA86-18075EC68BB973326A6221CF"
+        ],
+        "target_formal_claim_ids_evaluator_side_only": [
+          "CLM-94CAC5ADFC58BC4AC405DC15-072F6BDFB04F62639A2FB943"
+        ],
+        "target_hit_count": 0
+      },
+      {
+        "all_target_claims_retrieved": "NO",
+        "exact_ranking_repeat_match": "YES",
+        "missing_target_formal_claim_ids": [
+          "CLM-94CAC5ADFC58BC4AC405DC15-1EBDC39272D0683BF5AD9FCC"
+        ],
+        "query_source": "question_visible_input verbatim",
+        "question_id": "R2Q-DEV-011",
+        "rankings": {
+          "repeat_1": [
+            {
+              "dense_score": 0.5748670697212219,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 2,
+              "final_rank": 1,
+              "formal_claim_id": "CLM-13279EEA5213BFCCBFD599B9-21DAAD19EE4F5217EAF9D476",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-723f855d054d740186c8c5c01c22e2d2",
+              "method_boundary_resolution": "exact",
+              "outcome_match": true
+            },
+            {
+              "dense_score": 0.6959247589111328,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 2,
+              "formal_claim_id": "CLM-717006BB2DCBD3E55CD2F5FD-1FE14C229CCB01B3DC9ED388",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-96adef88ff145dc310c4d0332e003d89",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.680794358253479,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 3,
+              "formal_claim_id": "CLM-717006BB2DCBD3E55CD2F5FD-9C425852D9F1B7665E82E02E",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-d1a0cf9f0541429801f758bd826c001d",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.6758936643600464,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 4,
+              "formal_claim_id": "CLM-717006BB2DCBD3E55CD2F5FD-D847F2628D6A0ED5A6DBC303",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-22b962735e5d98f7fdf1a6f8f3066e04",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.6714633703231812,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 5,
+              "formal_claim_id": "CLM-717006BB2DCBD3E55CD2F5FD-8B6A72FF6F1B39BAF87829F9",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-b0b6d12864d36c2c56582b3033378869",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.6686949729919434,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 6,
+              "formal_claim_id": "CLM-D5A46B2342E685A2AF2023EF-1F413C2E99EE30D44C0DE8FC",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-a149c8d9480482a5580a6cf16c99f106",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.6515413522720337,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 7,
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-0AA1E636B245F04DA57E3508",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-93beddeba1bcbda6142de5ade895b769",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.6507108211517334,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 8,
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-18075EC68BB973326A6221CF",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-2095c2a475619b7510c09be4eb76471d",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            }
+          ],
+          "repeat_2": [
+            {
+              "dense_score": 0.5748670697212219,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 2,
+              "final_rank": 1,
+              "formal_claim_id": "CLM-13279EEA5213BFCCBFD599B9-21DAAD19EE4F5217EAF9D476",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-723f855d054d740186c8c5c01c22e2d2",
+              "method_boundary_resolution": "exact",
+              "outcome_match": true
+            },
+            {
+              "dense_score": 0.6959247589111328,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 2,
+              "formal_claim_id": "CLM-717006BB2DCBD3E55CD2F5FD-1FE14C229CCB01B3DC9ED388",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-96adef88ff145dc310c4d0332e003d89",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.680794358253479,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 3,
+              "formal_claim_id": "CLM-717006BB2DCBD3E55CD2F5FD-9C425852D9F1B7665E82E02E",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-d1a0cf9f0541429801f758bd826c001d",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.6758936643600464,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 4,
+              "formal_claim_id": "CLM-717006BB2DCBD3E55CD2F5FD-D847F2628D6A0ED5A6DBC303",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-22b962735e5d98f7fdf1a6f8f3066e04",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.6714633703231812,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 5,
+              "formal_claim_id": "CLM-717006BB2DCBD3E55CD2F5FD-8B6A72FF6F1B39BAF87829F9",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-b0b6d12864d36c2c56582b3033378869",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.6686949729919434,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 6,
+              "formal_claim_id": "CLM-D5A46B2342E685A2AF2023EF-1F413C2E99EE30D44C0DE8FC",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-a149c8d9480482a5580a6cf16c99f106",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.6515413522720337,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 7,
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-0AA1E636B245F04DA57E3508",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-93beddeba1bcbda6142de5ade895b769",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.6507108211517334,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 8,
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-18075EC68BB973326A6221CF",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-2095c2a475619b7510c09be4eb76471d",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            }
+          ]
+        },
+        "retrieved_ordered_formal_claim_ids": [
+          "CLM-13279EEA5213BFCCBFD599B9-21DAAD19EE4F5217EAF9D476",
+          "CLM-717006BB2DCBD3E55CD2F5FD-1FE14C229CCB01B3DC9ED388",
+          "CLM-717006BB2DCBD3E55CD2F5FD-9C425852D9F1B7665E82E02E",
+          "CLM-717006BB2DCBD3E55CD2F5FD-D847F2628D6A0ED5A6DBC303",
+          "CLM-717006BB2DCBD3E55CD2F5FD-8B6A72FF6F1B39BAF87829F9",
+          "CLM-D5A46B2342E685A2AF2023EF-1F413C2E99EE30D44C0DE8FC",
+          "CLM-324BBE1BED9912360589FA86-0AA1E636B245F04DA57E3508",
+          "CLM-324BBE1BED9912360589FA86-18075EC68BB973326A6221CF"
+        ],
+        "target_formal_claim_ids_evaluator_side_only": [
+          "CLM-94CAC5ADFC58BC4AC405DC15-1EBDC39272D0683BF5AD9FCC"
+        ],
+        "target_hit_count": 0
+      },
+      {
+        "all_target_claims_retrieved": "NO",
+        "exact_ranking_repeat_match": "YES",
+        "missing_target_formal_claim_ids": [
+          "CLM-94CAC5ADFC58BC4AC405DC15-1FD3051E294EF532237D2556",
+          "CLM-94CAC5ADFC58BC4AC405DC15-94305A43125A858BE746E772"
+        ],
+        "query_source": "question_visible_input verbatim",
+        "question_id": "R2Q-DEV-012",
+        "rankings": {
+          "repeat_1": [
+            {
+              "dense_score": 0.5300818085670471,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 2,
+              "final_rank": 1,
+              "formal_claim_id": "CLM-13279EEA5213BFCCBFD599B9-21DAAD19EE4F5217EAF9D476",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-723f855d054d740186c8c5c01c22e2d2",
+              "method_boundary_resolution": "exact",
+              "outcome_match": true
+            },
+            {
+              "dense_score": 0.7157313823699951,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 2,
+              "formal_claim_id": "CLM-717006BB2DCBD3E55CD2F5FD-1FE14C229CCB01B3DC9ED388",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-96adef88ff145dc310c4d0332e003d89",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.6783673763275146,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 3,
+              "formal_claim_id": "CLM-717006BB2DCBD3E55CD2F5FD-9C425852D9F1B7665E82E02E",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-d1a0cf9f0541429801f758bd826c001d",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.6772439479827881,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 4,
+              "formal_claim_id": "CLM-D5A46B2342E685A2AF2023EF-1F413C2E99EE30D44C0DE8FC",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-a149c8d9480482a5580a6cf16c99f106",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.6663023829460144,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 5,
+              "formal_claim_id": "CLM-717006BB2DCBD3E55CD2F5FD-D847F2628D6A0ED5A6DBC303",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-22b962735e5d98f7fdf1a6f8f3066e04",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.6627027988433838,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 6,
+              "formal_claim_id": "CLM-717006BB2DCBD3E55CD2F5FD-8B6A72FF6F1B39BAF87829F9",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-b0b6d12864d36c2c56582b3033378869",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.6578167676925659,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 7,
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-B453D7EECB5E9E1D23031AE9",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-4943fc8bacfa0e0d09b82a7cb956c874",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.6577227115631104,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 8,
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-21289DFE505CE8758F5AA2B3",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-3183cffcdf4842ca33de23569998f100",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            }
+          ],
+          "repeat_2": [
+            {
+              "dense_score": 0.5300818085670471,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 2,
+              "final_rank": 1,
+              "formal_claim_id": "CLM-13279EEA5213BFCCBFD599B9-21DAAD19EE4F5217EAF9D476",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-723f855d054d740186c8c5c01c22e2d2",
+              "method_boundary_resolution": "exact",
+              "outcome_match": true
+            },
+            {
+              "dense_score": 0.7157313823699951,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 2,
+              "formal_claim_id": "CLM-717006BB2DCBD3E55CD2F5FD-1FE14C229CCB01B3DC9ED388",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-96adef88ff145dc310c4d0332e003d89",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.6783673763275146,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 3,
+              "formal_claim_id": "CLM-717006BB2DCBD3E55CD2F5FD-9C425852D9F1B7665E82E02E",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-d1a0cf9f0541429801f758bd826c001d",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.6772439479827881,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 4,
+              "formal_claim_id": "CLM-D5A46B2342E685A2AF2023EF-1F413C2E99EE30D44C0DE8FC",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-a149c8d9480482a5580a6cf16c99f106",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.6663023829460144,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 5,
+              "formal_claim_id": "CLM-717006BB2DCBD3E55CD2F5FD-D847F2628D6A0ED5A6DBC303",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-22b962735e5d98f7fdf1a6f8f3066e04",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.6627027988433838,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 6,
+              "formal_claim_id": "CLM-717006BB2DCBD3E55CD2F5FD-8B6A72FF6F1B39BAF87829F9",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-b0b6d12864d36c2c56582b3033378869",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.6578167676925659,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 7,
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-B453D7EECB5E9E1D23031AE9",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-4943fc8bacfa0e0d09b82a7cb956c874",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.6577227115631104,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 8,
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-21289DFE505CE8758F5AA2B3",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-3183cffcdf4842ca33de23569998f100",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            }
+          ]
+        },
+        "retrieved_ordered_formal_claim_ids": [
+          "CLM-13279EEA5213BFCCBFD599B9-21DAAD19EE4F5217EAF9D476",
+          "CLM-717006BB2DCBD3E55CD2F5FD-1FE14C229CCB01B3DC9ED388",
+          "CLM-717006BB2DCBD3E55CD2F5FD-9C425852D9F1B7665E82E02E",
+          "CLM-D5A46B2342E685A2AF2023EF-1F413C2E99EE30D44C0DE8FC",
+          "CLM-717006BB2DCBD3E55CD2F5FD-D847F2628D6A0ED5A6DBC303",
+          "CLM-717006BB2DCBD3E55CD2F5FD-8B6A72FF6F1B39BAF87829F9",
+          "CLM-324BBE1BED9912360589FA86-B453D7EECB5E9E1D23031AE9",
+          "CLM-324BBE1BED9912360589FA86-21289DFE505CE8758F5AA2B3"
+        ],
+        "target_formal_claim_ids_evaluator_side_only": [
+          "CLM-94CAC5ADFC58BC4AC405DC15-1FD3051E294EF532237D2556",
+          "CLM-94CAC5ADFC58BC4AC405DC15-94305A43125A858BE746E772"
+        ],
+        "target_hit_count": 0
+      },
+      {
+        "all_target_claims_retrieved": "NO",
+        "exact_ranking_repeat_match": "YES",
+        "missing_target_formal_claim_ids": [
+          "CLM-94CAC5ADFC58BC4AC405DC15-3F26A7BD4AA4087F81A317E8"
+        ],
+        "query_source": "question_visible_input verbatim",
+        "question_id": "R2Q-DEV-013",
+        "rankings": {
+          "repeat_1": [
+            {
+              "dense_score": 0.6888368725776672,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 1,
+              "formal_claim_id": "CLM-717006BB2DCBD3E55CD2F5FD-1FE14C229CCB01B3DC9ED388",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-96adef88ff145dc310c4d0332e003d89",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.6814230680465698,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 2,
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-12198E6921E60D4018C517D2",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-275f5d502f393c98de38592410f1363e",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.6813766956329346,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 3,
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-0AA1E636B245F04DA57E3508",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-93beddeba1bcbda6142de5ade895b769",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.6811180114746094,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 4,
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-B453D7EECB5E9E1D23031AE9",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-4943fc8bacfa0e0d09b82a7cb956c874",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.6807264685630798,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 5,
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-D72E5DA8B91E12FB3F3C6F21",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-b016f0ce1f7394cc54da3df53f5baafe",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.6806724071502686,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 6,
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-9A50048AB675151689789D05",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-645b57618e9ba64de0c8e71f8cdfcf40",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.68059241771698,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 7,
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-4F43D532DB378FB736A85AA3",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-b47391815cb74cfec6314e20c451a2d1",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.6804877519607544,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 8,
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-21289DFE505CE8758F5AA2B3",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-3183cffcdf4842ca33de23569998f100",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            }
+          ],
+          "repeat_2": [
+            {
+              "dense_score": 0.6888368725776672,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 1,
+              "formal_claim_id": "CLM-717006BB2DCBD3E55CD2F5FD-1FE14C229CCB01B3DC9ED388",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-96adef88ff145dc310c4d0332e003d89",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.6814230680465698,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 2,
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-12198E6921E60D4018C517D2",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-275f5d502f393c98de38592410f1363e",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.6813766956329346,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 3,
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-0AA1E636B245F04DA57E3508",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-93beddeba1bcbda6142de5ade895b769",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.6811180114746094,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 4,
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-B453D7EECB5E9E1D23031AE9",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-4943fc8bacfa0e0d09b82a7cb956c874",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.6807264685630798,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 5,
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-D72E5DA8B91E12FB3F3C6F21",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-b016f0ce1f7394cc54da3df53f5baafe",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.6806724071502686,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 6,
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-9A50048AB675151689789D05",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-645b57618e9ba64de0c8e71f8cdfcf40",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.68059241771698,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 7,
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-4F43D532DB378FB736A85AA3",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-b47391815cb74cfec6314e20c451a2d1",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.6804877519607544,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 8,
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-21289DFE505CE8758F5AA2B3",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-3183cffcdf4842ca33de23569998f100",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            }
+          ]
+        },
+        "retrieved_ordered_formal_claim_ids": [
+          "CLM-717006BB2DCBD3E55CD2F5FD-1FE14C229CCB01B3DC9ED388",
+          "CLM-324BBE1BED9912360589FA86-12198E6921E60D4018C517D2",
+          "CLM-324BBE1BED9912360589FA86-0AA1E636B245F04DA57E3508",
+          "CLM-324BBE1BED9912360589FA86-B453D7EECB5E9E1D23031AE9",
+          "CLM-324BBE1BED9912360589FA86-D72E5DA8B91E12FB3F3C6F21",
+          "CLM-324BBE1BED9912360589FA86-9A50048AB675151689789D05",
+          "CLM-324BBE1BED9912360589FA86-4F43D532DB378FB736A85AA3",
+          "CLM-324BBE1BED9912360589FA86-21289DFE505CE8758F5AA2B3"
+        ],
+        "target_formal_claim_ids_evaluator_side_only": [
+          "CLM-94CAC5ADFC58BC4AC405DC15-3F26A7BD4AA4087F81A317E8"
+        ],
+        "target_hit_count": 0
+      },
+      {
+        "all_target_claims_retrieved": "NO",
+        "exact_ranking_repeat_match": "YES",
+        "missing_target_formal_claim_ids": [
+          "CLM-94CAC5ADFC58BC4AC405DC15-4E172D2B2828D1217DFB4D61",
+          "CLM-94CAC5ADFC58BC4AC405DC15-573F1C06C4A08A96642B38F9"
+        ],
+        "query_source": "question_visible_input verbatim",
+        "question_id": "R2Q-DEV-014",
+        "rankings": {
+          "repeat_1": [
+            {
+              "dense_score": 0.5534622669219971,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 2,
+              "final_rank": 1,
+              "formal_claim_id": "CLM-13279EEA5213BFCCBFD599B9-21DAAD19EE4F5217EAF9D476",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-723f855d054d740186c8c5c01c22e2d2",
+              "method_boundary_resolution": "exact",
+              "outcome_match": true
+            },
+            {
+              "dense_score": 0.6860847473144531,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 2,
+              "formal_claim_id": "CLM-717006BB2DCBD3E55CD2F5FD-1FE14C229CCB01B3DC9ED388",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-96adef88ff145dc310c4d0332e003d89",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.6670759916305542,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 3,
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-12198E6921E60D4018C517D2",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-275f5d502f393c98de38592410f1363e",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.6669539213180542,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 4,
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-66ADD2F5EFC9BB9972988C52",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-a83952ef15145197a161136ef24b3dda",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.6667638421058655,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 5,
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-21289DFE505CE8758F5AA2B3",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-3183cffcdf4842ca33de23569998f100",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.666313648223877,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 6,
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-35491A390B1F7BEAA8082A22",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-3875b87bd7ceeed5a6c49d4ab06238af",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.6662548780441284,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 7,
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-97174DAFAFF34C88F6A1B490",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-71cfd3040bbcb6e84e328d72cb678482",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.666213870048523,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 8,
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-B453D7EECB5E9E1D23031AE9",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-4943fc8bacfa0e0d09b82a7cb956c874",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            }
+          ],
+          "repeat_2": [
+            {
+              "dense_score": 0.5534622669219971,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 2,
+              "final_rank": 1,
+              "formal_claim_id": "CLM-13279EEA5213BFCCBFD599B9-21DAAD19EE4F5217EAF9D476",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-723f855d054d740186c8c5c01c22e2d2",
+              "method_boundary_resolution": "exact",
+              "outcome_match": true
+            },
+            {
+              "dense_score": 0.6860847473144531,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 2,
+              "formal_claim_id": "CLM-717006BB2DCBD3E55CD2F5FD-1FE14C229CCB01B3DC9ED388",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-96adef88ff145dc310c4d0332e003d89",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.6670759916305542,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 3,
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-12198E6921E60D4018C517D2",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-275f5d502f393c98de38592410f1363e",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.6669539213180542,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 4,
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-66ADD2F5EFC9BB9972988C52",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-a83952ef15145197a161136ef24b3dda",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.6667638421058655,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 5,
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-21289DFE505CE8758F5AA2B3",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-3183cffcdf4842ca33de23569998f100",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.666313648223877,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 6,
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-35491A390B1F7BEAA8082A22",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-3875b87bd7ceeed5a6c49d4ab06238af",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.6662548780441284,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 7,
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-97174DAFAFF34C88F6A1B490",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-71cfd3040bbcb6e84e328d72cb678482",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.666213870048523,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 8,
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-B453D7EECB5E9E1D23031AE9",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-4943fc8bacfa0e0d09b82a7cb956c874",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            }
+          ]
+        },
+        "retrieved_ordered_formal_claim_ids": [
+          "CLM-13279EEA5213BFCCBFD599B9-21DAAD19EE4F5217EAF9D476",
+          "CLM-717006BB2DCBD3E55CD2F5FD-1FE14C229CCB01B3DC9ED388",
+          "CLM-324BBE1BED9912360589FA86-12198E6921E60D4018C517D2",
+          "CLM-324BBE1BED9912360589FA86-66ADD2F5EFC9BB9972988C52",
+          "CLM-324BBE1BED9912360589FA86-21289DFE505CE8758F5AA2B3",
+          "CLM-324BBE1BED9912360589FA86-35491A390B1F7BEAA8082A22",
+          "CLM-324BBE1BED9912360589FA86-97174DAFAFF34C88F6A1B490",
+          "CLM-324BBE1BED9912360589FA86-B453D7EECB5E9E1D23031AE9"
+        ],
+        "target_formal_claim_ids_evaluator_side_only": [
+          "CLM-94CAC5ADFC58BC4AC405DC15-4E172D2B2828D1217DFB4D61",
+          "CLM-94CAC5ADFC58BC4AC405DC15-573F1C06C4A08A96642B38F9"
+        ],
+        "target_hit_count": 0
+      },
+      {
+        "all_target_claims_retrieved": "NO",
+        "exact_ranking_repeat_match": "YES",
+        "missing_target_formal_claim_ids": [
+          "CLM-94CAC5ADFC58BC4AC405DC15-61E8AD1D7191024119F38925"
+        ],
+        "query_source": "question_visible_input verbatim",
+        "question_id": "R2Q-DEV-017",
+        "rankings": {
+          "repeat_1": [
+            {
+              "dense_score": 0.6888368725776672,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 1,
+              "formal_claim_id": "CLM-717006BB2DCBD3E55CD2F5FD-1FE14C229CCB01B3DC9ED388",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-96adef88ff145dc310c4d0332e003d89",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.6814230680465698,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 2,
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-12198E6921E60D4018C517D2",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-275f5d502f393c98de38592410f1363e",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.6813766956329346,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 3,
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-0AA1E636B245F04DA57E3508",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-93beddeba1bcbda6142de5ade895b769",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.6811180114746094,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 4,
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-B453D7EECB5E9E1D23031AE9",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-4943fc8bacfa0e0d09b82a7cb956c874",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.6807264685630798,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 5,
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-D72E5DA8B91E12FB3F3C6F21",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-b016f0ce1f7394cc54da3df53f5baafe",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.6806724071502686,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 6,
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-9A50048AB675151689789D05",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-645b57618e9ba64de0c8e71f8cdfcf40",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.68059241771698,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 7,
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-4F43D532DB378FB736A85AA3",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-b47391815cb74cfec6314e20c451a2d1",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.6804877519607544,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 8,
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-21289DFE505CE8758F5AA2B3",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-3183cffcdf4842ca33de23569998f100",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            }
+          ],
+          "repeat_2": [
+            {
+              "dense_score": 0.6888368725776672,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 1,
+              "formal_claim_id": "CLM-717006BB2DCBD3E55CD2F5FD-1FE14C229CCB01B3DC9ED388",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-96adef88ff145dc310c4d0332e003d89",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.6814230680465698,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 2,
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-12198E6921E60D4018C517D2",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-275f5d502f393c98de38592410f1363e",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.6813766956329346,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 3,
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-0AA1E636B245F04DA57E3508",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-93beddeba1bcbda6142de5ade895b769",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.6811180114746094,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 4,
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-B453D7EECB5E9E1D23031AE9",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-4943fc8bacfa0e0d09b82a7cb956c874",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.6807264685630798,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 5,
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-D72E5DA8B91E12FB3F3C6F21",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-b016f0ce1f7394cc54da3df53f5baafe",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.6806724071502686,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 6,
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-9A50048AB675151689789D05",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-645b57618e9ba64de0c8e71f8cdfcf40",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.68059241771698,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 7,
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-4F43D532DB378FB736A85AA3",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-b47391815cb74cfec6314e20c451a2d1",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.6804877519607544,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 8,
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-21289DFE505CE8758F5AA2B3",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-3183cffcdf4842ca33de23569998f100",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            }
+          ]
+        },
+        "retrieved_ordered_formal_claim_ids": [
+          "CLM-717006BB2DCBD3E55CD2F5FD-1FE14C229CCB01B3DC9ED388",
+          "CLM-324BBE1BED9912360589FA86-12198E6921E60D4018C517D2",
+          "CLM-324BBE1BED9912360589FA86-0AA1E636B245F04DA57E3508",
+          "CLM-324BBE1BED9912360589FA86-B453D7EECB5E9E1D23031AE9",
+          "CLM-324BBE1BED9912360589FA86-D72E5DA8B91E12FB3F3C6F21",
+          "CLM-324BBE1BED9912360589FA86-9A50048AB675151689789D05",
+          "CLM-324BBE1BED9912360589FA86-4F43D532DB378FB736A85AA3",
+          "CLM-324BBE1BED9912360589FA86-21289DFE505CE8758F5AA2B3"
+        ],
+        "target_formal_claim_ids_evaluator_side_only": [
+          "CLM-94CAC5ADFC58BC4AC405DC15-61E8AD1D7191024119F38925"
+        ],
+        "target_hit_count": 0
+      },
+      {
+        "all_target_claims_retrieved": "NO",
+        "exact_ranking_repeat_match": "YES",
+        "missing_target_formal_claim_ids": [
+          "CLM-94CAC5ADFC58BC4AC405DC15-96FDF297CD1AAB1F5968BAAE"
+        ],
+        "query_source": "question_visible_input verbatim",
+        "question_id": "R2Q-DEV-020",
+        "rankings": {
+          "repeat_1": [
+            {
+              "dense_score": 0.6904277205467224,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 1,
+              "formal_claim_id": "CLM-717006BB2DCBD3E55CD2F5FD-1FE14C229CCB01B3DC9ED388",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-96adef88ff145dc310c4d0332e003d89",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.6862128376960754,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 2,
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-0AA1E636B245F04DA57E3508",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-93beddeba1bcbda6142de5ade895b769",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.6861898899078369,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 3,
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-12198E6921E60D4018C517D2",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-275f5d502f393c98de38592410f1363e",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.686087965965271,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 4,
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-B453D7EECB5E9E1D23031AE9",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-4943fc8bacfa0e0d09b82a7cb956c874",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.6858317852020264,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 5,
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-D72E5DA8B91E12FB3F3C6F21",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-b016f0ce1f7394cc54da3df53f5baafe",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.6855944991111755,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 6,
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-4F43D532DB378FB736A85AA3",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-b47391815cb74cfec6314e20c451a2d1",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.685565710067749,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 7,
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-9A50048AB675151689789D05",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-645b57618e9ba64de0c8e71f8cdfcf40",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.6852824687957764,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 8,
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-21289DFE505CE8758F5AA2B3",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-3183cffcdf4842ca33de23569998f100",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            }
+          ],
+          "repeat_2": [
+            {
+              "dense_score": 0.6904277205467224,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 1,
+              "formal_claim_id": "CLM-717006BB2DCBD3E55CD2F5FD-1FE14C229CCB01B3DC9ED388",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-96adef88ff145dc310c4d0332e003d89",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.6862128376960754,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 2,
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-0AA1E636B245F04DA57E3508",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-93beddeba1bcbda6142de5ade895b769",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.6861898899078369,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 3,
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-12198E6921E60D4018C517D2",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-275f5d502f393c98de38592410f1363e",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.686087965965271,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 4,
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-B453D7EECB5E9E1D23031AE9",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-4943fc8bacfa0e0d09b82a7cb956c874",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.6858317852020264,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 5,
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-D72E5DA8B91E12FB3F3C6F21",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-b016f0ce1f7394cc54da3df53f5baafe",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.6855944991111755,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 6,
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-4F43D532DB378FB736A85AA3",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-b47391815cb74cfec6314e20c451a2d1",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.685565710067749,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 7,
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-9A50048AB675151689789D05",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-645b57618e9ba64de0c8e71f8cdfcf40",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.6852824687957764,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 8,
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-21289DFE505CE8758F5AA2B3",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-3183cffcdf4842ca33de23569998f100",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            }
+          ]
+        },
+        "retrieved_ordered_formal_claim_ids": [
+          "CLM-717006BB2DCBD3E55CD2F5FD-1FE14C229CCB01B3DC9ED388",
+          "CLM-324BBE1BED9912360589FA86-0AA1E636B245F04DA57E3508",
+          "CLM-324BBE1BED9912360589FA86-12198E6921E60D4018C517D2",
+          "CLM-324BBE1BED9912360589FA86-B453D7EECB5E9E1D23031AE9",
+          "CLM-324BBE1BED9912360589FA86-D72E5DA8B91E12FB3F3C6F21",
+          "CLM-324BBE1BED9912360589FA86-4F43D532DB378FB736A85AA3",
+          "CLM-324BBE1BED9912360589FA86-9A50048AB675151689789D05",
+          "CLM-324BBE1BED9912360589FA86-21289DFE505CE8758F5AA2B3"
+        ],
+        "target_formal_claim_ids_evaluator_side_only": [
+          "CLM-94CAC5ADFC58BC4AC405DC15-96FDF297CD1AAB1F5968BAAE"
+        ],
+        "target_hit_count": 0
+      },
+      {
+        "all_target_claims_retrieved": "NO",
+        "exact_ranking_repeat_match": "YES",
+        "missing_target_formal_claim_ids": [
+          "CLM-94CAC5ADFC58BC4AC405DC15-D80A79AC0C3502D45E9463B1"
+        ],
+        "query_source": "question_visible_input verbatim",
+        "question_id": "R2Q-DEV-024",
+        "rankings": {
+          "repeat_1": [
+            {
+              "dense_score": 0.6888368725776672,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 1,
+              "formal_claim_id": "CLM-717006BB2DCBD3E55CD2F5FD-1FE14C229CCB01B3DC9ED388",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-96adef88ff145dc310c4d0332e003d89",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.6814230680465698,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 2,
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-12198E6921E60D4018C517D2",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-275f5d502f393c98de38592410f1363e",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.6813766956329346,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 3,
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-0AA1E636B245F04DA57E3508",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-93beddeba1bcbda6142de5ade895b769",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.6811180114746094,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 4,
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-B453D7EECB5E9E1D23031AE9",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-4943fc8bacfa0e0d09b82a7cb956c874",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.6807264685630798,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 5,
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-D72E5DA8B91E12FB3F3C6F21",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-b016f0ce1f7394cc54da3df53f5baafe",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.6806724071502686,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 6,
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-9A50048AB675151689789D05",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-645b57618e9ba64de0c8e71f8cdfcf40",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.68059241771698,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 7,
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-4F43D532DB378FB736A85AA3",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-b47391815cb74cfec6314e20c451a2d1",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.6804877519607544,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 8,
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-21289DFE505CE8758F5AA2B3",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-3183cffcdf4842ca33de23569998f100",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            }
+          ],
+          "repeat_2": [
+            {
+              "dense_score": 0.6888368725776672,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 1,
+              "formal_claim_id": "CLM-717006BB2DCBD3E55CD2F5FD-1FE14C229CCB01B3DC9ED388",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-96adef88ff145dc310c4d0332e003d89",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.6814230680465698,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 2,
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-12198E6921E60D4018C517D2",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-275f5d502f393c98de38592410f1363e",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.6813766956329346,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 3,
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-0AA1E636B245F04DA57E3508",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-93beddeba1bcbda6142de5ade895b769",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.6811180114746094,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 4,
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-B453D7EECB5E9E1D23031AE9",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-4943fc8bacfa0e0d09b82a7cb956c874",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.6807264685630798,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 5,
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-D72E5DA8B91E12FB3F3C6F21",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-b016f0ce1f7394cc54da3df53f5baafe",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.6806724071502686,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 6,
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-9A50048AB675151689789D05",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-645b57618e9ba64de0c8e71f8cdfcf40",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.68059241771698,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 7,
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-4F43D532DB378FB736A85AA3",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-b47391815cb74cfec6314e20c451a2d1",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            },
+            {
+              "dense_score": 0.6804877519607544,
+              "direct_result_resolution": "exact",
+              "factor_match": false,
+              "field_tier": 0,
+              "final_rank": 8,
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-21289DFE505CE8758F5AA2B3",
+              "formal_to_sidecar_resolution": "exact",
+              "internal_chunk_id": "chunk-3183cffcdf4842ca33de23569998f100",
+              "method_boundary_resolution": "exact",
+              "outcome_match": false
+            }
+          ]
+        },
+        "retrieved_ordered_formal_claim_ids": [
+          "CLM-717006BB2DCBD3E55CD2F5FD-1FE14C229CCB01B3DC9ED388",
+          "CLM-324BBE1BED9912360589FA86-12198E6921E60D4018C517D2",
+          "CLM-324BBE1BED9912360589FA86-0AA1E636B245F04DA57E3508",
+          "CLM-324BBE1BED9912360589FA86-B453D7EECB5E9E1D23031AE9",
+          "CLM-324BBE1BED9912360589FA86-D72E5DA8B91E12FB3F3C6F21",
+          "CLM-324BBE1BED9912360589FA86-9A50048AB675151689789D05",
+          "CLM-324BBE1BED9912360589FA86-4F43D532DB378FB736A85AA3",
+          "CLM-324BBE1BED9912360589FA86-21289DFE505CE8758F5AA2B3"
+        ],
+        "target_formal_claim_ids_evaluator_side_only": [
+          "CLM-94CAC5ADFC58BC4AC405DC15-D80A79AC0C3502D45E9463B1"
+        ],
+        "target_hit_count": 0
+      }
+    ],
+    "sort": "field_tier DESC, dense_score DESC, formal_claim_id ASC exact tie fallback",
+    "tier_rule": {
+      "0": "neither",
+      "1": "factor_match",
+      "2": "outcome_match",
+      "3": "outcome_match AND factor_match"
+    }
+  },
+  "final_retrieval_config": {
+    "adjacent_evidence_borrowing": "NO",
+    "allowed_evidence_per_retrieved_claim": [
+      "DIRECT_RESULT",
+      "METHOD_BOUNDARY"
+    ],
+    "claim_id_source": "stored chunk source_id",
+    "dense_backend": "LightRAG 1.2.8 chunks_vdb top_k=104",
+    "dev_at_least_one_target": "4/12",
+    "dev_complete_coverage": "4/12",
+    "dev_target_hits": "6/16",
+    "dev_target_recall": 0.375,
+    "embedding_identity": "BAAI/bge-small-zh-v1.5@7999e1d3359715c523056ef9478215996d62a620 CLS L2 float32",
+    "evidence_resolution": "exact evidence_sidecar lookup by formal_claim_id",
+    "field_routing_policy": "normalized exact substring tier 3 outcome+factor; tier 2 outcome; tier 1 factor; tier 0 neither",
+    "final_retrieval_method": "FIELD_AWARE_DENSE_V1",
+    "final_top_k": 8,
+    "graph_neighbor_expansion": "NO",
+    "llm_retrieval_planning": "NO",
+    "query_prefix": "NONE",
+    "query_prefix_policy": "NONE",
+    "query_rewrite": "NO"
+  },
+  "input_hashes": {
+    "canonical_package_file_sha256": {
+      "claims.jsonl": "8950f6625ea866a26b6a705005bda575c3bcd8f429a4e1f33a1a833a704dc1ed",
+      "evidence_sidecar.jsonl": "15d50d2d4e6b956043bf25ec7cfc61aa6226219c3ba5644e1f4450046002c542",
+      "evidence_supports.jsonl": "01fe850a72827e43da09e33d2ac190abe0bb063caa349a049d5a80965328d3e7",
+      "graph_edges.jsonl": "bbca03c47d739a7ae3516a8e7029ea6673a5d56f4ef8c36aaa3c618286741cfe",
+      "graph_nodes.jsonl": "b824c2417fcb15b4c4562f871f965a0ed6c3531b32aaaa5792494159feab8718",
+      "package_manifest.json": "225a553372450d6d2ba01c438b99322a52355c7ed878a3abaf98baf92661a757",
+      "retrieval_records.jsonl": "7f860cc8001ae292631b3e5e7cbb25edd79723620a6dfd888569a49961e3cbeb",
+      "sources.jsonl": "ce84863b9b30563ecc7d97fc5dd2222abdd005df07d39ed419950a75f38d6eb5",
+      "transactions.jsonl": "a0c1a4a2bef2f8a5a49d31d39a456add2be5f3e3f8538affd77f62325501159b",
+      "validation_report.json": "317b79b030b295ff611c822e1cd94381592705a3a56fb1ebed4938b7c7eedce6"
+    },
+    "embedding_model": {
+      "device": "CPU",
+      "dimension": 512,
+      "dtype": "float32",
+      "model_id": "BAAI/bge-small-zh-v1.5",
+      "normalization": "L2",
+      "pooling": "CLS",
+      "revision": "7999e1d3359715c523056ef9478215996d62a620",
+      "snapshot_file_sha256": {
+        "config.json": "3853a7979202c348751b753e36f579c41d8da7d36af617d3d907e1fc9b441f2a",
+        "model.safetensors": "354763b9b1357bc9c44f62c6be2276321081ed2567773608c0d0785b61d5a026",
+        "special_tokens_map.json": "b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3",
+        "tokenizer.json": "48cea5d44424912a6fd1ea647bf4fe50b55ab8b1e5879c3275f80e339e8fae26",
+        "tokenizer_config.json": "e6f3b96db926a37d4039995fbf5ad17de158dfb8f6343d607e4dbaad18d75f5a",
+        "vocab.txt": "45bbac6b341c319adc98a532532882e91a9cefc0329aa57bac9ae761c27b291c"
+      }
+    },
+    "formal_kb_generation_sha256": "e14203d39bed42176dfe577359a2a36ab1c81e955f02f67c0a3dfc527c428a82",
+    "freeze_manifest_sha256": "62483f272e9219ae34efcd0804d1e42724f6c557d8cad31e94039c387fe731a2",
+    "question_package_sha256": "1871ee3c81986287569baee6859503bee028537c6081daff07a2a03973009bd8",
+    "v2_result_sha256": "9f15b667e133ad58b6a073e87dbccb105581869e40165384f06655ca997d67d6",
+    "v2_runner_sha256": "7bcf546b0c054e7efd7df0f674141c333ccae7e3efa268fd5646a17fe21ce12c",
+    "workspace_file_sha256": {
+      "results_v3/formal_lightrag_kb/lightrag_workspace_v1/graph_chunk_entity_relation.graphml": "6a926e0a45b169db265218ab783d6d9af2c78e9939c5aa344c6461e1b1d1c6d5",
+      "results_v3/formal_lightrag_kb/lightrag_workspace_v1/kv_store_text_chunks.json": "64c339b88774c96baac81f28dff3cea0ee4b75cd33f4de199c0b112a20482607",
+      "results_v3/formal_lightrag_kb/lightrag_workspace_v1/vdb_chunks.json": "1e3463c896108a1e9261142a345b81c5be2dfa322bbc77f9b3900cf25e038f92",
+      "results_v3/formal_lightrag_kb/lightrag_workspace_v1/vdb_entities.json": "5cef2788ef1e1463cb3813b5826e7b81cf132870b2c5239215e06f32e0207ad6",
+      "results_v3/formal_lightrag_kb/lightrag_workspace_v1/vdb_relationships.json": "2fb9ff095613ab2e33ae613e4203a33ad786a760ee4971082719cefbd0a8b2a5"
+    }
+  },
+  "integrity_checks": {
+    "adjacent_evidence_borrowing": "NO",
+    "api_calls": 0,
+    "canonical_kb_mutated": "NO",
+    "claim_merge": 0,
+    "claim_split": 0,
+    "direct_result_resolution": "100% exact",
+    "embedding_calls": 24,
+    "formal_test_read": "NO",
+    "gold_read": "NO",
+    "graph_neighbor_expansion": "NO",
+    "method_boundary_resolution": "100% exact",
+    "model_generation_calls": 0,
+    "network_requests": 0,
+    "ranking_deterministic": "YES",
+    "ranking_repeat_match": "12/12",
+    "sidecar_resolution": "100% exact",
+    "target_ids_used_for_retrieval": "NO",
+    "v2_result_mutated": "NO",
+    "v2_runner_mutated": "NO",
+    "workspace_mutated": "NO"
+  },
+  "mechanical_selection": {
+    "candidate_A_selection_key": [
+      6,
+      4,
+      4,
+      -16,
+      1
+    ],
+    "candidate_B_selection_key": [
+      6,
+      4,
+      4,
+      -8,
+      0
+    ],
+    "ordered_rules": [
+      "higher target_hits",
+      "higher complete_coverage",
+      "higher question_at_least_one_target",
+      "smaller final_top_k",
+      "candidate A without extra field routing"
+    ],
+    "selected_method": "FIELD_AWARE_DENSE_V1"
+  },
+  "record_type": "FORMAL_LIGHTRAG_FINAL_RETRIEVAL_CONFIG_V1",
+  "status": {
+    "blockers": [],
+    "further_retrieval_tuning": "PROHIBITED",
+    "next_readiness": "READY_FOR_FINAL_EVIDENCE_CONSTRAINED_METHOD_ASSEMBLY_DEV_SMOKE_AND_FREEZE",
+    "retrieval_config_freeze": "COMPLETE",
+    "retrieval_pipeline_integrity": "PASS"
+  }
+}

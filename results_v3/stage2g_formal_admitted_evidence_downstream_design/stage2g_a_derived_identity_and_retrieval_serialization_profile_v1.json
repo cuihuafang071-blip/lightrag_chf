@@ -1,0 +1,228 @@
+{
+  "allowed_node_types": [
+    "CLAIM",
+    "DATASET_FAMILY",
+    "EVIDENCE_SUPPORT",
+    "INDEPENDENCE_CLUSTER",
+    "SOURCE"
+  ],
+  "allowed_relation_types": {
+    "ASSERTS": {
+      "source_type": "SOURCE",
+      "target_type": "CLAIM"
+    },
+    "BELONGS_TO_CLUSTER": {
+      "source_type": "CLAIM",
+      "target_type": "INDEPENDENCE_CLUSTER"
+    },
+    "BELONGS_TO_DATASET_FAMILY": {
+      "source_type": "CLAIM",
+      "target_type": "DATASET_FAMILY"
+    },
+    "LOCATED_IN": {
+      "source_type": "EVIDENCE_SUPPORT",
+      "target_type": "SOURCE"
+    },
+    "SUPPORTS": {
+      "source_type": "EVIDENCE_SUPPORT",
+      "target_type": "CLAIM"
+    }
+  },
+  "collision_policy": {
+    "duplicate_canonical_edge_within_generation": "FAILED_CLOSED",
+    "full_sha256_collision_for_distinct_payloads": "FAILED_CLOSED",
+    "node_id_collision_for_distinct_inputs": "FAILED_CLOSED",
+    "visible_token_collision_for_distinct_full_hashes": "FAILED_CLOSED",
+    "whole_generation_replay": "REUSE_OR_REJECT_BY_EXACT_COMPLETED_MANIFEST_IDENTITY"
+  },
+  "derived_generation_id_contract": {
+    "actual_value_at_stage2g_a": "NOT_ASSIGNED",
+    "authority": "future Stage2G-B frozen build plan",
+    "control_characters": "FORBIDDEN_C0_C1",
+    "empty": "FORBIDDEN",
+    "encoding": "UTF-8_WITHOUT_BOM",
+    "exact_format": "MUST_BE_FROZEN_BY_STAGE2G_B",
+    "normalization": "NFC",
+    "required_at_materialization_time": true
+  },
+  "derived_schema_version": "stage2g_a_formal_derived_schema_v1",
+  "edge_id_profile": {
+    "canonical_field_order": [
+      "profile_version",
+      "entity_type",
+      "relation_type",
+      "source_node_id",
+      "target_node_id"
+    ],
+    "derived_edge_id_format": "DGE-{VISIBLE_EDGE_TOKEN}",
+    "edge_id_namespace": "DGE-",
+    "entity_type_literal": "DERIVED_EDGE",
+    "profile_version": "stage2g_a_derived_edge_identity_profile_v1",
+    "store_fields": [
+      "derived_edge_id",
+      "full_edge_fingerprint_sha256",
+      "profile_version",
+      "relation_type",
+      "source_node_id",
+      "target_node_id",
+      "canonical_payload_utf8_hex"
+    ]
+  },
+  "encoding": {
+    "bom": false,
+    "canonical_text_encoding": "UTF-8",
+    "framing_line_ending": "LF",
+    "json_ensure_ascii": false,
+    "json_final_newline": "LF",
+    "json_indent_spaces": 2,
+    "json_sort_keys_recursively": true
+  },
+  "field_orders": {
+    "edge": [
+      "profile_version",
+      "entity_type",
+      "relation_type",
+      "source_node_id",
+      "target_node_id"
+    ],
+    "locator_display": [
+      "locator_type",
+      "pdf_page_1based",
+      "printed_page_label",
+      "section",
+      "table_or_figure",
+      "result_anchor"
+    ],
+    "retrieval_canonical_payload": [
+      "profile_version",
+      "entity_type",
+      "derived_schema_version",
+      "record_id",
+      "formal_source_id",
+      "direct_result_formal_evidence_id",
+      "method_boundary_formal_evidence_id",
+      "direct_result_exact_upstream_locator_key",
+      "method_boundary_exact_upstream_locator_key",
+      "source_artifact_sha256",
+      "successor_candidate_key",
+      "dataset_family_id",
+      "independence_cluster",
+      "support_statement_type",
+      "experimental_unit_structure",
+      "causal_confounding_boundary",
+      "critical_conditions",
+      "allowed_conclusion",
+      "forbidden_extrapolation",
+      "inferential_status",
+      "inferential_null_claim_allowed",
+      "retrieval_eligibility",
+      "counting_eligibility",
+      "admission_status",
+      "retrieval_text"
+    ],
+    "retrieval_labels": [
+      "[FORMAL_CLAIM_ID]",
+      "[SOURCE]",
+      "[FACTOR]",
+      "[OUTCOME]",
+      "[RESULT_CLASS]",
+      "[ALLOWED_CONCLUSION]",
+      "[CRITICAL_CONDITIONS]",
+      "[CAUSAL_CONFOUNDING_BOUNDARY]",
+      "[FORBIDDEN_EXTRAPOLATION]",
+      "[DIRECT_RESULT_LOCATOR]",
+      "[METHOD_BOUNDARY_LOCATOR]",
+      "[INFERENTIAL_STATUS]",
+      "[RETRIEVAL_ELIGIBILITY]",
+      "[COUNTING_ELIGIBILITY]"
+    ],
+    "source_display": [
+      "exact_title_display",
+      "ordered_authors_display",
+      "publication_year",
+      "venue_display",
+      "doi_display"
+    ]
+  },
+  "formal_node_id_patterns": {
+    "CLAIM": "^CLM-[0-9A-F]{24}-[0-9A-F]{24}$",
+    "EVIDENCE_SUPPORT": "^EVR-[0-9A-F]{24}-[0-9A-F]{24}-[0-9A-F]{24}$",
+    "SOURCE": "^SRC-[0-9A-F]{24}$"
+  },
+  "hashing": {
+    "algorithm": "SHA-256",
+    "canonical_payload_input": "UTF-8_BYTES",
+    "full_hash_hex_case": "lowercase",
+    "retrieval_token_role": "DERIVED_ONLY_NOT_FORMAL_ID"
+  },
+  "length_framing": {
+    "final_frame_has_lf": true,
+    "format": "field_name|presence_flag|utf8_byte_length|value\\n",
+    "length_format": "BASE10_NO_LEADING_ZERO",
+    "presence_flag_for_present": "1",
+    "separator": "|"
+  },
+  "missing_value_policy": {
+    "missing_required_field": "FAILED_CLOSED",
+    "missing_required_role": "FAILED_CLOSED",
+    "present_authoritative_empty_value": "PRESENCE_1_LENGTH_0"
+  },
+  "node_id_profile": {
+    "backend_length_incompatibility": "FAILED_CLOSED",
+    "dataset_family_format": "DFM:{PERCENT_ENCODED_EXACT_VALUE}",
+    "independence_cluster_format": "ICL:{PERCENT_ENCODED_EXACT_VALUE}",
+    "input_empty": "FAILED_CLOSED",
+    "input_normalization_requirement": "ALREADY_NFC_OR_FAILED_CLOSED",
+    "input_null": "FAILED_CLOSED",
+    "never_truncate": true,
+    "profile_version": "stage2g_a_derived_node_identity_profile_v1",
+    "store_exact_upstream_value": true
+  },
+  "normalization": {
+    "derived_generation_id": "NFC_REQUIRED",
+    "derived_node_input": "ALREADY_NFC_OR_FAILED_CLOSED",
+    "frozen_upstream_retrieval_values": "PRESERVE_NO_NORMALIZATION",
+    "trimming": "FORBIDDEN"
+  },
+  "percent_encoding": {
+    "hex_case": "UPPERCASE",
+    "input_encoding": "UTF-8_WITHOUT_BOM",
+    "literal_percent_encoding": "%25",
+    "safe_ascii": "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-._~"
+  },
+  "profile_document_version": "stage2g_a_derived_identity_and_retrieval_profile_v1",
+  "retrieval_serialization_profile": {
+    "boundary_fields_bound_separately": [
+      "support_statement_type",
+      "experimental_unit_structure",
+      "causal_confounding_boundary",
+      "critical_conditions",
+      "allowed_conclusion",
+      "forbidden_extrapolation",
+      "inferential_status",
+      "inferential_null_claim_allowed"
+    ],
+    "canonical_payload_field_order_ref": "field_orders.retrieval_canonical_payload",
+    "derived_generation_id_in_content_fingerprint": false,
+    "derived_schema_version_literal": "stage2g_a_formal_derived_schema_v1",
+    "entity_type_literal": "DERIVED_RETRIEVAL_RECORD",
+    "formal_claim_id_role": "record_id_and_required_metadata",
+    "locator_role_selection": {
+      "direct_result": "DIRECT_RESULT",
+      "method_boundary": "METHOD_BOUNDARY"
+    },
+    "profile_version": "stage2g_a_retrieval_serialization_profile_v1",
+    "retrieval_full_fingerprint": "lowercase_sha256_hex_of_canonical_payload",
+    "retrieval_label_order_ref": "field_orders.retrieval_labels",
+    "retrieval_text_replaces_boundary_fields": false,
+    "retrieval_visible_token": "uppercase_first_24_hex_of_full_hash",
+    "source_display_order_ref": "field_orders.source_display"
+  },
+  "visible_token": {
+    "edge_length_hex": 24,
+    "edge_token_case": "UPPERCASE",
+    "retrieval_length_hex": 24,
+    "retrieval_token_case": "UPPERCASE",
+    "source": "FIRST_N_HEX_OF_FULL_SHA256"
+  }
+}

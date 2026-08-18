@@ -1,0 +1,146 @@
+{
+  "profile_version": "stage2f_e0_id_profile_v2",
+  "encoding": "UTF-8 strict",
+  "unicode_normalization": "NFC",
+  "line_ending": "LF",
+  "bom": "forbidden",
+  "hash": "SHA-256",
+  "visible_token": "first 24 hexadecimal characters of full SHA-256, uppercase",
+  "source_identity_basis_version": {
+    "fixed_value": "stage2f_e0_id_profile_v2",
+    "derivation_rule": "literal fixed profile constant; it equals profile_version in v2 and is serialized for every SOURCE payload"
+  },
+  "processing_order": [
+    "strict UTF-8 decode",
+    "NFC",
+    "field-specific normalization",
+    "whitespace collapse",
+    "trim",
+    "specified field casefold",
+    "UTF-8 byte length",
+    "length-prefixed serialization",
+    "SHA-256"
+  ],
+  "doi_normalization": {
+    "steps": [
+      "strict UTF-8 decode",
+      "NFC",
+      "whitespace collapse and trim",
+      "remove exactly one leading https://doi.org/, http://doi.org/, https://dx.doi.org/, http://dx.doi.org/, or doi: prefix (prefix comparison case-insensitive)",
+      "whitespace collapse and trim",
+      "Unicode casefold"
+    ],
+    "validity": "must match ^10\\.\\d{4,9}/\\S+$ after normalization; whitespace, a second DOI prefix, more than one DOI token, or failure to match is FAILED_CLOSED"
+  },
+  "casefold_fields": [
+    "canonical_doi",
+    "ordered_author_0001..N",
+    "exact_title_identity",
+    "venue_identity",
+    "identity_text test field"
+  ],
+  "case_preserved_fields": [
+    "profile_version",
+    "entity_type",
+    "source_identity_basis",
+    "source_identity_basis_version",
+    "publication_year",
+    "ordered_authors_count",
+    "source_full_fingerprint_sha256",
+    "claim_full_fingerprint_sha256",
+    "pre_admission_candidate_fingerprint_sha256",
+    "locator_fingerprint_sha256",
+    "source_artifact_sha256",
+    "support_role",
+    "locator_type"
+  ],
+  "authors": {
+    "raw_field": "ordered_authors_display",
+    "delimiter": "ASCII semicolon U+003B",
+    "rule": "split only on ASCII semicolon; preserve input order; apply NFC, whitespace collapse, trim, and Unicode casefold to each member; reject zero members or any empty member; count after split; serialize ordered_authors_count then ordered_author_0001..N with four decimal digits"
+  },
+  "title_venue_year": {
+    "title": "NFC, whitespace collapse, trim, Unicode casefold",
+    "venue": "NFC, whitespace collapse, trim, Unicode casefold",
+    "year": "NFC, whitespace collapse, trim, case preserved; must be exactly four ASCII digits"
+  },
+  "missing_present_flag": {
+    "missing_inputs": [
+      "missing key",
+      "null",
+      "empty after normalization",
+      "literal NOT_REPORTED after normalization"
+    ],
+    "rule": "missing input serializes present_flag=0 and normalized value empty; non-missing serializes present_flag=1; NOT_REPORTED is never serialized as a present identity value"
+  },
+  "locator_support": {
+    "support_role_source": "stage2f_d_successor_locator_association_map_v2.tsv locator_role",
+    "support_role_allowed": [
+      "DIRECT_RESULT",
+      "METHOD_BOUNDARY"
+    ],
+    "locator_type_source": "deterministic classification of the same row table_or_figure: Table prefix => TABLE; Figure prefix => FIGURE; Supplementary Table/Figure prefix => SUPPLEMENTARY_ARTIFACT; Not reported/None/N/A => SECTION_ONLY; otherwise => SECTION_OR_NARRATIVE",
+    "locator_type_allowed": [
+      "TABLE",
+      "FIGURE",
+      "SUPPLEMENTARY_ARTIFACT",
+      "SECTION_ONLY",
+      "SECTION_OR_NARRATIVE"
+    ],
+    "legal_combinations": "each of the two support roles may use any allowed locator_type; each claim must have exactly one DIRECT_RESULT and one METHOD_BOUNDARY association"
+  },
+  "serialization": {
+    "format": "<field_name>|<present_flag>|<utf8_byte_length>|<normalized_value>\\n",
+    "field_name": "ASCII literal from frozen field order",
+    "present_flag": "0 or 1",
+    "newline": "one LF after every field including final field",
+    "payload_encoding": "UTF-8; no BOM; no CR"
+  },
+  "payload_field_order": {
+    "SOURCE": {
+      "common": [
+        "profile_version",
+        "entity_type",
+        "source_identity_basis",
+        "source_identity_basis_version"
+      ],
+      "DOI": [
+        "canonical_doi"
+      ],
+      "BIBLIOGRAPHIC_FINGERPRINT": [
+        "ordered_authors_count",
+        "ordered_author_0001..N",
+        "exact_title_identity",
+        "publication_year",
+        "venue_identity"
+      ]
+    },
+    "CLAIM": [
+      "profile_version",
+      "entity_type",
+      "source_full_fingerprint_sha256",
+      "pre_admission_candidate_fingerprint_sha256"
+    ],
+    "EVIDENCE_SUPPORT": [
+      "profile_version",
+      "entity_type",
+      "source_full_fingerprint_sha256",
+      "claim_full_fingerprint_sha256",
+      "support_role",
+      "locator_fingerprint_sha256",
+      "locator_type",
+      "source_artifact_sha256"
+    ]
+  },
+  "future_formal_id_templates": [
+    "SRC-{SOURCE_24HEX}",
+    "CLM-{SOURCE_24HEX}-{CLAIM_24HEX}",
+    "EVR-{SOURCE_24HEX}-{CLAIM_24HEX}-{EVIDENCE_24HEX}"
+  ],
+  "formal_id_instantiation": "PROHIBITED_IN_E0",
+  "collision_rules": [
+    "full SHA-256 collision => FAILED_CLOSED",
+    "visible 24HEX token collision => FAILED_CLOSED",
+    "no random salt, suffix, row-order fallback, token extension, or manual exception"
+  ]
+}

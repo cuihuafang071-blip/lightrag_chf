@@ -1,0 +1,27 @@
+# Execution Manifest
+
+- execution_stage: final_method_hold7_prospective_model_binding_correction_and_api_execution
+- timestamp_utc: 2026-07-10T02:35:02Z
+- run_directory: results_v3/min_exec_v1/final_method_hold7_prospective_model_binding_corrected_20260710T023502Z
+- output_file: results_v3/min_exec_v1/final_method_hold7_prospective_model_binding_corrected_20260710T023502Z/final_method_hold7_api_output.md
+- frozen_model_literal: Qwen/Qwen2.5-14B-Instruct
+- manifest_model: Qwen/Qwen2.5-14B-Instruct
+- runner_hash: 459fea0ec716e11d26ae659db7a940c197a2fa80d6c6fe4c19b5a7da5661221e
+- controller_hash: 040d60892f1c8a7512a6754ee06dfc13fd90c6f4ac5a712775365896b796cc92
+- evaluation_hash: a2d69d04e510ddf0040764ecb06a22b1d99ca19dd0f3c33e358a276559e1f114
+- hold7_tsv_hash: 0bf7c8358238d4395c1ff257c9b80a9d39a8e50d0be8e51fd374fb92351811bf
+- triples_hash: 17ec4c418d6be4b2454d378dbd6f8beb9882a366def88fbe8c4bc611517b7644
+- paths_hash: 718934c94db880f80bae9b70543fa249d4a7ebd0d9808a6190ea2e6094700a69
+- exact_command: LLM_MODEL='Qwen/Qwen2.5-14B-Instruct' python3 run_evidence_constrained_path_tests_v3.py --questions results_v3/final_min030_stage_result/v3_2_small_issue_focused_hold7_input.tsv --triples aquaculture_triples_v3.tsv --paths aquaculture_reasoning_paths_v3.md --output results_v3/min_exec_v1/final_method_hold7_prospective_model_binding_corrected_20260710T023502Z/final_method_hold7_api_output.md --sample-ids P30_NEW_01,QV3_006,P30_NEW_04,QV3_013,P30_NEW_03,QV3_019,P30_NEW_05 --final-method-convergence-mode --skip-dotenv --disable-validation-layer
+- exact_command_flags: --questions results_v3/final_min030_stage_result/v3_2_small_issue_focused_hold7_input.tsv; --triples aquaculture_triples_v3.tsv; --paths aquaculture_reasoning_paths_v3.md; --output results_v3/min_exec_v1/final_method_hold7_prospective_model_binding_corrected_20260710T023502Z/final_method_hold7_api_output.md; --sample-ids P30_NEW_01,QV3_006,P30_NEW_04,QV3_013,P30_NEW_03,QV3_019,P30_NEW_05; --final-method-convergence-mode; --skip-dotenv; --disable-validation-layer
+- prohibited_legacy_flags: none passed
+- sample_ids_order: P30_NEW_01, QV3_006, P30_NEW_04, QV3_013, P30_NEW_03, QV3_019, P30_NEW_05
+- generation_policy: exactly one generation per sample
+- retry_policy: disabled
+- api_process_observed_count: 1
+- generations_attempted_count: 7
+- records_serialized_count: 7
+- retry_regeneration_count: 0
+- runner_serialized_model: Qwen/Qwen2.5-14B-Instruct
+- output_sha256: 5563b338ea7c4209a9d76dd064291c24df88cc89c006bd7ed4fd996df5e3274f
+- non_secret_manifest: yes

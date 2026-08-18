@@ -1,0 +1,52 @@
+{
+  "artifact_path": "results_v3/min_exec_v1/rc2_tagged_hold7_API_observation_56b6f9d3_01/final_method_hold7_api_output.md",
+  "artifact_sha256": "439353b81560c3a61d140b1f727c1c403004ed5b3d38f37cf90ae9c6609d41c3",
+  "artifact_bytes": 972522,
+  "branch": "aquaculture-v2-experiments",
+  "rc2_commit": "56b6f9d3868a1d7cc178ea920f69e8ac7f595478",
+  "rc2_tag_target": "56b6f9d3868a1d7cc178ea920f69e8ac7f595478",
+  "protocol_hash": "4ae2a15b26a81aa618325996330d892ff34e61c6084c1072b065bfec325bf8a5",
+  "model": "Qwen/Qwen2.5-14B-Instruct",
+  "sample_order": ["P30_NEW_01","QV3_006","P30_NEW_04","QV3_013","P30_NEW_03","QV3_019","P30_NEW_05"],
+  "per_sample_attempt_count": {
+    "P30_NEW_01": 1,
+    "QV3_006": 1,
+    "P30_NEW_04": 1,
+    "QV3_013": 1,
+    "P30_NEW_03": 1,
+    "QV3_019": 1,
+    "P30_NEW_05": 1
+  },
+  "retry": {
+    "sdk": 0,
+    "wrapper_network": 0,
+    "application_regeneration": 0,
+    "citation": 0
+  },
+  "cache_enabled": false,
+  "concurrency": 1,
+  "aggregate_counts": {
+    "citation_pass": 7,
+    "structure_pass": 6,
+    "scope_pass": 6,
+    "typed_support_pass": 1,
+    "relation_scope_pass": 4,
+    "action_boundary_pass": 0,
+    "selected_raw": 7
+  },
+  "accepted_count": 0,
+  "blocked_count": 7,
+  "attachment_attempted_count": 0,
+  "attachment_applied_count": 0,
+  "hallucination_count": 0,
+  "raw_automatic_control_surface_count": 3,
+  "raw_automatic_control_occurrence_count": 3,
+  "controller_emission_count": 0,
+  "temp_file_absent": true,
+  "audit_json_blocks_parsed": 56,
+  "required_audit_blocks_per_sample": 8,
+  "api_performed": true,
+  "rerun_performed": false,
+  "manual_scoring_performed": false,
+  "readiness": "ready_for_RC2_fresh_hold7_API_observation_issue_classification_and_stage_closure_decision"
+}

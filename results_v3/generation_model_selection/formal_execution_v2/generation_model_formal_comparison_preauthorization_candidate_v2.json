@@ -1,0 +1,44 @@
+{
+  "candidate_id": "GENERATION_MODEL_FORMAL_COMPARISON_PREAUTHORIZATION_CANDIDATE_V2",
+  "candidate_version": "2",
+  "preauthorization_status": "PREAUTHORIZATION_CANDIDATE",
+  "approval_status": "PENDING_GPT_INDEPENDENT_APPROVAL",
+  "authorization_digest_sealed": false,
+  "formal_execution_authorized": false,
+  "binding_direction": "CANDIDATE_BINDS_FINALIZED_ADAPTER_AND_PACKAGE; FUTURE_SEAL_BINDS_EXACT_CANDIDATE",
+  "candidate_material_sha256": {
+    "run_generation_model_formal_comparison_formal_execution_v2.py": "bc792488b14db261390287f513e37e59a3f25a9c5ef9b02bc63410eb46c27ce2",
+    "generation_model_formal_comparison_execution_package_v2.json": "1871ee3c81986287569baee6859503bee028537c6081daff07a2a03973009bd8",
+    "generation_model_formal_comparison_minimal_successor_package_binding_authority_v1.json": "c7491dc3e37cb61211e59a0e4442ff4223fc061337601ef62bcba87def416f50"
+  },
+  "predecessor_execution_package": {
+    "package_id": "GENERATION_MODEL_FORMAL_COMPARISON_EXECUTION_PACKAGE_V1",
+    "path": "results_v3/generation_model_selection/formal_execution_v1/generation_model_formal_comparison_execution_package_v1.json",
+    "sha256": "aa273dcf55b15d25feeb065fddef85f6cd3fe1ca96eab09593a8d67166b9c8e9",
+    "disposition": "INVALIDATED_FOR_FULL_MODEL_COMPARISON_PRESERVE_AS_DIAGNOSTIC_EVIDENCE"
+  },
+  "v1_invalidation_reason": "OUTPUT_TOKEN_CAP_DEFECT",
+  "selected_max_tokens": 16384,
+  "required_guarded_entries": [
+    "evaluate_guarded",
+    "projection_check_guarded",
+    "future_formal_diagnostic_guarded"
+  ],
+  "provider_runtime_binding": "siliconflow_openai_compatible_chat_completions",
+  "candidate_models": 3,
+  "dev_questions": 12,
+  "repeats": 3,
+  "schedule_rows": 108,
+  "retry": 0,
+  "regeneration": 0,
+  "required_independent_actions": [
+    "GPT_INDEPENDENT_V2_EXECUTION_PACKAGE_REVIEW",
+    "SEPARATE_V2_AUTHORITY_APPROVAL_ATTESTATION",
+    "SEPARATE_V2_PREAUTHORIZATION_SEALING"
+  ],
+  "current_fail_closed_reasons": [
+    "AUTHORITY_APPROVAL_ATTESTATION_MISSING",
+    "PREAUTHORIZATION_SEAL_MISSING"
+  ],
+  "intended_future_seal_path": "results_v3/generation_model_selection/formal_execution_v2/generation_model_formal_comparison_preauthorization_seal_v2.json"
+}

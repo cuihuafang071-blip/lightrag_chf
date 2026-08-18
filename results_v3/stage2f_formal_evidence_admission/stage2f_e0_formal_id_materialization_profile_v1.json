@@ -1,0 +1,51 @@
+{
+  "profile_version": "stage2f_e0_id_profile_v1",
+  "encoding": "UTF-8 strict",
+  "unicode_normalization": "NFC",
+  "line_ending": "LF",
+  "bom": "forbidden",
+  "normalization": "whitespace collapse + trim; identity casefold",
+  "serialization": "field_name|present_flag|utf8_byte_length|normalized_value LF",
+  "hash": "SHA-256",
+  "visible_token": "first 24 hex upper",
+  "formal_id_instantiation": "PROHIBITED",
+  "source_payload_field_order": {
+    "common": [
+      "profile_version",
+      "entity_type",
+      "source_identity_basis",
+      "source_identity_basis_version"
+    ],
+    "DOI": [
+      "canonical_doi"
+    ],
+    "BIBLIOGRAPHIC_FINGERPRINT": [
+      "ordered_authors_count",
+      "ordered_author_0001..N",
+      "exact_title_identity",
+      "publication_year",
+      "venue_identity"
+    ]
+  },
+  "claim_payload_field_order": [
+    "profile_version",
+    "entity_type",
+    "source_full_fingerprint_sha256",
+    "pre_admission_candidate_fingerprint_sha256"
+  ],
+  "evidence_payload_field_order": [
+    "profile_version",
+    "entity_type",
+    "source_full_fingerprint_sha256",
+    "claim_full_fingerprint_sha256",
+    "support_role",
+    "locator_fingerprint_sha256",
+    "locator_type",
+    "source_artifact_sha256"
+  ],
+  "collision_rules": [
+    "FULL_HASH_COLLISION => FAILED_CLOSED",
+    "VISIBLE_TOKEN_COLLISION => FAILED_CLOSED",
+    "no token extension, suffix, random salt, row-order fallback, or manual exception"
+  ]
+}

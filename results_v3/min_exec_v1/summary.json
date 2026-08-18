@@ -1,0 +1,55 @@
+{
+  "datasets": [
+    "hold7",
+    "sanity25"
+  ],
+  "paths": [
+    "no-retrieval",
+    "structured-path",
+    "evidence-constrained"
+  ],
+  "outputs": {
+    "hold7": {
+      "no-retrieval": {
+        "eval_path": "results_v3/min_exec_v1/hold7_no-retrieval_scores.jsonl",
+        "taxonomy_path": "results_v3/min_exec_v1/hold7_no_retrieval_semantic_boundary_taxonomy.jsonl",
+        "protocol_path": "results_v3/min_exec_v1/hold7_no_retrieval_protocol_log.json"
+      },
+      "structured-path": {
+        "eval_path": "results_v3/min_exec_v1/hold7_structured-path_scores.jsonl",
+        "taxonomy_path": "results_v3/min_exec_v1/hold7_structured_path_semantic_boundary_taxonomy.jsonl",
+        "protocol_path": "results_v3/min_exec_v1/hold7_structured_path_protocol_log.json"
+      },
+      "evidence-constrained": {
+        "eval_path": "results_v3/min_exec_v1/hold7_evidence-constrained_scores.jsonl",
+        "taxonomy_path": "results_v3/min_exec_v1/hold7_evidence_constrained_semantic_boundary_taxonomy.jsonl",
+        "protocol_path": "results_v3/min_exec_v1/hold7_evidence_constrained_protocol_log.json"
+      }
+    },
+    "sanity25": {
+      "no-retrieval": {
+        "eval_path": "results_v3/min_exec_v1/sanity25_no-retrieval_scores.jsonl",
+        "taxonomy_path": "results_v3/min_exec_v1/sanity25_no_retrieval_semantic_boundary_taxonomy.jsonl",
+        "protocol_path": "results_v3/min_exec_v1/sanity25_no_retrieval_protocol_log.json"
+      },
+      "structured-path": {
+        "eval_path": "results_v3/min_exec_v1/sanity25_structured-path_scores.jsonl",
+        "taxonomy_path": "results_v3/min_exec_v1/sanity25_structured_path_semantic_boundary_taxonomy.jsonl",
+        "protocol_path": "results_v3/min_exec_v1/sanity25_structured_path_protocol_log.json"
+      },
+      "evidence-constrained": {
+        "eval_path": "results_v3/min_exec_v1/sanity25_evidence-constrained_scores.jsonl",
+        "taxonomy_path": "results_v3/min_exec_v1/sanity25_evidence_constrained_semantic_boundary_taxonomy.jsonl",
+        "protocol_path": "results_v3/min_exec_v1/sanity25_evidence_constrained_protocol_log.json"
+      }
+    }
+  },
+  "stability_path": "",
+  "dry_run": true,
+  "structured_path_mode": "clean_lexical_baseline",
+  "structured_lexical_baseline_lock": true,
+  "legacy_structured_path_used": false,
+  "definition_lock_version": "v3_2",
+  "compliance_status_before_execution": "DEFINITION_COMPLIANT",
+  "note": "Minimal execution completed. No model modification or data modification performed."
+}

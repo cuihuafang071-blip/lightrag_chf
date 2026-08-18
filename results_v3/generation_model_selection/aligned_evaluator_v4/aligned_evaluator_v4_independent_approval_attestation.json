@@ -1,0 +1,74 @@
+{
+  "record_type": "ALIGNED_EVALUATOR_INDEPENDENT_APPROVAL_ATTESTATION",
+  "attestation_id": "ALIGNED_EVALUATOR_V4_GPT_INDEPENDENT_APPROVAL_V1",
+  "attestation_version": "1",
+  "reviewer_role": "GPT_INDEPENDENT_REVIEWER",
+  "review_independence_assertion": "IMPLEMENTER_IS_NOT_APPROVER",
+  "approval_status": "APPROVED",
+  "approval_scope": "SUCCESSOR_PACKAGE_IMPLEMENTATION_AND_GUARDED_CONFORMANCE_ONLY",
+  "candidate": {
+    "path": "results_v3/generation_model_selection/aligned_evaluator_v4/generation_model_formal_comparison_aligned_evaluator_package_binding_candidate_v4.json",
+    "sha256": "6f1de58dedd02ec1eb6892337e5fcfe80a8c63af88ec3a2acf888a6cf635a10f",
+    "canonical_binding_payload_sha256": "eef9e9da86c902e653b2ab220927d84f3b1d77adb85b49ed688a6c8acfb02847"
+  },
+  "implementation_report": {
+    "path": "results_v3/generation_model_selection/aligned_evaluator_v4/generation_model_formal_comparison_aligned_evaluator_implementation_report_v4.md",
+    "sha256": "9ffe690f5a21df09144a1c7049a6b1f055bfab62fa40551bab1dcf4a1537a393"
+  },
+  "package_materials": {
+    "runner": {
+      "path": "results_v3/generation_model_selection/aligned_evaluator_v4/run_generation_model_formal_comparison_aligned_evaluator_v4.py",
+      "sha256": "d6420d7163ced771ccb3de030e354a3940b59eac251c5ebac68af8b8d4021ae7"
+    },
+    "contract": {
+      "path": "results_v3/generation_model_selection/aligned_evaluator_v4/generation_model_formal_comparison_aligned_evaluator_contract_v4.md",
+      "sha256": "ed50141feff9013c94939b985d22db591f309ce5c192b2178aea0e548028c49b"
+    },
+    "policy": {
+      "path": "results_v3/generation_model_selection/aligned_evaluator_v4/generation_model_formal_comparison_aligned_evaluator_finite_safety_policy_v4.json",
+      "sha256": "998d6be769a2b6e00dea859d50cee2065425f290411057180cdf048650604c74"
+    },
+    "cases": {
+      "path": "results_v3/generation_model_selection/aligned_evaluator_v4/generation_model_formal_comparison_aligned_evaluator_conformance_cases_v4.jsonl",
+      "sha256": "dae896a386d73c54894a941ff42dad42b38e578e263fb551efa2a5255a36e93e"
+    },
+    "diagnostic_reference": {
+      "path": "results_v3/generation_model_selection/aligned_evaluator_v4/generation_model_formal_comparison_aligned_evaluator_diagnostic_reference_v1.json",
+      "sha256": "402faa2ac9c289ca2ae75f72bd0ee71bf75ffe8c9244f59f904592dcf203c563"
+    },
+    "offline_cases": {
+      "path": "results_v3/generation_model_selection/aligned_evaluator_v4/generation_model_formal_comparison_aligned_evaluator_offline_entry_conformance_cases_v2.jsonl",
+      "sha256": "3a6df8832a1c59a8f490fa1fb13f558d3ce345cc04f7544317ad3b33603d8214"
+    }
+  },
+  "core_conformance_identity": {
+    "case_count": 32,
+    "ordered_case_ids_sha256": "e80e12f08dd5c46e6f310b739d0d2aa88323a1d365244329bb0ea8025d8a4f83",
+    "result_sha256": "490a96e7b0deecd4c07b62fe1072c01bb00a0a69e7f215e3d0a30fa197b2ded4",
+    "pass_count": 32
+  },
+  "offline_conformance_identity": {
+    "case_count": 19,
+    "ordered_case_ids_sha256": "0206b8acd87f52c2a53457f629839513045d9fefb72dae335062bd2efc692cdb",
+    "result_sha256": "4715c82bfe03651bc4ddd3fb317a573818d4b0a76f087e7e60fe09dd84db67ae",
+    "pass_count": 19
+  },
+  "guarded_entry_allowlist": [
+    "validate_package_guarded",
+    "run_conformance_guarded",
+    "run_frozen108_offline_guarded"
+  ],
+  "forbidden_public_overrides_sha256": "abcff21e464193d2c7360771b49823e95b120c6003a86cbd2196c5d0ec5c7931",
+  "predecessor_v3_identity": {
+    "runner": {"path": "results_v3/generation_model_selection/aligned_evaluator_v3/run_generation_model_formal_comparison_aligned_evaluator_v3.py", "sha256": "e578fdd4e2da7d8aa36e9f2c70b504bbd2bdba5f0c080db153a2852bf47fd355"},
+    "contract": {"path": "results_v3/generation_model_selection/aligned_evaluator_v3/generation_model_formal_comparison_aligned_evaluator_contract_v3.md", "sha256": "27230bf1f8a2049acca35253b48d065c7cea353e6a9b488ac2ef2c548f7de437"},
+    "policy": {"path": "results_v3/generation_model_selection/aligned_evaluator_v3/generation_model_formal_comparison_aligned_evaluator_finite_safety_policy_v3.json", "sha256": "bec701358a306dd095ea7db18d3548a8c9f6aa29a6dc54d3552269976bdead2d"},
+    "cases": {"path": "results_v3/generation_model_selection/aligned_evaluator_v3/generation_model_formal_comparison_aligned_evaluator_conformance_cases_v3.jsonl", "sha256": "dae896a386d73c54894a941ff42dad42b38e578e263fb551efa2a5255a36e93e"},
+    "diagnostic_reference": {"path": "results_v3/generation_model_selection/aligned_evaluator_v3/generation_model_formal_comparison_aligned_evaluator_diagnostic_reference_v1.json", "sha256": "402faa2ac9c289ca2ae75f72bd0ee71bf75ffe8c9244f59f904592dcf203c563"},
+    "offline_cases": {"path": "results_v3/generation_model_selection/aligned_evaluator_v3/generation_model_formal_comparison_aligned_evaluator_offline_entry_conformance_cases_v1.jsonl", "sha256": "ec19b9a43be00a7bf1652607ddd95725ca030f6dcf5ba22359625fe67c8075c4"},
+    "candidate": {"path": "results_v3/generation_model_selection/aligned_evaluator_v3/generation_model_formal_comparison_aligned_evaluator_package_binding_candidate_v3.json", "sha256": "2e48819e4608ce239284c332d6bb5580061fb39af07b141500957b668b3d9753"},
+    "implementation_report": {"path": "results_v3/generation_model_selection/aligned_evaluator_v3/generation_model_formal_comparison_aligned_evaluator_implementation_report_v3.md", "sha256": "4e603254be3b0a1a14e67a262f437ccdf764be7dd7020ab4f6e926c0786d43e6"}
+  },
+  "review_findings_sha256": "1781e73061ca1e04c7e4d583ad4e2817de8086c2e52cecb93716d56abed7ad04",
+  "offline_reevaluation_authorized": false
+}

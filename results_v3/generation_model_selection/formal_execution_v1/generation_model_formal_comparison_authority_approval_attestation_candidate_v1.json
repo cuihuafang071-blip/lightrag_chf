@@ -1,0 +1,19 @@
+{
+  "attestation_id": "GENERATION_MODEL_FORMAL_COMPARISON_AUTHORITY_APPROVAL_ATTESTATION_V1",
+  "attestation_version": "1",
+  "attestation_status": "PENDING_GPT_INDEPENDENT_APPROVAL",
+  "formal_approval_granted": false,
+  "target_authority": {
+    "path": "results_v3/generation_model_selection/minimal_successor_v1/generation_model_formal_comparison_minimal_successor_package_binding_authority_v1.json",
+    "sha256": "c7491dc3e37cb61211e59a0e4442ff4223fc061337601ef62bcba87def416f50",
+    "authority_id": "MINIMAL_SUCCESSOR_DECISION_V2_PACKAGE_BINDING_AUTHORITY",
+    "authority_version": "1"
+  },
+  "approved_guarded_entry_allowlist": [
+    "evaluate_guarded",
+    "projection_check_guarded",
+    "future_formal_diagnostic_guarded"
+  ],
+  "approval_scope": "MINIMAL_SUCCESSOR_GUARDED_ENTRY_USE_FOR_FORMAL_EXECUTION_V1",
+  "intended_final_approved_attestation_path": "results_v3/generation_model_selection/formal_execution_v1/generation_model_formal_comparison_authority_approval_attestation_v1.json"
+}

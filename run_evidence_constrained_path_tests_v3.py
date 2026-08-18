@@ -10,13 +10,16 @@ import argparse
 import asyncio
 import hashlib
 import json
+import math
 import os
 import re
 import time
 import unicodedata
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, fields, is_dataclass
 from datetime import datetime
+from enum import Enum
 from pathlib import Path
+from typing import Any, Awaitable, Callable, Sequence
 
 from dotenv import load_dotenv
 
@@ -50,7 +53,8 @@ from lightrag.llm.openai import (
 )
 from run_no_retrieval_tests_v3 import detect_risks
 from semantic_boundary_taxonomy import (
-    RC2_POLARITY_CLASSIFIER_VERSION,
+    RC2_OCCURRENCE_POLARITY_CONTRACT_VERSION,
+    RC3_OCCURRENCE_POLARITY_CONTRACT_VERSION,
     classify_action_occurrences,
     classify_runner_results_with_records,
     write_taxonomy_results,
@@ -76,6 +80,17 @@ from run_structured_path_tests_v3 import (
     retrieve_with_topic_rerank,
     topic_hints_for_record as base_topic_hints_for_record,
 )
+
+
+ProviderInvokeOnce = Callable[[], Awaitable[str]]
+ProviderCallEnvelope = Callable[
+    [str, int, str, ProviderInvokeOnce],
+    Awaitable[str],
+]
+PostControllerRecordSink = Callable[
+    [str, int, bytes, str],
+    Awaitable[None],
+]
 
 
 DEFAULT_OUTPUT = Path("results_v3/question_evidence_constrained_results_full.md")
@@ -381,7 +396,145 @@ class EvidenceQuestionResult:
     rc1_generation_audit: RC1SampleGenerationAudit | None = None
 
 
-def parse_args() -> argparse.Namespace:
+_EVIDENCE_QUESTION_RESULT_SNAPSHOT_FIELDS = (
+    "record",
+    "triples",
+    "paths",
+    "topic_hints",
+    "v3_2_gate_context",
+    "v3_2_gate_status",
+    "v3_2_primary_evidence_hit",
+    "v3_2_semantic_fail_count",
+    "v3_2_manual_scoring_ready",
+    "v3_2_hard_narrowing_removed_ids",
+    "v3_2_direct_prompt_evidence_ids",
+    "v3_2_blocked_ids_present_in_prompt",
+    "p30_new_05_minimal_fix_applied",
+    "p30_new_05_filtered_or_demoted_ids",
+    "p30_new_05_fix_reason",
+    "raw_top_triples",
+    "raw_top_paths",
+    "reranked_top_triples",
+    "reranked_top_paths",
+    "min_rerank_score",
+    "evidence_traceability_gate_applied",
+    "prompt",
+    "answer",
+    "citation_constraint_version",
+    "raw_citation_constraint_audit",
+    "alias_map",
+    "raw_alias_answer",
+    "detected_aliases",
+    "valid_aliases",
+    "invalid_aliases",
+    "malformed_aliases",
+    "direct_global_ids_detected",
+    "canonical_citations",
+    "canonical_answer",
+    "rendered_answer",
+    "citation_constraint_status",
+    "citation_constraint_blocking",
+    "citation_constraint_failure_reasons",
+    "citation_format_recoverability_audit_version",
+    "citation_format_recoverability_status",
+    "citation_format_recoverability_edits",
+    "recoverable_citation_validation_answer",
+    "recoverable_surface_citation_status",
+    "recoverable_surface_citation_failure_reasons",
+    "prompt_global_id_leakage_detected",
+    "prompt_global_id_leakage_terms",
+    "citation_retry_effective_enabled",
+    "citation_retry_disabled_reason",
+    "retry_on_invalid_ids",
+    "max_id_retry",
+    "initial_answer",
+    "initial_evidence_check",
+    "retry_attempts",
+    "final_answer",
+    "final_evidence_check",
+    "id_retry_status",
+    "non_evidence_risks",
+    "evidence_check",
+    "skeleton_template_audit",
+    "v3_4_skeleton_template_audit",
+    "canonicalization_audit",
+    "v3_3_boundary_canonicalization_audit",
+    "method_controller_audit",
+    "elapsed_seconds",
+    "dry_run",
+    "rc1_generation_audit",
+)
+
+
+def serialize_evidence_question_result_snapshot(
+    result: EvidenceQuestionResult,
+) -> bytes:
+    declared_fields = tuple(field.name for field in fields(EvidenceQuestionResult))
+    if declared_fields != _EVIDENCE_QUESTION_RESULT_SNAPSHOT_FIELDS:
+        raise TypeError(
+            "evidence_question_result_snapshot_v1_field_contract_mismatch"
+        )
+    if type(result) is not EvidenceQuestionResult:
+        raise TypeError("evidence_question_result_snapshot_v1_projection_rejected")
+
+    def project(value: Any) -> Any:
+        if value is None:
+            return None
+        if isinstance(value, Enum):
+            return project(value.value)
+        if is_dataclass(value):
+            if isinstance(value, type):
+                raise TypeError(
+                    "evidence_question_result_snapshot_v1_projection_rejected"
+                )
+            declared_value_fields = fields(value)
+            if any(type(field.name) is not str for field in declared_value_fields):
+                raise TypeError(
+                    "evidence_question_result_snapshot_v1_projection_rejected"
+                )
+            return {
+                field.name: project(getattr(value, field.name))
+                for field in declared_value_fields
+            }
+        if type(value) is dict:
+            if any(type(key) is not str for key in value):
+                raise TypeError(
+                    "evidence_question_result_snapshot_v1_projection_rejected"
+                )
+            return {key: project(item) for key, item in value.items()}
+        if type(value) is list:
+            return [project(item) for item in value]
+        if type(value) is tuple:
+            return [project(item) for item in value]
+        if type(value) is str:
+            return value
+        if type(value) is bool:
+            return value
+        if type(value) is int:
+            return value
+        if type(value) is float:
+            if not math.isfinite(value):
+                raise TypeError(
+                    "evidence_question_result_snapshot_v1_projection_rejected"
+                )
+            return value
+        raise TypeError("evidence_question_result_snapshot_v1_projection_rejected")
+
+    payload = {
+        "schema_version": "evidence_question_result_snapshot_v1",
+        "source_map_version": "evidence_question_result_source_map_v1",
+        "record": project(result),
+    }
+    return json.dumps(
+        payload,
+        ensure_ascii=False,
+        sort_keys=True,
+        separators=(",", ":"),
+        allow_nan=False,
+    ).encode("utf-8")
+
+
+def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description="Run v3 evidence-constrained path tests for aquaculture questions."
     )
@@ -512,6 +665,11 @@ def parse_args() -> argparse.Namespace:
         help="Explicitly enable the versioned RC2 acceptance contract; never implied by RC1 protocol or sample text.",
     )
     parser.add_argument(
+        "--final-method-rc3-occurrence-polarity-contract",
+        action="store_true",
+        help="Explicitly enable RC3 occurrence polarity only with the RC2 acceptance contract.",
+    )
+    parser.add_argument(
         "--concurrency",
         type=int,
         default=1,
@@ -541,7 +699,7 @@ def parse_args() -> argparse.Namespace:
         default=1,
         help="Runner-level stability metadata only; default keeps the original single-run behavior.",
     )
-    return parser.parse_args()
+    return parser.parse_args(argv)
 
 
 def parse_sample_ids_arg(sample_ids_arg: str | None) -> list[str] | None:
@@ -633,6 +791,18 @@ def validate_rc1_preflight(
     observed_order = tuple(record.question_id for record in records)
     if observed_order != FINAL_METHOD_RC1_HOLD7_ORDER:
         raise ValueError(f"RC1 fixed hold7 order mismatch: {observed_order!r}")
+
+
+def resolve_occurrence_polarity_contract_version(args: argparse.Namespace) -> str | None:
+    """Resolve the explicit RC3 polarity route before any record processing."""
+
+    if args.final_method_rc3_occurrence_polarity_contract:
+        if not args.final_method_rc2_acceptance_contract:
+            raise ValueError("RC3 occurrence polarity requires the RC2 acceptance contract")
+        return RC3_OCCURRENCE_POLARITY_CONTRACT_VERSION
+    if args.final_method_rc2_acceptance_contract:
+        return RC2_OCCURRENCE_POLARITY_CONTRACT_VERSION
+    return None
 
 
 def prepare_rc1_fresh_output(output_file: Path) -> Path:
@@ -4154,11 +4324,16 @@ def detect_all_non_evidence_risks_rc2(
     answer: str,
     gate_context: list[str],
     dry_run: bool,
+    *,
+    occurrence_polarity_contract_version: str = RC2_OCCURRENCE_POLARITY_CONTRACT_VERSION,
 ) -> list[str]:
     """RC2 acceptance-only risk surface using the shared occurrence authority."""
 
     legacy = detect_all_non_evidence_risks(answer, gate_context, dry_run)
-    assessment = classify_action_occurrences(answer)
+    assessment = classify_action_occurrences(
+        answer,
+        occurrence_polarity_contract_version=occurrence_polarity_contract_version,
+    )
     hard_literals = {item.literal for item in assessment.occurrences if item.hard}
     nonhard_literals = {item.literal for item in assessment.occurrences if not item.hard}
     retained: list[str] = []
@@ -5574,32 +5749,135 @@ async def llm_complete_rc1(
     prompt: str,
     *,
     sample_id: str,
+    sequence: int,
     protocol: RC1GenerationProtocol,
     observation_state: RC1ObservationState,
+    provider_call_envelope: ProviderCallEnvelope | None = None,
+    _validation_provider_invoke_once: ProviderInvokeOnce | None = None,
 ) -> str:
-    observation_state.begin_provider_attempt(sample_id)
-    async with asyncio.timeout(protocol.timeout_seconds):
-        content = await openai_complete_rc_uncached_no_retry(
-            protocol.model,
-            prompt,
-            system_prompt=(
-                "你是严谨的水产养殖科研实验助手。必须只引用可用证据编号清单中的证据编号，"
-                "必须说明 partial support 和 missing edges，不编造来源，保持候选解释和安全边界。"
-            ),
-            history_messages=[],
-            api_key=os.getenv("SILICONFLOW_API_KEY") or "",
-            base_url=os.getenv("SILICONFLOW_BASE_URL") or "",
-            temperature=protocol.temperature,
-            top_p=protocol.top_p,
-            max_tokens=protocol.max_tokens,
-            stream=protocol.stream,
-            seed=protocol.requested_seed,
-            frequency_penalty=protocol.frequency_penalty,
-            presence_penalty=protocol.presence_penalty,
-            stop=protocol.stop,
-            n=protocol.n,
-            timeout=protocol.timeout_seconds,
-        )
+    system_prompt = (
+        "你是严谨的水产养殖科研实验助手。必须只引用可用证据编号清单中的证据编号，"
+        "必须说明 partial support 和 missing edges，不编造来源，保持候选解释和安全边界。"
+    )
+    history_messages: list[dict[str, Any]] = []
+    wrapper_source_sha256 = hashlib.sha256(
+        Path(openai_complete_rc_uncached_no_retry.__code__.co_filename).read_bytes()
+    ).hexdigest()
+    history_messages_bytes = json.dumps(
+        history_messages,
+        ensure_ascii=False,
+        sort_keys=True,
+        separators=(",", ":"),
+    ).encode("utf-8")
+    request_fingerprint_payload = {
+        "schema_version": "rc1_provider_request_fingerprint_v1",
+        "model": protocol.model,
+        "prompt_sha256": hashlib.sha256(prompt.encode("utf-8")).hexdigest(),
+        "system_prompt_sha256": hashlib.sha256(
+            system_prompt.encode("utf-8")
+        ).hexdigest(),
+        "history_messages_sha256": hashlib.sha256(
+            history_messages_bytes
+        ).hexdigest(),
+        "temperature": protocol.temperature,
+        "top_p": protocol.top_p,
+        "max_tokens": protocol.max_tokens,
+        "stream": protocol.stream,
+        "seed": protocol.requested_seed,
+        "frequency_penalty": protocol.frequency_penalty,
+        "presence_penalty": protocol.presence_penalty,
+        "stop": protocol.stop,
+        "n": protocol.n,
+        "timeout": protocol.timeout_seconds,
+        "wrapper_source_sha256": wrapper_source_sha256,
+    }
+    request_fingerprint = hashlib.sha256(
+        json.dumps(
+            request_fingerprint_payload,
+            ensure_ascii=False,
+            sort_keys=True,
+            separators=(",", ":"),
+        ).encode("utf-8")
+    ).hexdigest()
+    thunk_state: dict[str, object] = {
+        "invocation_count": 0,
+        "returned_object": None,
+        "raised_base_exception": None,
+        "outcome": "not_called",
+    }
+
+    async def invoke_once() -> str:
+        if thunk_state["invocation_count"] != 0:
+            raise RuntimeError("RC1 provider thunk second invocation prohibited")
+        thunk_state["invocation_count"] = 1
+        thunk_state["outcome"] = "invoking"
+        try:
+            observation_state.begin_provider_attempt(sample_id)
+            async with asyncio.timeout(protocol.timeout_seconds):
+                if _validation_provider_invoke_once is None:
+                    returned_object = await openai_complete_rc_uncached_no_retry(
+                        protocol.model,
+                        prompt,
+                        system_prompt=system_prompt,
+                        history_messages=history_messages,
+                        api_key=os.getenv("SILICONFLOW_API_KEY") or "",
+                        base_url=os.getenv("SILICONFLOW_BASE_URL") or "",
+                        temperature=protocol.temperature,
+                        top_p=protocol.top_p,
+                        max_tokens=protocol.max_tokens,
+                        stream=protocol.stream,
+                        seed=protocol.requested_seed,
+                        frequency_penalty=protocol.frequency_penalty,
+                        presence_penalty=protocol.presence_penalty,
+                        stop=protocol.stop,
+                        n=protocol.n,
+                        timeout=protocol.timeout_seconds,
+                    )
+                else:
+                    returned_object = await _validation_provider_invoke_once()
+        except BaseException as exc:
+            thunk_state["raised_base_exception"] = exc
+            thunk_state["outcome"] = "raised"
+            raise
+        thunk_state["returned_object"] = returned_object
+        thunk_state["outcome"] = "returned"
+        return returned_object
+
+    if provider_call_envelope is None:
+        content = await invoke_once()
+    else:
+        try:
+            envelope_result = await provider_call_envelope(
+                sample_id,
+                sequence,
+                request_fingerprint,
+                invoke_once,
+            )
+        except BaseException as envelope_exc:
+            invocation_count = thunk_state["invocation_count"]
+            outcome = thunk_state["outcome"]
+            if invocation_count == 0:
+                raise
+            if outcome == "returned":
+                raise RuntimeError(
+                    "RC1 provider envelope raised after thunk returned"
+                ) from envelope_exc
+            if outcome == "raised":
+                if envelope_exc is thunk_state["raised_base_exception"]:
+                    raise
+                raise RuntimeError(
+                    "RC1 provider envelope exception identity mismatch"
+                ) from envelope_exc
+            raise RuntimeError(
+                "RC1 provider envelope raised with invalid thunk state"
+            ) from envelope_exc
+        if thunk_state["invocation_count"] != 1:
+            raise RuntimeError("RC1 provider envelope returned without one thunk call")
+        if thunk_state["outcome"] != "returned":
+            raise RuntimeError("RC1 provider envelope swallowed thunk failure")
+        if envelope_result is not thunk_state["returned_object"]:
+            raise RuntimeError("RC1 provider envelope replaced thunk return object")
+        content = envelope_result
     observation_state.complete_sample(sample_id)
     return content
 
@@ -5628,7 +5906,28 @@ async def run_records(
     final_method_convergence_mode: bool,
     rc1_protocol: RC1GenerationProtocol | None = None,
     final_method_rc2_acceptance_contract: bool = False,
+    occurrence_polarity_contract_version: str | None = None,
+    provider_call_envelope: ProviderCallEnvelope | None = None,
+    post_controller_record_sink: PostControllerRecordSink | None = None,
 ) -> list[EvidenceQuestionResult]:
+    if not final_method_rc2_acceptance_contract:
+        if occurrence_polarity_contract_version is not None:
+            raise ValueError("RC1/default route does not accept an occurrence polarity contract version")
+        resolved_polarity_version: str | None = None
+    else:
+        resolved_polarity_version = (
+            RC2_OCCURRENCE_POLARITY_CONTRACT_VERSION
+            if occurrence_polarity_contract_version is None
+            else occurrence_polarity_contract_version
+        )
+        if resolved_polarity_version not in (
+            RC2_OCCURRENCE_POLARITY_CONTRACT_VERSION,
+            RC3_OCCURRENCE_POLARITY_CONTRACT_VERSION,
+        ):
+            raise ValueError(
+                "unsupported occurrence polarity contract version: "
+                f"{resolved_polarity_version!r}"
+            )
     triple_texts = [triple.search_text() for triple in triples]
     path_texts = [path.search_text() for path in paths]
     results = []
@@ -5813,8 +6112,10 @@ async def run_records(
             raw_alias_answer = await llm_complete_rc1(
                 prompt,
                 sample_id=record.question_id,
+                sequence=run_index,
                 protocol=rc1_protocol,
                 observation_state=rc1_observation_state,
+                provider_call_envelope=provider_call_envelope,
             )
         else:
             raw_alias_answer = await llm_complete(prompt)
@@ -6281,25 +6582,38 @@ async def run_records(
                 citation_constraint_check.citation_constraint_failure_reasons
             ),
         )
-        method_risk_detector = (
-            detect_all_non_evidence_risks_rc2
-            if final_method_rc2_acceptance_contract
-            else detect_all_non_evidence_risks
-        )
         method_controller_audit = run_evidence_constrained_controller(
             raw_answer=raw_alias_answer,
             evidence_scope=frozen_evidence_scope,
             raw_citation=raw_method_citation,
-            raw_semantic_risks=method_risk_detector(
-                answer=raw_alias_answer,
-                gate_context=v3_2_gate_context,
-                dry_run=dry_run,
+            raw_semantic_risks=(
+                detect_all_non_evidence_risks_rc2(
+                    answer=raw_alias_answer,
+                    gate_context=v3_2_gate_context,
+                    dry_run=dry_run,
+                    occurrence_polarity_contract_version=resolved_polarity_version,
+                )
+                if final_method_rc2_acceptance_contract
+                else detect_all_non_evidence_risks(
+                    answer=raw_alias_answer,
+                    gate_context=v3_2_gate_context,
+                    dry_run=dry_run,
+                )
             ),
             citation_validator=method_citation_validator,
-            semantic_detector=lambda candidate: method_risk_detector(
-                answer=candidate,
-                gate_context=v3_2_gate_context,
-                dry_run=dry_run,
+            semantic_detector=lambda candidate: (
+                detect_all_non_evidence_risks_rc2(
+                    answer=candidate,
+                    gate_context=v3_2_gate_context,
+                    dry_run=dry_run,
+                    occurrence_polarity_contract_version=resolved_polarity_version,
+                )
+                if final_method_rc2_acceptance_contract
+                else detect_all_non_evidence_risks(
+                    answer=candidate,
+                    gate_context=v3_2_gate_context,
+                    dry_run=dry_run,
+                )
             ),
             independent_positive_action_detector=has_independent_positive_contribution,
             acceptance_contract_version=(
@@ -6307,6 +6621,7 @@ async def run_records(
                 if final_method_rc2_acceptance_contract
                 else RC1_ACCEPTANCE_CONTRACT_VERSION
             ),
+            occurrence_polarity_contract_version=resolved_polarity_version,
         )
         answer = method_controller_audit.selected_answer
         if answer != raw_alias_answer:
@@ -6326,8 +6641,7 @@ async def run_records(
                 dry_run=dry_run,
             )
         elapsed = time.perf_counter() - started
-        results.append(
-            EvidenceQuestionResult(
+        sample_result = EvidenceQuestionResult(
                 record=record,
                 triples=retrieved_triples,
                 paths=retrieved_paths,
@@ -6433,8 +6747,21 @@ async def run_records(
                     if rc1_protocol
                     else None
                 ),
-            )
         )
+        if post_controller_record_sink is not None:
+            record_snapshot_json = serialize_evidence_question_result_snapshot(
+                sample_result
+            )
+            record_snapshot_sha256 = hashlib.sha256(
+                record_snapshot_json
+            ).hexdigest()
+            await post_controller_record_sink(
+                sample_result.record.question_id,
+                run_index,
+                record_snapshot_json,
+                record_snapshot_sha256,
+            )
+        results.append(sample_result)
     if rc1_observation_state is not None:
         rc1_observation_state.assert_complete()
     return results
@@ -6559,6 +6886,26 @@ def serialize_method_controller_audit(
                         asdict(item) for item in method.relation_scope_after.occurrence_polarity
                     ],
                     "stable_blocker_codes": list(method.stable_blocker_codes),
+                },
+            )
+        )
+    if (
+        method.acceptance_contract_version == RC2_ACCEPTANCE_CONTRACT_VERSION
+        and method.boundary_risks_after.polarity_classifier_version
+        == RC3_OCCURRENCE_POLARITY_CONTRACT_VERSION
+    ):
+        audit_families.append(
+            (
+                "rc3_occurrence_polarity_contract_json",
+                {
+                    "occurrence_polarity_contract_version": RC3_OCCURRENCE_POLARITY_CONTRACT_VERSION,
+                    "polarity_classifier_version": method.boundary_risks_after.polarity_classifier_version,
+                    "before": [
+                        asdict(item) for item in method.rc3_occurrence_polarity_audit_before
+                    ],
+                    "after": [
+                        asdict(item) for item in method.rc3_occurrence_polarity_audit_after
+                    ],
                 },
             )
         )
@@ -6926,6 +7273,15 @@ def write_results(
                     [
                         f"- acceptance_contract_version：{method.acceptance_contract_version}",
                         f"- polarity_classifier_version：{method.boundary_risks_after.polarity_classifier_version}",
+                        *(
+                            [
+                                "- occurrence_polarity_contract_version："
+                                + RC3_OCCURRENCE_POLARITY_CONTRACT_VERSION
+                            ]
+                            if method.boundary_risks_after.polarity_classifier_version
+                            == RC3_OCCURRENCE_POLARITY_CONTRACT_VERSION
+                            else []
+                        ),
                     ]
                     if method.acceptance_contract_version == RC2_ACCEPTANCE_CONTRACT_VERSION
                     else []
@@ -7285,8 +7641,14 @@ def run_evidence_constrained(
     )
 
 
-async def async_main() -> None:
-    args = parse_args()
+async def async_main(
+    *,
+    argv: Sequence[str] | None = None,
+    provider_call_envelope: ProviderCallEnvelope | None = None,
+    post_controller_record_sink: PostControllerRecordSink | None = None,
+) -> None:
+    args = parse_args(argv)
+    occurrence_polarity_contract_version = resolve_occurrence_polarity_contract_version(args)
     max_id_retry = max(0, args.max_id_retry)
     sample_ids = parse_sample_ids_arg(args.sample_ids)
     records = read_questions(
@@ -7342,6 +7704,9 @@ async def async_main() -> None:
         final_method_rc2_acceptance_contract=(
             args.final_method_rc2_acceptance_contract
         ),
+        occurrence_polarity_contract_version=occurrence_polarity_contract_version,
+        provider_call_envelope=provider_call_envelope,
+        post_controller_record_sink=post_controller_record_sink,
     )
     ended_at = datetime.now()
     elapsed_seconds = time.perf_counter() - started

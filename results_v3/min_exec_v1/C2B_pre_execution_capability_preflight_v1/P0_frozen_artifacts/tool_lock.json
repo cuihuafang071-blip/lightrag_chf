@@ -1,0 +1,21 @@
+{
+  "schema_version": "C2B_P0_TOOL_LOCK_v1",
+  "inventory_only": true,
+  "capability_tested": false,
+  "python_status": "AVAILABLE_INVENTORIED_NOT_EXECUTED",
+  "python_version": "3.13.7",
+  "python_path": "/Library/Frameworks/Python.framework/Versions/3.13/bin/python3.13",
+  "python_binary_sha256": "406d73d07e33e164d986326fde00b85c2b8f4ed2c33278142c8431588fe2df14",
+  "html5lib_status": "UNAVAILABLE_NOT_INSTALLED",
+  "html5lib_version": "UNKNOWN_NOT_INSTALLED",
+  "html5lib_module_sha256": "UNKNOWN_NOT_INSTALLED",
+  "pdftotext_status": "UNAVAILABLE_NOT_INSTALLED",
+  "pdftotext_version": "UNKNOWN_NOT_INSTALLED",
+  "pdftotext_path": "UNKNOWN_NOT_INSTALLED",
+  "pdftotext_binary_sha256": "UNKNOWN_NOT_INSTALLED",
+  "pdftotext_dynamic_library_inventory_sha256": "UNKNOWN_NOT_INSTALLED",
+  "extractor_timeout_seconds": 10,
+  "renameatx_np_symbol_present": true,
+  "RENAME_EXCL_value_hex": "0x00000004",
+  "renameatx_np_runtime_capability_tested": false
+}

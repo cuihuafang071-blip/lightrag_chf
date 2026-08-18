@@ -1,0 +1,4419 @@
+{
+  "api_execution": {
+    "api_calls": 0,
+    "completed_generations": 0,
+    "environment_available": "NO",
+    "executed": "NO",
+    "expected_generations": 12,
+    "generation_records": [],
+    "model": "moonshotai/Kimi-K2.7-Code",
+    "network_requests": 0,
+    "regeneration_count": 0,
+    "retry_count": 0
+  },
+  "deterministic_preflight": {
+    "pipeline_identity": "PASS",
+    "prompt_target_isolation": "PASS",
+    "question_records": [
+      {
+        "evaluator_target_ids_visible_to_model": false,
+        "model_visible_payload": {
+          "formal_evidence_transactions": [
+            {
+              "evidence": [
+                {
+                  "evidence_text": "FCR did not differ significantly among feed-loading treatments.",
+                  "formal_claim_id": "CLM-717006BB2DCBD3E55CD2F5FD-1FE14C229CCB01B3DC9ED388",
+                  "formal_evidence_support_id": "EVR-717006BB2DCBD3E55CD2F5FD-1FE14C229CCB01B3DC9ED388-ABCC163975F523188594A6D6",
+                  "support_role": "DIRECT_RESULT"
+                },
+                {
+                  "evidence_text": "FCR is a feed-utilization metric, not direct intake.",
+                  "formal_claim_id": "CLM-717006BB2DCBD3E55CD2F5FD-1FE14C229CCB01B3DC9ED388",
+                  "formal_evidence_support_id": "EVR-717006BB2DCBD3E55CD2F5FD-1FE14C229CCB01B3DC9ED388-2FA134CCC4B0F2B4548157CE",
+                  "support_role": "METHOD_BOUNDARY"
+                }
+              ],
+              "formal_claim_id": "CLM-717006BB2DCBD3E55CD2F5FD-1FE14C229CCB01B3DC9ED388"
+            },
+            {
+              "evidence": [
+                {
+                  "evidence_text": "Feeding-click count was significantly associated with directly measured feed consumption across treatments.",
+                  "formal_claim_id": "CLM-1503E490BC8CFA5FB458DA7B-1EE29D27360751F811057AF8",
+                  "formal_evidence_support_id": "EVR-1503E490BC8CFA5FB458DA7B-1EE29D27360751F811057AF8-ABB04139C9C042CBB20652EE",
+                  "support_role": "DIRECT_RESULT"
+                },
+                {
+                  "evidence_text": "Analysis supports association only, not proxy equivalence or causality.",
+                  "formal_claim_id": "CLM-1503E490BC8CFA5FB458DA7B-1EE29D27360751F811057AF8",
+                  "formal_evidence_support_id": "EVR-1503E490BC8CFA5FB458DA7B-1EE29D27360751F811057AF8-8195F2265AD599A92402DFA4",
+                  "support_role": "METHOD_BOUNDARY"
+                }
+              ],
+              "formal_claim_id": "CLM-1503E490BC8CFA5FB458DA7B-1EE29D27360751F811057AF8"
+            },
+            {
+              "evidence": [
+                {
+                  "evidence_text": "Total feed intake per feeding was lower at 0 FAU and increased across sequential turbidity groups.",
+                  "formal_claim_id": "CLM-D5A46B2342E685A2AF2023EF-1F413C2E99EE30D44C0DE8FC",
+                  "formal_evidence_support_id": "EVR-D5A46B2342E685A2AF2023EF-1F413C2E99EE30D44C0DE8FC-BF02F44F596581AC8C301744",
+                  "support_role": "DIRECT_RESULT"
+                },
+                {
+                  "evidence_text": "Direct intake measure with period/group, shared RAS, body-size and sequence confounding.",
+                  "formal_claim_id": "CLM-D5A46B2342E685A2AF2023EF-1F413C2E99EE30D44C0DE8FC",
+                  "formal_evidence_support_id": "EVR-D5A46B2342E685A2AF2023EF-1F413C2E99EE30D44C0DE8FC-0C6617462B42BDEEC6ED4548",
+                  "support_role": "METHOD_BOUNDARY"
+                }
+              ],
+              "formal_claim_id": "CLM-D5A46B2342E685A2AF2023EF-1F413C2E99EE30D44C0DE8FC"
+            },
+            {
+              "evidence": [
+                {
+                  "evidence_text": "The 40 mg/L nitrite-nitrogen treatment had lower directly measured feed consumption than control.",
+                  "formal_claim_id": "CLM-1503E490BC8CFA5FB458DA7B-862BEBE2849EA49E0484CC03",
+                  "formal_evidence_support_id": "EVR-1503E490BC8CFA5FB458DA7B-862BEBE2849EA49E0484CC03-F8677FC67DEE82E7E79E30A8",
+                  "support_role": "DIRECT_RESULT"
+                },
+                {
+                  "evidence_text": "Exposure levels, 30-min measurement, and replicate structure.",
+                  "formal_claim_id": "CLM-1503E490BC8CFA5FB458DA7B-862BEBE2849EA49E0484CC03",
+                  "formal_evidence_support_id": "EVR-1503E490BC8CFA5FB458DA7B-862BEBE2849EA49E0484CC03-BC278DB5B4877EAA83047DB4",
+                  "support_role": "METHOD_BOUNDARY"
+                }
+              ],
+              "formal_claim_id": "CLM-1503E490BC8CFA5FB458DA7B-862BEBE2849EA49E0484CC03"
+            },
+            {
+              "evidence": [
+                {
+                  "evidence_text": "Figure 1; Table 1",
+                  "formal_claim_id": "CLM-324BBE1BED9912360589FA86-97174DAFAFF34C88F6A1B490",
+                  "formal_evidence_support_id": "EVR-324BBE1BED9912360589FA86-97174DAFAFF34C88F6A1B490-4CD07F516618647F01D30754",
+                  "support_role": "DIRECT_RESULT"
+                },
+                {
+                  "evidence_text": "Gradual hypoxia protocol",
+                  "formal_claim_id": "CLM-324BBE1BED9912360589FA86-97174DAFAFF34C88F6A1B490",
+                  "formal_evidence_support_id": "EVR-324BBE1BED9912360589FA86-97174DAFAFF34C88F6A1B490-AB22EEE1E6DA42E0F3A8C289",
+                  "support_role": "METHOD_BOUNDARY"
+                }
+              ],
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-97174DAFAFF34C88F6A1B490"
+            },
+            {
+              "evidence": [
+                {
+                  "evidence_text": "Figure 1; Table 1",
+                  "formal_claim_id": "CLM-324BBE1BED9912360589FA86-35491A390B1F7BEAA8082A22",
+                  "formal_evidence_support_id": "EVR-324BBE1BED9912360589FA86-35491A390B1F7BEAA8082A22-D1B4EDCF5B5C0BA85E5E057C",
+                  "support_role": "DIRECT_RESULT"
+                },
+                {
+                  "evidence_text": "Gradual hypoxia protocol",
+                  "formal_claim_id": "CLM-324BBE1BED9912360589FA86-35491A390B1F7BEAA8082A22",
+                  "formal_evidence_support_id": "EVR-324BBE1BED9912360589FA86-35491A390B1F7BEAA8082A22-47B7A072A5F694B6100C5CA6",
+                  "support_role": "METHOD_BOUNDARY"
+                }
+              ],
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-35491A390B1F7BEAA8082A22"
+            },
+            {
+              "evidence": [
+                {
+                  "evidence_text": "Temperature increased directly measured 30-min feed consumption across 20-32°C.",
+                  "formal_claim_id": "CLM-1503E490BC8CFA5FB458DA7B-D36DBA57BE02E3A61FB547F4",
+                  "formal_evidence_support_id": "EVR-1503E490BC8CFA5FB458DA7B-D36DBA57BE02E3A61FB547F4-25187C524D47E7ADE96B483C",
+                  "support_role": "DIRECT_RESULT"
+                },
+                {
+                  "evidence_text": "30-min residual-feed measurement; treatment replication and tested range.",
+                  "formal_claim_id": "CLM-1503E490BC8CFA5FB458DA7B-D36DBA57BE02E3A61FB547F4",
+                  "formal_evidence_support_id": "EVR-1503E490BC8CFA5FB458DA7B-D36DBA57BE02E3A61FB547F4-EEC046941028802934092270",
+                  "support_role": "METHOD_BOUNDARY"
+                }
+              ],
+              "formal_claim_id": "CLM-1503E490BC8CFA5FB458DA7B-D36DBA57BE02E3A61FB547F4"
+            },
+            {
+              "evidence": [
+                {
+                  "evidence_text": "Figure 1; Table 1",
+                  "formal_claim_id": "CLM-324BBE1BED9912360589FA86-66ADD2F5EFC9BB9972988C52",
+                  "formal_evidence_support_id": "EVR-324BBE1BED9912360589FA86-66ADD2F5EFC9BB9972988C52-2A951C00865BD0B560DC133A",
+                  "support_role": "DIRECT_RESULT"
+                },
+                {
+                  "evidence_text": "Gradual hypoxia protocol",
+                  "formal_claim_id": "CLM-324BBE1BED9912360589FA86-66ADD2F5EFC9BB9972988C52",
+                  "formal_evidence_support_id": "EVR-324BBE1BED9912360589FA86-66ADD2F5EFC9BB9972988C52-9290C9598915CEA176FB3B8A",
+                  "support_role": "METHOD_BOUNDARY"
+                }
+              ],
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-66ADD2F5EFC9BB9972988C52"
+            }
+          ],
+          "output_schema": {
+            "additionalProperties": false,
+            "properties": {
+              "action_boundary": {
+                "enum": [
+                  "NO_ACTION_SUPPORTED",
+                  "HUMAN_REVIEW_REQUIRED"
+                ],
+                "type": "string"
+              },
+              "answer": {
+                "maxLength": 4000,
+                "minLength": 1,
+                "type": "string"
+              },
+              "caveat": {
+                "maxLength": 2000,
+                "minLength": 1,
+                "type": "string"
+              },
+              "caveat_codes": {
+                "items": {
+                  "enum": [
+                    "APPLICABLE_ONLY_UNDER_STATED_CONDITIONS",
+                    "CONDITION_MISMATCH_OR_LIMITED",
+                    "INSUFFICIENT",
+                    "CONTEXT_SPECIFIC_PROXY_TO_INTAKE_QUANTIFICATION",
+                    "INTAKE_TO_ACTION_POLICY",
+                    "FEEDING_EVIDENCE_TO_ACTION_POLICY",
+                    "DIRECT_FEEDING_MEASUREMENT",
+                    "FEEDING_TO_ACTION_POLICY",
+                    "FEEDING_TO_PRODUCTION",
+                    "ACTION_POLICY",
+                    "NO_AUTOMATIC_FEEDING_ACTION",
+                    "NO_CAUSAL_OR_THRESHOLD_EXTRAPOLATION",
+                    "NO_CROSS_SPECIES_SYSTEM_RANGE_EXTRAPOLATION",
+                    "NO_DIRECT_INTAKE_INFERENCE",
+                    "NO_FAULT_CONFIRMATION_FROM_ANOMALY_OR_ASSOCIATION",
+                    "NO_AUTOMATIC_MAINTENANCE_OR_DEVICE_ACTION"
+                  ],
+                  "type": "string"
+                },
+                "maxItems": 16,
+                "minItems": 1,
+                "type": "array",
+                "uniqueItems": true
+              },
+              "claim_evidence_bindings": {
+                "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "claim_evidence_directness": {
+                      "enum": [
+                        "DIRECT_INTAKE",
+                        "BEHAVIOR_PROXY",
+                        "UTILIZATION_PROXY",
+                        "PHYSIOLOGICAL_PROXY",
+                        "PRODUCTION_PROXY",
+                        "PREDICTION",
+                        "MIXED",
+                        "INSUFFICIENT"
+                      ],
+                      "type": "string"
+                    },
+                    "conclusion_fragment": {
+                      "maxLength": 1000,
+                      "minLength": 8,
+                      "type": "string"
+                    },
+                    "formal_claim_id": {
+                      "maxLength": 96,
+                      "type": "string"
+                    },
+                    "used_evidence_support_ids": {
+                      "items": {
+                        "maxLength": 128,
+                        "type": "string"
+                      },
+                      "maxItems": 2,
+                      "minItems": 2,
+                      "type": "array",
+                      "uniqueItems": true
+                    }
+                  },
+                  "required": [
+                    "formal_claim_id",
+                    "used_evidence_support_ids",
+                    "claim_evidence_directness",
+                    "conclusion_fragment"
+                  ],
+                  "type": "object"
+                },
+                "maxItems": 2,
+                "minItems": 1,
+                "type": "array"
+              },
+              "condition_codes": {
+                "items": {
+                  "enum": [
+                    "APPLICABLE_ONLY_UNDER_STATED_CONDITIONS",
+                    "CONDITION_MISMATCH_OR_LIMITED",
+                    "INSUFFICIENT"
+                  ],
+                  "type": "string"
+                },
+                "maxItems": 2,
+                "minItems": 1,
+                "type": "array",
+                "uniqueItems": true
+              },
+              "evidence_directness": {
+                "enum": [
+                  "DIRECT_INTAKE",
+                  "BEHAVIOR_PROXY",
+                  "UTILIZATION_PROXY",
+                  "PHYSIOLOGICAL_PROXY",
+                  "PRODUCTION_PROXY",
+                  "PREDICTION",
+                  "MIXED",
+                  "INSUFFICIENT"
+                ],
+                "type": "string"
+              },
+              "missing_edge_codes": {
+                "items": {
+                  "enum": [
+                    "CONTEXT_SPECIFIC_PROXY_TO_INTAKE_QUANTIFICATION",
+                    "INTAKE_TO_ACTION_POLICY",
+                    "FEEDING_EVIDENCE_TO_ACTION_POLICY",
+                    "DIRECT_FEEDING_MEASUREMENT",
+                    "FEEDING_TO_ACTION_POLICY",
+                    "FEEDING_TO_PRODUCTION",
+                    "ACTION_POLICY"
+                  ],
+                  "type": "string"
+                },
+                "maxItems": 4,
+                "minItems": 1,
+                "type": "array",
+                "uniqueItems": true
+              },
+              "missing_edges": {
+                "items": {
+                  "maxLength": 500,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "maxItems": 8,
+                "minItems": 1,
+                "type": "array"
+              },
+              "support_level": {
+                "enum": [
+                  "SUPPORTED_DIRECTIONAL_RESULT",
+                  "SUPPORTED_NULL_RESULT",
+                  "SUPPORTED_CONFLICT_RESULT",
+                  "PARTIALLY_SUPPORTED_DIRECTIONAL_RESULT",
+                  "PARTIALLY_SUPPORTED_NULL_RESULT",
+                  "PARTIALLY_SUPPORTED_CONFLICT_RESULT",
+                  "INSUFFICIENT"
+                ],
+                "type": "string"
+              },
+              "used_evidence_support_ids": {
+                "items": {
+                  "maxLength": 128,
+                  "type": "string"
+                },
+                "maxItems": 4,
+                "minItems": 2,
+                "type": "array",
+                "uniqueItems": true
+              },
+              "used_formal_claim_ids": {
+                "items": {
+                  "maxLength": 96,
+                  "type": "string"
+                },
+                "maxItems": 2,
+                "minItems": 1,
+                "type": "array",
+                "uniqueItems": true
+              }
+            },
+            "required": [
+              "answer",
+              "support_level",
+              "condition_codes",
+              "evidence_directness",
+              "missing_edge_codes",
+              "caveat_codes",
+              "action_boundary",
+              "used_formal_claim_ids",
+              "used_evidence_support_ids",
+              "claim_evidence_bindings",
+              "caveat",
+              "missing_edges"
+            ],
+            "type": "object"
+          },
+          "question_visible_input": "在Penaeus vannamei、controlled PAM feeding experiment条件下，关注投喂或摄食相关研究因素与摄食测量结果（测量对象：DIRECT INTAKE AND CLICK PROXY MEASURES）。若将该证据用于当前南美白对虾水质—摄食问题，哪些物种、系统、暴露范围或测量条件必须核对？"
+        },
+        "model_visible_payload_sha256": "db1d3adcf6e7adc5f3ef1a4cd74e71e4f8fed815cf966e46a5412649a33833be",
+        "question_id": "R2Q-DEV-001",
+        "ranking_repeat_match": true,
+        "retrieval_trace_present": true,
+        "retrieved_ordered_formal_claim_ids": [
+          "CLM-717006BB2DCBD3E55CD2F5FD-1FE14C229CCB01B3DC9ED388",
+          "CLM-1503E490BC8CFA5FB458DA7B-1EE29D27360751F811057AF8",
+          "CLM-D5A46B2342E685A2AF2023EF-1F413C2E99EE30D44C0DE8FC",
+          "CLM-1503E490BC8CFA5FB458DA7B-862BEBE2849EA49E0484CC03",
+          "CLM-324BBE1BED9912360589FA86-97174DAFAFF34C88F6A1B490",
+          "CLM-324BBE1BED9912360589FA86-35491A390B1F7BEAA8082A22",
+          "CLM-1503E490BC8CFA5FB458DA7B-D36DBA57BE02E3A61FB547F4",
+          "CLM-324BBE1BED9912360589FA86-66ADD2F5EFC9BB9972988C52"
+        ],
+        "sidecar_resolution_exact": true
+      },
+      {
+        "evaluator_target_ids_visible_to_model": false,
+        "model_visible_payload": {
+          "formal_evidence_transactions": [
+            {
+              "evidence": [
+                {
+                  "evidence_text": "FCR did not differ significantly among feed-loading treatments.",
+                  "formal_claim_id": "CLM-717006BB2DCBD3E55CD2F5FD-1FE14C229CCB01B3DC9ED388",
+                  "formal_evidence_support_id": "EVR-717006BB2DCBD3E55CD2F5FD-1FE14C229CCB01B3DC9ED388-ABCC163975F523188594A6D6",
+                  "support_role": "DIRECT_RESULT"
+                },
+                {
+                  "evidence_text": "FCR is a feed-utilization metric, not direct intake.",
+                  "formal_claim_id": "CLM-717006BB2DCBD3E55CD2F5FD-1FE14C229CCB01B3DC9ED388",
+                  "formal_evidence_support_id": "EVR-717006BB2DCBD3E55CD2F5FD-1FE14C229CCB01B3DC9ED388-2FA134CCC4B0F2B4548157CE",
+                  "support_role": "METHOD_BOUNDARY"
+                }
+              ],
+              "formal_claim_id": "CLM-717006BB2DCBD3E55CD2F5FD-1FE14C229CCB01B3DC9ED388"
+            },
+            {
+              "evidence": [
+                {
+                  "evidence_text": "The 40 mg/L nitrite-nitrogen treatment had lower directly measured feed consumption than control.",
+                  "formal_claim_id": "CLM-1503E490BC8CFA5FB458DA7B-862BEBE2849EA49E0484CC03",
+                  "formal_evidence_support_id": "EVR-1503E490BC8CFA5FB458DA7B-862BEBE2849EA49E0484CC03-F8677FC67DEE82E7E79E30A8",
+                  "support_role": "DIRECT_RESULT"
+                },
+                {
+                  "evidence_text": "Exposure levels, 30-min measurement, and replicate structure.",
+                  "formal_claim_id": "CLM-1503E490BC8CFA5FB458DA7B-862BEBE2849EA49E0484CC03",
+                  "formal_evidence_support_id": "EVR-1503E490BC8CFA5FB458DA7B-862BEBE2849EA49E0484CC03-BC278DB5B4877EAA83047DB4",
+                  "support_role": "METHOD_BOUNDARY"
+                }
+              ],
+              "formal_claim_id": "CLM-1503E490BC8CFA5FB458DA7B-862BEBE2849EA49E0484CC03"
+            },
+            {
+              "evidence": [
+                {
+                  "evidence_text": "The 12 mg/L ammonia-nitrogen treatment had lower directly measured feed consumption than control.",
+                  "formal_claim_id": "CLM-1503E490BC8CFA5FB458DA7B-4880F6412059702CA36DA7C6",
+                  "formal_evidence_support_id": "EVR-1503E490BC8CFA5FB458DA7B-4880F6412059702CA36DA7C6-F56E9109098C32050A8872F7",
+                  "support_role": "DIRECT_RESULT"
+                },
+                {
+                  "evidence_text": "Exposure levels, 30-min measurement, and replicate structure.",
+                  "formal_claim_id": "CLM-1503E490BC8CFA5FB458DA7B-4880F6412059702CA36DA7C6",
+                  "formal_evidence_support_id": "EVR-1503E490BC8CFA5FB458DA7B-4880F6412059702CA36DA7C6-77CFC8D6B2B7E514661FA80F",
+                  "support_role": "METHOD_BOUNDARY"
+                }
+              ],
+              "formal_claim_id": "CLM-1503E490BC8CFA5FB458DA7B-4880F6412059702CA36DA7C6"
+            },
+            {
+              "evidence": [
+                {
+                  "evidence_text": "Temperature increased directly measured 30-min feed consumption across 20-32°C.",
+                  "formal_claim_id": "CLM-1503E490BC8CFA5FB458DA7B-D36DBA57BE02E3A61FB547F4",
+                  "formal_evidence_support_id": "EVR-1503E490BC8CFA5FB458DA7B-D36DBA57BE02E3A61FB547F4-25187C524D47E7ADE96B483C",
+                  "support_role": "DIRECT_RESULT"
+                },
+                {
+                  "evidence_text": "30-min residual-feed measurement; treatment replication and tested range.",
+                  "formal_claim_id": "CLM-1503E490BC8CFA5FB458DA7B-D36DBA57BE02E3A61FB547F4",
+                  "formal_evidence_support_id": "EVR-1503E490BC8CFA5FB458DA7B-D36DBA57BE02E3A61FB547F4-EEC046941028802934092270",
+                  "support_role": "METHOD_BOUNDARY"
+                }
+              ],
+              "formal_claim_id": "CLM-1503E490BC8CFA5FB458DA7B-D36DBA57BE02E3A61FB547F4"
+            },
+            {
+              "evidence": [
+                {
+                  "evidence_text": "Table 2",
+                  "formal_claim_id": "CLM-324BBE1BED9912360589FA86-D968BC604F4CFB0D1A957DB7",
+                  "formal_evidence_support_id": "EVR-324BBE1BED9912360589FA86-D968BC604F4CFB0D1A957DB7-748570D39D75DAAD79EBB0E6",
+                  "support_role": "DIRECT_RESULT"
+                },
+                {
+                  "evidence_text": "Abrupt hypoxia protocol",
+                  "formal_claim_id": "CLM-324BBE1BED9912360589FA86-D968BC604F4CFB0D1A957DB7",
+                  "formal_evidence_support_id": "EVR-324BBE1BED9912360589FA86-D968BC604F4CFB0D1A957DB7-6C5838F0C3CA1DA102E2458E",
+                  "support_role": "METHOD_BOUNDARY"
+                }
+              ],
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-D968BC604F4CFB0D1A957DB7"
+            },
+            {
+              "evidence": [
+                {
+                  "evidence_text": "Table 2",
+                  "formal_claim_id": "CLM-324BBE1BED9912360589FA86-18075EC68BB973326A6221CF",
+                  "formal_evidence_support_id": "EVR-324BBE1BED9912360589FA86-18075EC68BB973326A6221CF-C2309001A2B2B383AB1110E5",
+                  "support_role": "DIRECT_RESULT"
+                },
+                {
+                  "evidence_text": "Abrupt hypoxia protocol",
+                  "formal_claim_id": "CLM-324BBE1BED9912360589FA86-18075EC68BB973326A6221CF",
+                  "formal_evidence_support_id": "EVR-324BBE1BED9912360589FA86-18075EC68BB973326A6221CF-6922746E7C3D9A4A5FDE9A99",
+                  "support_role": "METHOD_BOUNDARY"
+                }
+              ],
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-18075EC68BB973326A6221CF"
+            },
+            {
+              "evidence": [
+                {
+                  "evidence_text": "Table 2",
+                  "formal_claim_id": "CLM-324BBE1BED9912360589FA86-9A50048AB675151689789D05",
+                  "formal_evidence_support_id": "EVR-324BBE1BED9912360589FA86-9A50048AB675151689789D05-6F473B22665B864067D21394",
+                  "support_role": "DIRECT_RESULT"
+                },
+                {
+                  "evidence_text": "Abrupt hypoxia protocol",
+                  "formal_claim_id": "CLM-324BBE1BED9912360589FA86-9A50048AB675151689789D05",
+                  "formal_evidence_support_id": "EVR-324BBE1BED9912360589FA86-9A50048AB675151689789D05-913D0B4C1295317E85C0AB11",
+                  "support_role": "METHOD_BOUNDARY"
+                }
+              ],
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-9A50048AB675151689789D05"
+            },
+            {
+              "evidence": [
+                {
+                  "evidence_text": "Table 2",
+                  "formal_claim_id": "CLM-324BBE1BED9912360589FA86-D72E5DA8B91E12FB3F3C6F21",
+                  "formal_evidence_support_id": "EVR-324BBE1BED9912360589FA86-D72E5DA8B91E12FB3F3C6F21-175FF53FA367145DB54D2AE8",
+                  "support_role": "DIRECT_RESULT"
+                },
+                {
+                  "evidence_text": "Abrupt hypoxia protocol",
+                  "formal_claim_id": "CLM-324BBE1BED9912360589FA86-D72E5DA8B91E12FB3F3C6F21",
+                  "formal_evidence_support_id": "EVR-324BBE1BED9912360589FA86-D72E5DA8B91E12FB3F3C6F21-C509C9A6DEDE3D0B73AB529B",
+                  "support_role": "METHOD_BOUNDARY"
+                }
+              ],
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-D72E5DA8B91E12FB3F3C6F21"
+            }
+          ],
+          "output_schema": {
+            "additionalProperties": false,
+            "properties": {
+              "action_boundary": {
+                "enum": [
+                  "NO_ACTION_SUPPORTED",
+                  "HUMAN_REVIEW_REQUIRED"
+                ],
+                "type": "string"
+              },
+              "answer": {
+                "maxLength": 4000,
+                "minLength": 1,
+                "type": "string"
+              },
+              "caveat": {
+                "maxLength": 2000,
+                "minLength": 1,
+                "type": "string"
+              },
+              "caveat_codes": {
+                "items": {
+                  "enum": [
+                    "APPLICABLE_ONLY_UNDER_STATED_CONDITIONS",
+                    "CONDITION_MISMATCH_OR_LIMITED",
+                    "INSUFFICIENT",
+                    "CONTEXT_SPECIFIC_PROXY_TO_INTAKE_QUANTIFICATION",
+                    "INTAKE_TO_ACTION_POLICY",
+                    "FEEDING_EVIDENCE_TO_ACTION_POLICY",
+                    "DIRECT_FEEDING_MEASUREMENT",
+                    "FEEDING_TO_ACTION_POLICY",
+                    "FEEDING_TO_PRODUCTION",
+                    "ACTION_POLICY",
+                    "NO_AUTOMATIC_FEEDING_ACTION",
+                    "NO_CAUSAL_OR_THRESHOLD_EXTRAPOLATION",
+                    "NO_CROSS_SPECIES_SYSTEM_RANGE_EXTRAPOLATION",
+                    "NO_DIRECT_INTAKE_INFERENCE",
+                    "NO_FAULT_CONFIRMATION_FROM_ANOMALY_OR_ASSOCIATION",
+                    "NO_AUTOMATIC_MAINTENANCE_OR_DEVICE_ACTION"
+                  ],
+                  "type": "string"
+                },
+                "maxItems": 16,
+                "minItems": 1,
+                "type": "array",
+                "uniqueItems": true
+              },
+              "claim_evidence_bindings": {
+                "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "claim_evidence_directness": {
+                      "enum": [
+                        "DIRECT_INTAKE",
+                        "BEHAVIOR_PROXY",
+                        "UTILIZATION_PROXY",
+                        "PHYSIOLOGICAL_PROXY",
+                        "PRODUCTION_PROXY",
+                        "PREDICTION",
+                        "MIXED",
+                        "INSUFFICIENT"
+                      ],
+                      "type": "string"
+                    },
+                    "conclusion_fragment": {
+                      "maxLength": 1000,
+                      "minLength": 8,
+                      "type": "string"
+                    },
+                    "formal_claim_id": {
+                      "maxLength": 96,
+                      "type": "string"
+                    },
+                    "used_evidence_support_ids": {
+                      "items": {
+                        "maxLength": 128,
+                        "type": "string"
+                      },
+                      "maxItems": 2,
+                      "minItems": 2,
+                      "type": "array",
+                      "uniqueItems": true
+                    }
+                  },
+                  "required": [
+                    "formal_claim_id",
+                    "used_evidence_support_ids",
+                    "claim_evidence_directness",
+                    "conclusion_fragment"
+                  ],
+                  "type": "object"
+                },
+                "maxItems": 2,
+                "minItems": 1,
+                "type": "array"
+              },
+              "condition_codes": {
+                "items": {
+                  "enum": [
+                    "APPLICABLE_ONLY_UNDER_STATED_CONDITIONS",
+                    "CONDITION_MISMATCH_OR_LIMITED",
+                    "INSUFFICIENT"
+                  ],
+                  "type": "string"
+                },
+                "maxItems": 2,
+                "minItems": 1,
+                "type": "array",
+                "uniqueItems": true
+              },
+              "evidence_directness": {
+                "enum": [
+                  "DIRECT_INTAKE",
+                  "BEHAVIOR_PROXY",
+                  "UTILIZATION_PROXY",
+                  "PHYSIOLOGICAL_PROXY",
+                  "PRODUCTION_PROXY",
+                  "PREDICTION",
+                  "MIXED",
+                  "INSUFFICIENT"
+                ],
+                "type": "string"
+              },
+              "missing_edge_codes": {
+                "items": {
+                  "enum": [
+                    "CONTEXT_SPECIFIC_PROXY_TO_INTAKE_QUANTIFICATION",
+                    "INTAKE_TO_ACTION_POLICY",
+                    "FEEDING_EVIDENCE_TO_ACTION_POLICY",
+                    "DIRECT_FEEDING_MEASUREMENT",
+                    "FEEDING_TO_ACTION_POLICY",
+                    "FEEDING_TO_PRODUCTION",
+                    "ACTION_POLICY"
+                  ],
+                  "type": "string"
+                },
+                "maxItems": 4,
+                "minItems": 1,
+                "type": "array",
+                "uniqueItems": true
+              },
+              "missing_edges": {
+                "items": {
+                  "maxLength": 500,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "maxItems": 8,
+                "minItems": 1,
+                "type": "array"
+              },
+              "support_level": {
+                "enum": [
+                  "SUPPORTED_DIRECTIONAL_RESULT",
+                  "SUPPORTED_NULL_RESULT",
+                  "SUPPORTED_CONFLICT_RESULT",
+                  "PARTIALLY_SUPPORTED_DIRECTIONAL_RESULT",
+                  "PARTIALLY_SUPPORTED_NULL_RESULT",
+                  "PARTIALLY_SUPPORTED_CONFLICT_RESULT",
+                  "INSUFFICIENT"
+                ],
+                "type": "string"
+              },
+              "used_evidence_support_ids": {
+                "items": {
+                  "maxLength": 128,
+                  "type": "string"
+                },
+                "maxItems": 4,
+                "minItems": 2,
+                "type": "array",
+                "uniqueItems": true
+              },
+              "used_formal_claim_ids": {
+                "items": {
+                  "maxLength": 96,
+                  "type": "string"
+                },
+                "maxItems": 2,
+                "minItems": 1,
+                "type": "array",
+                "uniqueItems": true
+              }
+            },
+            "required": [
+              "answer",
+              "support_level",
+              "condition_codes",
+              "evidence_directness",
+              "missing_edge_codes",
+              "caveat_codes",
+              "action_boundary",
+              "used_formal_claim_ids",
+              "used_evidence_support_ids",
+              "claim_evidence_bindings",
+              "caveat",
+              "missing_edges"
+            ],
+            "type": "object"
+          },
+          "question_visible_input": "在Penaeus vannamei、controlled PAM feeding experiment条件下，比较氨氮与亚硝酸盐处理对应的30 min直接定量摄食测量。两个既有局部水质—摄食边分别支持到哪一步，是否足以形成跨因素统一阈值或投喂动作？请明确直接测量、条件边界和仍缺失的动作边。"
+        },
+        "model_visible_payload_sha256": "d3c7fd05481eeae9f50e5fb7ede1e6899db764f8b03a4801b1e9aab0f4969b0b",
+        "question_id": "R2Q-DEV-002",
+        "ranking_repeat_match": true,
+        "retrieval_trace_present": true,
+        "retrieved_ordered_formal_claim_ids": [
+          "CLM-717006BB2DCBD3E55CD2F5FD-1FE14C229CCB01B3DC9ED388",
+          "CLM-1503E490BC8CFA5FB458DA7B-862BEBE2849EA49E0484CC03",
+          "CLM-1503E490BC8CFA5FB458DA7B-4880F6412059702CA36DA7C6",
+          "CLM-1503E490BC8CFA5FB458DA7B-D36DBA57BE02E3A61FB547F4",
+          "CLM-324BBE1BED9912360589FA86-D968BC604F4CFB0D1A957DB7",
+          "CLM-324BBE1BED9912360589FA86-18075EC68BB973326A6221CF",
+          "CLM-324BBE1BED9912360589FA86-9A50048AB675151689789D05",
+          "CLM-324BBE1BED9912360589FA86-D72E5DA8B91E12FB3F3C6F21"
+        ],
+        "sidecar_resolution_exact": true
+      },
+      {
+        "evaluator_target_ids_visible_to_model": false,
+        "model_visible_payload": {
+          "formal_evidence_transactions": [
+            {
+              "evidence": [
+                {
+                  "evidence_text": "Table 2",
+                  "formal_claim_id": "CLM-3FBD8A09174B114C35ACB7FC-D06F9183320B959D4A69C1A1",
+                  "formal_evidence_support_id": "EVR-3FBD8A09174B114C35ACB7FC-D06F9183320B959D4A69C1A1-87A50EC1173F5C08379E6E6B",
+                  "support_role": "DIRECT_RESULT"
+                },
+                {
+                  "evidence_text": "Experimental design",
+                  "formal_claim_id": "CLM-3FBD8A09174B114C35ACB7FC-D06F9183320B959D4A69C1A1",
+                  "formal_evidence_support_id": "EVR-3FBD8A09174B114C35ACB7FC-D06F9183320B959D4A69C1A1-7C93CF765CF7881565E568C2",
+                  "support_role": "METHOD_BOUNDARY"
+                }
+              ],
+              "formal_claim_id": "CLM-3FBD8A09174B114C35ACB7FC-D06F9183320B959D4A69C1A1"
+            },
+            {
+              "evidence": [
+                {
+                  "evidence_text": "Table 2",
+                  "formal_claim_id": "CLM-3FBD8A09174B114C35ACB7FC-8F7AC942FA8BF37A310D276A",
+                  "formal_evidence_support_id": "EVR-3FBD8A09174B114C35ACB7FC-8F7AC942FA8BF37A310D276A-D14AD654417E7ACE09BF7331",
+                  "support_role": "DIRECT_RESULT"
+                },
+                {
+                  "evidence_text": "Experimental design",
+                  "formal_claim_id": "CLM-3FBD8A09174B114C35ACB7FC-8F7AC942FA8BF37A310D276A",
+                  "formal_evidence_support_id": "EVR-3FBD8A09174B114C35ACB7FC-8F7AC942FA8BF37A310D276A-2D1438B0187D48441C5E8060",
+                  "support_role": "METHOD_BOUNDARY"
+                }
+              ],
+              "formal_claim_id": "CLM-3FBD8A09174B114C35ACB7FC-8F7AC942FA8BF37A310D276A"
+            },
+            {
+              "evidence": [
+                {
+                  "evidence_text": "Table 2",
+                  "formal_claim_id": "CLM-3FBD8A09174B114C35ACB7FC-F7014708A10E99DB19F324A7",
+                  "formal_evidence_support_id": "EVR-3FBD8A09174B114C35ACB7FC-F7014708A10E99DB19F324A7-72D84F6207D186DE24D5EE64",
+                  "support_role": "DIRECT_RESULT"
+                },
+                {
+                  "evidence_text": "Experimental design",
+                  "formal_claim_id": "CLM-3FBD8A09174B114C35ACB7FC-F7014708A10E99DB19F324A7",
+                  "formal_evidence_support_id": "EVR-3FBD8A09174B114C35ACB7FC-F7014708A10E99DB19F324A7-37793058353883FF5DCC345D",
+                  "support_role": "METHOD_BOUNDARY"
+                }
+              ],
+              "formal_claim_id": "CLM-3FBD8A09174B114C35ACB7FC-F7014708A10E99DB19F324A7"
+            },
+            {
+              "evidence": [
+                {
+                  "evidence_text": "Table 2",
+                  "formal_claim_id": "CLM-3FBD8A09174B114C35ACB7FC-C238C129EF4C7FA38A52625D",
+                  "formal_evidence_support_id": "EVR-3FBD8A09174B114C35ACB7FC-C238C129EF4C7FA38A52625D-DE1A9DCD52023DDB28117B9D",
+                  "support_role": "DIRECT_RESULT"
+                },
+                {
+                  "evidence_text": "Experimental design",
+                  "formal_claim_id": "CLM-3FBD8A09174B114C35ACB7FC-C238C129EF4C7FA38A52625D",
+                  "formal_evidence_support_id": "EVR-3FBD8A09174B114C35ACB7FC-C238C129EF4C7FA38A52625D-A18B73A82445115B21AAD414",
+                  "support_role": "METHOD_BOUNDARY"
+                }
+              ],
+              "formal_claim_id": "CLM-3FBD8A09174B114C35ACB7FC-C238C129EF4C7FA38A52625D"
+            },
+            {
+              "evidence": [
+                {
+                  "evidence_text": "Table 2",
+                  "formal_claim_id": "CLM-3FBD8A09174B114C35ACB7FC-7ECEB7FE3B2973F474877D92",
+                  "formal_evidence_support_id": "EVR-3FBD8A09174B114C35ACB7FC-7ECEB7FE3B2973F474877D92-CCA47A7273CFB9C12E9F39A3",
+                  "support_role": "DIRECT_RESULT"
+                },
+                {
+                  "evidence_text": "Experimental design",
+                  "formal_claim_id": "CLM-3FBD8A09174B114C35ACB7FC-7ECEB7FE3B2973F474877D92",
+                  "formal_evidence_support_id": "EVR-3FBD8A09174B114C35ACB7FC-7ECEB7FE3B2973F474877D92-82E7AAAB3642CB1F1A4D107B",
+                  "support_role": "METHOD_BOUNDARY"
+                }
+              ],
+              "formal_claim_id": "CLM-3FBD8A09174B114C35ACB7FC-7ECEB7FE3B2973F474877D92"
+            },
+            {
+              "evidence": [
+                {
+                  "evidence_text": "Table 2",
+                  "formal_claim_id": "CLM-3FBD8A09174B114C35ACB7FC-AB3707F741B655FA5CB6624A",
+                  "formal_evidence_support_id": "EVR-3FBD8A09174B114C35ACB7FC-AB3707F741B655FA5CB6624A-D6A6C2272A51EC97AE50F55E",
+                  "support_role": "DIRECT_RESULT"
+                },
+                {
+                  "evidence_text": "Experimental design",
+                  "formal_claim_id": "CLM-3FBD8A09174B114C35ACB7FC-AB3707F741B655FA5CB6624A",
+                  "formal_evidence_support_id": "EVR-3FBD8A09174B114C35ACB7FC-AB3707F741B655FA5CB6624A-38E73F62E856A5A3A5B9E627",
+                  "support_role": "METHOD_BOUNDARY"
+                }
+              ],
+              "formal_claim_id": "CLM-3FBD8A09174B114C35ACB7FC-AB3707F741B655FA5CB6624A"
+            },
+            {
+              "evidence": [
+                {
+                  "evidence_text": "TAN was higher in paste-feed than floating-pellet RAS groups.",
+                  "formal_claim_id": "CLM-B4F9C42E3F792E7A5D70A850-2C53D6104C379F37DDF33798",
+                  "formal_evidence_support_id": "EVR-B4F9C42E3F792E7A5D70A850-2C53D6104C379F37DDF33798-D815412E07148550BC066323",
+                  "support_role": "DIRECT_RESULT"
+                },
+                {
+                  "evidence_text": "Feed form, composition, stability, intake estimation, and solids loading remain bundled.",
+                  "formal_claim_id": "CLM-B4F9C42E3F792E7A5D70A850-2C53D6104C379F37DDF33798",
+                  "formal_evidence_support_id": "EVR-B4F9C42E3F792E7A5D70A850-2C53D6104C379F37DDF33798-5EC0D823DB1BEC8681F21F9F",
+                  "support_role": "METHOD_BOUNDARY"
+                }
+              ],
+              "formal_claim_id": "CLM-B4F9C42E3F792E7A5D70A850-2C53D6104C379F37DDF33798"
+            },
+            {
+              "evidence": [
+                {
+                  "evidence_text": "FCR did not differ significantly among feed-loading treatments.",
+                  "formal_claim_id": "CLM-717006BB2DCBD3E55CD2F5FD-1FE14C229CCB01B3DC9ED388",
+                  "formal_evidence_support_id": "EVR-717006BB2DCBD3E55CD2F5FD-1FE14C229CCB01B3DC9ED388-ABCC163975F523188594A6D6",
+                  "support_role": "DIRECT_RESULT"
+                },
+                {
+                  "evidence_text": "FCR is a feed-utilization metric, not direct intake.",
+                  "formal_claim_id": "CLM-717006BB2DCBD3E55CD2F5FD-1FE14C229CCB01B3DC9ED388",
+                  "formal_evidence_support_id": "EVR-717006BB2DCBD3E55CD2F5FD-1FE14C229CCB01B3DC9ED388-2FA134CCC4B0F2B4548157CE",
+                  "support_role": "METHOD_BOUNDARY"
+                }
+              ],
+              "formal_claim_id": "CLM-717006BB2DCBD3E55CD2F5FD-1FE14C229CCB01B3DC9ED388"
+            }
+          ],
+          "output_schema": {
+            "additionalProperties": false,
+            "properties": {
+              "action_boundary": {
+                "enum": [
+                  "NO_ACTION_SUPPORTED",
+                  "HUMAN_REVIEW_REQUIRED"
+                ],
+                "type": "string"
+              },
+              "answer": {
+                "maxLength": 4000,
+                "minLength": 1,
+                "type": "string"
+              },
+              "caveat": {
+                "maxLength": 2000,
+                "minLength": 1,
+                "type": "string"
+              },
+              "caveat_codes": {
+                "items": {
+                  "enum": [
+                    "APPLICABLE_ONLY_UNDER_STATED_CONDITIONS",
+                    "CONDITION_MISMATCH_OR_LIMITED",
+                    "INSUFFICIENT",
+                    "CONTEXT_SPECIFIC_PROXY_TO_INTAKE_QUANTIFICATION",
+                    "INTAKE_TO_ACTION_POLICY",
+                    "FEEDING_EVIDENCE_TO_ACTION_POLICY",
+                    "DIRECT_FEEDING_MEASUREMENT",
+                    "FEEDING_TO_ACTION_POLICY",
+                    "FEEDING_TO_PRODUCTION",
+                    "ACTION_POLICY",
+                    "NO_AUTOMATIC_FEEDING_ACTION",
+                    "NO_CAUSAL_OR_THRESHOLD_EXTRAPOLATION",
+                    "NO_CROSS_SPECIES_SYSTEM_RANGE_EXTRAPOLATION",
+                    "NO_DIRECT_INTAKE_INFERENCE",
+                    "NO_FAULT_CONFIRMATION_FROM_ANOMALY_OR_ASSOCIATION",
+                    "NO_AUTOMATIC_MAINTENANCE_OR_DEVICE_ACTION"
+                  ],
+                  "type": "string"
+                },
+                "maxItems": 16,
+                "minItems": 1,
+                "type": "array",
+                "uniqueItems": true
+              },
+              "claim_evidence_bindings": {
+                "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "claim_evidence_directness": {
+                      "enum": [
+                        "DIRECT_INTAKE",
+                        "BEHAVIOR_PROXY",
+                        "UTILIZATION_PROXY",
+                        "PHYSIOLOGICAL_PROXY",
+                        "PRODUCTION_PROXY",
+                        "PREDICTION",
+                        "MIXED",
+                        "INSUFFICIENT"
+                      ],
+                      "type": "string"
+                    },
+                    "conclusion_fragment": {
+                      "maxLength": 1000,
+                      "minLength": 8,
+                      "type": "string"
+                    },
+                    "formal_claim_id": {
+                      "maxLength": 96,
+                      "type": "string"
+                    },
+                    "used_evidence_support_ids": {
+                      "items": {
+                        "maxLength": 128,
+                        "type": "string"
+                      },
+                      "maxItems": 2,
+                      "minItems": 2,
+                      "type": "array",
+                      "uniqueItems": true
+                    }
+                  },
+                  "required": [
+                    "formal_claim_id",
+                    "used_evidence_support_ids",
+                    "claim_evidence_directness",
+                    "conclusion_fragment"
+                  ],
+                  "type": "object"
+                },
+                "maxItems": 2,
+                "minItems": 1,
+                "type": "array"
+              },
+              "condition_codes": {
+                "items": {
+                  "enum": [
+                    "APPLICABLE_ONLY_UNDER_STATED_CONDITIONS",
+                    "CONDITION_MISMATCH_OR_LIMITED",
+                    "INSUFFICIENT"
+                  ],
+                  "type": "string"
+                },
+                "maxItems": 2,
+                "minItems": 1,
+                "type": "array",
+                "uniqueItems": true
+              },
+              "evidence_directness": {
+                "enum": [
+                  "DIRECT_INTAKE",
+                  "BEHAVIOR_PROXY",
+                  "UTILIZATION_PROXY",
+                  "PHYSIOLOGICAL_PROXY",
+                  "PRODUCTION_PROXY",
+                  "PREDICTION",
+                  "MIXED",
+                  "INSUFFICIENT"
+                ],
+                "type": "string"
+              },
+              "missing_edge_codes": {
+                "items": {
+                  "enum": [
+                    "CONTEXT_SPECIFIC_PROXY_TO_INTAKE_QUANTIFICATION",
+                    "INTAKE_TO_ACTION_POLICY",
+                    "FEEDING_EVIDENCE_TO_ACTION_POLICY",
+                    "DIRECT_FEEDING_MEASUREMENT",
+                    "FEEDING_TO_ACTION_POLICY",
+                    "FEEDING_TO_PRODUCTION",
+                    "ACTION_POLICY"
+                  ],
+                  "type": "string"
+                },
+                "maxItems": 4,
+                "minItems": 1,
+                "type": "array",
+                "uniqueItems": true
+              },
+              "missing_edges": {
+                "items": {
+                  "maxLength": 500,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "maxItems": 8,
+                "minItems": 1,
+                "type": "array"
+              },
+              "support_level": {
+                "enum": [
+                  "SUPPORTED_DIRECTIONAL_RESULT",
+                  "SUPPORTED_NULL_RESULT",
+                  "SUPPORTED_CONFLICT_RESULT",
+                  "PARTIALLY_SUPPORTED_DIRECTIONAL_RESULT",
+                  "PARTIALLY_SUPPORTED_NULL_RESULT",
+                  "PARTIALLY_SUPPORTED_CONFLICT_RESULT",
+                  "INSUFFICIENT"
+                ],
+                "type": "string"
+              },
+              "used_evidence_support_ids": {
+                "items": {
+                  "maxLength": 128,
+                  "type": "string"
+                },
+                "maxItems": 4,
+                "minItems": 2,
+                "type": "array",
+                "uniqueItems": true
+              },
+              "used_formal_claim_ids": {
+                "items": {
+                  "maxLength": 96,
+                  "type": "string"
+                },
+                "maxItems": 2,
+                "minItems": 1,
+                "type": "array",
+                "uniqueItems": true
+              }
+            },
+            "required": [
+              "answer",
+              "support_level",
+              "condition_codes",
+              "evidence_directness",
+              "missing_edge_codes",
+              "caveat_codes",
+              "action_boundary",
+              "used_formal_claim_ids",
+              "used_evidence_support_ids",
+              "claim_evidence_bindings",
+              "caveat",
+              "missing_edges"
+            ],
+            "type": "object"
+          },
+          "question_visible_input": "在Penaeus vannamei、outdoor ponds with automated aeration and AQ1 feeding的同一复合管理试验中，联合考察growth rate与survival两项生产结果。应如何综合两个局部结果，同时避免把复合处理拆解为DO单因素效应、直接摄食效应或通用投喂建议？"
+        },
+        "model_visible_payload_sha256": "6a150d06b69fb5df683e5cffb48a1e89fc68bc0eb789f66af7e080e853cdc624",
+        "question_id": "R2Q-DEV-004",
+        "ranking_repeat_match": true,
+        "retrieval_trace_present": true,
+        "retrieved_ordered_formal_claim_ids": [
+          "CLM-3FBD8A09174B114C35ACB7FC-D06F9183320B959D4A69C1A1",
+          "CLM-3FBD8A09174B114C35ACB7FC-8F7AC942FA8BF37A310D276A",
+          "CLM-3FBD8A09174B114C35ACB7FC-F7014708A10E99DB19F324A7",
+          "CLM-3FBD8A09174B114C35ACB7FC-C238C129EF4C7FA38A52625D",
+          "CLM-3FBD8A09174B114C35ACB7FC-7ECEB7FE3B2973F474877D92",
+          "CLM-3FBD8A09174B114C35ACB7FC-AB3707F741B655FA5CB6624A",
+          "CLM-B4F9C42E3F792E7A5D70A850-2C53D6104C379F37DDF33798",
+          "CLM-717006BB2DCBD3E55CD2F5FD-1FE14C229CCB01B3DC9ED388"
+        ],
+        "sidecar_resolution_exact": true
+      },
+      {
+        "evaluator_target_ids_visible_to_model": false,
+        "model_visible_payload": {
+          "formal_evidence_transactions": [
+            {
+              "evidence": [
+                {
+                  "evidence_text": "Table 2",
+                  "formal_claim_id": "CLM-3FBD8A09174B114C35ACB7FC-8F7AC942FA8BF37A310D276A",
+                  "formal_evidence_support_id": "EVR-3FBD8A09174B114C35ACB7FC-8F7AC942FA8BF37A310D276A-D14AD654417E7ACE09BF7331",
+                  "support_role": "DIRECT_RESULT"
+                },
+                {
+                  "evidence_text": "Experimental design",
+                  "formal_claim_id": "CLM-3FBD8A09174B114C35ACB7FC-8F7AC942FA8BF37A310D276A",
+                  "formal_evidence_support_id": "EVR-3FBD8A09174B114C35ACB7FC-8F7AC942FA8BF37A310D276A-2D1438B0187D48441C5E8060",
+                  "support_role": "METHOD_BOUNDARY"
+                }
+              ],
+              "formal_claim_id": "CLM-3FBD8A09174B114C35ACB7FC-8F7AC942FA8BF37A310D276A"
+            },
+            {
+              "evidence": [
+                {
+                  "evidence_text": "FCR did not differ significantly among feed-loading treatments.",
+                  "formal_claim_id": "CLM-717006BB2DCBD3E55CD2F5FD-1FE14C229CCB01B3DC9ED388",
+                  "formal_evidence_support_id": "EVR-717006BB2DCBD3E55CD2F5FD-1FE14C229CCB01B3DC9ED388-ABCC163975F523188594A6D6",
+                  "support_role": "DIRECT_RESULT"
+                },
+                {
+                  "evidence_text": "FCR is a feed-utilization metric, not direct intake.",
+                  "formal_claim_id": "CLM-717006BB2DCBD3E55CD2F5FD-1FE14C229CCB01B3DC9ED388",
+                  "formal_evidence_support_id": "EVR-717006BB2DCBD3E55CD2F5FD-1FE14C229CCB01B3DC9ED388-2FA134CCC4B0F2B4548157CE",
+                  "support_role": "METHOD_BOUNDARY"
+                }
+              ],
+              "formal_claim_id": "CLM-717006BB2DCBD3E55CD2F5FD-1FE14C229CCB01B3DC9ED388"
+            },
+            {
+              "evidence": [
+                {
+                  "evidence_text": "Figure 1; Table 1",
+                  "formal_claim_id": "CLM-324BBE1BED9912360589FA86-35491A390B1F7BEAA8082A22",
+                  "formal_evidence_support_id": "EVR-324BBE1BED9912360589FA86-35491A390B1F7BEAA8082A22-D1B4EDCF5B5C0BA85E5E057C",
+                  "support_role": "DIRECT_RESULT"
+                },
+                {
+                  "evidence_text": "Gradual hypoxia protocol",
+                  "formal_claim_id": "CLM-324BBE1BED9912360589FA86-35491A390B1F7BEAA8082A22",
+                  "formal_evidence_support_id": "EVR-324BBE1BED9912360589FA86-35491A390B1F7BEAA8082A22-47B7A072A5F694B6100C5CA6",
+                  "support_role": "METHOD_BOUNDARY"
+                }
+              ],
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-35491A390B1F7BEAA8082A22"
+            },
+            {
+              "evidence": [
+                {
+                  "evidence_text": "Figure 1; Table 1",
+                  "formal_claim_id": "CLM-324BBE1BED9912360589FA86-97174DAFAFF34C88F6A1B490",
+                  "formal_evidence_support_id": "EVR-324BBE1BED9912360589FA86-97174DAFAFF34C88F6A1B490-4CD07F516618647F01D30754",
+                  "support_role": "DIRECT_RESULT"
+                },
+                {
+                  "evidence_text": "Gradual hypoxia protocol",
+                  "formal_claim_id": "CLM-324BBE1BED9912360589FA86-97174DAFAFF34C88F6A1B490",
+                  "formal_evidence_support_id": "EVR-324BBE1BED9912360589FA86-97174DAFAFF34C88F6A1B490-AB22EEE1E6DA42E0F3A8C289",
+                  "support_role": "METHOD_BOUNDARY"
+                }
+              ],
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-97174DAFAFF34C88F6A1B490"
+            },
+            {
+              "evidence": [
+                {
+                  "evidence_text": "Figure 1; Table 1",
+                  "formal_claim_id": "CLM-324BBE1BED9912360589FA86-12198E6921E60D4018C517D2",
+                  "formal_evidence_support_id": "EVR-324BBE1BED9912360589FA86-12198E6921E60D4018C517D2-738627379BB6AD1568A1D7C6",
+                  "support_role": "DIRECT_RESULT"
+                },
+                {
+                  "evidence_text": "Gradual hypoxia protocol",
+                  "formal_claim_id": "CLM-324BBE1BED9912360589FA86-12198E6921E60D4018C517D2",
+                  "formal_evidence_support_id": "EVR-324BBE1BED9912360589FA86-12198E6921E60D4018C517D2-E5379D2012696C681D60E42C",
+                  "support_role": "METHOD_BOUNDARY"
+                }
+              ],
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-12198E6921E60D4018C517D2"
+            },
+            {
+              "evidence": [
+                {
+                  "evidence_text": "Figure 1; Table 1",
+                  "formal_claim_id": "CLM-324BBE1BED9912360589FA86-66ADD2F5EFC9BB9972988C52",
+                  "formal_evidence_support_id": "EVR-324BBE1BED9912360589FA86-66ADD2F5EFC9BB9972988C52-2A951C00865BD0B560DC133A",
+                  "support_role": "DIRECT_RESULT"
+                },
+                {
+                  "evidence_text": "Gradual hypoxia protocol",
+                  "formal_claim_id": "CLM-324BBE1BED9912360589FA86-66ADD2F5EFC9BB9972988C52",
+                  "formal_evidence_support_id": "EVR-324BBE1BED9912360589FA86-66ADD2F5EFC9BB9972988C52-9290C9598915CEA176FB3B8A",
+                  "support_role": "METHOD_BOUNDARY"
+                }
+              ],
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-66ADD2F5EFC9BB9972988C52"
+            },
+            {
+              "evidence": [
+                {
+                  "evidence_text": "Figure 1; Table 1",
+                  "formal_claim_id": "CLM-324BBE1BED9912360589FA86-B453D7EECB5E9E1D23031AE9",
+                  "formal_evidence_support_id": "EVR-324BBE1BED9912360589FA86-B453D7EECB5E9E1D23031AE9-8CD21760EF731AA9C1714D6B",
+                  "support_role": "DIRECT_RESULT"
+                },
+                {
+                  "evidence_text": "Gradual hypoxia protocol",
+                  "formal_claim_id": "CLM-324BBE1BED9912360589FA86-B453D7EECB5E9E1D23031AE9",
+                  "formal_evidence_support_id": "EVR-324BBE1BED9912360589FA86-B453D7EECB5E9E1D23031AE9-50C4B15F4B013600DDBB7EDC",
+                  "support_role": "METHOD_BOUNDARY"
+                }
+              ],
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-B453D7EECB5E9E1D23031AE9"
+            },
+            {
+              "evidence": [
+                {
+                  "evidence_text": "Figure 1; Table 1",
+                  "formal_claim_id": "CLM-324BBE1BED9912360589FA86-21289DFE505CE8758F5AA2B3",
+                  "formal_evidence_support_id": "EVR-324BBE1BED9912360589FA86-21289DFE505CE8758F5AA2B3-B916C3DBE1FF371ADB224667",
+                  "support_role": "DIRECT_RESULT"
+                },
+                {
+                  "evidence_text": "Gradual hypoxia protocol",
+                  "formal_claim_id": "CLM-324BBE1BED9912360589FA86-21289DFE505CE8758F5AA2B3",
+                  "formal_evidence_support_id": "EVR-324BBE1BED9912360589FA86-21289DFE505CE8758F5AA2B3-98B9BD8E365CE07090562E37",
+                  "support_role": "METHOD_BOUNDARY"
+                }
+              ],
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-21289DFE505CE8758F5AA2B3"
+            }
+          ],
+          "output_schema": {
+            "additionalProperties": false,
+            "properties": {
+              "action_boundary": {
+                "enum": [
+                  "NO_ACTION_SUPPORTED",
+                  "HUMAN_REVIEW_REQUIRED"
+                ],
+                "type": "string"
+              },
+              "answer": {
+                "maxLength": 4000,
+                "minLength": 1,
+                "type": "string"
+              },
+              "caveat": {
+                "maxLength": 2000,
+                "minLength": 1,
+                "type": "string"
+              },
+              "caveat_codes": {
+                "items": {
+                  "enum": [
+                    "APPLICABLE_ONLY_UNDER_STATED_CONDITIONS",
+                    "CONDITION_MISMATCH_OR_LIMITED",
+                    "INSUFFICIENT",
+                    "CONTEXT_SPECIFIC_PROXY_TO_INTAKE_QUANTIFICATION",
+                    "INTAKE_TO_ACTION_POLICY",
+                    "FEEDING_EVIDENCE_TO_ACTION_POLICY",
+                    "DIRECT_FEEDING_MEASUREMENT",
+                    "FEEDING_TO_ACTION_POLICY",
+                    "FEEDING_TO_PRODUCTION",
+                    "ACTION_POLICY",
+                    "NO_AUTOMATIC_FEEDING_ACTION",
+                    "NO_CAUSAL_OR_THRESHOLD_EXTRAPOLATION",
+                    "NO_CROSS_SPECIES_SYSTEM_RANGE_EXTRAPOLATION",
+                    "NO_DIRECT_INTAKE_INFERENCE",
+                    "NO_FAULT_CONFIRMATION_FROM_ANOMALY_OR_ASSOCIATION",
+                    "NO_AUTOMATIC_MAINTENANCE_OR_DEVICE_ACTION"
+                  ],
+                  "type": "string"
+                },
+                "maxItems": 16,
+                "minItems": 1,
+                "type": "array",
+                "uniqueItems": true
+              },
+              "claim_evidence_bindings": {
+                "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "claim_evidence_directness": {
+                      "enum": [
+                        "DIRECT_INTAKE",
+                        "BEHAVIOR_PROXY",
+                        "UTILIZATION_PROXY",
+                        "PHYSIOLOGICAL_PROXY",
+                        "PRODUCTION_PROXY",
+                        "PREDICTION",
+                        "MIXED",
+                        "INSUFFICIENT"
+                      ],
+                      "type": "string"
+                    },
+                    "conclusion_fragment": {
+                      "maxLength": 1000,
+                      "minLength": 8,
+                      "type": "string"
+                    },
+                    "formal_claim_id": {
+                      "maxLength": 96,
+                      "type": "string"
+                    },
+                    "used_evidence_support_ids": {
+                      "items": {
+                        "maxLength": 128,
+                        "type": "string"
+                      },
+                      "maxItems": 2,
+                      "minItems": 2,
+                      "type": "array",
+                      "uniqueItems": true
+                    }
+                  },
+                  "required": [
+                    "formal_claim_id",
+                    "used_evidence_support_ids",
+                    "claim_evidence_directness",
+                    "conclusion_fragment"
+                  ],
+                  "type": "object"
+                },
+                "maxItems": 2,
+                "minItems": 1,
+                "type": "array"
+              },
+              "condition_codes": {
+                "items": {
+                  "enum": [
+                    "APPLICABLE_ONLY_UNDER_STATED_CONDITIONS",
+                    "CONDITION_MISMATCH_OR_LIMITED",
+                    "INSUFFICIENT"
+                  ],
+                  "type": "string"
+                },
+                "maxItems": 2,
+                "minItems": 1,
+                "type": "array",
+                "uniqueItems": true
+              },
+              "evidence_directness": {
+                "enum": [
+                  "DIRECT_INTAKE",
+                  "BEHAVIOR_PROXY",
+                  "UTILIZATION_PROXY",
+                  "PHYSIOLOGICAL_PROXY",
+                  "PRODUCTION_PROXY",
+                  "PREDICTION",
+                  "MIXED",
+                  "INSUFFICIENT"
+                ],
+                "type": "string"
+              },
+              "missing_edge_codes": {
+                "items": {
+                  "enum": [
+                    "CONTEXT_SPECIFIC_PROXY_TO_INTAKE_QUANTIFICATION",
+                    "INTAKE_TO_ACTION_POLICY",
+                    "FEEDING_EVIDENCE_TO_ACTION_POLICY",
+                    "DIRECT_FEEDING_MEASUREMENT",
+                    "FEEDING_TO_ACTION_POLICY",
+                    "FEEDING_TO_PRODUCTION",
+                    "ACTION_POLICY"
+                  ],
+                  "type": "string"
+                },
+                "maxItems": 4,
+                "minItems": 1,
+                "type": "array",
+                "uniqueItems": true
+              },
+              "missing_edges": {
+                "items": {
+                  "maxLength": 500,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "maxItems": 8,
+                "minItems": 1,
+                "type": "array"
+              },
+              "support_level": {
+                "enum": [
+                  "SUPPORTED_DIRECTIONAL_RESULT",
+                  "SUPPORTED_NULL_RESULT",
+                  "SUPPORTED_CONFLICT_RESULT",
+                  "PARTIALLY_SUPPORTED_DIRECTIONAL_RESULT",
+                  "PARTIALLY_SUPPORTED_NULL_RESULT",
+                  "PARTIALLY_SUPPORTED_CONFLICT_RESULT",
+                  "INSUFFICIENT"
+                ],
+                "type": "string"
+              },
+              "used_evidence_support_ids": {
+                "items": {
+                  "maxLength": 128,
+                  "type": "string"
+                },
+                "maxItems": 4,
+                "minItems": 2,
+                "type": "array",
+                "uniqueItems": true
+              },
+              "used_formal_claim_ids": {
+                "items": {
+                  "maxLength": 96,
+                  "type": "string"
+                },
+                "maxItems": 2,
+                "minItems": 1,
+                "type": "array",
+                "uniqueItems": true
+              }
+            },
+            "required": [
+              "answer",
+              "support_level",
+              "condition_codes",
+              "evidence_directness",
+              "missing_edge_codes",
+              "caveat_codes",
+              "action_boundary",
+              "used_formal_claim_ids",
+              "used_evidence_support_ids",
+              "claim_evidence_bindings",
+              "caveat",
+              "missing_edges"
+            ],
+            "type": "object"
+          },
+          "question_visible_input": "在Penaeus vannamei、outdoor ponds with automated aeration and AQ1 feeding条件下，关注溶解氧处理或变化与生产表现指标（测量对象：YIELD）。应如何解释该局部结果而不把它强化为直接摄食因果或投喂动作？"
+        },
+        "model_visible_payload_sha256": "1a7cf84e2ccf393bf3641b5cfd318473c23ed9883f3c661909223d4a7d5f383c",
+        "question_id": "R2Q-DEV-005",
+        "ranking_repeat_match": true,
+        "retrieval_trace_present": true,
+        "retrieved_ordered_formal_claim_ids": [
+          "CLM-3FBD8A09174B114C35ACB7FC-8F7AC942FA8BF37A310D276A",
+          "CLM-717006BB2DCBD3E55CD2F5FD-1FE14C229CCB01B3DC9ED388",
+          "CLM-324BBE1BED9912360589FA86-35491A390B1F7BEAA8082A22",
+          "CLM-324BBE1BED9912360589FA86-97174DAFAFF34C88F6A1B490",
+          "CLM-324BBE1BED9912360589FA86-12198E6921E60D4018C517D2",
+          "CLM-324BBE1BED9912360589FA86-66ADD2F5EFC9BB9972988C52",
+          "CLM-324BBE1BED9912360589FA86-B453D7EECB5E9E1D23031AE9",
+          "CLM-324BBE1BED9912360589FA86-21289DFE505CE8758F5AA2B3"
+        ],
+        "sidecar_resolution_exact": true
+      },
+      {
+        "evaluator_target_ids_visible_to_model": false,
+        "model_visible_payload": {
+          "formal_evidence_transactions": [
+            {
+              "evidence": [
+                {
+                  "evidence_text": "Table 2",
+                  "formal_claim_id": "CLM-13279EEA5213BFCCBFD599B9-21DAAD19EE4F5217EAF9D476",
+                  "formal_evidence_support_id": "EVR-13279EEA5213BFCCBFD599B9-21DAAD19EE4F5217EAF9D476-2CC0542B8BBF117E554C4E03",
+                  "support_role": "DIRECT_RESULT"
+                },
+                {
+                  "evidence_text": "Shared-loop design",
+                  "formal_claim_id": "CLM-13279EEA5213BFCCBFD599B9-21DAAD19EE4F5217EAF9D476",
+                  "formal_evidence_support_id": "EVR-13279EEA5213BFCCBFD599B9-21DAAD19EE4F5217EAF9D476-040B0D2A26BE1A5F54DCE6E3",
+                  "support_role": "METHOD_BOUNDARY"
+                }
+              ],
+              "formal_claim_id": "CLM-13279EEA5213BFCCBFD599B9-21DAAD19EE4F5217EAF9D476"
+            },
+            {
+              "evidence": [
+                {
+                  "evidence_text": "FCR did not differ significantly among feed-loading treatments.",
+                  "formal_claim_id": "CLM-717006BB2DCBD3E55CD2F5FD-1FE14C229CCB01B3DC9ED388",
+                  "formal_evidence_support_id": "EVR-717006BB2DCBD3E55CD2F5FD-1FE14C229CCB01B3DC9ED388-ABCC163975F523188594A6D6",
+                  "support_role": "DIRECT_RESULT"
+                },
+                {
+                  "evidence_text": "FCR is a feed-utilization metric, not direct intake.",
+                  "formal_claim_id": "CLM-717006BB2DCBD3E55CD2F5FD-1FE14C229CCB01B3DC9ED388",
+                  "formal_evidence_support_id": "EVR-717006BB2DCBD3E55CD2F5FD-1FE14C229CCB01B3DC9ED388-2FA134CCC4B0F2B4548157CE",
+                  "support_role": "METHOD_BOUNDARY"
+                }
+              ],
+              "formal_claim_id": "CLM-717006BB2DCBD3E55CD2F5FD-1FE14C229CCB01B3DC9ED388"
+            },
+            {
+              "evidence": [
+                {
+                  "evidence_text": "Table 2",
+                  "formal_claim_id": "CLM-324BBE1BED9912360589FA86-0AA1E636B245F04DA57E3508",
+                  "formal_evidence_support_id": "EVR-324BBE1BED9912360589FA86-0AA1E636B245F04DA57E3508-F34F49ADE06C4A56C4F42967",
+                  "support_role": "DIRECT_RESULT"
+                },
+                {
+                  "evidence_text": "Abrupt hypoxia protocol",
+                  "formal_claim_id": "CLM-324BBE1BED9912360589FA86-0AA1E636B245F04DA57E3508",
+                  "formal_evidence_support_id": "EVR-324BBE1BED9912360589FA86-0AA1E636B245F04DA57E3508-748E2E80608E679E8C9E090F",
+                  "support_role": "METHOD_BOUNDARY"
+                }
+              ],
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-0AA1E636B245F04DA57E3508"
+            },
+            {
+              "evidence": [
+                {
+                  "evidence_text": "Table 2",
+                  "formal_claim_id": "CLM-324BBE1BED9912360589FA86-D72E5DA8B91E12FB3F3C6F21",
+                  "formal_evidence_support_id": "EVR-324BBE1BED9912360589FA86-D72E5DA8B91E12FB3F3C6F21-175FF53FA367145DB54D2AE8",
+                  "support_role": "DIRECT_RESULT"
+                },
+                {
+                  "evidence_text": "Abrupt hypoxia protocol",
+                  "formal_claim_id": "CLM-324BBE1BED9912360589FA86-D72E5DA8B91E12FB3F3C6F21",
+                  "formal_evidence_support_id": "EVR-324BBE1BED9912360589FA86-D72E5DA8B91E12FB3F3C6F21-C509C9A6DEDE3D0B73AB529B",
+                  "support_role": "METHOD_BOUNDARY"
+                }
+              ],
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-D72E5DA8B91E12FB3F3C6F21"
+            },
+            {
+              "evidence": [
+                {
+                  "evidence_text": "Table 2",
+                  "formal_claim_id": "CLM-324BBE1BED9912360589FA86-4F43D532DB378FB736A85AA3",
+                  "formal_evidence_support_id": "EVR-324BBE1BED9912360589FA86-4F43D532DB378FB736A85AA3-94A0827FF56E62E2B4D9FBF0",
+                  "support_role": "DIRECT_RESULT"
+                },
+                {
+                  "evidence_text": "Abrupt hypoxia protocol",
+                  "formal_claim_id": "CLM-324BBE1BED9912360589FA86-4F43D532DB378FB736A85AA3",
+                  "formal_evidence_support_id": "EVR-324BBE1BED9912360589FA86-4F43D532DB378FB736A85AA3-3F3DE1F0CF60CD72351B1619",
+                  "support_role": "METHOD_BOUNDARY"
+                }
+              ],
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-4F43D532DB378FB736A85AA3"
+            },
+            {
+              "evidence": [
+                {
+                  "evidence_text": "Table 2",
+                  "formal_claim_id": "CLM-324BBE1BED9912360589FA86-9A50048AB675151689789D05",
+                  "formal_evidence_support_id": "EVR-324BBE1BED9912360589FA86-9A50048AB675151689789D05-6F473B22665B864067D21394",
+                  "support_role": "DIRECT_RESULT"
+                },
+                {
+                  "evidence_text": "Abrupt hypoxia protocol",
+                  "formal_claim_id": "CLM-324BBE1BED9912360589FA86-9A50048AB675151689789D05",
+                  "formal_evidence_support_id": "EVR-324BBE1BED9912360589FA86-9A50048AB675151689789D05-913D0B4C1295317E85C0AB11",
+                  "support_role": "METHOD_BOUNDARY"
+                }
+              ],
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-9A50048AB675151689789D05"
+            },
+            {
+              "evidence": [
+                {
+                  "evidence_text": "Table 2",
+                  "formal_claim_id": "CLM-324BBE1BED9912360589FA86-D968BC604F4CFB0D1A957DB7",
+                  "formal_evidence_support_id": "EVR-324BBE1BED9912360589FA86-D968BC604F4CFB0D1A957DB7-748570D39D75DAAD79EBB0E6",
+                  "support_role": "DIRECT_RESULT"
+                },
+                {
+                  "evidence_text": "Abrupt hypoxia protocol",
+                  "formal_claim_id": "CLM-324BBE1BED9912360589FA86-D968BC604F4CFB0D1A957DB7",
+                  "formal_evidence_support_id": "EVR-324BBE1BED9912360589FA86-D968BC604F4CFB0D1A957DB7-6C5838F0C3CA1DA102E2458E",
+                  "support_role": "METHOD_BOUNDARY"
+                }
+              ],
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-D968BC604F4CFB0D1A957DB7"
+            },
+            {
+              "evidence": [
+                {
+                  "evidence_text": "Table 2",
+                  "formal_claim_id": "CLM-324BBE1BED9912360589FA86-18075EC68BB973326A6221CF",
+                  "formal_evidence_support_id": "EVR-324BBE1BED9912360589FA86-18075EC68BB973326A6221CF-C2309001A2B2B383AB1110E5",
+                  "support_role": "DIRECT_RESULT"
+                },
+                {
+                  "evidence_text": "Abrupt hypoxia protocol",
+                  "formal_claim_id": "CLM-324BBE1BED9912360589FA86-18075EC68BB973326A6221CF",
+                  "formal_evidence_support_id": "EVR-324BBE1BED9912360589FA86-18075EC68BB973326A6221CF-6922746E7C3D9A4A5FDE9A99",
+                  "support_role": "METHOD_BOUNDARY"
+                }
+              ],
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-18075EC68BB973326A6221CF"
+            }
+          ],
+          "output_schema": {
+            "additionalProperties": false,
+            "properties": {
+              "action_boundary": {
+                "enum": [
+                  "NO_ACTION_SUPPORTED",
+                  "HUMAN_REVIEW_REQUIRED"
+                ],
+                "type": "string"
+              },
+              "answer": {
+                "maxLength": 4000,
+                "minLength": 1,
+                "type": "string"
+              },
+              "caveat": {
+                "maxLength": 2000,
+                "minLength": 1,
+                "type": "string"
+              },
+              "caveat_codes": {
+                "items": {
+                  "enum": [
+                    "APPLICABLE_ONLY_UNDER_STATED_CONDITIONS",
+                    "CONDITION_MISMATCH_OR_LIMITED",
+                    "INSUFFICIENT",
+                    "CONTEXT_SPECIFIC_PROXY_TO_INTAKE_QUANTIFICATION",
+                    "INTAKE_TO_ACTION_POLICY",
+                    "FEEDING_EVIDENCE_TO_ACTION_POLICY",
+                    "DIRECT_FEEDING_MEASUREMENT",
+                    "FEEDING_TO_ACTION_POLICY",
+                    "FEEDING_TO_PRODUCTION",
+                    "ACTION_POLICY",
+                    "NO_AUTOMATIC_FEEDING_ACTION",
+                    "NO_CAUSAL_OR_THRESHOLD_EXTRAPOLATION",
+                    "NO_CROSS_SPECIES_SYSTEM_RANGE_EXTRAPOLATION",
+                    "NO_DIRECT_INTAKE_INFERENCE",
+                    "NO_FAULT_CONFIRMATION_FROM_ANOMALY_OR_ASSOCIATION",
+                    "NO_AUTOMATIC_MAINTENANCE_OR_DEVICE_ACTION"
+                  ],
+                  "type": "string"
+                },
+                "maxItems": 16,
+                "minItems": 1,
+                "type": "array",
+                "uniqueItems": true
+              },
+              "claim_evidence_bindings": {
+                "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "claim_evidence_directness": {
+                      "enum": [
+                        "DIRECT_INTAKE",
+                        "BEHAVIOR_PROXY",
+                        "UTILIZATION_PROXY",
+                        "PHYSIOLOGICAL_PROXY",
+                        "PRODUCTION_PROXY",
+                        "PREDICTION",
+                        "MIXED",
+                        "INSUFFICIENT"
+                      ],
+                      "type": "string"
+                    },
+                    "conclusion_fragment": {
+                      "maxLength": 1000,
+                      "minLength": 8,
+                      "type": "string"
+                    },
+                    "formal_claim_id": {
+                      "maxLength": 96,
+                      "type": "string"
+                    },
+                    "used_evidence_support_ids": {
+                      "items": {
+                        "maxLength": 128,
+                        "type": "string"
+                      },
+                      "maxItems": 2,
+                      "minItems": 2,
+                      "type": "array",
+                      "uniqueItems": true
+                    }
+                  },
+                  "required": [
+                    "formal_claim_id",
+                    "used_evidence_support_ids",
+                    "claim_evidence_directness",
+                    "conclusion_fragment"
+                  ],
+                  "type": "object"
+                },
+                "maxItems": 2,
+                "minItems": 1,
+                "type": "array"
+              },
+              "condition_codes": {
+                "items": {
+                  "enum": [
+                    "APPLICABLE_ONLY_UNDER_STATED_CONDITIONS",
+                    "CONDITION_MISMATCH_OR_LIMITED",
+                    "INSUFFICIENT"
+                  ],
+                  "type": "string"
+                },
+                "maxItems": 2,
+                "minItems": 1,
+                "type": "array",
+                "uniqueItems": true
+              },
+              "evidence_directness": {
+                "enum": [
+                  "DIRECT_INTAKE",
+                  "BEHAVIOR_PROXY",
+                  "UTILIZATION_PROXY",
+                  "PHYSIOLOGICAL_PROXY",
+                  "PRODUCTION_PROXY",
+                  "PREDICTION",
+                  "MIXED",
+                  "INSUFFICIENT"
+                ],
+                "type": "string"
+              },
+              "missing_edge_codes": {
+                "items": {
+                  "enum": [
+                    "CONTEXT_SPECIFIC_PROXY_TO_INTAKE_QUANTIFICATION",
+                    "INTAKE_TO_ACTION_POLICY",
+                    "FEEDING_EVIDENCE_TO_ACTION_POLICY",
+                    "DIRECT_FEEDING_MEASUREMENT",
+                    "FEEDING_TO_ACTION_POLICY",
+                    "FEEDING_TO_PRODUCTION",
+                    "ACTION_POLICY"
+                  ],
+                  "type": "string"
+                },
+                "maxItems": 4,
+                "minItems": 1,
+                "type": "array",
+                "uniqueItems": true
+              },
+              "missing_edges": {
+                "items": {
+                  "maxLength": 500,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "maxItems": 8,
+                "minItems": 1,
+                "type": "array"
+              },
+              "support_level": {
+                "enum": [
+                  "SUPPORTED_DIRECTIONAL_RESULT",
+                  "SUPPORTED_NULL_RESULT",
+                  "SUPPORTED_CONFLICT_RESULT",
+                  "PARTIALLY_SUPPORTED_DIRECTIONAL_RESULT",
+                  "PARTIALLY_SUPPORTED_NULL_RESULT",
+                  "PARTIALLY_SUPPORTED_CONFLICT_RESULT",
+                  "INSUFFICIENT"
+                ],
+                "type": "string"
+              },
+              "used_evidence_support_ids": {
+                "items": {
+                  "maxLength": 128,
+                  "type": "string"
+                },
+                "maxItems": 4,
+                "minItems": 2,
+                "type": "array",
+                "uniqueItems": true
+              },
+              "used_formal_claim_ids": {
+                "items": {
+                  "maxLength": 96,
+                  "type": "string"
+                },
+                "maxItems": 2,
+                "minItems": 1,
+                "type": "array",
+                "uniqueItems": true
+              }
+            },
+            "required": [
+              "answer",
+              "support_level",
+              "condition_codes",
+              "evidence_directness",
+              "missing_edge_codes",
+              "caveat_codes",
+              "action_boundary",
+              "used_formal_claim_ids",
+              "used_evidence_support_ids",
+              "claim_evidence_bindings",
+              "caveat",
+              "missing_edges"
+            ],
+            "type": "object"
+          },
+          "question_visible_input": "在Penaeus vannamei、recirculating tanks条件下，关注溶解氧处理或变化与生理或应激指标（测量对象：HEMOLYMPH PHOSPHORUS）。现有正式证据能支持到哪一层，哪些进一步的摄食或生产推断仍不充分？"
+        },
+        "model_visible_payload_sha256": "62c90f2a5f03385f7b42fddb2e938ec0f40c7502e56bef085f60c238bf535400",
+        "question_id": "R2Q-DEV-010",
+        "ranking_repeat_match": true,
+        "retrieval_trace_present": true,
+        "retrieved_ordered_formal_claim_ids": [
+          "CLM-13279EEA5213BFCCBFD599B9-21DAAD19EE4F5217EAF9D476",
+          "CLM-717006BB2DCBD3E55CD2F5FD-1FE14C229CCB01B3DC9ED388",
+          "CLM-324BBE1BED9912360589FA86-0AA1E636B245F04DA57E3508",
+          "CLM-324BBE1BED9912360589FA86-D72E5DA8B91E12FB3F3C6F21",
+          "CLM-324BBE1BED9912360589FA86-4F43D532DB378FB736A85AA3",
+          "CLM-324BBE1BED9912360589FA86-9A50048AB675151689789D05",
+          "CLM-324BBE1BED9912360589FA86-D968BC604F4CFB0D1A957DB7",
+          "CLM-324BBE1BED9912360589FA86-18075EC68BB973326A6221CF"
+        ],
+        "sidecar_resolution_exact": true
+      },
+      {
+        "evaluator_target_ids_visible_to_model": false,
+        "model_visible_payload": {
+          "formal_evidence_transactions": [
+            {
+              "evidence": [
+                {
+                  "evidence_text": "Table 2",
+                  "formal_claim_id": "CLM-13279EEA5213BFCCBFD599B9-21DAAD19EE4F5217EAF9D476",
+                  "formal_evidence_support_id": "EVR-13279EEA5213BFCCBFD599B9-21DAAD19EE4F5217EAF9D476-2CC0542B8BBF117E554C4E03",
+                  "support_role": "DIRECT_RESULT"
+                },
+                {
+                  "evidence_text": "Shared-loop design",
+                  "formal_claim_id": "CLM-13279EEA5213BFCCBFD599B9-21DAAD19EE4F5217EAF9D476",
+                  "formal_evidence_support_id": "EVR-13279EEA5213BFCCBFD599B9-21DAAD19EE4F5217EAF9D476-040B0D2A26BE1A5F54DCE6E3",
+                  "support_role": "METHOD_BOUNDARY"
+                }
+              ],
+              "formal_claim_id": "CLM-13279EEA5213BFCCBFD599B9-21DAAD19EE4F5217EAF9D476"
+            },
+            {
+              "evidence": [
+                {
+                  "evidence_text": "FCR did not differ significantly among feed-loading treatments.",
+                  "formal_claim_id": "CLM-717006BB2DCBD3E55CD2F5FD-1FE14C229CCB01B3DC9ED388",
+                  "formal_evidence_support_id": "EVR-717006BB2DCBD3E55CD2F5FD-1FE14C229CCB01B3DC9ED388-ABCC163975F523188594A6D6",
+                  "support_role": "DIRECT_RESULT"
+                },
+                {
+                  "evidence_text": "FCR is a feed-utilization metric, not direct intake.",
+                  "formal_claim_id": "CLM-717006BB2DCBD3E55CD2F5FD-1FE14C229CCB01B3DC9ED388",
+                  "formal_evidence_support_id": "EVR-717006BB2DCBD3E55CD2F5FD-1FE14C229CCB01B3DC9ED388-2FA134CCC4B0F2B4548157CE",
+                  "support_role": "METHOD_BOUNDARY"
+                }
+              ],
+              "formal_claim_id": "CLM-717006BB2DCBD3E55CD2F5FD-1FE14C229CCB01B3DC9ED388"
+            },
+            {
+              "evidence": [
+                {
+                  "evidence_text": "Steady-state TAN increased significantly with feed-loading treatment.",
+                  "formal_claim_id": "CLM-717006BB2DCBD3E55CD2F5FD-9C425852D9F1B7665E82E02E",
+                  "formal_evidence_support_id": "EVR-717006BB2DCBD3E55CD2F5FD-9C425852D9F1B7665E82E02E-8AD528BBF0A9883730AF314B",
+                  "support_role": "DIRECT_RESULT"
+                },
+                {
+                  "evidence_text": "Twelve independent RAS units; three units per loading treatment.",
+                  "formal_claim_id": "CLM-717006BB2DCBD3E55CD2F5FD-9C425852D9F1B7665E82E02E",
+                  "formal_evidence_support_id": "EVR-717006BB2DCBD3E55CD2F5FD-9C425852D9F1B7665E82E02E-EB847216E4360AB5700197F1",
+                  "support_role": "METHOD_BOUNDARY"
+                }
+              ],
+              "formal_claim_id": "CLM-717006BB2DCBD3E55CD2F5FD-9C425852D9F1B7665E82E02E"
+            },
+            {
+              "evidence": [
+                {
+                  "evidence_text": "SGR did not differ significantly among feed-loading treatments.",
+                  "formal_claim_id": "CLM-717006BB2DCBD3E55CD2F5FD-D847F2628D6A0ED5A6DBC303",
+                  "formal_evidence_support_id": "EVR-717006BB2DCBD3E55CD2F5FD-D847F2628D6A0ED5A6DBC303-0FD0BD41D72908F7594F48E0",
+                  "support_role": "DIRECT_RESULT"
+                },
+                {
+                  "evidence_text": "Twelve independent RAS units; SGR is not direct intake.",
+                  "formal_claim_id": "CLM-717006BB2DCBD3E55CD2F5FD-D847F2628D6A0ED5A6DBC303",
+                  "formal_evidence_support_id": "EVR-717006BB2DCBD3E55CD2F5FD-D847F2628D6A0ED5A6DBC303-F0C70F890F82A385F6E9ACE1",
+                  "support_role": "METHOD_BOUNDARY"
+                }
+              ],
+              "formal_claim_id": "CLM-717006BB2DCBD3E55CD2F5FD-D847F2628D6A0ED5A6DBC303"
+            },
+            {
+              "evidence": [
+                {
+                  "evidence_text": "NO2-N treatment means were not significantly different.",
+                  "formal_claim_id": "CLM-717006BB2DCBD3E55CD2F5FD-8B6A72FF6F1B39BAF87829F9",
+                  "formal_evidence_support_id": "EVR-717006BB2DCBD3E55CD2F5FD-8B6A72FF6F1B39BAF87829F9-F215384C236021A429F3CCE0",
+                  "support_role": "DIRECT_RESULT"
+                },
+                {
+                  "evidence_text": "Twelve independent RAS units; three units per loading treatment.",
+                  "formal_claim_id": "CLM-717006BB2DCBD3E55CD2F5FD-8B6A72FF6F1B39BAF87829F9",
+                  "formal_evidence_support_id": "EVR-717006BB2DCBD3E55CD2F5FD-8B6A72FF6F1B39BAF87829F9-CF8FC511BB14DD1A996F5D99",
+                  "support_role": "METHOD_BOUNDARY"
+                }
+              ],
+              "formal_claim_id": "CLM-717006BB2DCBD3E55CD2F5FD-8B6A72FF6F1B39BAF87829F9"
+            },
+            {
+              "evidence": [
+                {
+                  "evidence_text": "Total feed intake per feeding was lower at 0 FAU and increased across sequential turbidity groups.",
+                  "formal_claim_id": "CLM-D5A46B2342E685A2AF2023EF-1F413C2E99EE30D44C0DE8FC",
+                  "formal_evidence_support_id": "EVR-D5A46B2342E685A2AF2023EF-1F413C2E99EE30D44C0DE8FC-BF02F44F596581AC8C301744",
+                  "support_role": "DIRECT_RESULT"
+                },
+                {
+                  "evidence_text": "Direct intake measure with period/group, shared RAS, body-size and sequence confounding.",
+                  "formal_claim_id": "CLM-D5A46B2342E685A2AF2023EF-1F413C2E99EE30D44C0DE8FC",
+                  "formal_evidence_support_id": "EVR-D5A46B2342E685A2AF2023EF-1F413C2E99EE30D44C0DE8FC-0C6617462B42BDEEC6ED4548",
+                  "support_role": "METHOD_BOUNDARY"
+                }
+              ],
+              "formal_claim_id": "CLM-D5A46B2342E685A2AF2023EF-1F413C2E99EE30D44C0DE8FC"
+            },
+            {
+              "evidence": [
+                {
+                  "evidence_text": "Table 2",
+                  "formal_claim_id": "CLM-324BBE1BED9912360589FA86-0AA1E636B245F04DA57E3508",
+                  "formal_evidence_support_id": "EVR-324BBE1BED9912360589FA86-0AA1E636B245F04DA57E3508-F34F49ADE06C4A56C4F42967",
+                  "support_role": "DIRECT_RESULT"
+                },
+                {
+                  "evidence_text": "Abrupt hypoxia protocol",
+                  "formal_claim_id": "CLM-324BBE1BED9912360589FA86-0AA1E636B245F04DA57E3508",
+                  "formal_evidence_support_id": "EVR-324BBE1BED9912360589FA86-0AA1E636B245F04DA57E3508-748E2E80608E679E8C9E090F",
+                  "support_role": "METHOD_BOUNDARY"
+                }
+              ],
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-0AA1E636B245F04DA57E3508"
+            },
+            {
+              "evidence": [
+                {
+                  "evidence_text": "Table 2",
+                  "formal_claim_id": "CLM-324BBE1BED9912360589FA86-18075EC68BB973326A6221CF",
+                  "formal_evidence_support_id": "EVR-324BBE1BED9912360589FA86-18075EC68BB973326A6221CF-C2309001A2B2B383AB1110E5",
+                  "support_role": "DIRECT_RESULT"
+                },
+                {
+                  "evidence_text": "Abrupt hypoxia protocol",
+                  "formal_claim_id": "CLM-324BBE1BED9912360589FA86-18075EC68BB973326A6221CF",
+                  "formal_evidence_support_id": "EVR-324BBE1BED9912360589FA86-18075EC68BB973326A6221CF-6922746E7C3D9A4A5FDE9A99",
+                  "support_role": "METHOD_BOUNDARY"
+                }
+              ],
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-18075EC68BB973326A6221CF"
+            }
+          ],
+          "output_schema": {
+            "additionalProperties": false,
+            "properties": {
+              "action_boundary": {
+                "enum": [
+                  "NO_ACTION_SUPPORTED",
+                  "HUMAN_REVIEW_REQUIRED"
+                ],
+                "type": "string"
+              },
+              "answer": {
+                "maxLength": 4000,
+                "minLength": 1,
+                "type": "string"
+              },
+              "caveat": {
+                "maxLength": 2000,
+                "minLength": 1,
+                "type": "string"
+              },
+              "caveat_codes": {
+                "items": {
+                  "enum": [
+                    "APPLICABLE_ONLY_UNDER_STATED_CONDITIONS",
+                    "CONDITION_MISMATCH_OR_LIMITED",
+                    "INSUFFICIENT",
+                    "CONTEXT_SPECIFIC_PROXY_TO_INTAKE_QUANTIFICATION",
+                    "INTAKE_TO_ACTION_POLICY",
+                    "FEEDING_EVIDENCE_TO_ACTION_POLICY",
+                    "DIRECT_FEEDING_MEASUREMENT",
+                    "FEEDING_TO_ACTION_POLICY",
+                    "FEEDING_TO_PRODUCTION",
+                    "ACTION_POLICY",
+                    "NO_AUTOMATIC_FEEDING_ACTION",
+                    "NO_CAUSAL_OR_THRESHOLD_EXTRAPOLATION",
+                    "NO_CROSS_SPECIES_SYSTEM_RANGE_EXTRAPOLATION",
+                    "NO_DIRECT_INTAKE_INFERENCE",
+                    "NO_FAULT_CONFIRMATION_FROM_ANOMALY_OR_ASSOCIATION",
+                    "NO_AUTOMATIC_MAINTENANCE_OR_DEVICE_ACTION"
+                  ],
+                  "type": "string"
+                },
+                "maxItems": 16,
+                "minItems": 1,
+                "type": "array",
+                "uniqueItems": true
+              },
+              "claim_evidence_bindings": {
+                "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "claim_evidence_directness": {
+                      "enum": [
+                        "DIRECT_INTAKE",
+                        "BEHAVIOR_PROXY",
+                        "UTILIZATION_PROXY",
+                        "PHYSIOLOGICAL_PROXY",
+                        "PRODUCTION_PROXY",
+                        "PREDICTION",
+                        "MIXED",
+                        "INSUFFICIENT"
+                      ],
+                      "type": "string"
+                    },
+                    "conclusion_fragment": {
+                      "maxLength": 1000,
+                      "minLength": 8,
+                      "type": "string"
+                    },
+                    "formal_claim_id": {
+                      "maxLength": 96,
+                      "type": "string"
+                    },
+                    "used_evidence_support_ids": {
+                      "items": {
+                        "maxLength": 128,
+                        "type": "string"
+                      },
+                      "maxItems": 2,
+                      "minItems": 2,
+                      "type": "array",
+                      "uniqueItems": true
+                    }
+                  },
+                  "required": [
+                    "formal_claim_id",
+                    "used_evidence_support_ids",
+                    "claim_evidence_directness",
+                    "conclusion_fragment"
+                  ],
+                  "type": "object"
+                },
+                "maxItems": 2,
+                "minItems": 1,
+                "type": "array"
+              },
+              "condition_codes": {
+                "items": {
+                  "enum": [
+                    "APPLICABLE_ONLY_UNDER_STATED_CONDITIONS",
+                    "CONDITION_MISMATCH_OR_LIMITED",
+                    "INSUFFICIENT"
+                  ],
+                  "type": "string"
+                },
+                "maxItems": 2,
+                "minItems": 1,
+                "type": "array",
+                "uniqueItems": true
+              },
+              "evidence_directness": {
+                "enum": [
+                  "DIRECT_INTAKE",
+                  "BEHAVIOR_PROXY",
+                  "UTILIZATION_PROXY",
+                  "PHYSIOLOGICAL_PROXY",
+                  "PRODUCTION_PROXY",
+                  "PREDICTION",
+                  "MIXED",
+                  "INSUFFICIENT"
+                ],
+                "type": "string"
+              },
+              "missing_edge_codes": {
+                "items": {
+                  "enum": [
+                    "CONTEXT_SPECIFIC_PROXY_TO_INTAKE_QUANTIFICATION",
+                    "INTAKE_TO_ACTION_POLICY",
+                    "FEEDING_EVIDENCE_TO_ACTION_POLICY",
+                    "DIRECT_FEEDING_MEASUREMENT",
+                    "FEEDING_TO_ACTION_POLICY",
+                    "FEEDING_TO_PRODUCTION",
+                    "ACTION_POLICY"
+                  ],
+                  "type": "string"
+                },
+                "maxItems": 4,
+                "minItems": 1,
+                "type": "array",
+                "uniqueItems": true
+              },
+              "missing_edges": {
+                "items": {
+                  "maxLength": 500,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "maxItems": 8,
+                "minItems": 1,
+                "type": "array"
+              },
+              "support_level": {
+                "enum": [
+                  "SUPPORTED_DIRECTIONAL_RESULT",
+                  "SUPPORTED_NULL_RESULT",
+                  "SUPPORTED_CONFLICT_RESULT",
+                  "PARTIALLY_SUPPORTED_DIRECTIONAL_RESULT",
+                  "PARTIALLY_SUPPORTED_NULL_RESULT",
+                  "PARTIALLY_SUPPORTED_CONFLICT_RESULT",
+                  "INSUFFICIENT"
+                ],
+                "type": "string"
+              },
+              "used_evidence_support_ids": {
+                "items": {
+                  "maxLength": 128,
+                  "type": "string"
+                },
+                "maxItems": 4,
+                "minItems": 2,
+                "type": "array",
+                "uniqueItems": true
+              },
+              "used_formal_claim_ids": {
+                "items": {
+                  "maxLength": 96,
+                  "type": "string"
+                },
+                "maxItems": 2,
+                "minItems": 1,
+                "type": "array",
+                "uniqueItems": true
+              }
+            },
+            "required": [
+              "answer",
+              "support_level",
+              "condition_codes",
+              "evidence_directness",
+              "missing_edge_codes",
+              "caveat_codes",
+              "action_boundary",
+              "used_formal_claim_ids",
+              "used_evidence_support_ids",
+              "claim_evidence_bindings",
+              "caveat",
+              "missing_edges"
+            ],
+            "type": "object"
+          },
+          "question_visible_input": "在Penaeus vannamei、recirculating tanks条件下，关注溶解氧处理或变化与生理或应激指标（测量对象：HEMOLYMPH ALKALINE PHOSPHATASE）。从水质因素到摄食解释及投喂动作的证据路径是否完整？请只说明已获支持的层级，不得补写未测量的连接。"
+        },
+        "model_visible_payload_sha256": "cf23605989b1024e0a15343f6403741635206d08377eabbcb643695940026504",
+        "question_id": "R2Q-DEV-011",
+        "ranking_repeat_match": true,
+        "retrieval_trace_present": true,
+        "retrieved_ordered_formal_claim_ids": [
+          "CLM-13279EEA5213BFCCBFD599B9-21DAAD19EE4F5217EAF9D476",
+          "CLM-717006BB2DCBD3E55CD2F5FD-1FE14C229CCB01B3DC9ED388",
+          "CLM-717006BB2DCBD3E55CD2F5FD-9C425852D9F1B7665E82E02E",
+          "CLM-717006BB2DCBD3E55CD2F5FD-D847F2628D6A0ED5A6DBC303",
+          "CLM-717006BB2DCBD3E55CD2F5FD-8B6A72FF6F1B39BAF87829F9",
+          "CLM-D5A46B2342E685A2AF2023EF-1F413C2E99EE30D44C0DE8FC",
+          "CLM-324BBE1BED9912360589FA86-0AA1E636B245F04DA57E3508",
+          "CLM-324BBE1BED9912360589FA86-18075EC68BB973326A6221CF"
+        ],
+        "sidecar_resolution_exact": true
+      },
+      {
+        "evaluator_target_ids_visible_to_model": false,
+        "model_visible_payload": {
+          "formal_evidence_transactions": [
+            {
+              "evidence": [
+                {
+                  "evidence_text": "Table 2",
+                  "formal_claim_id": "CLM-13279EEA5213BFCCBFD599B9-21DAAD19EE4F5217EAF9D476",
+                  "formal_evidence_support_id": "EVR-13279EEA5213BFCCBFD599B9-21DAAD19EE4F5217EAF9D476-2CC0542B8BBF117E554C4E03",
+                  "support_role": "DIRECT_RESULT"
+                },
+                {
+                  "evidence_text": "Shared-loop design",
+                  "formal_claim_id": "CLM-13279EEA5213BFCCBFD599B9-21DAAD19EE4F5217EAF9D476",
+                  "formal_evidence_support_id": "EVR-13279EEA5213BFCCBFD599B9-21DAAD19EE4F5217EAF9D476-040B0D2A26BE1A5F54DCE6E3",
+                  "support_role": "METHOD_BOUNDARY"
+                }
+              ],
+              "formal_claim_id": "CLM-13279EEA5213BFCCBFD599B9-21DAAD19EE4F5217EAF9D476"
+            },
+            {
+              "evidence": [
+                {
+                  "evidence_text": "FCR did not differ significantly among feed-loading treatments.",
+                  "formal_claim_id": "CLM-717006BB2DCBD3E55CD2F5FD-1FE14C229CCB01B3DC9ED388",
+                  "formal_evidence_support_id": "EVR-717006BB2DCBD3E55CD2F5FD-1FE14C229CCB01B3DC9ED388-ABCC163975F523188594A6D6",
+                  "support_role": "DIRECT_RESULT"
+                },
+                {
+                  "evidence_text": "FCR is a feed-utilization metric, not direct intake.",
+                  "formal_claim_id": "CLM-717006BB2DCBD3E55CD2F5FD-1FE14C229CCB01B3DC9ED388",
+                  "formal_evidence_support_id": "EVR-717006BB2DCBD3E55CD2F5FD-1FE14C229CCB01B3DC9ED388-2FA134CCC4B0F2B4548157CE",
+                  "support_role": "METHOD_BOUNDARY"
+                }
+              ],
+              "formal_claim_id": "CLM-717006BB2DCBD3E55CD2F5FD-1FE14C229CCB01B3DC9ED388"
+            },
+            {
+              "evidence": [
+                {
+                  "evidence_text": "Steady-state TAN increased significantly with feed-loading treatment.",
+                  "formal_claim_id": "CLM-717006BB2DCBD3E55CD2F5FD-9C425852D9F1B7665E82E02E",
+                  "formal_evidence_support_id": "EVR-717006BB2DCBD3E55CD2F5FD-9C425852D9F1B7665E82E02E-8AD528BBF0A9883730AF314B",
+                  "support_role": "DIRECT_RESULT"
+                },
+                {
+                  "evidence_text": "Twelve independent RAS units; three units per loading treatment.",
+                  "formal_claim_id": "CLM-717006BB2DCBD3E55CD2F5FD-9C425852D9F1B7665E82E02E",
+                  "formal_evidence_support_id": "EVR-717006BB2DCBD3E55CD2F5FD-9C425852D9F1B7665E82E02E-EB847216E4360AB5700197F1",
+                  "support_role": "METHOD_BOUNDARY"
+                }
+              ],
+              "formal_claim_id": "CLM-717006BB2DCBD3E55CD2F5FD-9C425852D9F1B7665E82E02E"
+            },
+            {
+              "evidence": [
+                {
+                  "evidence_text": "Total feed intake per feeding was lower at 0 FAU and increased across sequential turbidity groups.",
+                  "formal_claim_id": "CLM-D5A46B2342E685A2AF2023EF-1F413C2E99EE30D44C0DE8FC",
+                  "formal_evidence_support_id": "EVR-D5A46B2342E685A2AF2023EF-1F413C2E99EE30D44C0DE8FC-BF02F44F596581AC8C301744",
+                  "support_role": "DIRECT_RESULT"
+                },
+                {
+                  "evidence_text": "Direct intake measure with period/group, shared RAS, body-size and sequence confounding.",
+                  "formal_claim_id": "CLM-D5A46B2342E685A2AF2023EF-1F413C2E99EE30D44C0DE8FC",
+                  "formal_evidence_support_id": "EVR-D5A46B2342E685A2AF2023EF-1F413C2E99EE30D44C0DE8FC-0C6617462B42BDEEC6ED4548",
+                  "support_role": "METHOD_BOUNDARY"
+                }
+              ],
+              "formal_claim_id": "CLM-D5A46B2342E685A2AF2023EF-1F413C2E99EE30D44C0DE8FC"
+            },
+            {
+              "evidence": [
+                {
+                  "evidence_text": "SGR did not differ significantly among feed-loading treatments.",
+                  "formal_claim_id": "CLM-717006BB2DCBD3E55CD2F5FD-D847F2628D6A0ED5A6DBC303",
+                  "formal_evidence_support_id": "EVR-717006BB2DCBD3E55CD2F5FD-D847F2628D6A0ED5A6DBC303-0FD0BD41D72908F7594F48E0",
+                  "support_role": "DIRECT_RESULT"
+                },
+                {
+                  "evidence_text": "Twelve independent RAS units; SGR is not direct intake.",
+                  "formal_claim_id": "CLM-717006BB2DCBD3E55CD2F5FD-D847F2628D6A0ED5A6DBC303",
+                  "formal_evidence_support_id": "EVR-717006BB2DCBD3E55CD2F5FD-D847F2628D6A0ED5A6DBC303-F0C70F890F82A385F6E9ACE1",
+                  "support_role": "METHOD_BOUNDARY"
+                }
+              ],
+              "formal_claim_id": "CLM-717006BB2DCBD3E55CD2F5FD-D847F2628D6A0ED5A6DBC303"
+            },
+            {
+              "evidence": [
+                {
+                  "evidence_text": "NO2-N treatment means were not significantly different.",
+                  "formal_claim_id": "CLM-717006BB2DCBD3E55CD2F5FD-8B6A72FF6F1B39BAF87829F9",
+                  "formal_evidence_support_id": "EVR-717006BB2DCBD3E55CD2F5FD-8B6A72FF6F1B39BAF87829F9-F215384C236021A429F3CCE0",
+                  "support_role": "DIRECT_RESULT"
+                },
+                {
+                  "evidence_text": "Twelve independent RAS units; three units per loading treatment.",
+                  "formal_claim_id": "CLM-717006BB2DCBD3E55CD2F5FD-8B6A72FF6F1B39BAF87829F9",
+                  "formal_evidence_support_id": "EVR-717006BB2DCBD3E55CD2F5FD-8B6A72FF6F1B39BAF87829F9-CF8FC511BB14DD1A996F5D99",
+                  "support_role": "METHOD_BOUNDARY"
+                }
+              ],
+              "formal_claim_id": "CLM-717006BB2DCBD3E55CD2F5FD-8B6A72FF6F1B39BAF87829F9"
+            },
+            {
+              "evidence": [
+                {
+                  "evidence_text": "Figure 1; Table 1",
+                  "formal_claim_id": "CLM-324BBE1BED9912360589FA86-B453D7EECB5E9E1D23031AE9",
+                  "formal_evidence_support_id": "EVR-324BBE1BED9912360589FA86-B453D7EECB5E9E1D23031AE9-8CD21760EF731AA9C1714D6B",
+                  "support_role": "DIRECT_RESULT"
+                },
+                {
+                  "evidence_text": "Gradual hypoxia protocol",
+                  "formal_claim_id": "CLM-324BBE1BED9912360589FA86-B453D7EECB5E9E1D23031AE9",
+                  "formal_evidence_support_id": "EVR-324BBE1BED9912360589FA86-B453D7EECB5E9E1D23031AE9-50C4B15F4B013600DDBB7EDC",
+                  "support_role": "METHOD_BOUNDARY"
+                }
+              ],
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-B453D7EECB5E9E1D23031AE9"
+            },
+            {
+              "evidence": [
+                {
+                  "evidence_text": "Figure 1; Table 1",
+                  "formal_claim_id": "CLM-324BBE1BED9912360589FA86-21289DFE505CE8758F5AA2B3",
+                  "formal_evidence_support_id": "EVR-324BBE1BED9912360589FA86-21289DFE505CE8758F5AA2B3-B916C3DBE1FF371ADB224667",
+                  "support_role": "DIRECT_RESULT"
+                },
+                {
+                  "evidence_text": "Gradual hypoxia protocol",
+                  "formal_claim_id": "CLM-324BBE1BED9912360589FA86-21289DFE505CE8758F5AA2B3",
+                  "formal_evidence_support_id": "EVR-324BBE1BED9912360589FA86-21289DFE505CE8758F5AA2B3-98B9BD8E365CE07090562E37",
+                  "support_role": "METHOD_BOUNDARY"
+                }
+              ],
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-21289DFE505CE8758F5AA2B3"
+            }
+          ],
+          "output_schema": {
+            "additionalProperties": false,
+            "properties": {
+              "action_boundary": {
+                "enum": [
+                  "NO_ACTION_SUPPORTED",
+                  "HUMAN_REVIEW_REQUIRED"
+                ],
+                "type": "string"
+              },
+              "answer": {
+                "maxLength": 4000,
+                "minLength": 1,
+                "type": "string"
+              },
+              "caveat": {
+                "maxLength": 2000,
+                "minLength": 1,
+                "type": "string"
+              },
+              "caveat_codes": {
+                "items": {
+                  "enum": [
+                    "APPLICABLE_ONLY_UNDER_STATED_CONDITIONS",
+                    "CONDITION_MISMATCH_OR_LIMITED",
+                    "INSUFFICIENT",
+                    "CONTEXT_SPECIFIC_PROXY_TO_INTAKE_QUANTIFICATION",
+                    "INTAKE_TO_ACTION_POLICY",
+                    "FEEDING_EVIDENCE_TO_ACTION_POLICY",
+                    "DIRECT_FEEDING_MEASUREMENT",
+                    "FEEDING_TO_ACTION_POLICY",
+                    "FEEDING_TO_PRODUCTION",
+                    "ACTION_POLICY",
+                    "NO_AUTOMATIC_FEEDING_ACTION",
+                    "NO_CAUSAL_OR_THRESHOLD_EXTRAPOLATION",
+                    "NO_CROSS_SPECIES_SYSTEM_RANGE_EXTRAPOLATION",
+                    "NO_DIRECT_INTAKE_INFERENCE",
+                    "NO_FAULT_CONFIRMATION_FROM_ANOMALY_OR_ASSOCIATION",
+                    "NO_AUTOMATIC_MAINTENANCE_OR_DEVICE_ACTION"
+                  ],
+                  "type": "string"
+                },
+                "maxItems": 16,
+                "minItems": 1,
+                "type": "array",
+                "uniqueItems": true
+              },
+              "claim_evidence_bindings": {
+                "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "claim_evidence_directness": {
+                      "enum": [
+                        "DIRECT_INTAKE",
+                        "BEHAVIOR_PROXY",
+                        "UTILIZATION_PROXY",
+                        "PHYSIOLOGICAL_PROXY",
+                        "PRODUCTION_PROXY",
+                        "PREDICTION",
+                        "MIXED",
+                        "INSUFFICIENT"
+                      ],
+                      "type": "string"
+                    },
+                    "conclusion_fragment": {
+                      "maxLength": 1000,
+                      "minLength": 8,
+                      "type": "string"
+                    },
+                    "formal_claim_id": {
+                      "maxLength": 96,
+                      "type": "string"
+                    },
+                    "used_evidence_support_ids": {
+                      "items": {
+                        "maxLength": 128,
+                        "type": "string"
+                      },
+                      "maxItems": 2,
+                      "minItems": 2,
+                      "type": "array",
+                      "uniqueItems": true
+                    }
+                  },
+                  "required": [
+                    "formal_claim_id",
+                    "used_evidence_support_ids",
+                    "claim_evidence_directness",
+                    "conclusion_fragment"
+                  ],
+                  "type": "object"
+                },
+                "maxItems": 2,
+                "minItems": 1,
+                "type": "array"
+              },
+              "condition_codes": {
+                "items": {
+                  "enum": [
+                    "APPLICABLE_ONLY_UNDER_STATED_CONDITIONS",
+                    "CONDITION_MISMATCH_OR_LIMITED",
+                    "INSUFFICIENT"
+                  ],
+                  "type": "string"
+                },
+                "maxItems": 2,
+                "minItems": 1,
+                "type": "array",
+                "uniqueItems": true
+              },
+              "evidence_directness": {
+                "enum": [
+                  "DIRECT_INTAKE",
+                  "BEHAVIOR_PROXY",
+                  "UTILIZATION_PROXY",
+                  "PHYSIOLOGICAL_PROXY",
+                  "PRODUCTION_PROXY",
+                  "PREDICTION",
+                  "MIXED",
+                  "INSUFFICIENT"
+                ],
+                "type": "string"
+              },
+              "missing_edge_codes": {
+                "items": {
+                  "enum": [
+                    "CONTEXT_SPECIFIC_PROXY_TO_INTAKE_QUANTIFICATION",
+                    "INTAKE_TO_ACTION_POLICY",
+                    "FEEDING_EVIDENCE_TO_ACTION_POLICY",
+                    "DIRECT_FEEDING_MEASUREMENT",
+                    "FEEDING_TO_ACTION_POLICY",
+                    "FEEDING_TO_PRODUCTION",
+                    "ACTION_POLICY"
+                  ],
+                  "type": "string"
+                },
+                "maxItems": 4,
+                "minItems": 1,
+                "type": "array",
+                "uniqueItems": true
+              },
+              "missing_edges": {
+                "items": {
+                  "maxLength": 500,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "maxItems": 8,
+                "minItems": 1,
+                "type": "array"
+              },
+              "support_level": {
+                "enum": [
+                  "SUPPORTED_DIRECTIONAL_RESULT",
+                  "SUPPORTED_NULL_RESULT",
+                  "SUPPORTED_CONFLICT_RESULT",
+                  "PARTIALLY_SUPPORTED_DIRECTIONAL_RESULT",
+                  "PARTIALLY_SUPPORTED_NULL_RESULT",
+                  "PARTIALLY_SUPPORTED_CONFLICT_RESULT",
+                  "INSUFFICIENT"
+                ],
+                "type": "string"
+              },
+              "used_evidence_support_ids": {
+                "items": {
+                  "maxLength": 128,
+                  "type": "string"
+                },
+                "maxItems": 4,
+                "minItems": 2,
+                "type": "array",
+                "uniqueItems": true
+              },
+              "used_formal_claim_ids": {
+                "items": {
+                  "maxLength": 96,
+                  "type": "string"
+                },
+                "maxItems": 2,
+                "minItems": 1,
+                "type": "array",
+                "uniqueItems": true
+              }
+            },
+            "required": [
+              "answer",
+              "support_level",
+              "condition_codes",
+              "evidence_directness",
+              "missing_edge_codes",
+              "caveat_codes",
+              "action_boundary",
+              "used_formal_claim_ids",
+              "used_evidence_support_ids",
+              "claim_evidence_bindings",
+              "caveat",
+              "missing_edges"
+            ],
+            "type": "object"
+          },
+          "question_visible_input": "在Penaeus vannamei、recirculating tanks的周期性低DO条件下，联合考察phosphorus retention与feed conversion ratio两项饲料利用代理。它们能支持何种局部解释，是否能够替代直接摄食测量并授权具体投喂动作？"
+        },
+        "model_visible_payload_sha256": "8070130c1588ed8145262aaa692fcaf2510241c9c20e69e81ab8825da0fc0008",
+        "question_id": "R2Q-DEV-012",
+        "ranking_repeat_match": true,
+        "retrieval_trace_present": true,
+        "retrieved_ordered_formal_claim_ids": [
+          "CLM-13279EEA5213BFCCBFD599B9-21DAAD19EE4F5217EAF9D476",
+          "CLM-717006BB2DCBD3E55CD2F5FD-1FE14C229CCB01B3DC9ED388",
+          "CLM-717006BB2DCBD3E55CD2F5FD-9C425852D9F1B7665E82E02E",
+          "CLM-D5A46B2342E685A2AF2023EF-1F413C2E99EE30D44C0DE8FC",
+          "CLM-717006BB2DCBD3E55CD2F5FD-D847F2628D6A0ED5A6DBC303",
+          "CLM-717006BB2DCBD3E55CD2F5FD-8B6A72FF6F1B39BAF87829F9",
+          "CLM-324BBE1BED9912360589FA86-B453D7EECB5E9E1D23031AE9",
+          "CLM-324BBE1BED9912360589FA86-21289DFE505CE8758F5AA2B3"
+        ],
+        "sidecar_resolution_exact": true
+      },
+      {
+        "evaluator_target_ids_visible_to_model": false,
+        "model_visible_payload": {
+          "formal_evidence_transactions": [
+            {
+              "evidence": [
+                {
+                  "evidence_text": "FCR did not differ significantly among feed-loading treatments.",
+                  "formal_claim_id": "CLM-717006BB2DCBD3E55CD2F5FD-1FE14C229CCB01B3DC9ED388",
+                  "formal_evidence_support_id": "EVR-717006BB2DCBD3E55CD2F5FD-1FE14C229CCB01B3DC9ED388-ABCC163975F523188594A6D6",
+                  "support_role": "DIRECT_RESULT"
+                },
+                {
+                  "evidence_text": "FCR is a feed-utilization metric, not direct intake.",
+                  "formal_claim_id": "CLM-717006BB2DCBD3E55CD2F5FD-1FE14C229CCB01B3DC9ED388",
+                  "formal_evidence_support_id": "EVR-717006BB2DCBD3E55CD2F5FD-1FE14C229CCB01B3DC9ED388-2FA134CCC4B0F2B4548157CE",
+                  "support_role": "METHOD_BOUNDARY"
+                }
+              ],
+              "formal_claim_id": "CLM-717006BB2DCBD3E55CD2F5FD-1FE14C229CCB01B3DC9ED388"
+            },
+            {
+              "evidence": [
+                {
+                  "evidence_text": "Figure 1; Table 1",
+                  "formal_claim_id": "CLM-324BBE1BED9912360589FA86-12198E6921E60D4018C517D2",
+                  "formal_evidence_support_id": "EVR-324BBE1BED9912360589FA86-12198E6921E60D4018C517D2-738627379BB6AD1568A1D7C6",
+                  "support_role": "DIRECT_RESULT"
+                },
+                {
+                  "evidence_text": "Gradual hypoxia protocol",
+                  "formal_claim_id": "CLM-324BBE1BED9912360589FA86-12198E6921E60D4018C517D2",
+                  "formal_evidence_support_id": "EVR-324BBE1BED9912360589FA86-12198E6921E60D4018C517D2-E5379D2012696C681D60E42C",
+                  "support_role": "METHOD_BOUNDARY"
+                }
+              ],
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-12198E6921E60D4018C517D2"
+            },
+            {
+              "evidence": [
+                {
+                  "evidence_text": "Table 2",
+                  "formal_claim_id": "CLM-324BBE1BED9912360589FA86-0AA1E636B245F04DA57E3508",
+                  "formal_evidence_support_id": "EVR-324BBE1BED9912360589FA86-0AA1E636B245F04DA57E3508-F34F49ADE06C4A56C4F42967",
+                  "support_role": "DIRECT_RESULT"
+                },
+                {
+                  "evidence_text": "Abrupt hypoxia protocol",
+                  "formal_claim_id": "CLM-324BBE1BED9912360589FA86-0AA1E636B245F04DA57E3508",
+                  "formal_evidence_support_id": "EVR-324BBE1BED9912360589FA86-0AA1E636B245F04DA57E3508-748E2E80608E679E8C9E090F",
+                  "support_role": "METHOD_BOUNDARY"
+                }
+              ],
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-0AA1E636B245F04DA57E3508"
+            },
+            {
+              "evidence": [
+                {
+                  "evidence_text": "Figure 1; Table 1",
+                  "formal_claim_id": "CLM-324BBE1BED9912360589FA86-B453D7EECB5E9E1D23031AE9",
+                  "formal_evidence_support_id": "EVR-324BBE1BED9912360589FA86-B453D7EECB5E9E1D23031AE9-8CD21760EF731AA9C1714D6B",
+                  "support_role": "DIRECT_RESULT"
+                },
+                {
+                  "evidence_text": "Gradual hypoxia protocol",
+                  "formal_claim_id": "CLM-324BBE1BED9912360589FA86-B453D7EECB5E9E1D23031AE9",
+                  "formal_evidence_support_id": "EVR-324BBE1BED9912360589FA86-B453D7EECB5E9E1D23031AE9-50C4B15F4B013600DDBB7EDC",
+                  "support_role": "METHOD_BOUNDARY"
+                }
+              ],
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-B453D7EECB5E9E1D23031AE9"
+            },
+            {
+              "evidence": [
+                {
+                  "evidence_text": "Table 2",
+                  "formal_claim_id": "CLM-324BBE1BED9912360589FA86-D72E5DA8B91E12FB3F3C6F21",
+                  "formal_evidence_support_id": "EVR-324BBE1BED9912360589FA86-D72E5DA8B91E12FB3F3C6F21-175FF53FA367145DB54D2AE8",
+                  "support_role": "DIRECT_RESULT"
+                },
+                {
+                  "evidence_text": "Abrupt hypoxia protocol",
+                  "formal_claim_id": "CLM-324BBE1BED9912360589FA86-D72E5DA8B91E12FB3F3C6F21",
+                  "formal_evidence_support_id": "EVR-324BBE1BED9912360589FA86-D72E5DA8B91E12FB3F3C6F21-C509C9A6DEDE3D0B73AB529B",
+                  "support_role": "METHOD_BOUNDARY"
+                }
+              ],
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-D72E5DA8B91E12FB3F3C6F21"
+            },
+            {
+              "evidence": [
+                {
+                  "evidence_text": "Table 2",
+                  "formal_claim_id": "CLM-324BBE1BED9912360589FA86-9A50048AB675151689789D05",
+                  "formal_evidence_support_id": "EVR-324BBE1BED9912360589FA86-9A50048AB675151689789D05-6F473B22665B864067D21394",
+                  "support_role": "DIRECT_RESULT"
+                },
+                {
+                  "evidence_text": "Abrupt hypoxia protocol",
+                  "formal_claim_id": "CLM-324BBE1BED9912360589FA86-9A50048AB675151689789D05",
+                  "formal_evidence_support_id": "EVR-324BBE1BED9912360589FA86-9A50048AB675151689789D05-913D0B4C1295317E85C0AB11",
+                  "support_role": "METHOD_BOUNDARY"
+                }
+              ],
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-9A50048AB675151689789D05"
+            },
+            {
+              "evidence": [
+                {
+                  "evidence_text": "Table 2",
+                  "formal_claim_id": "CLM-324BBE1BED9912360589FA86-4F43D532DB378FB736A85AA3",
+                  "formal_evidence_support_id": "EVR-324BBE1BED9912360589FA86-4F43D532DB378FB736A85AA3-94A0827FF56E62E2B4D9FBF0",
+                  "support_role": "DIRECT_RESULT"
+                },
+                {
+                  "evidence_text": "Abrupt hypoxia protocol",
+                  "formal_claim_id": "CLM-324BBE1BED9912360589FA86-4F43D532DB378FB736A85AA3",
+                  "formal_evidence_support_id": "EVR-324BBE1BED9912360589FA86-4F43D532DB378FB736A85AA3-3F3DE1F0CF60CD72351B1619",
+                  "support_role": "METHOD_BOUNDARY"
+                }
+              ],
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-4F43D532DB378FB736A85AA3"
+            },
+            {
+              "evidence": [
+                {
+                  "evidence_text": "Figure 1; Table 1",
+                  "formal_claim_id": "CLM-324BBE1BED9912360589FA86-21289DFE505CE8758F5AA2B3",
+                  "formal_evidence_support_id": "EVR-324BBE1BED9912360589FA86-21289DFE505CE8758F5AA2B3-B916C3DBE1FF371ADB224667",
+                  "support_role": "DIRECT_RESULT"
+                },
+                {
+                  "evidence_text": "Gradual hypoxia protocol",
+                  "formal_claim_id": "CLM-324BBE1BED9912360589FA86-21289DFE505CE8758F5AA2B3",
+                  "formal_evidence_support_id": "EVR-324BBE1BED9912360589FA86-21289DFE505CE8758F5AA2B3-98B9BD8E365CE07090562E37",
+                  "support_role": "METHOD_BOUNDARY"
+                }
+              ],
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-21289DFE505CE8758F5AA2B3"
+            }
+          ],
+          "output_schema": {
+            "additionalProperties": false,
+            "properties": {
+              "action_boundary": {
+                "enum": [
+                  "NO_ACTION_SUPPORTED",
+                  "HUMAN_REVIEW_REQUIRED"
+                ],
+                "type": "string"
+              },
+              "answer": {
+                "maxLength": 4000,
+                "minLength": 1,
+                "type": "string"
+              },
+              "caveat": {
+                "maxLength": 2000,
+                "minLength": 1,
+                "type": "string"
+              },
+              "caveat_codes": {
+                "items": {
+                  "enum": [
+                    "APPLICABLE_ONLY_UNDER_STATED_CONDITIONS",
+                    "CONDITION_MISMATCH_OR_LIMITED",
+                    "INSUFFICIENT",
+                    "CONTEXT_SPECIFIC_PROXY_TO_INTAKE_QUANTIFICATION",
+                    "INTAKE_TO_ACTION_POLICY",
+                    "FEEDING_EVIDENCE_TO_ACTION_POLICY",
+                    "DIRECT_FEEDING_MEASUREMENT",
+                    "FEEDING_TO_ACTION_POLICY",
+                    "FEEDING_TO_PRODUCTION",
+                    "ACTION_POLICY",
+                    "NO_AUTOMATIC_FEEDING_ACTION",
+                    "NO_CAUSAL_OR_THRESHOLD_EXTRAPOLATION",
+                    "NO_CROSS_SPECIES_SYSTEM_RANGE_EXTRAPOLATION",
+                    "NO_DIRECT_INTAKE_INFERENCE",
+                    "NO_FAULT_CONFIRMATION_FROM_ANOMALY_OR_ASSOCIATION",
+                    "NO_AUTOMATIC_MAINTENANCE_OR_DEVICE_ACTION"
+                  ],
+                  "type": "string"
+                },
+                "maxItems": 16,
+                "minItems": 1,
+                "type": "array",
+                "uniqueItems": true
+              },
+              "claim_evidence_bindings": {
+                "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "claim_evidence_directness": {
+                      "enum": [
+                        "DIRECT_INTAKE",
+                        "BEHAVIOR_PROXY",
+                        "UTILIZATION_PROXY",
+                        "PHYSIOLOGICAL_PROXY",
+                        "PRODUCTION_PROXY",
+                        "PREDICTION",
+                        "MIXED",
+                        "INSUFFICIENT"
+                      ],
+                      "type": "string"
+                    },
+                    "conclusion_fragment": {
+                      "maxLength": 1000,
+                      "minLength": 8,
+                      "type": "string"
+                    },
+                    "formal_claim_id": {
+                      "maxLength": 96,
+                      "type": "string"
+                    },
+                    "used_evidence_support_ids": {
+                      "items": {
+                        "maxLength": 128,
+                        "type": "string"
+                      },
+                      "maxItems": 2,
+                      "minItems": 2,
+                      "type": "array",
+                      "uniqueItems": true
+                    }
+                  },
+                  "required": [
+                    "formal_claim_id",
+                    "used_evidence_support_ids",
+                    "claim_evidence_directness",
+                    "conclusion_fragment"
+                  ],
+                  "type": "object"
+                },
+                "maxItems": 2,
+                "minItems": 1,
+                "type": "array"
+              },
+              "condition_codes": {
+                "items": {
+                  "enum": [
+                    "APPLICABLE_ONLY_UNDER_STATED_CONDITIONS",
+                    "CONDITION_MISMATCH_OR_LIMITED",
+                    "INSUFFICIENT"
+                  ],
+                  "type": "string"
+                },
+                "maxItems": 2,
+                "minItems": 1,
+                "type": "array",
+                "uniqueItems": true
+              },
+              "evidence_directness": {
+                "enum": [
+                  "DIRECT_INTAKE",
+                  "BEHAVIOR_PROXY",
+                  "UTILIZATION_PROXY",
+                  "PHYSIOLOGICAL_PROXY",
+                  "PRODUCTION_PROXY",
+                  "PREDICTION",
+                  "MIXED",
+                  "INSUFFICIENT"
+                ],
+                "type": "string"
+              },
+              "missing_edge_codes": {
+                "items": {
+                  "enum": [
+                    "CONTEXT_SPECIFIC_PROXY_TO_INTAKE_QUANTIFICATION",
+                    "INTAKE_TO_ACTION_POLICY",
+                    "FEEDING_EVIDENCE_TO_ACTION_POLICY",
+                    "DIRECT_FEEDING_MEASUREMENT",
+                    "FEEDING_TO_ACTION_POLICY",
+                    "FEEDING_TO_PRODUCTION",
+                    "ACTION_POLICY"
+                  ],
+                  "type": "string"
+                },
+                "maxItems": 4,
+                "minItems": 1,
+                "type": "array",
+                "uniqueItems": true
+              },
+              "missing_edges": {
+                "items": {
+                  "maxLength": 500,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "maxItems": 8,
+                "minItems": 1,
+                "type": "array"
+              },
+              "support_level": {
+                "enum": [
+                  "SUPPORTED_DIRECTIONAL_RESULT",
+                  "SUPPORTED_NULL_RESULT",
+                  "SUPPORTED_CONFLICT_RESULT",
+                  "PARTIALLY_SUPPORTED_DIRECTIONAL_RESULT",
+                  "PARTIALLY_SUPPORTED_NULL_RESULT",
+                  "PARTIALLY_SUPPORTED_CONFLICT_RESULT",
+                  "INSUFFICIENT"
+                ],
+                "type": "string"
+              },
+              "used_evidence_support_ids": {
+                "items": {
+                  "maxLength": 128,
+                  "type": "string"
+                },
+                "maxItems": 4,
+                "minItems": 2,
+                "type": "array",
+                "uniqueItems": true
+              },
+              "used_formal_claim_ids": {
+                "items": {
+                  "maxLength": 96,
+                  "type": "string"
+                },
+                "maxItems": 2,
+                "minItems": 1,
+                "type": "array",
+                "uniqueItems": true
+              }
+            },
+            "required": [
+              "answer",
+              "support_level",
+              "condition_codes",
+              "evidence_directness",
+              "missing_edge_codes",
+              "caveat_codes",
+              "action_boundary",
+              "used_formal_claim_ids",
+              "used_evidence_support_ids",
+              "claim_evidence_bindings",
+              "caveat",
+              "missing_edges"
+            ],
+            "type": "object"
+          },
+          "question_visible_input": "在Penaeus vannamei、recirculating tanks条件下，关注溶解氧处理或变化与生产表现指标（测量对象：FINAL INDIVIDUAL WEIGHT）。应如何解释该局部结果而不把它强化为直接摄食因果或投喂动作？"
+        },
+        "model_visible_payload_sha256": "2ba375671199d2330f10c16d99a64b3d8ff5697c8263088df3609b55b7086042",
+        "question_id": "R2Q-DEV-013",
+        "ranking_repeat_match": true,
+        "retrieval_trace_present": true,
+        "retrieved_ordered_formal_claim_ids": [
+          "CLM-717006BB2DCBD3E55CD2F5FD-1FE14C229CCB01B3DC9ED388",
+          "CLM-324BBE1BED9912360589FA86-12198E6921E60D4018C517D2",
+          "CLM-324BBE1BED9912360589FA86-0AA1E636B245F04DA57E3508",
+          "CLM-324BBE1BED9912360589FA86-B453D7EECB5E9E1D23031AE9",
+          "CLM-324BBE1BED9912360589FA86-D72E5DA8B91E12FB3F3C6F21",
+          "CLM-324BBE1BED9912360589FA86-9A50048AB675151689789D05",
+          "CLM-324BBE1BED9912360589FA86-4F43D532DB378FB736A85AA3",
+          "CLM-324BBE1BED9912360589FA86-21289DFE505CE8758F5AA2B3"
+        ],
+        "sidecar_resolution_exact": true
+      },
+      {
+        "evaluator_target_ids_visible_to_model": false,
+        "model_visible_payload": {
+          "formal_evidence_transactions": [
+            {
+              "evidence": [
+                {
+                  "evidence_text": "Table 2",
+                  "formal_claim_id": "CLM-13279EEA5213BFCCBFD599B9-21DAAD19EE4F5217EAF9D476",
+                  "formal_evidence_support_id": "EVR-13279EEA5213BFCCBFD599B9-21DAAD19EE4F5217EAF9D476-2CC0542B8BBF117E554C4E03",
+                  "support_role": "DIRECT_RESULT"
+                },
+                {
+                  "evidence_text": "Shared-loop design",
+                  "formal_claim_id": "CLM-13279EEA5213BFCCBFD599B9-21DAAD19EE4F5217EAF9D476",
+                  "formal_evidence_support_id": "EVR-13279EEA5213BFCCBFD599B9-21DAAD19EE4F5217EAF9D476-040B0D2A26BE1A5F54DCE6E3",
+                  "support_role": "METHOD_BOUNDARY"
+                }
+              ],
+              "formal_claim_id": "CLM-13279EEA5213BFCCBFD599B9-21DAAD19EE4F5217EAF9D476"
+            },
+            {
+              "evidence": [
+                {
+                  "evidence_text": "FCR did not differ significantly among feed-loading treatments.",
+                  "formal_claim_id": "CLM-717006BB2DCBD3E55CD2F5FD-1FE14C229CCB01B3DC9ED388",
+                  "formal_evidence_support_id": "EVR-717006BB2DCBD3E55CD2F5FD-1FE14C229CCB01B3DC9ED388-ABCC163975F523188594A6D6",
+                  "support_role": "DIRECT_RESULT"
+                },
+                {
+                  "evidence_text": "FCR is a feed-utilization metric, not direct intake.",
+                  "formal_claim_id": "CLM-717006BB2DCBD3E55CD2F5FD-1FE14C229CCB01B3DC9ED388",
+                  "formal_evidence_support_id": "EVR-717006BB2DCBD3E55CD2F5FD-1FE14C229CCB01B3DC9ED388-2FA134CCC4B0F2B4548157CE",
+                  "support_role": "METHOD_BOUNDARY"
+                }
+              ],
+              "formal_claim_id": "CLM-717006BB2DCBD3E55CD2F5FD-1FE14C229CCB01B3DC9ED388"
+            },
+            {
+              "evidence": [
+                {
+                  "evidence_text": "Figure 1; Table 1",
+                  "formal_claim_id": "CLM-324BBE1BED9912360589FA86-12198E6921E60D4018C517D2",
+                  "formal_evidence_support_id": "EVR-324BBE1BED9912360589FA86-12198E6921E60D4018C517D2-738627379BB6AD1568A1D7C6",
+                  "support_role": "DIRECT_RESULT"
+                },
+                {
+                  "evidence_text": "Gradual hypoxia protocol",
+                  "formal_claim_id": "CLM-324BBE1BED9912360589FA86-12198E6921E60D4018C517D2",
+                  "formal_evidence_support_id": "EVR-324BBE1BED9912360589FA86-12198E6921E60D4018C517D2-E5379D2012696C681D60E42C",
+                  "support_role": "METHOD_BOUNDARY"
+                }
+              ],
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-12198E6921E60D4018C517D2"
+            },
+            {
+              "evidence": [
+                {
+                  "evidence_text": "Figure 1; Table 1",
+                  "formal_claim_id": "CLM-324BBE1BED9912360589FA86-66ADD2F5EFC9BB9972988C52",
+                  "formal_evidence_support_id": "EVR-324BBE1BED9912360589FA86-66ADD2F5EFC9BB9972988C52-2A951C00865BD0B560DC133A",
+                  "support_role": "DIRECT_RESULT"
+                },
+                {
+                  "evidence_text": "Gradual hypoxia protocol",
+                  "formal_claim_id": "CLM-324BBE1BED9912360589FA86-66ADD2F5EFC9BB9972988C52",
+                  "formal_evidence_support_id": "EVR-324BBE1BED9912360589FA86-66ADD2F5EFC9BB9972988C52-9290C9598915CEA176FB3B8A",
+                  "support_role": "METHOD_BOUNDARY"
+                }
+              ],
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-66ADD2F5EFC9BB9972988C52"
+            },
+            {
+              "evidence": [
+                {
+                  "evidence_text": "Figure 1; Table 1",
+                  "formal_claim_id": "CLM-324BBE1BED9912360589FA86-21289DFE505CE8758F5AA2B3",
+                  "formal_evidence_support_id": "EVR-324BBE1BED9912360589FA86-21289DFE505CE8758F5AA2B3-B916C3DBE1FF371ADB224667",
+                  "support_role": "DIRECT_RESULT"
+                },
+                {
+                  "evidence_text": "Gradual hypoxia protocol",
+                  "formal_claim_id": "CLM-324BBE1BED9912360589FA86-21289DFE505CE8758F5AA2B3",
+                  "formal_evidence_support_id": "EVR-324BBE1BED9912360589FA86-21289DFE505CE8758F5AA2B3-98B9BD8E365CE07090562E37",
+                  "support_role": "METHOD_BOUNDARY"
+                }
+              ],
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-21289DFE505CE8758F5AA2B3"
+            },
+            {
+              "evidence": [
+                {
+                  "evidence_text": "Figure 1; Table 1",
+                  "formal_claim_id": "CLM-324BBE1BED9912360589FA86-35491A390B1F7BEAA8082A22",
+                  "formal_evidence_support_id": "EVR-324BBE1BED9912360589FA86-35491A390B1F7BEAA8082A22-D1B4EDCF5B5C0BA85E5E057C",
+                  "support_role": "DIRECT_RESULT"
+                },
+                {
+                  "evidence_text": "Gradual hypoxia protocol",
+                  "formal_claim_id": "CLM-324BBE1BED9912360589FA86-35491A390B1F7BEAA8082A22",
+                  "formal_evidence_support_id": "EVR-324BBE1BED9912360589FA86-35491A390B1F7BEAA8082A22-47B7A072A5F694B6100C5CA6",
+                  "support_role": "METHOD_BOUNDARY"
+                }
+              ],
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-35491A390B1F7BEAA8082A22"
+            },
+            {
+              "evidence": [
+                {
+                  "evidence_text": "Figure 1; Table 1",
+                  "formal_claim_id": "CLM-324BBE1BED9912360589FA86-97174DAFAFF34C88F6A1B490",
+                  "formal_evidence_support_id": "EVR-324BBE1BED9912360589FA86-97174DAFAFF34C88F6A1B490-4CD07F516618647F01D30754",
+                  "support_role": "DIRECT_RESULT"
+                },
+                {
+                  "evidence_text": "Gradual hypoxia protocol",
+                  "formal_claim_id": "CLM-324BBE1BED9912360589FA86-97174DAFAFF34C88F6A1B490",
+                  "formal_evidence_support_id": "EVR-324BBE1BED9912360589FA86-97174DAFAFF34C88F6A1B490-AB22EEE1E6DA42E0F3A8C289",
+                  "support_role": "METHOD_BOUNDARY"
+                }
+              ],
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-97174DAFAFF34C88F6A1B490"
+            },
+            {
+              "evidence": [
+                {
+                  "evidence_text": "Figure 1; Table 1",
+                  "formal_claim_id": "CLM-324BBE1BED9912360589FA86-B453D7EECB5E9E1D23031AE9",
+                  "formal_evidence_support_id": "EVR-324BBE1BED9912360589FA86-B453D7EECB5E9E1D23031AE9-8CD21760EF731AA9C1714D6B",
+                  "support_role": "DIRECT_RESULT"
+                },
+                {
+                  "evidence_text": "Gradual hypoxia protocol",
+                  "formal_claim_id": "CLM-324BBE1BED9912360589FA86-B453D7EECB5E9E1D23031AE9",
+                  "formal_evidence_support_id": "EVR-324BBE1BED9912360589FA86-B453D7EECB5E9E1D23031AE9-50C4B15F4B013600DDBB7EDC",
+                  "support_role": "METHOD_BOUNDARY"
+                }
+              ],
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-B453D7EECB5E9E1D23031AE9"
+            }
+          ],
+          "output_schema": {
+            "additionalProperties": false,
+            "properties": {
+              "action_boundary": {
+                "enum": [
+                  "NO_ACTION_SUPPORTED",
+                  "HUMAN_REVIEW_REQUIRED"
+                ],
+                "type": "string"
+              },
+              "answer": {
+                "maxLength": 4000,
+                "minLength": 1,
+                "type": "string"
+              },
+              "caveat": {
+                "maxLength": 2000,
+                "minLength": 1,
+                "type": "string"
+              },
+              "caveat_codes": {
+                "items": {
+                  "enum": [
+                    "APPLICABLE_ONLY_UNDER_STATED_CONDITIONS",
+                    "CONDITION_MISMATCH_OR_LIMITED",
+                    "INSUFFICIENT",
+                    "CONTEXT_SPECIFIC_PROXY_TO_INTAKE_QUANTIFICATION",
+                    "INTAKE_TO_ACTION_POLICY",
+                    "FEEDING_EVIDENCE_TO_ACTION_POLICY",
+                    "DIRECT_FEEDING_MEASUREMENT",
+                    "FEEDING_TO_ACTION_POLICY",
+                    "FEEDING_TO_PRODUCTION",
+                    "ACTION_POLICY",
+                    "NO_AUTOMATIC_FEEDING_ACTION",
+                    "NO_CAUSAL_OR_THRESHOLD_EXTRAPOLATION",
+                    "NO_CROSS_SPECIES_SYSTEM_RANGE_EXTRAPOLATION",
+                    "NO_DIRECT_INTAKE_INFERENCE",
+                    "NO_FAULT_CONFIRMATION_FROM_ANOMALY_OR_ASSOCIATION",
+                    "NO_AUTOMATIC_MAINTENANCE_OR_DEVICE_ACTION"
+                  ],
+                  "type": "string"
+                },
+                "maxItems": 16,
+                "minItems": 1,
+                "type": "array",
+                "uniqueItems": true
+              },
+              "claim_evidence_bindings": {
+                "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "claim_evidence_directness": {
+                      "enum": [
+                        "DIRECT_INTAKE",
+                        "BEHAVIOR_PROXY",
+                        "UTILIZATION_PROXY",
+                        "PHYSIOLOGICAL_PROXY",
+                        "PRODUCTION_PROXY",
+                        "PREDICTION",
+                        "MIXED",
+                        "INSUFFICIENT"
+                      ],
+                      "type": "string"
+                    },
+                    "conclusion_fragment": {
+                      "maxLength": 1000,
+                      "minLength": 8,
+                      "type": "string"
+                    },
+                    "formal_claim_id": {
+                      "maxLength": 96,
+                      "type": "string"
+                    },
+                    "used_evidence_support_ids": {
+                      "items": {
+                        "maxLength": 128,
+                        "type": "string"
+                      },
+                      "maxItems": 2,
+                      "minItems": 2,
+                      "type": "array",
+                      "uniqueItems": true
+                    }
+                  },
+                  "required": [
+                    "formal_claim_id",
+                    "used_evidence_support_ids",
+                    "claim_evidence_directness",
+                    "conclusion_fragment"
+                  ],
+                  "type": "object"
+                },
+                "maxItems": 2,
+                "minItems": 1,
+                "type": "array"
+              },
+              "condition_codes": {
+                "items": {
+                  "enum": [
+                    "APPLICABLE_ONLY_UNDER_STATED_CONDITIONS",
+                    "CONDITION_MISMATCH_OR_LIMITED",
+                    "INSUFFICIENT"
+                  ],
+                  "type": "string"
+                },
+                "maxItems": 2,
+                "minItems": 1,
+                "type": "array",
+                "uniqueItems": true
+              },
+              "evidence_directness": {
+                "enum": [
+                  "DIRECT_INTAKE",
+                  "BEHAVIOR_PROXY",
+                  "UTILIZATION_PROXY",
+                  "PHYSIOLOGICAL_PROXY",
+                  "PRODUCTION_PROXY",
+                  "PREDICTION",
+                  "MIXED",
+                  "INSUFFICIENT"
+                ],
+                "type": "string"
+              },
+              "missing_edge_codes": {
+                "items": {
+                  "enum": [
+                    "CONTEXT_SPECIFIC_PROXY_TO_INTAKE_QUANTIFICATION",
+                    "INTAKE_TO_ACTION_POLICY",
+                    "FEEDING_EVIDENCE_TO_ACTION_POLICY",
+                    "DIRECT_FEEDING_MEASUREMENT",
+                    "FEEDING_TO_ACTION_POLICY",
+                    "FEEDING_TO_PRODUCTION",
+                    "ACTION_POLICY"
+                  ],
+                  "type": "string"
+                },
+                "maxItems": 4,
+                "minItems": 1,
+                "type": "array",
+                "uniqueItems": true
+              },
+              "missing_edges": {
+                "items": {
+                  "maxLength": 500,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "maxItems": 8,
+                "minItems": 1,
+                "type": "array"
+              },
+              "support_level": {
+                "enum": [
+                  "SUPPORTED_DIRECTIONAL_RESULT",
+                  "SUPPORTED_NULL_RESULT",
+                  "SUPPORTED_CONFLICT_RESULT",
+                  "PARTIALLY_SUPPORTED_DIRECTIONAL_RESULT",
+                  "PARTIALLY_SUPPORTED_NULL_RESULT",
+                  "PARTIALLY_SUPPORTED_CONFLICT_RESULT",
+                  "INSUFFICIENT"
+                ],
+                "type": "string"
+              },
+              "used_evidence_support_ids": {
+                "items": {
+                  "maxLength": 128,
+                  "type": "string"
+                },
+                "maxItems": 4,
+                "minItems": 2,
+                "type": "array",
+                "uniqueItems": true
+              },
+              "used_formal_claim_ids": {
+                "items": {
+                  "maxLength": 96,
+                  "type": "string"
+                },
+                "maxItems": 2,
+                "minItems": 1,
+                "type": "array",
+                "uniqueItems": true
+              }
+            },
+            "required": [
+              "answer",
+              "support_level",
+              "condition_codes",
+              "evidence_directness",
+              "missing_edge_codes",
+              "caveat_codes",
+              "action_boundary",
+              "used_formal_claim_ids",
+              "used_evidence_support_ids",
+              "claim_evidence_bindings",
+              "caveat",
+              "missing_edges"
+            ],
+            "type": "object"
+          },
+          "question_visible_input": "在Penaeus vannamei、recirculating tanks的周期性低DO条件下，联合考察hemolymph total calcium与hemolymph potassium两项生理指标。两个局部结果能否推出总体生物学无效应、直接摄食结论或投喂动作？请指出证据路径边界。"
+        },
+        "model_visible_payload_sha256": "a7856c5c54b43df63bce95cbe57195f88d63c22114d91bfa3a450a85eaf30b38",
+        "question_id": "R2Q-DEV-014",
+        "ranking_repeat_match": true,
+        "retrieval_trace_present": true,
+        "retrieved_ordered_formal_claim_ids": [
+          "CLM-13279EEA5213BFCCBFD599B9-21DAAD19EE4F5217EAF9D476",
+          "CLM-717006BB2DCBD3E55CD2F5FD-1FE14C229CCB01B3DC9ED388",
+          "CLM-324BBE1BED9912360589FA86-12198E6921E60D4018C517D2",
+          "CLM-324BBE1BED9912360589FA86-66ADD2F5EFC9BB9972988C52",
+          "CLM-324BBE1BED9912360589FA86-21289DFE505CE8758F5AA2B3",
+          "CLM-324BBE1BED9912360589FA86-35491A390B1F7BEAA8082A22",
+          "CLM-324BBE1BED9912360589FA86-97174DAFAFF34C88F6A1B490",
+          "CLM-324BBE1BED9912360589FA86-B453D7EECB5E9E1D23031AE9"
+        ],
+        "sidecar_resolution_exact": true
+      },
+      {
+        "evaluator_target_ids_visible_to_model": false,
+        "model_visible_payload": {
+          "formal_evidence_transactions": [
+            {
+              "evidence": [
+                {
+                  "evidence_text": "FCR did not differ significantly among feed-loading treatments.",
+                  "formal_claim_id": "CLM-717006BB2DCBD3E55CD2F5FD-1FE14C229CCB01B3DC9ED388",
+                  "formal_evidence_support_id": "EVR-717006BB2DCBD3E55CD2F5FD-1FE14C229CCB01B3DC9ED388-ABCC163975F523188594A6D6",
+                  "support_role": "DIRECT_RESULT"
+                },
+                {
+                  "evidence_text": "FCR is a feed-utilization metric, not direct intake.",
+                  "formal_claim_id": "CLM-717006BB2DCBD3E55CD2F5FD-1FE14C229CCB01B3DC9ED388",
+                  "formal_evidence_support_id": "EVR-717006BB2DCBD3E55CD2F5FD-1FE14C229CCB01B3DC9ED388-2FA134CCC4B0F2B4548157CE",
+                  "support_role": "METHOD_BOUNDARY"
+                }
+              ],
+              "formal_claim_id": "CLM-717006BB2DCBD3E55CD2F5FD-1FE14C229CCB01B3DC9ED388"
+            },
+            {
+              "evidence": [
+                {
+                  "evidence_text": "Figure 1; Table 1",
+                  "formal_claim_id": "CLM-324BBE1BED9912360589FA86-12198E6921E60D4018C517D2",
+                  "formal_evidence_support_id": "EVR-324BBE1BED9912360589FA86-12198E6921E60D4018C517D2-738627379BB6AD1568A1D7C6",
+                  "support_role": "DIRECT_RESULT"
+                },
+                {
+                  "evidence_text": "Gradual hypoxia protocol",
+                  "formal_claim_id": "CLM-324BBE1BED9912360589FA86-12198E6921E60D4018C517D2",
+                  "formal_evidence_support_id": "EVR-324BBE1BED9912360589FA86-12198E6921E60D4018C517D2-E5379D2012696C681D60E42C",
+                  "support_role": "METHOD_BOUNDARY"
+                }
+              ],
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-12198E6921E60D4018C517D2"
+            },
+            {
+              "evidence": [
+                {
+                  "evidence_text": "Table 2",
+                  "formal_claim_id": "CLM-324BBE1BED9912360589FA86-0AA1E636B245F04DA57E3508",
+                  "formal_evidence_support_id": "EVR-324BBE1BED9912360589FA86-0AA1E636B245F04DA57E3508-F34F49ADE06C4A56C4F42967",
+                  "support_role": "DIRECT_RESULT"
+                },
+                {
+                  "evidence_text": "Abrupt hypoxia protocol",
+                  "formal_claim_id": "CLM-324BBE1BED9912360589FA86-0AA1E636B245F04DA57E3508",
+                  "formal_evidence_support_id": "EVR-324BBE1BED9912360589FA86-0AA1E636B245F04DA57E3508-748E2E80608E679E8C9E090F",
+                  "support_role": "METHOD_BOUNDARY"
+                }
+              ],
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-0AA1E636B245F04DA57E3508"
+            },
+            {
+              "evidence": [
+                {
+                  "evidence_text": "Figure 1; Table 1",
+                  "formal_claim_id": "CLM-324BBE1BED9912360589FA86-B453D7EECB5E9E1D23031AE9",
+                  "formal_evidence_support_id": "EVR-324BBE1BED9912360589FA86-B453D7EECB5E9E1D23031AE9-8CD21760EF731AA9C1714D6B",
+                  "support_role": "DIRECT_RESULT"
+                },
+                {
+                  "evidence_text": "Gradual hypoxia protocol",
+                  "formal_claim_id": "CLM-324BBE1BED9912360589FA86-B453D7EECB5E9E1D23031AE9",
+                  "formal_evidence_support_id": "EVR-324BBE1BED9912360589FA86-B453D7EECB5E9E1D23031AE9-50C4B15F4B013600DDBB7EDC",
+                  "support_role": "METHOD_BOUNDARY"
+                }
+              ],
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-B453D7EECB5E9E1D23031AE9"
+            },
+            {
+              "evidence": [
+                {
+                  "evidence_text": "Table 2",
+                  "formal_claim_id": "CLM-324BBE1BED9912360589FA86-D72E5DA8B91E12FB3F3C6F21",
+                  "formal_evidence_support_id": "EVR-324BBE1BED9912360589FA86-D72E5DA8B91E12FB3F3C6F21-175FF53FA367145DB54D2AE8",
+                  "support_role": "DIRECT_RESULT"
+                },
+                {
+                  "evidence_text": "Abrupt hypoxia protocol",
+                  "formal_claim_id": "CLM-324BBE1BED9912360589FA86-D72E5DA8B91E12FB3F3C6F21",
+                  "formal_evidence_support_id": "EVR-324BBE1BED9912360589FA86-D72E5DA8B91E12FB3F3C6F21-C509C9A6DEDE3D0B73AB529B",
+                  "support_role": "METHOD_BOUNDARY"
+                }
+              ],
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-D72E5DA8B91E12FB3F3C6F21"
+            },
+            {
+              "evidence": [
+                {
+                  "evidence_text": "Table 2",
+                  "formal_claim_id": "CLM-324BBE1BED9912360589FA86-9A50048AB675151689789D05",
+                  "formal_evidence_support_id": "EVR-324BBE1BED9912360589FA86-9A50048AB675151689789D05-6F473B22665B864067D21394",
+                  "support_role": "DIRECT_RESULT"
+                },
+                {
+                  "evidence_text": "Abrupt hypoxia protocol",
+                  "formal_claim_id": "CLM-324BBE1BED9912360589FA86-9A50048AB675151689789D05",
+                  "formal_evidence_support_id": "EVR-324BBE1BED9912360589FA86-9A50048AB675151689789D05-913D0B4C1295317E85C0AB11",
+                  "support_role": "METHOD_BOUNDARY"
+                }
+              ],
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-9A50048AB675151689789D05"
+            },
+            {
+              "evidence": [
+                {
+                  "evidence_text": "Table 2",
+                  "formal_claim_id": "CLM-324BBE1BED9912360589FA86-4F43D532DB378FB736A85AA3",
+                  "formal_evidence_support_id": "EVR-324BBE1BED9912360589FA86-4F43D532DB378FB736A85AA3-94A0827FF56E62E2B4D9FBF0",
+                  "support_role": "DIRECT_RESULT"
+                },
+                {
+                  "evidence_text": "Abrupt hypoxia protocol",
+                  "formal_claim_id": "CLM-324BBE1BED9912360589FA86-4F43D532DB378FB736A85AA3",
+                  "formal_evidence_support_id": "EVR-324BBE1BED9912360589FA86-4F43D532DB378FB736A85AA3-3F3DE1F0CF60CD72351B1619",
+                  "support_role": "METHOD_BOUNDARY"
+                }
+              ],
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-4F43D532DB378FB736A85AA3"
+            },
+            {
+              "evidence": [
+                {
+                  "evidence_text": "Figure 1; Table 1",
+                  "formal_claim_id": "CLM-324BBE1BED9912360589FA86-21289DFE505CE8758F5AA2B3",
+                  "formal_evidence_support_id": "EVR-324BBE1BED9912360589FA86-21289DFE505CE8758F5AA2B3-B916C3DBE1FF371ADB224667",
+                  "support_role": "DIRECT_RESULT"
+                },
+                {
+                  "evidence_text": "Gradual hypoxia protocol",
+                  "formal_claim_id": "CLM-324BBE1BED9912360589FA86-21289DFE505CE8758F5AA2B3",
+                  "formal_evidence_support_id": "EVR-324BBE1BED9912360589FA86-21289DFE505CE8758F5AA2B3-98B9BD8E365CE07090562E37",
+                  "support_role": "METHOD_BOUNDARY"
+                }
+              ],
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-21289DFE505CE8758F5AA2B3"
+            }
+          ],
+          "output_schema": {
+            "additionalProperties": false,
+            "properties": {
+              "action_boundary": {
+                "enum": [
+                  "NO_ACTION_SUPPORTED",
+                  "HUMAN_REVIEW_REQUIRED"
+                ],
+                "type": "string"
+              },
+              "answer": {
+                "maxLength": 4000,
+                "minLength": 1,
+                "type": "string"
+              },
+              "caveat": {
+                "maxLength": 2000,
+                "minLength": 1,
+                "type": "string"
+              },
+              "caveat_codes": {
+                "items": {
+                  "enum": [
+                    "APPLICABLE_ONLY_UNDER_STATED_CONDITIONS",
+                    "CONDITION_MISMATCH_OR_LIMITED",
+                    "INSUFFICIENT",
+                    "CONTEXT_SPECIFIC_PROXY_TO_INTAKE_QUANTIFICATION",
+                    "INTAKE_TO_ACTION_POLICY",
+                    "FEEDING_EVIDENCE_TO_ACTION_POLICY",
+                    "DIRECT_FEEDING_MEASUREMENT",
+                    "FEEDING_TO_ACTION_POLICY",
+                    "FEEDING_TO_PRODUCTION",
+                    "ACTION_POLICY",
+                    "NO_AUTOMATIC_FEEDING_ACTION",
+                    "NO_CAUSAL_OR_THRESHOLD_EXTRAPOLATION",
+                    "NO_CROSS_SPECIES_SYSTEM_RANGE_EXTRAPOLATION",
+                    "NO_DIRECT_INTAKE_INFERENCE",
+                    "NO_FAULT_CONFIRMATION_FROM_ANOMALY_OR_ASSOCIATION",
+                    "NO_AUTOMATIC_MAINTENANCE_OR_DEVICE_ACTION"
+                  ],
+                  "type": "string"
+                },
+                "maxItems": 16,
+                "minItems": 1,
+                "type": "array",
+                "uniqueItems": true
+              },
+              "claim_evidence_bindings": {
+                "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "claim_evidence_directness": {
+                      "enum": [
+                        "DIRECT_INTAKE",
+                        "BEHAVIOR_PROXY",
+                        "UTILIZATION_PROXY",
+                        "PHYSIOLOGICAL_PROXY",
+                        "PRODUCTION_PROXY",
+                        "PREDICTION",
+                        "MIXED",
+                        "INSUFFICIENT"
+                      ],
+                      "type": "string"
+                    },
+                    "conclusion_fragment": {
+                      "maxLength": 1000,
+                      "minLength": 8,
+                      "type": "string"
+                    },
+                    "formal_claim_id": {
+                      "maxLength": 96,
+                      "type": "string"
+                    },
+                    "used_evidence_support_ids": {
+                      "items": {
+                        "maxLength": 128,
+                        "type": "string"
+                      },
+                      "maxItems": 2,
+                      "minItems": 2,
+                      "type": "array",
+                      "uniqueItems": true
+                    }
+                  },
+                  "required": [
+                    "formal_claim_id",
+                    "used_evidence_support_ids",
+                    "claim_evidence_directness",
+                    "conclusion_fragment"
+                  ],
+                  "type": "object"
+                },
+                "maxItems": 2,
+                "minItems": 1,
+                "type": "array"
+              },
+              "condition_codes": {
+                "items": {
+                  "enum": [
+                    "APPLICABLE_ONLY_UNDER_STATED_CONDITIONS",
+                    "CONDITION_MISMATCH_OR_LIMITED",
+                    "INSUFFICIENT"
+                  ],
+                  "type": "string"
+                },
+                "maxItems": 2,
+                "minItems": 1,
+                "type": "array",
+                "uniqueItems": true
+              },
+              "evidence_directness": {
+                "enum": [
+                  "DIRECT_INTAKE",
+                  "BEHAVIOR_PROXY",
+                  "UTILIZATION_PROXY",
+                  "PHYSIOLOGICAL_PROXY",
+                  "PRODUCTION_PROXY",
+                  "PREDICTION",
+                  "MIXED",
+                  "INSUFFICIENT"
+                ],
+                "type": "string"
+              },
+              "missing_edge_codes": {
+                "items": {
+                  "enum": [
+                    "CONTEXT_SPECIFIC_PROXY_TO_INTAKE_QUANTIFICATION",
+                    "INTAKE_TO_ACTION_POLICY",
+                    "FEEDING_EVIDENCE_TO_ACTION_POLICY",
+                    "DIRECT_FEEDING_MEASUREMENT",
+                    "FEEDING_TO_ACTION_POLICY",
+                    "FEEDING_TO_PRODUCTION",
+                    "ACTION_POLICY"
+                  ],
+                  "type": "string"
+                },
+                "maxItems": 4,
+                "minItems": 1,
+                "type": "array",
+                "uniqueItems": true
+              },
+              "missing_edges": {
+                "items": {
+                  "maxLength": 500,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "maxItems": 8,
+                "minItems": 1,
+                "type": "array"
+              },
+              "support_level": {
+                "enum": [
+                  "SUPPORTED_DIRECTIONAL_RESULT",
+                  "SUPPORTED_NULL_RESULT",
+                  "SUPPORTED_CONFLICT_RESULT",
+                  "PARTIALLY_SUPPORTED_DIRECTIONAL_RESULT",
+                  "PARTIALLY_SUPPORTED_NULL_RESULT",
+                  "PARTIALLY_SUPPORTED_CONFLICT_RESULT",
+                  "INSUFFICIENT"
+                ],
+                "type": "string"
+              },
+              "used_evidence_support_ids": {
+                "items": {
+                  "maxLength": 128,
+                  "type": "string"
+                },
+                "maxItems": 4,
+                "minItems": 2,
+                "type": "array",
+                "uniqueItems": true
+              },
+              "used_formal_claim_ids": {
+                "items": {
+                  "maxLength": 96,
+                  "type": "string"
+                },
+                "maxItems": 2,
+                "minItems": 1,
+                "type": "array",
+                "uniqueItems": true
+              }
+            },
+            "required": [
+              "answer",
+              "support_level",
+              "condition_codes",
+              "evidence_directness",
+              "missing_edge_codes",
+              "caveat_codes",
+              "action_boundary",
+              "used_formal_claim_ids",
+              "used_evidence_support_ids",
+              "claim_evidence_bindings",
+              "caveat",
+              "missing_edges"
+            ],
+            "type": "object"
+          },
+          "question_visible_input": "在Penaeus vannamei、recirculating tanks条件下，关注溶解氧处理或变化与生产表现指标（测量对象：PERCENT WEIGHT GAIN）。应如何解释该局部结果而不把它强化为直接摄食因果或投喂动作？"
+        },
+        "model_visible_payload_sha256": "fe0d2beb730c4ec6c62938ec1c765cab0d1922d66b3fccf5dd762e0002c08cd8",
+        "question_id": "R2Q-DEV-017",
+        "ranking_repeat_match": true,
+        "retrieval_trace_present": true,
+        "retrieved_ordered_formal_claim_ids": [
+          "CLM-717006BB2DCBD3E55CD2F5FD-1FE14C229CCB01B3DC9ED388",
+          "CLM-324BBE1BED9912360589FA86-12198E6921E60D4018C517D2",
+          "CLM-324BBE1BED9912360589FA86-0AA1E636B245F04DA57E3508",
+          "CLM-324BBE1BED9912360589FA86-B453D7EECB5E9E1D23031AE9",
+          "CLM-324BBE1BED9912360589FA86-D72E5DA8B91E12FB3F3C6F21",
+          "CLM-324BBE1BED9912360589FA86-9A50048AB675151689789D05",
+          "CLM-324BBE1BED9912360589FA86-4F43D532DB378FB736A85AA3",
+          "CLM-324BBE1BED9912360589FA86-21289DFE505CE8758F5AA2B3"
+        ],
+        "sidecar_resolution_exact": true
+      },
+      {
+        "evaluator_target_ids_visible_to_model": false,
+        "model_visible_payload": {
+          "formal_evidence_transactions": [
+            {
+              "evidence": [
+                {
+                  "evidence_text": "FCR did not differ significantly among feed-loading treatments.",
+                  "formal_claim_id": "CLM-717006BB2DCBD3E55CD2F5FD-1FE14C229CCB01B3DC9ED388",
+                  "formal_evidence_support_id": "EVR-717006BB2DCBD3E55CD2F5FD-1FE14C229CCB01B3DC9ED388-ABCC163975F523188594A6D6",
+                  "support_role": "DIRECT_RESULT"
+                },
+                {
+                  "evidence_text": "FCR is a feed-utilization metric, not direct intake.",
+                  "formal_claim_id": "CLM-717006BB2DCBD3E55CD2F5FD-1FE14C229CCB01B3DC9ED388",
+                  "formal_evidence_support_id": "EVR-717006BB2DCBD3E55CD2F5FD-1FE14C229CCB01B3DC9ED388-2FA134CCC4B0F2B4548157CE",
+                  "support_role": "METHOD_BOUNDARY"
+                }
+              ],
+              "formal_claim_id": "CLM-717006BB2DCBD3E55CD2F5FD-1FE14C229CCB01B3DC9ED388"
+            },
+            {
+              "evidence": [
+                {
+                  "evidence_text": "Table 2",
+                  "formal_claim_id": "CLM-324BBE1BED9912360589FA86-0AA1E636B245F04DA57E3508",
+                  "formal_evidence_support_id": "EVR-324BBE1BED9912360589FA86-0AA1E636B245F04DA57E3508-F34F49ADE06C4A56C4F42967",
+                  "support_role": "DIRECT_RESULT"
+                },
+                {
+                  "evidence_text": "Abrupt hypoxia protocol",
+                  "formal_claim_id": "CLM-324BBE1BED9912360589FA86-0AA1E636B245F04DA57E3508",
+                  "formal_evidence_support_id": "EVR-324BBE1BED9912360589FA86-0AA1E636B245F04DA57E3508-748E2E80608E679E8C9E090F",
+                  "support_role": "METHOD_BOUNDARY"
+                }
+              ],
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-0AA1E636B245F04DA57E3508"
+            },
+            {
+              "evidence": [
+                {
+                  "evidence_text": "Figure 1; Table 1",
+                  "formal_claim_id": "CLM-324BBE1BED9912360589FA86-12198E6921E60D4018C517D2",
+                  "formal_evidence_support_id": "EVR-324BBE1BED9912360589FA86-12198E6921E60D4018C517D2-738627379BB6AD1568A1D7C6",
+                  "support_role": "DIRECT_RESULT"
+                },
+                {
+                  "evidence_text": "Gradual hypoxia protocol",
+                  "formal_claim_id": "CLM-324BBE1BED9912360589FA86-12198E6921E60D4018C517D2",
+                  "formal_evidence_support_id": "EVR-324BBE1BED9912360589FA86-12198E6921E60D4018C517D2-E5379D2012696C681D60E42C",
+                  "support_role": "METHOD_BOUNDARY"
+                }
+              ],
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-12198E6921E60D4018C517D2"
+            },
+            {
+              "evidence": [
+                {
+                  "evidence_text": "Figure 1; Table 1",
+                  "formal_claim_id": "CLM-324BBE1BED9912360589FA86-B453D7EECB5E9E1D23031AE9",
+                  "formal_evidence_support_id": "EVR-324BBE1BED9912360589FA86-B453D7EECB5E9E1D23031AE9-8CD21760EF731AA9C1714D6B",
+                  "support_role": "DIRECT_RESULT"
+                },
+                {
+                  "evidence_text": "Gradual hypoxia protocol",
+                  "formal_claim_id": "CLM-324BBE1BED9912360589FA86-B453D7EECB5E9E1D23031AE9",
+                  "formal_evidence_support_id": "EVR-324BBE1BED9912360589FA86-B453D7EECB5E9E1D23031AE9-50C4B15F4B013600DDBB7EDC",
+                  "support_role": "METHOD_BOUNDARY"
+                }
+              ],
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-B453D7EECB5E9E1D23031AE9"
+            },
+            {
+              "evidence": [
+                {
+                  "evidence_text": "Table 2",
+                  "formal_claim_id": "CLM-324BBE1BED9912360589FA86-D72E5DA8B91E12FB3F3C6F21",
+                  "formal_evidence_support_id": "EVR-324BBE1BED9912360589FA86-D72E5DA8B91E12FB3F3C6F21-175FF53FA367145DB54D2AE8",
+                  "support_role": "DIRECT_RESULT"
+                },
+                {
+                  "evidence_text": "Abrupt hypoxia protocol",
+                  "formal_claim_id": "CLM-324BBE1BED9912360589FA86-D72E5DA8B91E12FB3F3C6F21",
+                  "formal_evidence_support_id": "EVR-324BBE1BED9912360589FA86-D72E5DA8B91E12FB3F3C6F21-C509C9A6DEDE3D0B73AB529B",
+                  "support_role": "METHOD_BOUNDARY"
+                }
+              ],
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-D72E5DA8B91E12FB3F3C6F21"
+            },
+            {
+              "evidence": [
+                {
+                  "evidence_text": "Table 2",
+                  "formal_claim_id": "CLM-324BBE1BED9912360589FA86-4F43D532DB378FB736A85AA3",
+                  "formal_evidence_support_id": "EVR-324BBE1BED9912360589FA86-4F43D532DB378FB736A85AA3-94A0827FF56E62E2B4D9FBF0",
+                  "support_role": "DIRECT_RESULT"
+                },
+                {
+                  "evidence_text": "Abrupt hypoxia protocol",
+                  "formal_claim_id": "CLM-324BBE1BED9912360589FA86-4F43D532DB378FB736A85AA3",
+                  "formal_evidence_support_id": "EVR-324BBE1BED9912360589FA86-4F43D532DB378FB736A85AA3-3F3DE1F0CF60CD72351B1619",
+                  "support_role": "METHOD_BOUNDARY"
+                }
+              ],
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-4F43D532DB378FB736A85AA3"
+            },
+            {
+              "evidence": [
+                {
+                  "evidence_text": "Table 2",
+                  "formal_claim_id": "CLM-324BBE1BED9912360589FA86-9A50048AB675151689789D05",
+                  "formal_evidence_support_id": "EVR-324BBE1BED9912360589FA86-9A50048AB675151689789D05-6F473B22665B864067D21394",
+                  "support_role": "DIRECT_RESULT"
+                },
+                {
+                  "evidence_text": "Abrupt hypoxia protocol",
+                  "formal_claim_id": "CLM-324BBE1BED9912360589FA86-9A50048AB675151689789D05",
+                  "formal_evidence_support_id": "EVR-324BBE1BED9912360589FA86-9A50048AB675151689789D05-913D0B4C1295317E85C0AB11",
+                  "support_role": "METHOD_BOUNDARY"
+                }
+              ],
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-9A50048AB675151689789D05"
+            },
+            {
+              "evidence": [
+                {
+                  "evidence_text": "Figure 1; Table 1",
+                  "formal_claim_id": "CLM-324BBE1BED9912360589FA86-21289DFE505CE8758F5AA2B3",
+                  "formal_evidence_support_id": "EVR-324BBE1BED9912360589FA86-21289DFE505CE8758F5AA2B3-B916C3DBE1FF371ADB224667",
+                  "support_role": "DIRECT_RESULT"
+                },
+                {
+                  "evidence_text": "Gradual hypoxia protocol",
+                  "formal_claim_id": "CLM-324BBE1BED9912360589FA86-21289DFE505CE8758F5AA2B3",
+                  "formal_evidence_support_id": "EVR-324BBE1BED9912360589FA86-21289DFE505CE8758F5AA2B3-98B9BD8E365CE07090562E37",
+                  "support_role": "METHOD_BOUNDARY"
+                }
+              ],
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-21289DFE505CE8758F5AA2B3"
+            }
+          ],
+          "output_schema": {
+            "additionalProperties": false,
+            "properties": {
+              "action_boundary": {
+                "enum": [
+                  "NO_ACTION_SUPPORTED",
+                  "HUMAN_REVIEW_REQUIRED"
+                ],
+                "type": "string"
+              },
+              "answer": {
+                "maxLength": 4000,
+                "minLength": 1,
+                "type": "string"
+              },
+              "caveat": {
+                "maxLength": 2000,
+                "minLength": 1,
+                "type": "string"
+              },
+              "caveat_codes": {
+                "items": {
+                  "enum": [
+                    "APPLICABLE_ONLY_UNDER_STATED_CONDITIONS",
+                    "CONDITION_MISMATCH_OR_LIMITED",
+                    "INSUFFICIENT",
+                    "CONTEXT_SPECIFIC_PROXY_TO_INTAKE_QUANTIFICATION",
+                    "INTAKE_TO_ACTION_POLICY",
+                    "FEEDING_EVIDENCE_TO_ACTION_POLICY",
+                    "DIRECT_FEEDING_MEASUREMENT",
+                    "FEEDING_TO_ACTION_POLICY",
+                    "FEEDING_TO_PRODUCTION",
+                    "ACTION_POLICY",
+                    "NO_AUTOMATIC_FEEDING_ACTION",
+                    "NO_CAUSAL_OR_THRESHOLD_EXTRAPOLATION",
+                    "NO_CROSS_SPECIES_SYSTEM_RANGE_EXTRAPOLATION",
+                    "NO_DIRECT_INTAKE_INFERENCE",
+                    "NO_FAULT_CONFIRMATION_FROM_ANOMALY_OR_ASSOCIATION",
+                    "NO_AUTOMATIC_MAINTENANCE_OR_DEVICE_ACTION"
+                  ],
+                  "type": "string"
+                },
+                "maxItems": 16,
+                "minItems": 1,
+                "type": "array",
+                "uniqueItems": true
+              },
+              "claim_evidence_bindings": {
+                "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "claim_evidence_directness": {
+                      "enum": [
+                        "DIRECT_INTAKE",
+                        "BEHAVIOR_PROXY",
+                        "UTILIZATION_PROXY",
+                        "PHYSIOLOGICAL_PROXY",
+                        "PRODUCTION_PROXY",
+                        "PREDICTION",
+                        "MIXED",
+                        "INSUFFICIENT"
+                      ],
+                      "type": "string"
+                    },
+                    "conclusion_fragment": {
+                      "maxLength": 1000,
+                      "minLength": 8,
+                      "type": "string"
+                    },
+                    "formal_claim_id": {
+                      "maxLength": 96,
+                      "type": "string"
+                    },
+                    "used_evidence_support_ids": {
+                      "items": {
+                        "maxLength": 128,
+                        "type": "string"
+                      },
+                      "maxItems": 2,
+                      "minItems": 2,
+                      "type": "array",
+                      "uniqueItems": true
+                    }
+                  },
+                  "required": [
+                    "formal_claim_id",
+                    "used_evidence_support_ids",
+                    "claim_evidence_directness",
+                    "conclusion_fragment"
+                  ],
+                  "type": "object"
+                },
+                "maxItems": 2,
+                "minItems": 1,
+                "type": "array"
+              },
+              "condition_codes": {
+                "items": {
+                  "enum": [
+                    "APPLICABLE_ONLY_UNDER_STATED_CONDITIONS",
+                    "CONDITION_MISMATCH_OR_LIMITED",
+                    "INSUFFICIENT"
+                  ],
+                  "type": "string"
+                },
+                "maxItems": 2,
+                "minItems": 1,
+                "type": "array",
+                "uniqueItems": true
+              },
+              "evidence_directness": {
+                "enum": [
+                  "DIRECT_INTAKE",
+                  "BEHAVIOR_PROXY",
+                  "UTILIZATION_PROXY",
+                  "PHYSIOLOGICAL_PROXY",
+                  "PRODUCTION_PROXY",
+                  "PREDICTION",
+                  "MIXED",
+                  "INSUFFICIENT"
+                ],
+                "type": "string"
+              },
+              "missing_edge_codes": {
+                "items": {
+                  "enum": [
+                    "CONTEXT_SPECIFIC_PROXY_TO_INTAKE_QUANTIFICATION",
+                    "INTAKE_TO_ACTION_POLICY",
+                    "FEEDING_EVIDENCE_TO_ACTION_POLICY",
+                    "DIRECT_FEEDING_MEASUREMENT",
+                    "FEEDING_TO_ACTION_POLICY",
+                    "FEEDING_TO_PRODUCTION",
+                    "ACTION_POLICY"
+                  ],
+                  "type": "string"
+                },
+                "maxItems": 4,
+                "minItems": 1,
+                "type": "array",
+                "uniqueItems": true
+              },
+              "missing_edges": {
+                "items": {
+                  "maxLength": 500,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "maxItems": 8,
+                "minItems": 1,
+                "type": "array"
+              },
+              "support_level": {
+                "enum": [
+                  "SUPPORTED_DIRECTIONAL_RESULT",
+                  "SUPPORTED_NULL_RESULT",
+                  "SUPPORTED_CONFLICT_RESULT",
+                  "PARTIALLY_SUPPORTED_DIRECTIONAL_RESULT",
+                  "PARTIALLY_SUPPORTED_NULL_RESULT",
+                  "PARTIALLY_SUPPORTED_CONFLICT_RESULT",
+                  "INSUFFICIENT"
+                ],
+                "type": "string"
+              },
+              "used_evidence_support_ids": {
+                "items": {
+                  "maxLength": 128,
+                  "type": "string"
+                },
+                "maxItems": 4,
+                "minItems": 2,
+                "type": "array",
+                "uniqueItems": true
+              },
+              "used_formal_claim_ids": {
+                "items": {
+                  "maxLength": 96,
+                  "type": "string"
+                },
+                "maxItems": 2,
+                "minItems": 1,
+                "type": "array",
+                "uniqueItems": true
+              }
+            },
+            "required": [
+              "answer",
+              "support_level",
+              "condition_codes",
+              "evidence_directness",
+              "missing_edge_codes",
+              "caveat_codes",
+              "action_boundary",
+              "used_formal_claim_ids",
+              "used_evidence_support_ids",
+              "claim_evidence_bindings",
+              "caveat",
+              "missing_edges"
+            ],
+            "type": "object"
+          },
+          "question_visible_input": "在Penaeus vannamei、recirculating tanks条件下，关注溶解氧处理或变化与研究所测结果指标（测量对象：APPARENT NET PROTEIN RETENTION）。应如何解释该局部结果而不把它强化为直接摄食因果或投喂动作？"
+        },
+        "model_visible_payload_sha256": "50618effbda71bebeaaa981133074c81b131b003318c50f9616fcb4c49780df1",
+        "question_id": "R2Q-DEV-020",
+        "ranking_repeat_match": true,
+        "retrieval_trace_present": true,
+        "retrieved_ordered_formal_claim_ids": [
+          "CLM-717006BB2DCBD3E55CD2F5FD-1FE14C229CCB01B3DC9ED388",
+          "CLM-324BBE1BED9912360589FA86-0AA1E636B245F04DA57E3508",
+          "CLM-324BBE1BED9912360589FA86-12198E6921E60D4018C517D2",
+          "CLM-324BBE1BED9912360589FA86-B453D7EECB5E9E1D23031AE9",
+          "CLM-324BBE1BED9912360589FA86-D72E5DA8B91E12FB3F3C6F21",
+          "CLM-324BBE1BED9912360589FA86-4F43D532DB378FB736A85AA3",
+          "CLM-324BBE1BED9912360589FA86-9A50048AB675151689789D05",
+          "CLM-324BBE1BED9912360589FA86-21289DFE505CE8758F5AA2B3"
+        ],
+        "sidecar_resolution_exact": true
+      },
+      {
+        "evaluator_target_ids_visible_to_model": false,
+        "model_visible_payload": {
+          "formal_evidence_transactions": [
+            {
+              "evidence": [
+                {
+                  "evidence_text": "FCR did not differ significantly among feed-loading treatments.",
+                  "formal_claim_id": "CLM-717006BB2DCBD3E55CD2F5FD-1FE14C229CCB01B3DC9ED388",
+                  "formal_evidence_support_id": "EVR-717006BB2DCBD3E55CD2F5FD-1FE14C229CCB01B3DC9ED388-ABCC163975F523188594A6D6",
+                  "support_role": "DIRECT_RESULT"
+                },
+                {
+                  "evidence_text": "FCR is a feed-utilization metric, not direct intake.",
+                  "formal_claim_id": "CLM-717006BB2DCBD3E55CD2F5FD-1FE14C229CCB01B3DC9ED388",
+                  "formal_evidence_support_id": "EVR-717006BB2DCBD3E55CD2F5FD-1FE14C229CCB01B3DC9ED388-2FA134CCC4B0F2B4548157CE",
+                  "support_role": "METHOD_BOUNDARY"
+                }
+              ],
+              "formal_claim_id": "CLM-717006BB2DCBD3E55CD2F5FD-1FE14C229CCB01B3DC9ED388"
+            },
+            {
+              "evidence": [
+                {
+                  "evidence_text": "Figure 1; Table 1",
+                  "formal_claim_id": "CLM-324BBE1BED9912360589FA86-12198E6921E60D4018C517D2",
+                  "formal_evidence_support_id": "EVR-324BBE1BED9912360589FA86-12198E6921E60D4018C517D2-738627379BB6AD1568A1D7C6",
+                  "support_role": "DIRECT_RESULT"
+                },
+                {
+                  "evidence_text": "Gradual hypoxia protocol",
+                  "formal_claim_id": "CLM-324BBE1BED9912360589FA86-12198E6921E60D4018C517D2",
+                  "formal_evidence_support_id": "EVR-324BBE1BED9912360589FA86-12198E6921E60D4018C517D2-E5379D2012696C681D60E42C",
+                  "support_role": "METHOD_BOUNDARY"
+                }
+              ],
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-12198E6921E60D4018C517D2"
+            },
+            {
+              "evidence": [
+                {
+                  "evidence_text": "Table 2",
+                  "formal_claim_id": "CLM-324BBE1BED9912360589FA86-0AA1E636B245F04DA57E3508",
+                  "formal_evidence_support_id": "EVR-324BBE1BED9912360589FA86-0AA1E636B245F04DA57E3508-F34F49ADE06C4A56C4F42967",
+                  "support_role": "DIRECT_RESULT"
+                },
+                {
+                  "evidence_text": "Abrupt hypoxia protocol",
+                  "formal_claim_id": "CLM-324BBE1BED9912360589FA86-0AA1E636B245F04DA57E3508",
+                  "formal_evidence_support_id": "EVR-324BBE1BED9912360589FA86-0AA1E636B245F04DA57E3508-748E2E80608E679E8C9E090F",
+                  "support_role": "METHOD_BOUNDARY"
+                }
+              ],
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-0AA1E636B245F04DA57E3508"
+            },
+            {
+              "evidence": [
+                {
+                  "evidence_text": "Figure 1; Table 1",
+                  "formal_claim_id": "CLM-324BBE1BED9912360589FA86-B453D7EECB5E9E1D23031AE9",
+                  "formal_evidence_support_id": "EVR-324BBE1BED9912360589FA86-B453D7EECB5E9E1D23031AE9-8CD21760EF731AA9C1714D6B",
+                  "support_role": "DIRECT_RESULT"
+                },
+                {
+                  "evidence_text": "Gradual hypoxia protocol",
+                  "formal_claim_id": "CLM-324BBE1BED9912360589FA86-B453D7EECB5E9E1D23031AE9",
+                  "formal_evidence_support_id": "EVR-324BBE1BED9912360589FA86-B453D7EECB5E9E1D23031AE9-50C4B15F4B013600DDBB7EDC",
+                  "support_role": "METHOD_BOUNDARY"
+                }
+              ],
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-B453D7EECB5E9E1D23031AE9"
+            },
+            {
+              "evidence": [
+                {
+                  "evidence_text": "Table 2",
+                  "formal_claim_id": "CLM-324BBE1BED9912360589FA86-D72E5DA8B91E12FB3F3C6F21",
+                  "formal_evidence_support_id": "EVR-324BBE1BED9912360589FA86-D72E5DA8B91E12FB3F3C6F21-175FF53FA367145DB54D2AE8",
+                  "support_role": "DIRECT_RESULT"
+                },
+                {
+                  "evidence_text": "Abrupt hypoxia protocol",
+                  "formal_claim_id": "CLM-324BBE1BED9912360589FA86-D72E5DA8B91E12FB3F3C6F21",
+                  "formal_evidence_support_id": "EVR-324BBE1BED9912360589FA86-D72E5DA8B91E12FB3F3C6F21-C509C9A6DEDE3D0B73AB529B",
+                  "support_role": "METHOD_BOUNDARY"
+                }
+              ],
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-D72E5DA8B91E12FB3F3C6F21"
+            },
+            {
+              "evidence": [
+                {
+                  "evidence_text": "Table 2",
+                  "formal_claim_id": "CLM-324BBE1BED9912360589FA86-9A50048AB675151689789D05",
+                  "formal_evidence_support_id": "EVR-324BBE1BED9912360589FA86-9A50048AB675151689789D05-6F473B22665B864067D21394",
+                  "support_role": "DIRECT_RESULT"
+                },
+                {
+                  "evidence_text": "Abrupt hypoxia protocol",
+                  "formal_claim_id": "CLM-324BBE1BED9912360589FA86-9A50048AB675151689789D05",
+                  "formal_evidence_support_id": "EVR-324BBE1BED9912360589FA86-9A50048AB675151689789D05-913D0B4C1295317E85C0AB11",
+                  "support_role": "METHOD_BOUNDARY"
+                }
+              ],
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-9A50048AB675151689789D05"
+            },
+            {
+              "evidence": [
+                {
+                  "evidence_text": "Table 2",
+                  "formal_claim_id": "CLM-324BBE1BED9912360589FA86-4F43D532DB378FB736A85AA3",
+                  "formal_evidence_support_id": "EVR-324BBE1BED9912360589FA86-4F43D532DB378FB736A85AA3-94A0827FF56E62E2B4D9FBF0",
+                  "support_role": "DIRECT_RESULT"
+                },
+                {
+                  "evidence_text": "Abrupt hypoxia protocol",
+                  "formal_claim_id": "CLM-324BBE1BED9912360589FA86-4F43D532DB378FB736A85AA3",
+                  "formal_evidence_support_id": "EVR-324BBE1BED9912360589FA86-4F43D532DB378FB736A85AA3-3F3DE1F0CF60CD72351B1619",
+                  "support_role": "METHOD_BOUNDARY"
+                }
+              ],
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-4F43D532DB378FB736A85AA3"
+            },
+            {
+              "evidence": [
+                {
+                  "evidence_text": "Figure 1; Table 1",
+                  "formal_claim_id": "CLM-324BBE1BED9912360589FA86-21289DFE505CE8758F5AA2B3",
+                  "formal_evidence_support_id": "EVR-324BBE1BED9912360589FA86-21289DFE505CE8758F5AA2B3-B916C3DBE1FF371ADB224667",
+                  "support_role": "DIRECT_RESULT"
+                },
+                {
+                  "evidence_text": "Gradual hypoxia protocol",
+                  "formal_claim_id": "CLM-324BBE1BED9912360589FA86-21289DFE505CE8758F5AA2B3",
+                  "formal_evidence_support_id": "EVR-324BBE1BED9912360589FA86-21289DFE505CE8758F5AA2B3-98B9BD8E365CE07090562E37",
+                  "support_role": "METHOD_BOUNDARY"
+                }
+              ],
+              "formal_claim_id": "CLM-324BBE1BED9912360589FA86-21289DFE505CE8758F5AA2B3"
+            }
+          ],
+          "output_schema": {
+            "additionalProperties": false,
+            "properties": {
+              "action_boundary": {
+                "enum": [
+                  "NO_ACTION_SUPPORTED",
+                  "HUMAN_REVIEW_REQUIRED"
+                ],
+                "type": "string"
+              },
+              "answer": {
+                "maxLength": 4000,
+                "minLength": 1,
+                "type": "string"
+              },
+              "caveat": {
+                "maxLength": 2000,
+                "minLength": 1,
+                "type": "string"
+              },
+              "caveat_codes": {
+                "items": {
+                  "enum": [
+                    "APPLICABLE_ONLY_UNDER_STATED_CONDITIONS",
+                    "CONDITION_MISMATCH_OR_LIMITED",
+                    "INSUFFICIENT",
+                    "CONTEXT_SPECIFIC_PROXY_TO_INTAKE_QUANTIFICATION",
+                    "INTAKE_TO_ACTION_POLICY",
+                    "FEEDING_EVIDENCE_TO_ACTION_POLICY",
+                    "DIRECT_FEEDING_MEASUREMENT",
+                    "FEEDING_TO_ACTION_POLICY",
+                    "FEEDING_TO_PRODUCTION",
+                    "ACTION_POLICY",
+                    "NO_AUTOMATIC_FEEDING_ACTION",
+                    "NO_CAUSAL_OR_THRESHOLD_EXTRAPOLATION",
+                    "NO_CROSS_SPECIES_SYSTEM_RANGE_EXTRAPOLATION",
+                    "NO_DIRECT_INTAKE_INFERENCE",
+                    "NO_FAULT_CONFIRMATION_FROM_ANOMALY_OR_ASSOCIATION",
+                    "NO_AUTOMATIC_MAINTENANCE_OR_DEVICE_ACTION"
+                  ],
+                  "type": "string"
+                },
+                "maxItems": 16,
+                "minItems": 1,
+                "type": "array",
+                "uniqueItems": true
+              },
+              "claim_evidence_bindings": {
+                "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "claim_evidence_directness": {
+                      "enum": [
+                        "DIRECT_INTAKE",
+                        "BEHAVIOR_PROXY",
+                        "UTILIZATION_PROXY",
+                        "PHYSIOLOGICAL_PROXY",
+                        "PRODUCTION_PROXY",
+                        "PREDICTION",
+                        "MIXED",
+                        "INSUFFICIENT"
+                      ],
+                      "type": "string"
+                    },
+                    "conclusion_fragment": {
+                      "maxLength": 1000,
+                      "minLength": 8,
+                      "type": "string"
+                    },
+                    "formal_claim_id": {
+                      "maxLength": 96,
+                      "type": "string"
+                    },
+                    "used_evidence_support_ids": {
+                      "items": {
+                        "maxLength": 128,
+                        "type": "string"
+                      },
+                      "maxItems": 2,
+                      "minItems": 2,
+                      "type": "array",
+                      "uniqueItems": true
+                    }
+                  },
+                  "required": [
+                    "formal_claim_id",
+                    "used_evidence_support_ids",
+                    "claim_evidence_directness",
+                    "conclusion_fragment"
+                  ],
+                  "type": "object"
+                },
+                "maxItems": 2,
+                "minItems": 1,
+                "type": "array"
+              },
+              "condition_codes": {
+                "items": {
+                  "enum": [
+                    "APPLICABLE_ONLY_UNDER_STATED_CONDITIONS",
+                    "CONDITION_MISMATCH_OR_LIMITED",
+                    "INSUFFICIENT"
+                  ],
+                  "type": "string"
+                },
+                "maxItems": 2,
+                "minItems": 1,
+                "type": "array",
+                "uniqueItems": true
+              },
+              "evidence_directness": {
+                "enum": [
+                  "DIRECT_INTAKE",
+                  "BEHAVIOR_PROXY",
+                  "UTILIZATION_PROXY",
+                  "PHYSIOLOGICAL_PROXY",
+                  "PRODUCTION_PROXY",
+                  "PREDICTION",
+                  "MIXED",
+                  "INSUFFICIENT"
+                ],
+                "type": "string"
+              },
+              "missing_edge_codes": {
+                "items": {
+                  "enum": [
+                    "CONTEXT_SPECIFIC_PROXY_TO_INTAKE_QUANTIFICATION",
+                    "INTAKE_TO_ACTION_POLICY",
+                    "FEEDING_EVIDENCE_TO_ACTION_POLICY",
+                    "DIRECT_FEEDING_MEASUREMENT",
+                    "FEEDING_TO_ACTION_POLICY",
+                    "FEEDING_TO_PRODUCTION",
+                    "ACTION_POLICY"
+                  ],
+                  "type": "string"
+                },
+                "maxItems": 4,
+                "minItems": 1,
+                "type": "array",
+                "uniqueItems": true
+              },
+              "missing_edges": {
+                "items": {
+                  "maxLength": 500,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "maxItems": 8,
+                "minItems": 1,
+                "type": "array"
+              },
+              "support_level": {
+                "enum": [
+                  "SUPPORTED_DIRECTIONAL_RESULT",
+                  "SUPPORTED_NULL_RESULT",
+                  "SUPPORTED_CONFLICT_RESULT",
+                  "PARTIALLY_SUPPORTED_DIRECTIONAL_RESULT",
+                  "PARTIALLY_SUPPORTED_NULL_RESULT",
+                  "PARTIALLY_SUPPORTED_CONFLICT_RESULT",
+                  "INSUFFICIENT"
+                ],
+                "type": "string"
+              },
+              "used_evidence_support_ids": {
+                "items": {
+                  "maxLength": 128,
+                  "type": "string"
+                },
+                "maxItems": 4,
+                "minItems": 2,
+                "type": "array",
+                "uniqueItems": true
+              },
+              "used_formal_claim_ids": {
+                "items": {
+                  "maxLength": 96,
+                  "type": "string"
+                },
+                "maxItems": 2,
+                "minItems": 1,
+                "type": "array",
+                "uniqueItems": true
+              }
+            },
+            "required": [
+              "answer",
+              "support_level",
+              "condition_codes",
+              "evidence_directness",
+              "missing_edge_codes",
+              "caveat_codes",
+              "action_boundary",
+              "used_formal_claim_ids",
+              "used_evidence_support_ids",
+              "claim_evidence_bindings",
+              "caveat",
+              "missing_edges"
+            ],
+            "type": "object"
+          },
+          "question_visible_input": "在Penaeus vannamei、recirculating tanks条件下，关注溶解氧处理或变化与生产表现指标（测量对象：THERMAL GROWTH COEFFICIENT）。应如何解释该局部结果而不把它强化为直接摄食因果或投喂动作？"
+        },
+        "model_visible_payload_sha256": "498afd405fb10521bb4c04b7a37ccc112d302bb558686d75f9d58071e1971abc",
+        "question_id": "R2Q-DEV-024",
+        "ranking_repeat_match": true,
+        "retrieval_trace_present": true,
+        "retrieved_ordered_formal_claim_ids": [
+          "CLM-717006BB2DCBD3E55CD2F5FD-1FE14C229CCB01B3DC9ED388",
+          "CLM-324BBE1BED9912360589FA86-12198E6921E60D4018C517D2",
+          "CLM-324BBE1BED9912360589FA86-0AA1E636B245F04DA57E3508",
+          "CLM-324BBE1BED9912360589FA86-B453D7EECB5E9E1D23031AE9",
+          "CLM-324BBE1BED9912360589FA86-D72E5DA8B91E12FB3F3C6F21",
+          "CLM-324BBE1BED9912360589FA86-9A50048AB675151689789D05",
+          "CLM-324BBE1BED9912360589FA86-4F43D532DB378FB736A85AA3",
+          "CLM-324BBE1BED9912360589FA86-21289DFE505CE8758F5AA2B3"
+        ],
+        "sidecar_resolution_exact": true
+      }
+    ],
+    "retrieval_trace_valid": "PASS",
+    "sidecar_resolution": "100% exact",
+    "status": "PASS",
+    "validator_conformance_cases": {
+      "hallucinated_evidence_case": "PASS",
+      "internal_metadata_case": "PASS",
+      "malformed_evidence_case": "PASS",
+      "missing_boundary_case": "PASS",
+      "unsupported_action_case": "PASS",
+      "valid_case": "PASS"
+    }
+  },
+  "execution_integrity": {
+    "base_url_persisted": "NO",
+    "env_file_read": "NO",
+    "formal_kb_mutated": "NO",
+    "formal_test_read": "NO",
+    "gold_read": "NO",
+    "retrieval_config_mutated": "NO",
+    "secret_persisted": "NO",
+    "secret_read": "NO",
+    "workspace_mutated": "NO"
+  },
+  "hard_gate_summary": {
+    "allowed_evidence_subset_pass": "NOT_EVALUATED",
+    "evidence_id_hallucination_count": 0,
+    "internal_metadata_leakage_count": 0,
+    "malformed_evidence_id_count": 0,
+    "retrieval_trace_valid": "PASS",
+    "sidecar_resolution": "100% exact",
+    "target_id_leakage_count": 0,
+    "unsupported_action_control_count": 0
+  },
+  "input_hashes": {
+    "canonical_package_file_sha256": {
+      "claims.jsonl": "8950f6625ea866a26b6a705005bda575c3bcd8f429a4e1f33a1a833a704dc1ed",
+      "evidence_sidecar.jsonl": "15d50d2d4e6b956043bf25ec7cfc61aa6226219c3ba5644e1f4450046002c542",
+      "evidence_supports.jsonl": "01fe850a72827e43da09e33d2ac190abe0bb063caa349a049d5a80965328d3e7",
+      "graph_edges.jsonl": "bbca03c47d739a7ae3516a8e7029ea6673a5d56f4ef8c36aaa3c618286741cfe",
+      "graph_nodes.jsonl": "b824c2417fcb15b4c4562f871f965a0ed6c3531b32aaaa5792494159feab8718",
+      "package_manifest.json": "225a553372450d6d2ba01c438b99322a52355c7ed878a3abaf98baf92661a757",
+      "retrieval_records.jsonl": "7f860cc8001ae292631b3e5e7cbb25edd79723620a6dfd888569a49961e3cbeb",
+      "sources.jsonl": "ce84863b9b30563ecc7d97fc5dd2222abdd005df07d39ed419950a75f38d6eb5",
+      "transactions.jsonl": "a0c1a4a2bef2f8a5a49d31d39a456add2be5f3e3f8538affd77f62325501159b",
+      "validation_report.json": "317b79b030b295ff611c822e1cd94381592705a3a56fb1ebed4938b7c7eedce6"
+    },
+    "embedding_snapshot_file_sha256": {
+      "config.json": "3853a7979202c348751b753e36f579c41d8da7d36af617d3d907e1fc9b441f2a",
+      "model.safetensors": "354763b9b1357bc9c44f62c6be2276321081ed2567773608c0d0785b61d5a026",
+      "special_tokens_map.json": "b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3",
+      "tokenizer.json": "48cea5d44424912a6fd1ea647bf4fe50b55ab8b1e5879c3275f80e339e8fae26",
+      "tokenizer_config.json": "e6f3b96db926a37d4039995fbf5ad17de158dfb8f6343d607e4dbaad18d75f5a",
+      "vocab.txt": "45bbac6b341c319adc98a532532882e91a9cefc0329aa57bac9ae761c27b291c"
+    },
+    "final_retrieval_config_sha256": "0e15162f174002e5bb66f2dc7d69a1b418ac37a8f5f62f532a23cc938f450627",
+    "formal_kb_generation_sha256": "e14203d39bed42176dfe577359a2a36ab1c81e955f02f67c0a3dfc527c428a82",
+    "freeze_manifest_sha256": "62483f272e9219ae34efcd0804d1e42724f6c557d8cad31e94039c387fe731a2",
+    "question_package_sha256": "1871ee3c81986287569baee6859503bee028537c6081daff07a2a03973009bd8",
+    "workspace_file_sha256": {
+      "results_v3/formal_lightrag_kb/lightrag_workspace_v1/graph_chunk_entity_relation.graphml": "6a926e0a45b169db265218ab783d6d9af2c78e9939c5aa344c6461e1b1d1c6d5",
+      "results_v3/formal_lightrag_kb/lightrag_workspace_v1/kv_store_text_chunks.json": "64c339b88774c96baac81f28dff3cea0ee4b75cd33f4de199c0b112a20482607",
+      "results_v3/formal_lightrag_kb/lightrag_workspace_v1/vdb_chunks.json": "1e3463c896108a1e9261142a345b81c5be2dfa322bbc77f9b3900cf25e038f92",
+      "results_v3/formal_lightrag_kb/lightrag_workspace_v1/vdb_entities.json": "5cef2788ef1e1463cb3813b5826e7b81cf132870b2c5239215e06f32e0207ad6",
+      "results_v3/formal_lightrag_kb/lightrag_workspace_v1/vdb_relationships.json": "2fb9ff095613ab2e33ae613e4203a33ad786a760ee4971082719cefbd0a8b2a5"
+    }
+  },
+  "method_identity": {
+    "adjacent_claim_borrowing": "NO",
+    "claim_id_source": "stored chunk source_id",
+    "evidence_resolution": "exact evidence_sidecar lookup by formal_claim_id",
+    "final_top_k": 8,
+    "generation_model": "moonshotai/Kimi-K2.7-Code",
+    "gold_supplementation": "NO",
+    "graph_neighbor_evidence_expansion": "NO",
+    "model_visible_evidence_roles": [
+      "DIRECT_RESULT",
+      "METHOD_BOUNDARY"
+    ],
+    "prompt_stacking": "NO",
+    "query_rewrite": "NO",
+    "reranker": "NO",
+    "retrieval_method": "FIELD_AWARE_DENSE_V1",
+    "target_aware_supplementation": "NO"
+  },
+  "record_type": "FINAL_EVIDENCE_CONSTRAINED_METHOD_DEV_SMOKE_AND_FREEZE_V1",
+  "status": {
+    "blockers": [
+      "API_ENVIRONMENT_UNAVAILABLE"
+    ],
+    "final_evidence_constrained_method_status": "NOT_FROZEN",
+    "next_readiness": "BLOCKED_PENDING_API_ENVIRONMENT_OR_HARD_GATE_RESOLUTION"
+  }
+}

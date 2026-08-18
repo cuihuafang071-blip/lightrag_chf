@@ -1,0 +1,23 @@
+{
+  "seal_id": "GENERATION_MODEL_FORMAL_COMPARISON_PREAUTHORIZATION_SEAL_V2",
+  "seal_version": "1",
+  "seal_status": "SEALED",
+  "formal_execution_authorized": true,
+  "material_bindings": {
+    "corrected_formal_adapter_sha256": "bc792488b14db261390287f513e37e59a3f25a9c5ef9b02bc63410eb46c27ce2",
+    "execution_package_sha256": "1871ee3c81986287569baee6859503bee028537c6081daff07a2a03973009bd8",
+    "preauthorization_candidate_sha256": "c78d738d346cef9dce5740c076bab148d7535803ad13815149358f31f50b4679",
+    "predecessor_execution_package_sha256": "aa273dcf55b15d25feeb065fddef85f6cd3fe1ca96eab09593a8d67166b9c8e9",
+    "minimal_successor_authority_sha256": "c7491dc3e37cb61211e59a0e4442ff4223fc061337601ef62bcba87def416f50",
+    "approved_attestation_sha256": "b91f60e4f5d63cb2abc8f74ec5f1dd95315c7497feaed515bb313b01874ba450"
+  },
+  "schedule_binding": {
+    "schedule_sha256": "2e7caad9963170bccc9c85ec7d81b425050d2a44dd7889455e82bafeb6eae640",
+    "candidate_models": 3,
+    "dev_questions": 12,
+    "repeats": 3,
+    "schedule_rows": 108,
+    "retry": 0,
+    "regeneration": 0
+  }
+}

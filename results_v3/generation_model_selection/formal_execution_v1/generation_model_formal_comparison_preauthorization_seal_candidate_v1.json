@@ -1,0 +1,28 @@
+{
+  "seal_id": "GENERATION_MODEL_FORMAL_COMPARISON_PREAUTHORIZATION_SEAL_V1",
+  "seal_version": "1",
+  "seal_status": "PREAUTHORIZATION_SEAL_CANDIDATE",
+  "formal_execution_authorized": false,
+  "material_bindings": {
+    "corrected_formal_adapter_sha256": "eb4e8c19f87c3165e327fbed5ce728724860d240682f40872c94d8f3d0a89f94",
+    "execution_package_sha256": "aa273dcf55b15d25feeb065fddef85f6cd3fe1ca96eab09593a8d67166b9c8e9",
+    "existing_preauthorization_candidate_sha256": "fae460dd760fb50c8e59e616bc72ae4c269a1166983ca63c137f5992ec0e44a3",
+    "minimal_successor_authority_sha256": "c7491dc3e37cb61211e59a0e4442ff4223fc061337601ef62bcba87def416f50",
+    "approved_attestation_sha256": null
+  },
+  "approved_attestation_binding_rule": {
+    "slot_status": "REQUIRED_AT_FINAL_SEALING",
+    "required_final_path": "results_v3/generation_model_selection/formal_execution_v1/generation_model_formal_comparison_authority_approval_attestation_v1.json",
+    "rule": "Bind the exact raw-file SHA-256 of an independently approved attestation that passes the formal adapter attestation validator."
+  },
+  "schedule_binding": {
+    "schedule_sha256": "2e7caad9963170bccc9c85ec7d81b425050d2a44dd7889455e82bafeb6eae640",
+    "candidate_models": 3,
+    "dev_questions": 12,
+    "repeats": 3,
+    "schedule_rows": 108,
+    "retry": 0,
+    "regeneration": 0
+  },
+  "intended_final_sealed_material_path": "results_v3/generation_model_selection/formal_execution_v1/generation_model_formal_comparison_preauthorization_seal_v1.json"
+}

@@ -1,0 +1,1 @@
+{"attempt_budget":7,"records":[{"request_fingerprint":"0000000000000000000000000000000000000000000000000000000000000000","sample_id":"P30_NEW_01","sequence":1,"state":"unknown","wrapper_invocation_count":1}],"sample_order":["P30_NEW_01","QV3_006","P30_NEW_04","QV3_013","P30_NEW_03","QV3_019","P30_NEW_05"],"schema_version":"prospective_rc3_attempt_ledger_v1"}

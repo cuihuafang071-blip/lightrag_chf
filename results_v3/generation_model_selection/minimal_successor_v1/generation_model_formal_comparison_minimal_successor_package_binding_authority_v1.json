@@ -1,0 +1,30 @@
+{
+  "authority_id": "MINIMAL_SUCCESSOR_DECISION_V2_PACKAGE_BINDING_AUTHORITY",
+  "authority_version": "1",
+  "approval_status": "PENDING_GPT_INDEPENDENT_APPROVAL",
+  "package_binding_version": "MINIMAL_SUCCESSOR_DECISION_V2_GUARDED_BINDING_V1",
+  "materials": {
+    "runner": {
+      "path": "run_generation_model_formal_comparison_minimal_successor_v1.py",
+      "sha256": "a76852c3bb84bd551d36ee6e4127d024c7c0c78e86637a5cd817b6d9634d122b"
+    },
+    "contract": {
+      "path": "generation_model_formal_comparison_minimal_successor_contract_v1.md",
+      "sha256": "7f7bdd206d25a8fc29ae4f1e9c6a63e55b640a353863924803951ef99874df35"
+    },
+    "policy": {
+      "path": "generation_model_formal_comparison_minimal_successor_policy_v1.json",
+      "sha256": "c3ca0674b16bf84886fdf340efe3e85f1828ac9eb1164b3c9a44031884f59853"
+    },
+    "conformance_cases": {
+      "path": "generation_model_formal_comparison_minimal_successor_conformance_cases_v1.jsonl",
+      "sha256": "53b59e216510ca3f6b634788090bee3fc1ffcd6b664afde8f972d08d91549973"
+    }
+  },
+  "exact_conformance_rows": 36,
+  "approved_public_guarded_entry_allowlist": [
+    "evaluate_guarded",
+    "projection_check_guarded",
+    "future_formal_diagnostic_guarded"
+  ]
+}

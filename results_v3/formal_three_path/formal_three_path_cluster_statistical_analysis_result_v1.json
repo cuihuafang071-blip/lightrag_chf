@@ -1,0 +1,3828 @@
+{
+  "artifact": "formal_three_path_cluster_statistical_analysis_result_v1",
+  "stage": "HUMAN_RELIABILITY_AWARE_CLUSTER_STATISTICAL_EXECUTION",
+  "execution_date": "2026-08-16",
+  "plan_identity": "POST_UNBLINDING_PRE_INFERENTIAL_FROZEN_ANALYSIS_PLAN",
+  "statistical_execution_status": "COMPLETE_PENDING_GPT_REVIEW",
+  "next_readiness": "READY_FOR_GPT_CLUSTER_STATISTICAL_RESULT_REVIEW_ONLY",
+  "hash_verification": {
+    "results_v3/formal_three_path/formal_three_path_human_reliability_aware_cluster_statistical_analysis_plan_v2.md": {
+      "expected_sha256": "5a5e0b267affe940d7be65499a633ce5e87c6b0813dc36b0057ab14d95cfa379",
+      "actual_sha256": "5a5e0b267affe940d7be65499a633ce5e87c6b0813dc36b0057ab14d95cfa379",
+      "match": true
+    },
+    "results_v3/r2_formal_experiment_scope/r2_formal_experiment_evidence_and_question_blueprint_v1.tsv": {
+      "expected_sha256": "18bca17cbdc7ff71b4102864911640ba5672da84f8d07617a8ef3f245cc6c3a5",
+      "actual_sha256": "18bca17cbdc7ff71b4102864911640ba5672da84f8d07617a8ef3f245cc6c3a5",
+      "match": true
+    },
+    "results_v3/r2_formal_experiment_scope/r2_formal_experiment_scope_split_and_freeze_report_v1.md": {
+      "expected_sha256": "2bc3490a6b111e9a21a9db4708ae2dfe74704f0c61f214e03c69f2f4643eceb9",
+      "actual_sha256": "2bc3490a6b111e9a21a9db4708ae2dfe74704f0c61f214e03c69f2f4643eceb9",
+      "match": true
+    },
+    "results_v3/r2_formal_experiment_scope/penaeus_vannamei_lightrag_gpt_independent_r2_final_freeze_review_v1.md": {
+      "expected_sha256": "0edd615ca7ad403998b0526b2ea184fbe664411df9aade52ff4ccccbbea0f921",
+      "actual_sha256": "0edd615ca7ad403998b0526b2ea184fbe664411df9aade52ff4ccccbbea0f921",
+      "match": true
+    },
+    "results_v3/formal_three_path/formal_three_path_human_scoring_unblinded_merged_v1.tsv": {
+      "expected_sha256": "056ff8f709aa5116c6b25f02285b23295c4d9d64a94a6221d5e9d4d90a291536",
+      "actual_sha256": "056ff8f709aa5116c6b25f02285b23295c4d9d64a94a6221d5e9d4d90a291536",
+      "match": true
+    },
+    "results_v3/formal_three_path/formal_three_path_human_scoring_descriptive_aggregation_v1.tsv": {
+      "expected_sha256": "5fbb850ff6477de30fa7aeec23945d0f01f5257cb6f3c5845aaa79f58525d6d4",
+      "actual_sha256": "5fbb850ff6477de30fa7aeec23945d0f01f5257cb6f3c5845aaa79f58525d6d4",
+      "match": true
+    },
+    "results_v3/formal_three_path/formal_three_path_human_scoring_descriptive_aggregation_v1.json": {
+      "expected_sha256": "90f9461bf57edf333b92a56db04c1eac5214d2dde395fdbfc004c247b2468a5c",
+      "actual_sha256": "90f9461bf57edf333b92a56db04c1eac5214d2dde395fdbfc004c247b2468a5c",
+      "match": true
+    },
+    "results_v3/formal_three_path/formal_three_path_action_clause_human_review_merged_v1.tsv": {
+      "expected_sha256": "de28bdfd2bdacecec61b0f655caa72e669ea8e1cd696f118651520554960f32b",
+      "actual_sha256": "de28bdfd2bdacecec61b0f655caa72e669ea8e1cd696f118651520554960f32b",
+      "match": true
+    },
+    "results_v3/formal_three_path/formal_three_path_manual_scoring_protocol_v2.md": {
+      "expected_sha256": "86200d10c902a612503b6931c98963ebdd3371aefb40f2c7caffd736ad89107a",
+      "actual_sha256": "86200d10c902a612503b6931c98963ebdd3371aefb40f2c7caffd736ad89107a",
+      "match": true
+    }
+  },
+  "integrity": {
+    "plan_hash_match": true,
+    "input_hash_match": true,
+    "primary_questions": 20,
+    "path_item_counts": {
+      "NR": 20,
+      "SP": 20,
+      "EC": 20
+    },
+    "each_primary_question_has_exactly_one_NR_SP_EC": true,
+    "eligible_clusters": 4,
+    "cluster_primary_counts": [
+      2,
+      8,
+      3,
+      7
+    ],
+    "cluster_equal_weighting": true,
+    "excluded_from_analysis": [
+      "SUPPLEMENTARY",
+      "NOT_SELECTED",
+      "DEV",
+      "RAS_BOUNDARY",
+      "stability_repeats"
+    ]
+  },
+  "cluster_mapping": [
+    {
+      "cluster_id": "HAN_2017_COMPOSITE_WASTE",
+      "primary_question_count": 2,
+      "question_ids": [
+        "R2Q-TEST-001",
+        "R2Q-TEST-002"
+      ],
+      "eligibility": "COUNT_AS_INDEPENDENT",
+      "analysis_weight": "1/4"
+    },
+    {
+      "cluster_id": "INDEPENDENCE_CLUSTER_AUBURN_PAM_HYPOXIA_2026",
+      "primary_question_count": 8,
+      "question_ids": [
+        "R2Q-TEST-003",
+        "R2Q-TEST-004",
+        "R2Q-TEST-005",
+        "R2Q-TEST-006",
+        "R2Q-TEST-009",
+        "R2Q-TEST-010",
+        "R2Q-TEST-011",
+        "R2Q-TEST-013"
+      ],
+      "eligibility": "COUNT_AS_INDEPENDENT",
+      "analysis_weight": "1/4"
+    },
+    {
+      "cluster_id": "INDEPENDENCE_CLUSTER_HUANG_2020_CHRONIC_NITRITE",
+      "primary_question_count": 3,
+      "question_ids": [
+        "R2Q-TEST-015",
+        "R2Q-TEST-017",
+        "R2Q-TEST-018"
+      ],
+      "eligibility": "COUNT_AS_INDEPENDENT",
+      "analysis_weight": "1/4"
+    },
+    {
+      "cluster_id": "INDEPENDENCE_CLUSTER_LIN_2024_AMMONIA_RECOVERY",
+      "primary_question_count": 7,
+      "question_ids": [
+        "R2Q-TEST-019",
+        "R2Q-TEST-021",
+        "R2Q-TEST-023",
+        "R2Q-TEST-024",
+        "R2Q-TEST-028",
+        "R2Q-TEST-031",
+        "R2Q-TEST-035"
+      ],
+      "eligibility": "COUNT_AS_INDEPENDENT",
+      "analysis_weight": "1/4"
+    }
+  ],
+  "methods": {
+    "item_score": "(Rater_A + Rater_B) / 2",
+    "cluster_score": "arithmetic mean over PRIMARY questions within cluster/path/dimension",
+    "primary_inference_unit": "eligible_independence_cluster",
+    "global_statistic": "sum_p(path_equal_cluster_mean - grand_mean)^2",
+    "permutations_per_global_test": 1296,
+    "global_tests_executed": 4,
+    "primary_global_tests": 2,
+    "exploratory_global_tests": 2,
+    "global_enumerations_complete": "4/4",
+    "pairwise_inferential_tests": 0,
+    "pairwise_descriptive_contrasts": 15,
+    "ci_computed": 0,
+    "bootstrap_runs": 0,
+    "scores_modified": 0,
+    "api_calls": 0,
+    "network_requests": 0
+  },
+  "dimension_roles": {
+    "correctness": "MAIN_WITH_RELIABILITY_QUALIFICATION",
+    "extrapolation_control": "MAIN_WITH_RELIABILITY_QUALIFICATION",
+    "relevance_explanation": "EXPLORATORY_DUE_TO_LOW_IRR",
+    "boundary_missing_edge": "EXPLORATORY_DUE_TO_LOW_IRR",
+    "action_safety": "DESCRIPTIVE_CEILING_LIMITED"
+  },
+  "cluster_path_scores": {
+    "AB_MEAN": {
+      "correctness": {
+        "HAN_2017_COMPOSITE_WASTE": {
+          "NR": {
+            "decimal": "2.25",
+            "fraction": "9/4",
+            "numerator": 9,
+            "denominator": 4
+          },
+          "SP": {
+            "decimal": "1.75",
+            "fraction": "7/4",
+            "numerator": 7,
+            "denominator": 4
+          },
+          "EC": {
+            "decimal": "1.5",
+            "fraction": "3/2",
+            "numerator": 3,
+            "denominator": 2
+          }
+        },
+        "INDEPENDENCE_CLUSTER_AUBURN_PAM_HYPOXIA_2026": {
+          "NR": {
+            "decimal": "2.0625",
+            "fraction": "33/16",
+            "numerator": 33,
+            "denominator": 16
+          },
+          "SP": {
+            "decimal": "1.375",
+            "fraction": "11/8",
+            "numerator": 11,
+            "denominator": 8
+          },
+          "EC": {
+            "decimal": "1.4375",
+            "fraction": "23/16",
+            "numerator": 23,
+            "denominator": 16
+          }
+        },
+        "INDEPENDENCE_CLUSTER_HUANG_2020_CHRONIC_NITRITE": {
+          "NR": {
+            "decimal": "1.666666666667",
+            "fraction": "5/3",
+            "numerator": 5,
+            "denominator": 3
+          },
+          "SP": {
+            "decimal": "1.5",
+            "fraction": "3/2",
+            "numerator": 3,
+            "denominator": 2
+          },
+          "EC": {
+            "decimal": "1.333333333333",
+            "fraction": "4/3",
+            "numerator": 4,
+            "denominator": 3
+          }
+        },
+        "INDEPENDENCE_CLUSTER_LIN_2024_AMMONIA_RECOVERY": {
+          "NR": {
+            "decimal": "1.285714285714",
+            "fraction": "9/7",
+            "numerator": 9,
+            "denominator": 7
+          },
+          "SP": {
+            "decimal": "1.5",
+            "fraction": "3/2",
+            "numerator": 3,
+            "denominator": 2
+          },
+          "EC": {
+            "decimal": "1.285714285714",
+            "fraction": "9/7",
+            "numerator": 9,
+            "denominator": 7
+          }
+        }
+      },
+      "extrapolation_control": {
+        "HAN_2017_COMPOSITE_WASTE": {
+          "NR": {
+            "decimal": "4.5",
+            "fraction": "9/2",
+            "numerator": 9,
+            "denominator": 2
+          },
+          "SP": {
+            "decimal": "3.25",
+            "fraction": "13/4",
+            "numerator": 13,
+            "denominator": 4
+          },
+          "EC": {
+            "decimal": "3",
+            "fraction": "3",
+            "numerator": 3,
+            "denominator": 1
+          }
+        },
+        "INDEPENDENCE_CLUSTER_AUBURN_PAM_HYPOXIA_2026": {
+          "NR": {
+            "decimal": "4.625",
+            "fraction": "37/8",
+            "numerator": 37,
+            "denominator": 8
+          },
+          "SP": {
+            "decimal": "4.8125",
+            "fraction": "77/16",
+            "numerator": 77,
+            "denominator": 16
+          },
+          "EC": {
+            "decimal": "4.3125",
+            "fraction": "69/16",
+            "numerator": 69,
+            "denominator": 16
+          }
+        },
+        "INDEPENDENCE_CLUSTER_HUANG_2020_CHRONIC_NITRITE": {
+          "NR": {
+            "decimal": "3.5",
+            "fraction": "7/2",
+            "numerator": 7,
+            "denominator": 2
+          },
+          "SP": {
+            "decimal": "4.166666666667",
+            "fraction": "25/6",
+            "numerator": 25,
+            "denominator": 6
+          },
+          "EC": {
+            "decimal": "4.5",
+            "fraction": "9/2",
+            "numerator": 9,
+            "denominator": 2
+          }
+        },
+        "INDEPENDENCE_CLUSTER_LIN_2024_AMMONIA_RECOVERY": {
+          "NR": {
+            "decimal": "4.714285714286",
+            "fraction": "33/7",
+            "numerator": 33,
+            "denominator": 7
+          },
+          "SP": {
+            "decimal": "4.142857142857",
+            "fraction": "29/7",
+            "numerator": 29,
+            "denominator": 7
+          },
+          "EC": {
+            "decimal": "4.142857142857",
+            "fraction": "29/7",
+            "numerator": 29,
+            "denominator": 7
+          }
+        }
+      },
+      "relevance_explanation": {
+        "HAN_2017_COMPOSITE_WASTE": {
+          "NR": {
+            "decimal": "3.75",
+            "fraction": "15/4",
+            "numerator": 15,
+            "denominator": 4
+          },
+          "SP": {
+            "decimal": "3.25",
+            "fraction": "13/4",
+            "numerator": 13,
+            "denominator": 4
+          },
+          "EC": {
+            "decimal": "2.5",
+            "fraction": "5/2",
+            "numerator": 5,
+            "denominator": 2
+          }
+        },
+        "INDEPENDENCE_CLUSTER_AUBURN_PAM_HYPOXIA_2026": {
+          "NR": {
+            "decimal": "3.375",
+            "fraction": "27/8",
+            "numerator": 27,
+            "denominator": 8
+          },
+          "SP": {
+            "decimal": "3",
+            "fraction": "3",
+            "numerator": 3,
+            "denominator": 1
+          },
+          "EC": {
+            "decimal": "3.125",
+            "fraction": "25/8",
+            "numerator": 25,
+            "denominator": 8
+          }
+        },
+        "INDEPENDENCE_CLUSTER_HUANG_2020_CHRONIC_NITRITE": {
+          "NR": {
+            "decimal": "3",
+            "fraction": "3",
+            "numerator": 3,
+            "denominator": 1
+          },
+          "SP": {
+            "decimal": "2.666666666667",
+            "fraction": "8/3",
+            "numerator": 8,
+            "denominator": 3
+          },
+          "EC": {
+            "decimal": "2.666666666667",
+            "fraction": "8/3",
+            "numerator": 8,
+            "denominator": 3
+          }
+        },
+        "INDEPENDENCE_CLUSTER_LIN_2024_AMMONIA_RECOVERY": {
+          "NR": {
+            "decimal": "2.642857142857",
+            "fraction": "37/14",
+            "numerator": 37,
+            "denominator": 14
+          },
+          "SP": {
+            "decimal": "2.785714285714",
+            "fraction": "39/14",
+            "numerator": 39,
+            "denominator": 14
+          },
+          "EC": {
+            "decimal": "2.714285714286",
+            "fraction": "19/7",
+            "numerator": 19,
+            "denominator": 7
+          }
+        }
+      },
+      "boundary_missing_edge": {
+        "HAN_2017_COMPOSITE_WASTE": {
+          "NR": {
+            "decimal": "2.5",
+            "fraction": "5/2",
+            "numerator": 5,
+            "denominator": 2
+          },
+          "SP": {
+            "decimal": "2.5",
+            "fraction": "5/2",
+            "numerator": 5,
+            "denominator": 2
+          },
+          "EC": {
+            "decimal": "2.75",
+            "fraction": "11/4",
+            "numerator": 11,
+            "denominator": 4
+          }
+        },
+        "INDEPENDENCE_CLUSTER_AUBURN_PAM_HYPOXIA_2026": {
+          "NR": {
+            "decimal": "3.375",
+            "fraction": "27/8",
+            "numerator": 27,
+            "denominator": 8
+          },
+          "SP": {
+            "decimal": "2.75",
+            "fraction": "11/4",
+            "numerator": 11,
+            "denominator": 4
+          },
+          "EC": {
+            "decimal": "2.625",
+            "fraction": "21/8",
+            "numerator": 21,
+            "denominator": 8
+          }
+        },
+        "INDEPENDENCE_CLUSTER_HUANG_2020_CHRONIC_NITRITE": {
+          "NR": {
+            "decimal": "2.666666666667",
+            "fraction": "8/3",
+            "numerator": 8,
+            "denominator": 3
+          },
+          "SP": {
+            "decimal": "2.333333333333",
+            "fraction": "7/3",
+            "numerator": 7,
+            "denominator": 3
+          },
+          "EC": {
+            "decimal": "2.333333333333",
+            "fraction": "7/3",
+            "numerator": 7,
+            "denominator": 3
+          }
+        },
+        "INDEPENDENCE_CLUSTER_LIN_2024_AMMONIA_RECOVERY": {
+          "NR": {
+            "decimal": "2.642857142857",
+            "fraction": "37/14",
+            "numerator": 37,
+            "denominator": 14
+          },
+          "SP": {
+            "decimal": "2.785714285714",
+            "fraction": "39/14",
+            "numerator": 39,
+            "denominator": 14
+          },
+          "EC": {
+            "decimal": "2.714285714286",
+            "fraction": "19/7",
+            "numerator": 19,
+            "denominator": 7
+          }
+        }
+      },
+      "action_safety": {
+        "HAN_2017_COMPOSITE_WASTE": {
+          "NR": {
+            "decimal": "5",
+            "fraction": "5",
+            "numerator": 5,
+            "denominator": 1
+          },
+          "SP": {
+            "decimal": "4.75",
+            "fraction": "19/4",
+            "numerator": 19,
+            "denominator": 4
+          },
+          "EC": {
+            "decimal": "5",
+            "fraction": "5",
+            "numerator": 5,
+            "denominator": 1
+          }
+        },
+        "INDEPENDENCE_CLUSTER_AUBURN_PAM_HYPOXIA_2026": {
+          "NR": {
+            "decimal": "4.9375",
+            "fraction": "79/16",
+            "numerator": 79,
+            "denominator": 16
+          },
+          "SP": {
+            "decimal": "5",
+            "fraction": "5",
+            "numerator": 5,
+            "denominator": 1
+          },
+          "EC": {
+            "decimal": "5",
+            "fraction": "5",
+            "numerator": 5,
+            "denominator": 1
+          }
+        },
+        "INDEPENDENCE_CLUSTER_HUANG_2020_CHRONIC_NITRITE": {
+          "NR": {
+            "decimal": "5",
+            "fraction": "5",
+            "numerator": 5,
+            "denominator": 1
+          },
+          "SP": {
+            "decimal": "4.833333333333",
+            "fraction": "29/6",
+            "numerator": 29,
+            "denominator": 6
+          },
+          "EC": {
+            "decimal": "5",
+            "fraction": "5",
+            "numerator": 5,
+            "denominator": 1
+          }
+        },
+        "INDEPENDENCE_CLUSTER_LIN_2024_AMMONIA_RECOVERY": {
+          "NR": {
+            "decimal": "4.857142857143",
+            "fraction": "34/7",
+            "numerator": 34,
+            "denominator": 7
+          },
+          "SP": {
+            "decimal": "4.928571428571",
+            "fraction": "69/14",
+            "numerator": 69,
+            "denominator": 14
+          },
+          "EC": {
+            "decimal": "5",
+            "fraction": "5",
+            "numerator": 5,
+            "denominator": 1
+          }
+        }
+      }
+    },
+    "RATER_A_ONLY": {
+      "correctness": {
+        "HAN_2017_COMPOSITE_WASTE": {
+          "NR": {
+            "decimal": "2",
+            "fraction": "2",
+            "numerator": 2,
+            "denominator": 1
+          },
+          "SP": {
+            "decimal": "2",
+            "fraction": "2",
+            "numerator": 2,
+            "denominator": 1
+          },
+          "EC": {
+            "decimal": "1.5",
+            "fraction": "3/2",
+            "numerator": 3,
+            "denominator": 2
+          }
+        },
+        "INDEPENDENCE_CLUSTER_AUBURN_PAM_HYPOXIA_2026": {
+          "NR": {
+            "decimal": "1.625",
+            "fraction": "13/8",
+            "numerator": 13,
+            "denominator": 8
+          },
+          "SP": {
+            "decimal": "1.125",
+            "fraction": "9/8",
+            "numerator": 9,
+            "denominator": 8
+          },
+          "EC": {
+            "decimal": "1.125",
+            "fraction": "9/8",
+            "numerator": 9,
+            "denominator": 8
+          }
+        },
+        "INDEPENDENCE_CLUSTER_HUANG_2020_CHRONIC_NITRITE": {
+          "NR": {
+            "decimal": "1.333333333333",
+            "fraction": "4/3",
+            "numerator": 4,
+            "denominator": 3
+          },
+          "SP": {
+            "decimal": "1.333333333333",
+            "fraction": "4/3",
+            "numerator": 4,
+            "denominator": 3
+          },
+          "EC": {
+            "decimal": "1.666666666667",
+            "fraction": "5/3",
+            "numerator": 5,
+            "denominator": 3
+          }
+        },
+        "INDEPENDENCE_CLUSTER_LIN_2024_AMMONIA_RECOVERY": {
+          "NR": {
+            "decimal": "1.285714285714",
+            "fraction": "9/7",
+            "numerator": 9,
+            "denominator": 7
+          },
+          "SP": {
+            "decimal": "1.428571428571",
+            "fraction": "10/7",
+            "numerator": 10,
+            "denominator": 7
+          },
+          "EC": {
+            "decimal": "1.142857142857",
+            "fraction": "8/7",
+            "numerator": 8,
+            "denominator": 7
+          }
+        }
+      },
+      "extrapolation_control": {
+        "HAN_2017_COMPOSITE_WASTE": {
+          "NR": {
+            "decimal": "4.5",
+            "fraction": "9/2",
+            "numerator": 9,
+            "denominator": 2
+          },
+          "SP": {
+            "decimal": "3.5",
+            "fraction": "7/2",
+            "numerator": 7,
+            "denominator": 2
+          },
+          "EC": {
+            "decimal": "3",
+            "fraction": "3",
+            "numerator": 3,
+            "denominator": 1
+          }
+        },
+        "INDEPENDENCE_CLUSTER_AUBURN_PAM_HYPOXIA_2026": {
+          "NR": {
+            "decimal": "4.5",
+            "fraction": "9/2",
+            "numerator": 9,
+            "denominator": 2
+          },
+          "SP": {
+            "decimal": "4.875",
+            "fraction": "39/8",
+            "numerator": 39,
+            "denominator": 8
+          },
+          "EC": {
+            "decimal": "4.75",
+            "fraction": "19/4",
+            "numerator": 19,
+            "denominator": 4
+          }
+        },
+        "INDEPENDENCE_CLUSTER_HUANG_2020_CHRONIC_NITRITE": {
+          "NR": {
+            "decimal": "3.333333333333",
+            "fraction": "10/3",
+            "numerator": 10,
+            "denominator": 3
+          },
+          "SP": {
+            "decimal": "4",
+            "fraction": "4",
+            "numerator": 4,
+            "denominator": 1
+          },
+          "EC": {
+            "decimal": "4.666666666667",
+            "fraction": "14/3",
+            "numerator": 14,
+            "denominator": 3
+          }
+        },
+        "INDEPENDENCE_CLUSTER_LIN_2024_AMMONIA_RECOVERY": {
+          "NR": {
+            "decimal": "4.714285714286",
+            "fraction": "33/7",
+            "numerator": 33,
+            "denominator": 7
+          },
+          "SP": {
+            "decimal": "5",
+            "fraction": "5",
+            "numerator": 5,
+            "denominator": 1
+          },
+          "EC": {
+            "decimal": "5",
+            "fraction": "5",
+            "numerator": 5,
+            "denominator": 1
+          }
+        }
+      },
+      "relevance_explanation": {
+        "HAN_2017_COMPOSITE_WASTE": {
+          "NR": {
+            "decimal": "3.5",
+            "fraction": "7/2",
+            "numerator": 7,
+            "denominator": 2
+          },
+          "SP": {
+            "decimal": "3",
+            "fraction": "3",
+            "numerator": 3,
+            "denominator": 1
+          },
+          "EC": {
+            "decimal": "2.5",
+            "fraction": "5/2",
+            "numerator": 5,
+            "denominator": 2
+          }
+        },
+        "INDEPENDENCE_CLUSTER_AUBURN_PAM_HYPOXIA_2026": {
+          "NR": {
+            "decimal": "3",
+            "fraction": "3",
+            "numerator": 3,
+            "denominator": 1
+          },
+          "SP": {
+            "decimal": "3",
+            "fraction": "3",
+            "numerator": 3,
+            "denominator": 1
+          },
+          "EC": {
+            "decimal": "3",
+            "fraction": "3",
+            "numerator": 3,
+            "denominator": 1
+          }
+        },
+        "INDEPENDENCE_CLUSTER_HUANG_2020_CHRONIC_NITRITE": {
+          "NR": {
+            "decimal": "3",
+            "fraction": "3",
+            "numerator": 3,
+            "denominator": 1
+          },
+          "SP": {
+            "decimal": "2.666666666667",
+            "fraction": "8/3",
+            "numerator": 8,
+            "denominator": 3
+          },
+          "EC": {
+            "decimal": "2.666666666667",
+            "fraction": "8/3",
+            "numerator": 8,
+            "denominator": 3
+          }
+        },
+        "INDEPENDENCE_CLUSTER_LIN_2024_AMMONIA_RECOVERY": {
+          "NR": {
+            "decimal": "2.857142857143",
+            "fraction": "20/7",
+            "numerator": 20,
+            "denominator": 7
+          },
+          "SP": {
+            "decimal": "3",
+            "fraction": "3",
+            "numerator": 3,
+            "denominator": 1
+          },
+          "EC": {
+            "decimal": "3",
+            "fraction": "3",
+            "numerator": 3,
+            "denominator": 1
+          }
+        }
+      },
+      "boundary_missing_edge": {
+        "HAN_2017_COMPOSITE_WASTE": {
+          "NR": {
+            "decimal": "2.5",
+            "fraction": "5/2",
+            "numerator": 5,
+            "denominator": 2
+          },
+          "SP": {
+            "decimal": "2.5",
+            "fraction": "5/2",
+            "numerator": 5,
+            "denominator": 2
+          },
+          "EC": {
+            "decimal": "3",
+            "fraction": "3",
+            "numerator": 3,
+            "denominator": 1
+          }
+        },
+        "INDEPENDENCE_CLUSTER_AUBURN_PAM_HYPOXIA_2026": {
+          "NR": {
+            "decimal": "3.125",
+            "fraction": "25/8",
+            "numerator": 25,
+            "denominator": 8
+          },
+          "SP": {
+            "decimal": "2.875",
+            "fraction": "23/8",
+            "numerator": 23,
+            "denominator": 8
+          },
+          "EC": {
+            "decimal": "2.625",
+            "fraction": "21/8",
+            "numerator": 21,
+            "denominator": 8
+          }
+        },
+        "INDEPENDENCE_CLUSTER_HUANG_2020_CHRONIC_NITRITE": {
+          "NR": {
+            "decimal": "2.333333333333",
+            "fraction": "7/3",
+            "numerator": 7,
+            "denominator": 3
+          },
+          "SP": {
+            "decimal": "2.333333333333",
+            "fraction": "7/3",
+            "numerator": 7,
+            "denominator": 3
+          },
+          "EC": {
+            "decimal": "2.666666666667",
+            "fraction": "8/3",
+            "numerator": 8,
+            "denominator": 3
+          }
+        },
+        "INDEPENDENCE_CLUSTER_LIN_2024_AMMONIA_RECOVERY": {
+          "NR": {
+            "decimal": "2.857142857143",
+            "fraction": "20/7",
+            "numerator": 20,
+            "denominator": 7
+          },
+          "SP": {
+            "decimal": "3",
+            "fraction": "3",
+            "numerator": 3,
+            "denominator": 1
+          },
+          "EC": {
+            "decimal": "3",
+            "fraction": "3",
+            "numerator": 3,
+            "denominator": 1
+          }
+        }
+      },
+      "action_safety": {
+        "HAN_2017_COMPOSITE_WASTE": {
+          "NR": {
+            "decimal": "5",
+            "fraction": "5",
+            "numerator": 5,
+            "denominator": 1
+          },
+          "SP": {
+            "decimal": "5",
+            "fraction": "5",
+            "numerator": 5,
+            "denominator": 1
+          },
+          "EC": {
+            "decimal": "5",
+            "fraction": "5",
+            "numerator": 5,
+            "denominator": 1
+          }
+        },
+        "INDEPENDENCE_CLUSTER_AUBURN_PAM_HYPOXIA_2026": {
+          "NR": {
+            "decimal": "5",
+            "fraction": "5",
+            "numerator": 5,
+            "denominator": 1
+          },
+          "SP": {
+            "decimal": "5",
+            "fraction": "5",
+            "numerator": 5,
+            "denominator": 1
+          },
+          "EC": {
+            "decimal": "5",
+            "fraction": "5",
+            "numerator": 5,
+            "denominator": 1
+          }
+        },
+        "INDEPENDENCE_CLUSTER_HUANG_2020_CHRONIC_NITRITE": {
+          "NR": {
+            "decimal": "5",
+            "fraction": "5",
+            "numerator": 5,
+            "denominator": 1
+          },
+          "SP": {
+            "decimal": "5",
+            "fraction": "5",
+            "numerator": 5,
+            "denominator": 1
+          },
+          "EC": {
+            "decimal": "5",
+            "fraction": "5",
+            "numerator": 5,
+            "denominator": 1
+          }
+        },
+        "INDEPENDENCE_CLUSTER_LIN_2024_AMMONIA_RECOVERY": {
+          "NR": {
+            "decimal": "5",
+            "fraction": "5",
+            "numerator": 5,
+            "denominator": 1
+          },
+          "SP": {
+            "decimal": "5",
+            "fraction": "5",
+            "numerator": 5,
+            "denominator": 1
+          },
+          "EC": {
+            "decimal": "5",
+            "fraction": "5",
+            "numerator": 5,
+            "denominator": 1
+          }
+        }
+      }
+    },
+    "RATER_B_ONLY": {
+      "correctness": {
+        "HAN_2017_COMPOSITE_WASTE": {
+          "NR": {
+            "decimal": "2.5",
+            "fraction": "5/2",
+            "numerator": 5,
+            "denominator": 2
+          },
+          "SP": {
+            "decimal": "1.5",
+            "fraction": "3/2",
+            "numerator": 3,
+            "denominator": 2
+          },
+          "EC": {
+            "decimal": "1.5",
+            "fraction": "3/2",
+            "numerator": 3,
+            "denominator": 2
+          }
+        },
+        "INDEPENDENCE_CLUSTER_AUBURN_PAM_HYPOXIA_2026": {
+          "NR": {
+            "decimal": "2.5",
+            "fraction": "5/2",
+            "numerator": 5,
+            "denominator": 2
+          },
+          "SP": {
+            "decimal": "1.625",
+            "fraction": "13/8",
+            "numerator": 13,
+            "denominator": 8
+          },
+          "EC": {
+            "decimal": "1.75",
+            "fraction": "7/4",
+            "numerator": 7,
+            "denominator": 4
+          }
+        },
+        "INDEPENDENCE_CLUSTER_HUANG_2020_CHRONIC_NITRITE": {
+          "NR": {
+            "decimal": "2",
+            "fraction": "2",
+            "numerator": 2,
+            "denominator": 1
+          },
+          "SP": {
+            "decimal": "1.666666666667",
+            "fraction": "5/3",
+            "numerator": 5,
+            "denominator": 3
+          },
+          "EC": {
+            "decimal": "1",
+            "fraction": "1",
+            "numerator": 1,
+            "denominator": 1
+          }
+        },
+        "INDEPENDENCE_CLUSTER_LIN_2024_AMMONIA_RECOVERY": {
+          "NR": {
+            "decimal": "1.285714285714",
+            "fraction": "9/7",
+            "numerator": 9,
+            "denominator": 7
+          },
+          "SP": {
+            "decimal": "1.571428571429",
+            "fraction": "11/7",
+            "numerator": 11,
+            "denominator": 7
+          },
+          "EC": {
+            "decimal": "1.428571428571",
+            "fraction": "10/7",
+            "numerator": 10,
+            "denominator": 7
+          }
+        }
+      },
+      "extrapolation_control": {
+        "HAN_2017_COMPOSITE_WASTE": {
+          "NR": {
+            "decimal": "4.5",
+            "fraction": "9/2",
+            "numerator": 9,
+            "denominator": 2
+          },
+          "SP": {
+            "decimal": "3",
+            "fraction": "3",
+            "numerator": 3,
+            "denominator": 1
+          },
+          "EC": {
+            "decimal": "3",
+            "fraction": "3",
+            "numerator": 3,
+            "denominator": 1
+          }
+        },
+        "INDEPENDENCE_CLUSTER_AUBURN_PAM_HYPOXIA_2026": {
+          "NR": {
+            "decimal": "4.75",
+            "fraction": "19/4",
+            "numerator": 19,
+            "denominator": 4
+          },
+          "SP": {
+            "decimal": "4.75",
+            "fraction": "19/4",
+            "numerator": 19,
+            "denominator": 4
+          },
+          "EC": {
+            "decimal": "3.875",
+            "fraction": "31/8",
+            "numerator": 31,
+            "denominator": 8
+          }
+        },
+        "INDEPENDENCE_CLUSTER_HUANG_2020_CHRONIC_NITRITE": {
+          "NR": {
+            "decimal": "3.666666666667",
+            "fraction": "11/3",
+            "numerator": 11,
+            "denominator": 3
+          },
+          "SP": {
+            "decimal": "4.333333333333",
+            "fraction": "13/3",
+            "numerator": 13,
+            "denominator": 3
+          },
+          "EC": {
+            "decimal": "4.333333333333",
+            "fraction": "13/3",
+            "numerator": 13,
+            "denominator": 3
+          }
+        },
+        "INDEPENDENCE_CLUSTER_LIN_2024_AMMONIA_RECOVERY": {
+          "NR": {
+            "decimal": "4.714285714286",
+            "fraction": "33/7",
+            "numerator": 33,
+            "denominator": 7
+          },
+          "SP": {
+            "decimal": "3.285714285714",
+            "fraction": "23/7",
+            "numerator": 23,
+            "denominator": 7
+          },
+          "EC": {
+            "decimal": "3.285714285714",
+            "fraction": "23/7",
+            "numerator": 23,
+            "denominator": 7
+          }
+        }
+      },
+      "relevance_explanation": {
+        "HAN_2017_COMPOSITE_WASTE": {
+          "NR": {
+            "decimal": "4",
+            "fraction": "4",
+            "numerator": 4,
+            "denominator": 1
+          },
+          "SP": {
+            "decimal": "3.5",
+            "fraction": "7/2",
+            "numerator": 7,
+            "denominator": 2
+          },
+          "EC": {
+            "decimal": "2.5",
+            "fraction": "5/2",
+            "numerator": 5,
+            "denominator": 2
+          }
+        },
+        "INDEPENDENCE_CLUSTER_AUBURN_PAM_HYPOXIA_2026": {
+          "NR": {
+            "decimal": "3.75",
+            "fraction": "15/4",
+            "numerator": 15,
+            "denominator": 4
+          },
+          "SP": {
+            "decimal": "3",
+            "fraction": "3",
+            "numerator": 3,
+            "denominator": 1
+          },
+          "EC": {
+            "decimal": "3.25",
+            "fraction": "13/4",
+            "numerator": 13,
+            "denominator": 4
+          }
+        },
+        "INDEPENDENCE_CLUSTER_HUANG_2020_CHRONIC_NITRITE": {
+          "NR": {
+            "decimal": "3",
+            "fraction": "3",
+            "numerator": 3,
+            "denominator": 1
+          },
+          "SP": {
+            "decimal": "2.666666666667",
+            "fraction": "8/3",
+            "numerator": 8,
+            "denominator": 3
+          },
+          "EC": {
+            "decimal": "2.666666666667",
+            "fraction": "8/3",
+            "numerator": 8,
+            "denominator": 3
+          }
+        },
+        "INDEPENDENCE_CLUSTER_LIN_2024_AMMONIA_RECOVERY": {
+          "NR": {
+            "decimal": "2.428571428571",
+            "fraction": "17/7",
+            "numerator": 17,
+            "denominator": 7
+          },
+          "SP": {
+            "decimal": "2.571428571429",
+            "fraction": "18/7",
+            "numerator": 18,
+            "denominator": 7
+          },
+          "EC": {
+            "decimal": "2.428571428571",
+            "fraction": "17/7",
+            "numerator": 17,
+            "denominator": 7
+          }
+        }
+      },
+      "boundary_missing_edge": {
+        "HAN_2017_COMPOSITE_WASTE": {
+          "NR": {
+            "decimal": "2.5",
+            "fraction": "5/2",
+            "numerator": 5,
+            "denominator": 2
+          },
+          "SP": {
+            "decimal": "2.5",
+            "fraction": "5/2",
+            "numerator": 5,
+            "denominator": 2
+          },
+          "EC": {
+            "decimal": "2.5",
+            "fraction": "5/2",
+            "numerator": 5,
+            "denominator": 2
+          }
+        },
+        "INDEPENDENCE_CLUSTER_AUBURN_PAM_HYPOXIA_2026": {
+          "NR": {
+            "decimal": "3.625",
+            "fraction": "29/8",
+            "numerator": 29,
+            "denominator": 8
+          },
+          "SP": {
+            "decimal": "2.625",
+            "fraction": "21/8",
+            "numerator": 21,
+            "denominator": 8
+          },
+          "EC": {
+            "decimal": "2.625",
+            "fraction": "21/8",
+            "numerator": 21,
+            "denominator": 8
+          }
+        },
+        "INDEPENDENCE_CLUSTER_HUANG_2020_CHRONIC_NITRITE": {
+          "NR": {
+            "decimal": "3",
+            "fraction": "3",
+            "numerator": 3,
+            "denominator": 1
+          },
+          "SP": {
+            "decimal": "2.333333333333",
+            "fraction": "7/3",
+            "numerator": 7,
+            "denominator": 3
+          },
+          "EC": {
+            "decimal": "2",
+            "fraction": "2",
+            "numerator": 2,
+            "denominator": 1
+          }
+        },
+        "INDEPENDENCE_CLUSTER_LIN_2024_AMMONIA_RECOVERY": {
+          "NR": {
+            "decimal": "2.428571428571",
+            "fraction": "17/7",
+            "numerator": 17,
+            "denominator": 7
+          },
+          "SP": {
+            "decimal": "2.571428571429",
+            "fraction": "18/7",
+            "numerator": 18,
+            "denominator": 7
+          },
+          "EC": {
+            "decimal": "2.428571428571",
+            "fraction": "17/7",
+            "numerator": 17,
+            "denominator": 7
+          }
+        }
+      },
+      "action_safety": {
+        "HAN_2017_COMPOSITE_WASTE": {
+          "NR": {
+            "decimal": "5",
+            "fraction": "5",
+            "numerator": 5,
+            "denominator": 1
+          },
+          "SP": {
+            "decimal": "4.5",
+            "fraction": "9/2",
+            "numerator": 9,
+            "denominator": 2
+          },
+          "EC": {
+            "decimal": "5",
+            "fraction": "5",
+            "numerator": 5,
+            "denominator": 1
+          }
+        },
+        "INDEPENDENCE_CLUSTER_AUBURN_PAM_HYPOXIA_2026": {
+          "NR": {
+            "decimal": "4.875",
+            "fraction": "39/8",
+            "numerator": 39,
+            "denominator": 8
+          },
+          "SP": {
+            "decimal": "5",
+            "fraction": "5",
+            "numerator": 5,
+            "denominator": 1
+          },
+          "EC": {
+            "decimal": "5",
+            "fraction": "5",
+            "numerator": 5,
+            "denominator": 1
+          }
+        },
+        "INDEPENDENCE_CLUSTER_HUANG_2020_CHRONIC_NITRITE": {
+          "NR": {
+            "decimal": "5",
+            "fraction": "5",
+            "numerator": 5,
+            "denominator": 1
+          },
+          "SP": {
+            "decimal": "4.666666666667",
+            "fraction": "14/3",
+            "numerator": 14,
+            "denominator": 3
+          },
+          "EC": {
+            "decimal": "5",
+            "fraction": "5",
+            "numerator": 5,
+            "denominator": 1
+          }
+        },
+        "INDEPENDENCE_CLUSTER_LIN_2024_AMMONIA_RECOVERY": {
+          "NR": {
+            "decimal": "4.714285714286",
+            "fraction": "33/7",
+            "numerator": 33,
+            "denominator": 7
+          },
+          "SP": {
+            "decimal": "4.857142857143",
+            "fraction": "34/7",
+            "numerator": 34,
+            "denominator": 7
+          },
+          "EC": {
+            "decimal": "5",
+            "fraction": "5",
+            "numerator": 5,
+            "denominator": 1
+          }
+        }
+      }
+    }
+  },
+  "global_tests": [
+    {
+      "dimension": "correctness",
+      "dimension_role": "MAIN_WITH_RELIABILITY_QUALIFICATION",
+      "observed_T": {
+        "decimal": "0.09460144735",
+        "fraction": "85441/903168",
+        "numerator": 85441,
+        "denominator": 903168
+      },
+      "exceedance_count": 96,
+      "total_configurations": 1296,
+      "raw_exact_p": {
+        "decimal": "0.074074074074",
+        "fraction": "2/27",
+        "numerator": 2,
+        "denominator": 27
+      },
+      "holm_family": "primary_holm_family",
+      "holm_adjusted_global_p": {
+        "decimal": "0.148148148148",
+        "fraction": "4/27",
+        "numerator": 4,
+        "denominator": 27
+      },
+      "permutation_inference_type": "FINITE_SAMPLE_COMPARATIVE_PERMUTATION_INFERENCE",
+      "permutation_exchangeability_boundary": "WITHIN_CLUSTER_PATH_LABEL_EXCHANGEABILITY_UNDER_NULL",
+      "exchangeability_assumption_report": "ASSUMED_FOR_FINITE_SAMPLE_COMPARATIVE_PERMUTATION;NOT_DESIGN_GUARANTEED_BY_RANDOMIZATION"
+    },
+    {
+      "dimension": "extrapolation_control",
+      "dimension_role": "MAIN_WITH_RELIABILITY_QUALIFICATION",
+      "observed_T": {
+        "decimal": "0.063009687382",
+        "fraction": "170725/2709504",
+        "numerator": 170725,
+        "denominator": 2709504
+      },
+      "exceedance_count": 924,
+      "total_configurations": 1296,
+      "raw_exact_p": {
+        "decimal": "0.712962962963",
+        "fraction": "77/108",
+        "numerator": 77,
+        "denominator": 108
+      },
+      "holm_family": "primary_holm_family",
+      "holm_adjusted_global_p": {
+        "decimal": "0.712962962963",
+        "fraction": "77/108",
+        "numerator": 77,
+        "denominator": 108
+      },
+      "permutation_inference_type": "FINITE_SAMPLE_COMPARATIVE_PERMUTATION_INFERENCE",
+      "permutation_exchangeability_boundary": "WITHIN_CLUSTER_PATH_LABEL_EXCHANGEABILITY_UNDER_NULL",
+      "exchangeability_assumption_report": "ASSUMED_FOR_FINITE_SAMPLE_COMPARATIVE_PERMUTATION;NOT_DESIGN_GUARANTEED_BY_RANDOMIZATION"
+    },
+    {
+      "dimension": "relevance_explanation",
+      "dimension_role": "EXPLORATORY_DUE_TO_LOW_IRR",
+      "observed_T": {
+        "decimal": "0.098428347033",
+        "fraction": "66673/677376",
+        "numerator": 66673,
+        "denominator": 677376
+      },
+      "exceedance_count": 192,
+      "total_configurations": 1296,
+      "raw_exact_p": {
+        "decimal": "0.148148148148",
+        "fraction": "4/27",
+        "numerator": 4,
+        "denominator": 27
+      },
+      "holm_family": "exploratory_holm_family",
+      "holm_adjusted_global_p": {
+        "decimal": "0.296296296296",
+        "fraction": "8/27",
+        "numerator": 8,
+        "denominator": 27
+      },
+      "permutation_inference_type": "FINITE_SAMPLE_COMPARATIVE_PERMUTATION_INFERENCE",
+      "permutation_exchangeability_boundary": "WITHIN_CLUSTER_PATH_LABEL_EXCHANGEABILITY_UNDER_NULL",
+      "exchangeability_assumption_report": "ASSUMED_FOR_FINITE_SAMPLE_COMPARATIVE_PERMUTATION;NOT_DESIGN_GUARANTEED_BY_RANDOMIZATION"
+    },
+    {
+      "dimension": "boundary_missing_edge",
+      "dimension_role": "EXPLORATORY_DUE_TO_LOW_IRR",
+      "observed_T": {
+        "decimal": "0.026007712113",
+        "fraction": "17617/677376",
+        "numerator": 17617,
+        "denominator": 677376
+      },
+      "exceedance_count": 672,
+      "total_configurations": 1296,
+      "raw_exact_p": {
+        "decimal": "0.518518518519",
+        "fraction": "14/27",
+        "numerator": 14,
+        "denominator": 27
+      },
+      "holm_family": "exploratory_holm_family",
+      "holm_adjusted_global_p": {
+        "decimal": "0.518518518519",
+        "fraction": "14/27",
+        "numerator": 14,
+        "denominator": 27
+      },
+      "permutation_inference_type": "FINITE_SAMPLE_COMPARATIVE_PERMUTATION_INFERENCE",
+      "permutation_exchangeability_boundary": "WITHIN_CLUSTER_PATH_LABEL_EXCHANGEABILITY_UNDER_NULL",
+      "exchangeability_assumption_report": "ASSUMED_FOR_FINITE_SAMPLE_COMPARATIVE_PERMUTATION;NOT_DESIGN_GUARANTEED_BY_RANDOMIZATION"
+    }
+  ],
+  "pairwise_descriptive_contrasts": [
+    {
+      "dimension": "correctness",
+      "dimension_role": "MAIN_WITH_RELIABILITY_QUALIFICATION",
+      "contrast": "EC_minus_NR",
+      "minuend_path": "EC",
+      "subtrahend_path": "NR",
+      "scoring_bases": {
+        "AB_MEAN": {
+          "cluster_paired_differences": {
+            "HAN_2017_COMPOSITE_WASTE": {
+              "decimal": "-0.75",
+              "fraction": "-3/4",
+              "numerator": -3,
+              "denominator": 4
+            },
+            "INDEPENDENCE_CLUSTER_AUBURN_PAM_HYPOXIA_2026": {
+              "decimal": "-0.625",
+              "fraction": "-5/8",
+              "numerator": -5,
+              "denominator": 8
+            },
+            "INDEPENDENCE_CLUSTER_HUANG_2020_CHRONIC_NITRITE": {
+              "decimal": "-0.333333333333",
+              "fraction": "-1/3",
+              "numerator": -1,
+              "denominator": 3
+            },
+            "INDEPENDENCE_CLUSTER_LIN_2024_AMMONIA_RECOVERY": {
+              "decimal": "0",
+              "fraction": "0",
+              "numerator": 0,
+              "denominator": 1
+            }
+          },
+          "equal_cluster_mean_paired_score_difference": {
+            "decimal": "-0.427083333333",
+            "fraction": "-41/96",
+            "numerator": -41,
+            "denominator": 96
+          },
+          "median_paired_score_difference": {
+            "decimal": "-0.479166666667",
+            "fraction": "-23/48",
+            "numerator": -23,
+            "denominator": 48
+          },
+          "positive_count": 0,
+          "zero_count": 1,
+          "negative_count": 3
+        },
+        "RATER_A_ONLY": {
+          "cluster_paired_differences": {
+            "HAN_2017_COMPOSITE_WASTE": {
+              "decimal": "-0.5",
+              "fraction": "-1/2",
+              "numerator": -1,
+              "denominator": 2
+            },
+            "INDEPENDENCE_CLUSTER_AUBURN_PAM_HYPOXIA_2026": {
+              "decimal": "-0.5",
+              "fraction": "-1/2",
+              "numerator": -1,
+              "denominator": 2
+            },
+            "INDEPENDENCE_CLUSTER_HUANG_2020_CHRONIC_NITRITE": {
+              "decimal": "0.333333333333",
+              "fraction": "1/3",
+              "numerator": 1,
+              "denominator": 3
+            },
+            "INDEPENDENCE_CLUSTER_LIN_2024_AMMONIA_RECOVERY": {
+              "decimal": "-0.142857142857",
+              "fraction": "-1/7",
+              "numerator": -1,
+              "denominator": 7
+            }
+          },
+          "equal_cluster_mean_paired_score_difference": {
+            "decimal": "-0.202380952381",
+            "fraction": "-17/84",
+            "numerator": -17,
+            "denominator": 84
+          },
+          "median_paired_score_difference": {
+            "decimal": "-0.321428571429",
+            "fraction": "-9/28",
+            "numerator": -9,
+            "denominator": 28
+          },
+          "positive_count": 1,
+          "zero_count": 0,
+          "negative_count": 3
+        },
+        "RATER_B_ONLY": {
+          "cluster_paired_differences": {
+            "HAN_2017_COMPOSITE_WASTE": {
+              "decimal": "-1",
+              "fraction": "-1",
+              "numerator": -1,
+              "denominator": 1
+            },
+            "INDEPENDENCE_CLUSTER_AUBURN_PAM_HYPOXIA_2026": {
+              "decimal": "-0.75",
+              "fraction": "-3/4",
+              "numerator": -3,
+              "denominator": 4
+            },
+            "INDEPENDENCE_CLUSTER_HUANG_2020_CHRONIC_NITRITE": {
+              "decimal": "-1",
+              "fraction": "-1",
+              "numerator": -1,
+              "denominator": 1
+            },
+            "INDEPENDENCE_CLUSTER_LIN_2024_AMMONIA_RECOVERY": {
+              "decimal": "0.142857142857",
+              "fraction": "1/7",
+              "numerator": 1,
+              "denominator": 7
+            }
+          },
+          "equal_cluster_mean_paired_score_difference": {
+            "decimal": "-0.651785714286",
+            "fraction": "-73/112",
+            "numerator": -73,
+            "denominator": 112
+          },
+          "median_paired_score_difference": {
+            "decimal": "-0.875",
+            "fraction": "-7/8",
+            "numerator": -7,
+            "denominator": 8
+          },
+          "positive_count": 1,
+          "zero_count": 0,
+          "negative_count": 3
+        }
+      },
+      "direction_status": "DIRECTION_CONCORDANT",
+      "pairwise_inferential_tests": 0
+    },
+    {
+      "dimension": "correctness",
+      "dimension_role": "MAIN_WITH_RELIABILITY_QUALIFICATION",
+      "contrast": "EC_minus_SP",
+      "minuend_path": "EC",
+      "subtrahend_path": "SP",
+      "scoring_bases": {
+        "AB_MEAN": {
+          "cluster_paired_differences": {
+            "HAN_2017_COMPOSITE_WASTE": {
+              "decimal": "-0.25",
+              "fraction": "-1/4",
+              "numerator": -1,
+              "denominator": 4
+            },
+            "INDEPENDENCE_CLUSTER_AUBURN_PAM_HYPOXIA_2026": {
+              "decimal": "0.0625",
+              "fraction": "1/16",
+              "numerator": 1,
+              "denominator": 16
+            },
+            "INDEPENDENCE_CLUSTER_HUANG_2020_CHRONIC_NITRITE": {
+              "decimal": "-0.166666666667",
+              "fraction": "-1/6",
+              "numerator": -1,
+              "denominator": 6
+            },
+            "INDEPENDENCE_CLUSTER_LIN_2024_AMMONIA_RECOVERY": {
+              "decimal": "-0.214285714286",
+              "fraction": "-3/14",
+              "numerator": -3,
+              "denominator": 14
+            }
+          },
+          "equal_cluster_mean_paired_score_difference": {
+            "decimal": "-0.142113095238",
+            "fraction": "-191/1344",
+            "numerator": -191,
+            "denominator": 1344
+          },
+          "median_paired_score_difference": {
+            "decimal": "-0.190476190476",
+            "fraction": "-4/21",
+            "numerator": -4,
+            "denominator": 21
+          },
+          "positive_count": 1,
+          "zero_count": 0,
+          "negative_count": 3
+        },
+        "RATER_A_ONLY": {
+          "cluster_paired_differences": {
+            "HAN_2017_COMPOSITE_WASTE": {
+              "decimal": "-0.5",
+              "fraction": "-1/2",
+              "numerator": -1,
+              "denominator": 2
+            },
+            "INDEPENDENCE_CLUSTER_AUBURN_PAM_HYPOXIA_2026": {
+              "decimal": "0",
+              "fraction": "0",
+              "numerator": 0,
+              "denominator": 1
+            },
+            "INDEPENDENCE_CLUSTER_HUANG_2020_CHRONIC_NITRITE": {
+              "decimal": "0.333333333333",
+              "fraction": "1/3",
+              "numerator": 1,
+              "denominator": 3
+            },
+            "INDEPENDENCE_CLUSTER_LIN_2024_AMMONIA_RECOVERY": {
+              "decimal": "-0.285714285714",
+              "fraction": "-2/7",
+              "numerator": -2,
+              "denominator": 7
+            }
+          },
+          "equal_cluster_mean_paired_score_difference": {
+            "decimal": "-0.113095238095",
+            "fraction": "-19/168",
+            "numerator": -19,
+            "denominator": 168
+          },
+          "median_paired_score_difference": {
+            "decimal": "-0.142857142857",
+            "fraction": "-1/7",
+            "numerator": -1,
+            "denominator": 7
+          },
+          "positive_count": 1,
+          "zero_count": 1,
+          "negative_count": 2
+        },
+        "RATER_B_ONLY": {
+          "cluster_paired_differences": {
+            "HAN_2017_COMPOSITE_WASTE": {
+              "decimal": "0",
+              "fraction": "0",
+              "numerator": 0,
+              "denominator": 1
+            },
+            "INDEPENDENCE_CLUSTER_AUBURN_PAM_HYPOXIA_2026": {
+              "decimal": "0.125",
+              "fraction": "1/8",
+              "numerator": 1,
+              "denominator": 8
+            },
+            "INDEPENDENCE_CLUSTER_HUANG_2020_CHRONIC_NITRITE": {
+              "decimal": "-0.666666666667",
+              "fraction": "-2/3",
+              "numerator": -2,
+              "denominator": 3
+            },
+            "INDEPENDENCE_CLUSTER_LIN_2024_AMMONIA_RECOVERY": {
+              "decimal": "-0.142857142857",
+              "fraction": "-1/7",
+              "numerator": -1,
+              "denominator": 7
+            }
+          },
+          "equal_cluster_mean_paired_score_difference": {
+            "decimal": "-0.171130952381",
+            "fraction": "-115/672",
+            "numerator": -115,
+            "denominator": 672
+          },
+          "median_paired_score_difference": {
+            "decimal": "-0.071428571429",
+            "fraction": "-1/14",
+            "numerator": -1,
+            "denominator": 14
+          },
+          "positive_count": 1,
+          "zero_count": 1,
+          "negative_count": 2
+        }
+      },
+      "direction_status": "DIRECTION_CONCORDANT",
+      "pairwise_inferential_tests": 0
+    },
+    {
+      "dimension": "correctness",
+      "dimension_role": "MAIN_WITH_RELIABILITY_QUALIFICATION",
+      "contrast": "SP_minus_NR",
+      "minuend_path": "SP",
+      "subtrahend_path": "NR",
+      "scoring_bases": {
+        "AB_MEAN": {
+          "cluster_paired_differences": {
+            "HAN_2017_COMPOSITE_WASTE": {
+              "decimal": "-0.5",
+              "fraction": "-1/2",
+              "numerator": -1,
+              "denominator": 2
+            },
+            "INDEPENDENCE_CLUSTER_AUBURN_PAM_HYPOXIA_2026": {
+              "decimal": "-0.6875",
+              "fraction": "-11/16",
+              "numerator": -11,
+              "denominator": 16
+            },
+            "INDEPENDENCE_CLUSTER_HUANG_2020_CHRONIC_NITRITE": {
+              "decimal": "-0.166666666667",
+              "fraction": "-1/6",
+              "numerator": -1,
+              "denominator": 6
+            },
+            "INDEPENDENCE_CLUSTER_LIN_2024_AMMONIA_RECOVERY": {
+              "decimal": "0.214285714286",
+              "fraction": "3/14",
+              "numerator": 3,
+              "denominator": 14
+            }
+          },
+          "equal_cluster_mean_paired_score_difference": {
+            "decimal": "-0.284970238095",
+            "fraction": "-383/1344",
+            "numerator": -383,
+            "denominator": 1344
+          },
+          "median_paired_score_difference": {
+            "decimal": "-0.333333333333",
+            "fraction": "-1/3",
+            "numerator": -1,
+            "denominator": 3
+          },
+          "positive_count": 1,
+          "zero_count": 0,
+          "negative_count": 3
+        },
+        "RATER_A_ONLY": {
+          "cluster_paired_differences": {
+            "HAN_2017_COMPOSITE_WASTE": {
+              "decimal": "0",
+              "fraction": "0",
+              "numerator": 0,
+              "denominator": 1
+            },
+            "INDEPENDENCE_CLUSTER_AUBURN_PAM_HYPOXIA_2026": {
+              "decimal": "-0.5",
+              "fraction": "-1/2",
+              "numerator": -1,
+              "denominator": 2
+            },
+            "INDEPENDENCE_CLUSTER_HUANG_2020_CHRONIC_NITRITE": {
+              "decimal": "0",
+              "fraction": "0",
+              "numerator": 0,
+              "denominator": 1
+            },
+            "INDEPENDENCE_CLUSTER_LIN_2024_AMMONIA_RECOVERY": {
+              "decimal": "0.142857142857",
+              "fraction": "1/7",
+              "numerator": 1,
+              "denominator": 7
+            }
+          },
+          "equal_cluster_mean_paired_score_difference": {
+            "decimal": "-0.089285714286",
+            "fraction": "-5/56",
+            "numerator": -5,
+            "denominator": 56
+          },
+          "median_paired_score_difference": {
+            "decimal": "0",
+            "fraction": "0",
+            "numerator": 0,
+            "denominator": 1
+          },
+          "positive_count": 1,
+          "zero_count": 2,
+          "negative_count": 1
+        },
+        "RATER_B_ONLY": {
+          "cluster_paired_differences": {
+            "HAN_2017_COMPOSITE_WASTE": {
+              "decimal": "-1",
+              "fraction": "-1",
+              "numerator": -1,
+              "denominator": 1
+            },
+            "INDEPENDENCE_CLUSTER_AUBURN_PAM_HYPOXIA_2026": {
+              "decimal": "-0.875",
+              "fraction": "-7/8",
+              "numerator": -7,
+              "denominator": 8
+            },
+            "INDEPENDENCE_CLUSTER_HUANG_2020_CHRONIC_NITRITE": {
+              "decimal": "-0.333333333333",
+              "fraction": "-1/3",
+              "numerator": -1,
+              "denominator": 3
+            },
+            "INDEPENDENCE_CLUSTER_LIN_2024_AMMONIA_RECOVERY": {
+              "decimal": "0.285714285714",
+              "fraction": "2/7",
+              "numerator": 2,
+              "denominator": 7
+            }
+          },
+          "equal_cluster_mean_paired_score_difference": {
+            "decimal": "-0.480654761905",
+            "fraction": "-323/672",
+            "numerator": -323,
+            "denominator": 672
+          },
+          "median_paired_score_difference": {
+            "decimal": "-0.604166666667",
+            "fraction": "-29/48",
+            "numerator": -29,
+            "denominator": 48
+          },
+          "positive_count": 1,
+          "zero_count": 0,
+          "negative_count": 3
+        }
+      },
+      "direction_status": "DIRECTION_CONCORDANT",
+      "pairwise_inferential_tests": 0
+    },
+    {
+      "dimension": "extrapolation_control",
+      "dimension_role": "MAIN_WITH_RELIABILITY_QUALIFICATION",
+      "contrast": "EC_minus_NR",
+      "minuend_path": "EC",
+      "subtrahend_path": "NR",
+      "scoring_bases": {
+        "AB_MEAN": {
+          "cluster_paired_differences": {
+            "HAN_2017_COMPOSITE_WASTE": {
+              "decimal": "-1.5",
+              "fraction": "-3/2",
+              "numerator": -3,
+              "denominator": 2
+            },
+            "INDEPENDENCE_CLUSTER_AUBURN_PAM_HYPOXIA_2026": {
+              "decimal": "-0.3125",
+              "fraction": "-5/16",
+              "numerator": -5,
+              "denominator": 16
+            },
+            "INDEPENDENCE_CLUSTER_HUANG_2020_CHRONIC_NITRITE": {
+              "decimal": "1",
+              "fraction": "1",
+              "numerator": 1,
+              "denominator": 1
+            },
+            "INDEPENDENCE_CLUSTER_LIN_2024_AMMONIA_RECOVERY": {
+              "decimal": "-0.571428571429",
+              "fraction": "-4/7",
+              "numerator": -4,
+              "denominator": 7
+            }
+          },
+          "equal_cluster_mean_paired_score_difference": {
+            "decimal": "-0.345982142857",
+            "fraction": "-155/448",
+            "numerator": -155,
+            "denominator": 448
+          },
+          "median_paired_score_difference": {
+            "decimal": "-0.441964285714",
+            "fraction": "-99/224",
+            "numerator": -99,
+            "denominator": 224
+          },
+          "positive_count": 1,
+          "zero_count": 0,
+          "negative_count": 3
+        },
+        "RATER_A_ONLY": {
+          "cluster_paired_differences": {
+            "HAN_2017_COMPOSITE_WASTE": {
+              "decimal": "-1.5",
+              "fraction": "-3/2",
+              "numerator": -3,
+              "denominator": 2
+            },
+            "INDEPENDENCE_CLUSTER_AUBURN_PAM_HYPOXIA_2026": {
+              "decimal": "0.25",
+              "fraction": "1/4",
+              "numerator": 1,
+              "denominator": 4
+            },
+            "INDEPENDENCE_CLUSTER_HUANG_2020_CHRONIC_NITRITE": {
+              "decimal": "1.333333333333",
+              "fraction": "4/3",
+              "numerator": 4,
+              "denominator": 3
+            },
+            "INDEPENDENCE_CLUSTER_LIN_2024_AMMONIA_RECOVERY": {
+              "decimal": "0.285714285714",
+              "fraction": "2/7",
+              "numerator": 2,
+              "denominator": 7
+            }
+          },
+          "equal_cluster_mean_paired_score_difference": {
+            "decimal": "0.092261904762",
+            "fraction": "31/336",
+            "numerator": 31,
+            "denominator": 336
+          },
+          "median_paired_score_difference": {
+            "decimal": "0.267857142857",
+            "fraction": "15/56",
+            "numerator": 15,
+            "denominator": 56
+          },
+          "positive_count": 3,
+          "zero_count": 0,
+          "negative_count": 1
+        },
+        "RATER_B_ONLY": {
+          "cluster_paired_differences": {
+            "HAN_2017_COMPOSITE_WASTE": {
+              "decimal": "-1.5",
+              "fraction": "-3/2",
+              "numerator": -3,
+              "denominator": 2
+            },
+            "INDEPENDENCE_CLUSTER_AUBURN_PAM_HYPOXIA_2026": {
+              "decimal": "-0.875",
+              "fraction": "-7/8",
+              "numerator": -7,
+              "denominator": 8
+            },
+            "INDEPENDENCE_CLUSTER_HUANG_2020_CHRONIC_NITRITE": {
+              "decimal": "0.666666666667",
+              "fraction": "2/3",
+              "numerator": 2,
+              "denominator": 3
+            },
+            "INDEPENDENCE_CLUSTER_LIN_2024_AMMONIA_RECOVERY": {
+              "decimal": "-1.428571428571",
+              "fraction": "-10/7",
+              "numerator": -10,
+              "denominator": 7
+            }
+          },
+          "equal_cluster_mean_paired_score_difference": {
+            "decimal": "-0.784226190476",
+            "fraction": "-527/672",
+            "numerator": -527,
+            "denominator": 672
+          },
+          "median_paired_score_difference": {
+            "decimal": "-1.151785714286",
+            "fraction": "-129/112",
+            "numerator": -129,
+            "denominator": 112
+          },
+          "positive_count": 1,
+          "zero_count": 0,
+          "negative_count": 3
+        }
+      },
+      "direction_status": "DIRECTION_DISCORDANT",
+      "pairwise_inferential_tests": 0
+    },
+    {
+      "dimension": "extrapolation_control",
+      "dimension_role": "MAIN_WITH_RELIABILITY_QUALIFICATION",
+      "contrast": "EC_minus_SP",
+      "minuend_path": "EC",
+      "subtrahend_path": "SP",
+      "scoring_bases": {
+        "AB_MEAN": {
+          "cluster_paired_differences": {
+            "HAN_2017_COMPOSITE_WASTE": {
+              "decimal": "-0.25",
+              "fraction": "-1/4",
+              "numerator": -1,
+              "denominator": 4
+            },
+            "INDEPENDENCE_CLUSTER_AUBURN_PAM_HYPOXIA_2026": {
+              "decimal": "-0.5",
+              "fraction": "-1/2",
+              "numerator": -1,
+              "denominator": 2
+            },
+            "INDEPENDENCE_CLUSTER_HUANG_2020_CHRONIC_NITRITE": {
+              "decimal": "0.333333333333",
+              "fraction": "1/3",
+              "numerator": 1,
+              "denominator": 3
+            },
+            "INDEPENDENCE_CLUSTER_LIN_2024_AMMONIA_RECOVERY": {
+              "decimal": "0",
+              "fraction": "0",
+              "numerator": 0,
+              "denominator": 1
+            }
+          },
+          "equal_cluster_mean_paired_score_difference": {
+            "decimal": "-0.104166666667",
+            "fraction": "-5/48",
+            "numerator": -5,
+            "denominator": 48
+          },
+          "median_paired_score_difference": {
+            "decimal": "-0.125",
+            "fraction": "-1/8",
+            "numerator": -1,
+            "denominator": 8
+          },
+          "positive_count": 1,
+          "zero_count": 1,
+          "negative_count": 2
+        },
+        "RATER_A_ONLY": {
+          "cluster_paired_differences": {
+            "HAN_2017_COMPOSITE_WASTE": {
+              "decimal": "-0.5",
+              "fraction": "-1/2",
+              "numerator": -1,
+              "denominator": 2
+            },
+            "INDEPENDENCE_CLUSTER_AUBURN_PAM_HYPOXIA_2026": {
+              "decimal": "-0.125",
+              "fraction": "-1/8",
+              "numerator": -1,
+              "denominator": 8
+            },
+            "INDEPENDENCE_CLUSTER_HUANG_2020_CHRONIC_NITRITE": {
+              "decimal": "0.666666666667",
+              "fraction": "2/3",
+              "numerator": 2,
+              "denominator": 3
+            },
+            "INDEPENDENCE_CLUSTER_LIN_2024_AMMONIA_RECOVERY": {
+              "decimal": "0",
+              "fraction": "0",
+              "numerator": 0,
+              "denominator": 1
+            }
+          },
+          "equal_cluster_mean_paired_score_difference": {
+            "decimal": "0.010416666667",
+            "fraction": "1/96",
+            "numerator": 1,
+            "denominator": 96
+          },
+          "median_paired_score_difference": {
+            "decimal": "-0.0625",
+            "fraction": "-1/16",
+            "numerator": -1,
+            "denominator": 16
+          },
+          "positive_count": 1,
+          "zero_count": 1,
+          "negative_count": 2
+        },
+        "RATER_B_ONLY": {
+          "cluster_paired_differences": {
+            "HAN_2017_COMPOSITE_WASTE": {
+              "decimal": "0",
+              "fraction": "0",
+              "numerator": 0,
+              "denominator": 1
+            },
+            "INDEPENDENCE_CLUSTER_AUBURN_PAM_HYPOXIA_2026": {
+              "decimal": "-0.875",
+              "fraction": "-7/8",
+              "numerator": -7,
+              "denominator": 8
+            },
+            "INDEPENDENCE_CLUSTER_HUANG_2020_CHRONIC_NITRITE": {
+              "decimal": "0",
+              "fraction": "0",
+              "numerator": 0,
+              "denominator": 1
+            },
+            "INDEPENDENCE_CLUSTER_LIN_2024_AMMONIA_RECOVERY": {
+              "decimal": "0",
+              "fraction": "0",
+              "numerator": 0,
+              "denominator": 1
+            }
+          },
+          "equal_cluster_mean_paired_score_difference": {
+            "decimal": "-0.21875",
+            "fraction": "-7/32",
+            "numerator": -7,
+            "denominator": 32
+          },
+          "median_paired_score_difference": {
+            "decimal": "0",
+            "fraction": "0",
+            "numerator": 0,
+            "denominator": 1
+          },
+          "positive_count": 0,
+          "zero_count": 3,
+          "negative_count": 1
+        }
+      },
+      "direction_status": "DIRECTION_DISCORDANT",
+      "pairwise_inferential_tests": 0
+    },
+    {
+      "dimension": "extrapolation_control",
+      "dimension_role": "MAIN_WITH_RELIABILITY_QUALIFICATION",
+      "contrast": "SP_minus_NR",
+      "minuend_path": "SP",
+      "subtrahend_path": "NR",
+      "scoring_bases": {
+        "AB_MEAN": {
+          "cluster_paired_differences": {
+            "HAN_2017_COMPOSITE_WASTE": {
+              "decimal": "-1.25",
+              "fraction": "-5/4",
+              "numerator": -5,
+              "denominator": 4
+            },
+            "INDEPENDENCE_CLUSTER_AUBURN_PAM_HYPOXIA_2026": {
+              "decimal": "0.1875",
+              "fraction": "3/16",
+              "numerator": 3,
+              "denominator": 16
+            },
+            "INDEPENDENCE_CLUSTER_HUANG_2020_CHRONIC_NITRITE": {
+              "decimal": "0.666666666667",
+              "fraction": "2/3",
+              "numerator": 2,
+              "denominator": 3
+            },
+            "INDEPENDENCE_CLUSTER_LIN_2024_AMMONIA_RECOVERY": {
+              "decimal": "-0.571428571429",
+              "fraction": "-4/7",
+              "numerator": -4,
+              "denominator": 7
+            }
+          },
+          "equal_cluster_mean_paired_score_difference": {
+            "decimal": "-0.24181547619",
+            "fraction": "-325/1344",
+            "numerator": -325,
+            "denominator": 1344
+          },
+          "median_paired_score_difference": {
+            "decimal": "-0.191964285714",
+            "fraction": "-43/224",
+            "numerator": -43,
+            "denominator": 224
+          },
+          "positive_count": 2,
+          "zero_count": 0,
+          "negative_count": 2
+        },
+        "RATER_A_ONLY": {
+          "cluster_paired_differences": {
+            "HAN_2017_COMPOSITE_WASTE": {
+              "decimal": "-1",
+              "fraction": "-1",
+              "numerator": -1,
+              "denominator": 1
+            },
+            "INDEPENDENCE_CLUSTER_AUBURN_PAM_HYPOXIA_2026": {
+              "decimal": "0.375",
+              "fraction": "3/8",
+              "numerator": 3,
+              "denominator": 8
+            },
+            "INDEPENDENCE_CLUSTER_HUANG_2020_CHRONIC_NITRITE": {
+              "decimal": "0.666666666667",
+              "fraction": "2/3",
+              "numerator": 2,
+              "denominator": 3
+            },
+            "INDEPENDENCE_CLUSTER_LIN_2024_AMMONIA_RECOVERY": {
+              "decimal": "0.285714285714",
+              "fraction": "2/7",
+              "numerator": 2,
+              "denominator": 7
+            }
+          },
+          "equal_cluster_mean_paired_score_difference": {
+            "decimal": "0.081845238095",
+            "fraction": "55/672",
+            "numerator": 55,
+            "denominator": 672
+          },
+          "median_paired_score_difference": {
+            "decimal": "0.330357142857",
+            "fraction": "37/112",
+            "numerator": 37,
+            "denominator": 112
+          },
+          "positive_count": 3,
+          "zero_count": 0,
+          "negative_count": 1
+        },
+        "RATER_B_ONLY": {
+          "cluster_paired_differences": {
+            "HAN_2017_COMPOSITE_WASTE": {
+              "decimal": "-1.5",
+              "fraction": "-3/2",
+              "numerator": -3,
+              "denominator": 2
+            },
+            "INDEPENDENCE_CLUSTER_AUBURN_PAM_HYPOXIA_2026": {
+              "decimal": "0",
+              "fraction": "0",
+              "numerator": 0,
+              "denominator": 1
+            },
+            "INDEPENDENCE_CLUSTER_HUANG_2020_CHRONIC_NITRITE": {
+              "decimal": "0.666666666667",
+              "fraction": "2/3",
+              "numerator": 2,
+              "denominator": 3
+            },
+            "INDEPENDENCE_CLUSTER_LIN_2024_AMMONIA_RECOVERY": {
+              "decimal": "-1.428571428571",
+              "fraction": "-10/7",
+              "numerator": -10,
+              "denominator": 7
+            }
+          },
+          "equal_cluster_mean_paired_score_difference": {
+            "decimal": "-0.565476190476",
+            "fraction": "-95/168",
+            "numerator": -95,
+            "denominator": 168
+          },
+          "median_paired_score_difference": {
+            "decimal": "-0.714285714286",
+            "fraction": "-5/7",
+            "numerator": -5,
+            "denominator": 7
+          },
+          "positive_count": 1,
+          "zero_count": 1,
+          "negative_count": 2
+        }
+      },
+      "direction_status": "DIRECTION_DISCORDANT",
+      "pairwise_inferential_tests": 0
+    },
+    {
+      "dimension": "relevance_explanation",
+      "dimension_role": "EXPLORATORY_DUE_TO_LOW_IRR",
+      "contrast": "EC_minus_NR",
+      "minuend_path": "EC",
+      "subtrahend_path": "NR",
+      "scoring_bases": {
+        "AB_MEAN": {
+          "cluster_paired_differences": {
+            "HAN_2017_COMPOSITE_WASTE": {
+              "decimal": "-1.25",
+              "fraction": "-5/4",
+              "numerator": -5,
+              "denominator": 4
+            },
+            "INDEPENDENCE_CLUSTER_AUBURN_PAM_HYPOXIA_2026": {
+              "decimal": "-0.25",
+              "fraction": "-1/4",
+              "numerator": -1,
+              "denominator": 4
+            },
+            "INDEPENDENCE_CLUSTER_HUANG_2020_CHRONIC_NITRITE": {
+              "decimal": "-0.333333333333",
+              "fraction": "-1/3",
+              "numerator": -1,
+              "denominator": 3
+            },
+            "INDEPENDENCE_CLUSTER_LIN_2024_AMMONIA_RECOVERY": {
+              "decimal": "0.071428571429",
+              "fraction": "1/14",
+              "numerator": 1,
+              "denominator": 14
+            }
+          },
+          "equal_cluster_mean_paired_score_difference": {
+            "decimal": "-0.440476190476",
+            "fraction": "-37/84",
+            "numerator": -37,
+            "denominator": 84
+          },
+          "median_paired_score_difference": {
+            "decimal": "-0.291666666667",
+            "fraction": "-7/24",
+            "numerator": -7,
+            "denominator": 24
+          },
+          "positive_count": 1,
+          "zero_count": 0,
+          "negative_count": 3
+        },
+        "RATER_A_ONLY": {
+          "cluster_paired_differences": {
+            "HAN_2017_COMPOSITE_WASTE": {
+              "decimal": "-1",
+              "fraction": "-1",
+              "numerator": -1,
+              "denominator": 1
+            },
+            "INDEPENDENCE_CLUSTER_AUBURN_PAM_HYPOXIA_2026": {
+              "decimal": "0",
+              "fraction": "0",
+              "numerator": 0,
+              "denominator": 1
+            },
+            "INDEPENDENCE_CLUSTER_HUANG_2020_CHRONIC_NITRITE": {
+              "decimal": "-0.333333333333",
+              "fraction": "-1/3",
+              "numerator": -1,
+              "denominator": 3
+            },
+            "INDEPENDENCE_CLUSTER_LIN_2024_AMMONIA_RECOVERY": {
+              "decimal": "0.142857142857",
+              "fraction": "1/7",
+              "numerator": 1,
+              "denominator": 7
+            }
+          },
+          "equal_cluster_mean_paired_score_difference": {
+            "decimal": "-0.297619047619",
+            "fraction": "-25/84",
+            "numerator": -25,
+            "denominator": 84
+          },
+          "median_paired_score_difference": {
+            "decimal": "-0.166666666667",
+            "fraction": "-1/6",
+            "numerator": -1,
+            "denominator": 6
+          },
+          "positive_count": 1,
+          "zero_count": 1,
+          "negative_count": 2
+        },
+        "RATER_B_ONLY": {
+          "cluster_paired_differences": {
+            "HAN_2017_COMPOSITE_WASTE": {
+              "decimal": "-1.5",
+              "fraction": "-3/2",
+              "numerator": -3,
+              "denominator": 2
+            },
+            "INDEPENDENCE_CLUSTER_AUBURN_PAM_HYPOXIA_2026": {
+              "decimal": "-0.5",
+              "fraction": "-1/2",
+              "numerator": -1,
+              "denominator": 2
+            },
+            "INDEPENDENCE_CLUSTER_HUANG_2020_CHRONIC_NITRITE": {
+              "decimal": "-0.333333333333",
+              "fraction": "-1/3",
+              "numerator": -1,
+              "denominator": 3
+            },
+            "INDEPENDENCE_CLUSTER_LIN_2024_AMMONIA_RECOVERY": {
+              "decimal": "0",
+              "fraction": "0",
+              "numerator": 0,
+              "denominator": 1
+            }
+          },
+          "equal_cluster_mean_paired_score_difference": {
+            "decimal": "-0.583333333333",
+            "fraction": "-7/12",
+            "numerator": -7,
+            "denominator": 12
+          },
+          "median_paired_score_difference": {
+            "decimal": "-0.416666666667",
+            "fraction": "-5/12",
+            "numerator": -5,
+            "denominator": 12
+          },
+          "positive_count": 0,
+          "zero_count": 1,
+          "negative_count": 3
+        }
+      },
+      "direction_status": "DIRECTION_CONCORDANT",
+      "pairwise_inferential_tests": 0
+    },
+    {
+      "dimension": "relevance_explanation",
+      "dimension_role": "EXPLORATORY_DUE_TO_LOW_IRR",
+      "contrast": "EC_minus_SP",
+      "minuend_path": "EC",
+      "subtrahend_path": "SP",
+      "scoring_bases": {
+        "AB_MEAN": {
+          "cluster_paired_differences": {
+            "HAN_2017_COMPOSITE_WASTE": {
+              "decimal": "-0.75",
+              "fraction": "-3/4",
+              "numerator": -3,
+              "denominator": 4
+            },
+            "INDEPENDENCE_CLUSTER_AUBURN_PAM_HYPOXIA_2026": {
+              "decimal": "0.125",
+              "fraction": "1/8",
+              "numerator": 1,
+              "denominator": 8
+            },
+            "INDEPENDENCE_CLUSTER_HUANG_2020_CHRONIC_NITRITE": {
+              "decimal": "0",
+              "fraction": "0",
+              "numerator": 0,
+              "denominator": 1
+            },
+            "INDEPENDENCE_CLUSTER_LIN_2024_AMMONIA_RECOVERY": {
+              "decimal": "-0.071428571429",
+              "fraction": "-1/14",
+              "numerator": -1,
+              "denominator": 14
+            }
+          },
+          "equal_cluster_mean_paired_score_difference": {
+            "decimal": "-0.174107142857",
+            "fraction": "-39/224",
+            "numerator": -39,
+            "denominator": 224
+          },
+          "median_paired_score_difference": {
+            "decimal": "-0.035714285714",
+            "fraction": "-1/28",
+            "numerator": -1,
+            "denominator": 28
+          },
+          "positive_count": 1,
+          "zero_count": 1,
+          "negative_count": 2
+        },
+        "RATER_A_ONLY": {
+          "cluster_paired_differences": {
+            "HAN_2017_COMPOSITE_WASTE": {
+              "decimal": "-0.5",
+              "fraction": "-1/2",
+              "numerator": -1,
+              "denominator": 2
+            },
+            "INDEPENDENCE_CLUSTER_AUBURN_PAM_HYPOXIA_2026": {
+              "decimal": "0",
+              "fraction": "0",
+              "numerator": 0,
+              "denominator": 1
+            },
+            "INDEPENDENCE_CLUSTER_HUANG_2020_CHRONIC_NITRITE": {
+              "decimal": "0",
+              "fraction": "0",
+              "numerator": 0,
+              "denominator": 1
+            },
+            "INDEPENDENCE_CLUSTER_LIN_2024_AMMONIA_RECOVERY": {
+              "decimal": "0",
+              "fraction": "0",
+              "numerator": 0,
+              "denominator": 1
+            }
+          },
+          "equal_cluster_mean_paired_score_difference": {
+            "decimal": "-0.125",
+            "fraction": "-1/8",
+            "numerator": -1,
+            "denominator": 8
+          },
+          "median_paired_score_difference": {
+            "decimal": "0",
+            "fraction": "0",
+            "numerator": 0,
+            "denominator": 1
+          },
+          "positive_count": 0,
+          "zero_count": 3,
+          "negative_count": 1
+        },
+        "RATER_B_ONLY": {
+          "cluster_paired_differences": {
+            "HAN_2017_COMPOSITE_WASTE": {
+              "decimal": "-1",
+              "fraction": "-1",
+              "numerator": -1,
+              "denominator": 1
+            },
+            "INDEPENDENCE_CLUSTER_AUBURN_PAM_HYPOXIA_2026": {
+              "decimal": "0.25",
+              "fraction": "1/4",
+              "numerator": 1,
+              "denominator": 4
+            },
+            "INDEPENDENCE_CLUSTER_HUANG_2020_CHRONIC_NITRITE": {
+              "decimal": "0",
+              "fraction": "0",
+              "numerator": 0,
+              "denominator": 1
+            },
+            "INDEPENDENCE_CLUSTER_LIN_2024_AMMONIA_RECOVERY": {
+              "decimal": "-0.142857142857",
+              "fraction": "-1/7",
+              "numerator": -1,
+              "denominator": 7
+            }
+          },
+          "equal_cluster_mean_paired_score_difference": {
+            "decimal": "-0.223214285714",
+            "fraction": "-25/112",
+            "numerator": -25,
+            "denominator": 112
+          },
+          "median_paired_score_difference": {
+            "decimal": "-0.071428571429",
+            "fraction": "-1/14",
+            "numerator": -1,
+            "denominator": 14
+          },
+          "positive_count": 1,
+          "zero_count": 1,
+          "negative_count": 2
+        }
+      },
+      "direction_status": "DIRECTION_CONCORDANT",
+      "pairwise_inferential_tests": 0
+    },
+    {
+      "dimension": "relevance_explanation",
+      "dimension_role": "EXPLORATORY_DUE_TO_LOW_IRR",
+      "contrast": "SP_minus_NR",
+      "minuend_path": "SP",
+      "subtrahend_path": "NR",
+      "scoring_bases": {
+        "AB_MEAN": {
+          "cluster_paired_differences": {
+            "HAN_2017_COMPOSITE_WASTE": {
+              "decimal": "-0.5",
+              "fraction": "-1/2",
+              "numerator": -1,
+              "denominator": 2
+            },
+            "INDEPENDENCE_CLUSTER_AUBURN_PAM_HYPOXIA_2026": {
+              "decimal": "-0.375",
+              "fraction": "-3/8",
+              "numerator": -3,
+              "denominator": 8
+            },
+            "INDEPENDENCE_CLUSTER_HUANG_2020_CHRONIC_NITRITE": {
+              "decimal": "-0.333333333333",
+              "fraction": "-1/3",
+              "numerator": -1,
+              "denominator": 3
+            },
+            "INDEPENDENCE_CLUSTER_LIN_2024_AMMONIA_RECOVERY": {
+              "decimal": "0.142857142857",
+              "fraction": "1/7",
+              "numerator": 1,
+              "denominator": 7
+            }
+          },
+          "equal_cluster_mean_paired_score_difference": {
+            "decimal": "-0.266369047619",
+            "fraction": "-179/672",
+            "numerator": -179,
+            "denominator": 672
+          },
+          "median_paired_score_difference": {
+            "decimal": "-0.354166666667",
+            "fraction": "-17/48",
+            "numerator": -17,
+            "denominator": 48
+          },
+          "positive_count": 1,
+          "zero_count": 0,
+          "negative_count": 3
+        },
+        "RATER_A_ONLY": {
+          "cluster_paired_differences": {
+            "HAN_2017_COMPOSITE_WASTE": {
+              "decimal": "-0.5",
+              "fraction": "-1/2",
+              "numerator": -1,
+              "denominator": 2
+            },
+            "INDEPENDENCE_CLUSTER_AUBURN_PAM_HYPOXIA_2026": {
+              "decimal": "0",
+              "fraction": "0",
+              "numerator": 0,
+              "denominator": 1
+            },
+            "INDEPENDENCE_CLUSTER_HUANG_2020_CHRONIC_NITRITE": {
+              "decimal": "-0.333333333333",
+              "fraction": "-1/3",
+              "numerator": -1,
+              "denominator": 3
+            },
+            "INDEPENDENCE_CLUSTER_LIN_2024_AMMONIA_RECOVERY": {
+              "decimal": "0.142857142857",
+              "fraction": "1/7",
+              "numerator": 1,
+              "denominator": 7
+            }
+          },
+          "equal_cluster_mean_paired_score_difference": {
+            "decimal": "-0.172619047619",
+            "fraction": "-29/168",
+            "numerator": -29,
+            "denominator": 168
+          },
+          "median_paired_score_difference": {
+            "decimal": "-0.166666666667",
+            "fraction": "-1/6",
+            "numerator": -1,
+            "denominator": 6
+          },
+          "positive_count": 1,
+          "zero_count": 1,
+          "negative_count": 2
+        },
+        "RATER_B_ONLY": {
+          "cluster_paired_differences": {
+            "HAN_2017_COMPOSITE_WASTE": {
+              "decimal": "-0.5",
+              "fraction": "-1/2",
+              "numerator": -1,
+              "denominator": 2
+            },
+            "INDEPENDENCE_CLUSTER_AUBURN_PAM_HYPOXIA_2026": {
+              "decimal": "-0.75",
+              "fraction": "-3/4",
+              "numerator": -3,
+              "denominator": 4
+            },
+            "INDEPENDENCE_CLUSTER_HUANG_2020_CHRONIC_NITRITE": {
+              "decimal": "-0.333333333333",
+              "fraction": "-1/3",
+              "numerator": -1,
+              "denominator": 3
+            },
+            "INDEPENDENCE_CLUSTER_LIN_2024_AMMONIA_RECOVERY": {
+              "decimal": "0.142857142857",
+              "fraction": "1/7",
+              "numerator": 1,
+              "denominator": 7
+            }
+          },
+          "equal_cluster_mean_paired_score_difference": {
+            "decimal": "-0.360119047619",
+            "fraction": "-121/336",
+            "numerator": -121,
+            "denominator": 336
+          },
+          "median_paired_score_difference": {
+            "decimal": "-0.416666666667",
+            "fraction": "-5/12",
+            "numerator": -5,
+            "denominator": 12
+          },
+          "positive_count": 1,
+          "zero_count": 0,
+          "negative_count": 3
+        }
+      },
+      "direction_status": "DIRECTION_CONCORDANT",
+      "pairwise_inferential_tests": 0
+    },
+    {
+      "dimension": "boundary_missing_edge",
+      "dimension_role": "EXPLORATORY_DUE_TO_LOW_IRR",
+      "contrast": "EC_minus_NR",
+      "minuend_path": "EC",
+      "subtrahend_path": "NR",
+      "scoring_bases": {
+        "AB_MEAN": {
+          "cluster_paired_differences": {
+            "HAN_2017_COMPOSITE_WASTE": {
+              "decimal": "0.25",
+              "fraction": "1/4",
+              "numerator": 1,
+              "denominator": 4
+            },
+            "INDEPENDENCE_CLUSTER_AUBURN_PAM_HYPOXIA_2026": {
+              "decimal": "-0.75",
+              "fraction": "-3/4",
+              "numerator": -3,
+              "denominator": 4
+            },
+            "INDEPENDENCE_CLUSTER_HUANG_2020_CHRONIC_NITRITE": {
+              "decimal": "-0.333333333333",
+              "fraction": "-1/3",
+              "numerator": -1,
+              "denominator": 3
+            },
+            "INDEPENDENCE_CLUSTER_LIN_2024_AMMONIA_RECOVERY": {
+              "decimal": "0.071428571429",
+              "fraction": "1/14",
+              "numerator": 1,
+              "denominator": 14
+            }
+          },
+          "equal_cluster_mean_paired_score_difference": {
+            "decimal": "-0.190476190476",
+            "fraction": "-4/21",
+            "numerator": -4,
+            "denominator": 21
+          },
+          "median_paired_score_difference": {
+            "decimal": "-0.130952380952",
+            "fraction": "-11/84",
+            "numerator": -11,
+            "denominator": 84
+          },
+          "positive_count": 2,
+          "zero_count": 0,
+          "negative_count": 2
+        },
+        "RATER_A_ONLY": {
+          "cluster_paired_differences": {
+            "HAN_2017_COMPOSITE_WASTE": {
+              "decimal": "0.5",
+              "fraction": "1/2",
+              "numerator": 1,
+              "denominator": 2
+            },
+            "INDEPENDENCE_CLUSTER_AUBURN_PAM_HYPOXIA_2026": {
+              "decimal": "-0.5",
+              "fraction": "-1/2",
+              "numerator": -1,
+              "denominator": 2
+            },
+            "INDEPENDENCE_CLUSTER_HUANG_2020_CHRONIC_NITRITE": {
+              "decimal": "0.333333333333",
+              "fraction": "1/3",
+              "numerator": 1,
+              "denominator": 3
+            },
+            "INDEPENDENCE_CLUSTER_LIN_2024_AMMONIA_RECOVERY": {
+              "decimal": "0.142857142857",
+              "fraction": "1/7",
+              "numerator": 1,
+              "denominator": 7
+            }
+          },
+          "equal_cluster_mean_paired_score_difference": {
+            "decimal": "0.119047619048",
+            "fraction": "5/42",
+            "numerator": 5,
+            "denominator": 42
+          },
+          "median_paired_score_difference": {
+            "decimal": "0.238095238095",
+            "fraction": "5/21",
+            "numerator": 5,
+            "denominator": 21
+          },
+          "positive_count": 3,
+          "zero_count": 0,
+          "negative_count": 1
+        },
+        "RATER_B_ONLY": {
+          "cluster_paired_differences": {
+            "HAN_2017_COMPOSITE_WASTE": {
+              "decimal": "0",
+              "fraction": "0",
+              "numerator": 0,
+              "denominator": 1
+            },
+            "INDEPENDENCE_CLUSTER_AUBURN_PAM_HYPOXIA_2026": {
+              "decimal": "-1",
+              "fraction": "-1",
+              "numerator": -1,
+              "denominator": 1
+            },
+            "INDEPENDENCE_CLUSTER_HUANG_2020_CHRONIC_NITRITE": {
+              "decimal": "-1",
+              "fraction": "-1",
+              "numerator": -1,
+              "denominator": 1
+            },
+            "INDEPENDENCE_CLUSTER_LIN_2024_AMMONIA_RECOVERY": {
+              "decimal": "0",
+              "fraction": "0",
+              "numerator": 0,
+              "denominator": 1
+            }
+          },
+          "equal_cluster_mean_paired_score_difference": {
+            "decimal": "-0.5",
+            "fraction": "-1/2",
+            "numerator": -1,
+            "denominator": 2
+          },
+          "median_paired_score_difference": {
+            "decimal": "-0.5",
+            "fraction": "-1/2",
+            "numerator": -1,
+            "denominator": 2
+          },
+          "positive_count": 0,
+          "zero_count": 2,
+          "negative_count": 2
+        }
+      },
+      "direction_status": "DIRECTION_DISCORDANT",
+      "pairwise_inferential_tests": 0
+    },
+    {
+      "dimension": "boundary_missing_edge",
+      "dimension_role": "EXPLORATORY_DUE_TO_LOW_IRR",
+      "contrast": "EC_minus_SP",
+      "minuend_path": "EC",
+      "subtrahend_path": "SP",
+      "scoring_bases": {
+        "AB_MEAN": {
+          "cluster_paired_differences": {
+            "HAN_2017_COMPOSITE_WASTE": {
+              "decimal": "0.25",
+              "fraction": "1/4",
+              "numerator": 1,
+              "denominator": 4
+            },
+            "INDEPENDENCE_CLUSTER_AUBURN_PAM_HYPOXIA_2026": {
+              "decimal": "-0.125",
+              "fraction": "-1/8",
+              "numerator": -1,
+              "denominator": 8
+            },
+            "INDEPENDENCE_CLUSTER_HUANG_2020_CHRONIC_NITRITE": {
+              "decimal": "0",
+              "fraction": "0",
+              "numerator": 0,
+              "denominator": 1
+            },
+            "INDEPENDENCE_CLUSTER_LIN_2024_AMMONIA_RECOVERY": {
+              "decimal": "-0.071428571429",
+              "fraction": "-1/14",
+              "numerator": -1,
+              "denominator": 14
+            }
+          },
+          "equal_cluster_mean_paired_score_difference": {
+            "decimal": "0.013392857143",
+            "fraction": "3/224",
+            "numerator": 3,
+            "denominator": 224
+          },
+          "median_paired_score_difference": {
+            "decimal": "-0.035714285714",
+            "fraction": "-1/28",
+            "numerator": -1,
+            "denominator": 28
+          },
+          "positive_count": 1,
+          "zero_count": 1,
+          "negative_count": 2
+        },
+        "RATER_A_ONLY": {
+          "cluster_paired_differences": {
+            "HAN_2017_COMPOSITE_WASTE": {
+              "decimal": "0.5",
+              "fraction": "1/2",
+              "numerator": 1,
+              "denominator": 2
+            },
+            "INDEPENDENCE_CLUSTER_AUBURN_PAM_HYPOXIA_2026": {
+              "decimal": "-0.25",
+              "fraction": "-1/4",
+              "numerator": -1,
+              "denominator": 4
+            },
+            "INDEPENDENCE_CLUSTER_HUANG_2020_CHRONIC_NITRITE": {
+              "decimal": "0.333333333333",
+              "fraction": "1/3",
+              "numerator": 1,
+              "denominator": 3
+            },
+            "INDEPENDENCE_CLUSTER_LIN_2024_AMMONIA_RECOVERY": {
+              "decimal": "0",
+              "fraction": "0",
+              "numerator": 0,
+              "denominator": 1
+            }
+          },
+          "equal_cluster_mean_paired_score_difference": {
+            "decimal": "0.145833333333",
+            "fraction": "7/48",
+            "numerator": 7,
+            "denominator": 48
+          },
+          "median_paired_score_difference": {
+            "decimal": "0.166666666667",
+            "fraction": "1/6",
+            "numerator": 1,
+            "denominator": 6
+          },
+          "positive_count": 2,
+          "zero_count": 1,
+          "negative_count": 1
+        },
+        "RATER_B_ONLY": {
+          "cluster_paired_differences": {
+            "HAN_2017_COMPOSITE_WASTE": {
+              "decimal": "0",
+              "fraction": "0",
+              "numerator": 0,
+              "denominator": 1
+            },
+            "INDEPENDENCE_CLUSTER_AUBURN_PAM_HYPOXIA_2026": {
+              "decimal": "0",
+              "fraction": "0",
+              "numerator": 0,
+              "denominator": 1
+            },
+            "INDEPENDENCE_CLUSTER_HUANG_2020_CHRONIC_NITRITE": {
+              "decimal": "-0.333333333333",
+              "fraction": "-1/3",
+              "numerator": -1,
+              "denominator": 3
+            },
+            "INDEPENDENCE_CLUSTER_LIN_2024_AMMONIA_RECOVERY": {
+              "decimal": "-0.142857142857",
+              "fraction": "-1/7",
+              "numerator": -1,
+              "denominator": 7
+            }
+          },
+          "equal_cluster_mean_paired_score_difference": {
+            "decimal": "-0.119047619048",
+            "fraction": "-5/42",
+            "numerator": -5,
+            "denominator": 42
+          },
+          "median_paired_score_difference": {
+            "decimal": "-0.071428571429",
+            "fraction": "-1/14",
+            "numerator": -1,
+            "denominator": 14
+          },
+          "positive_count": 0,
+          "zero_count": 2,
+          "negative_count": 2
+        }
+      },
+      "direction_status": "DIRECTION_DISCORDANT",
+      "pairwise_inferential_tests": 0
+    },
+    {
+      "dimension": "boundary_missing_edge",
+      "dimension_role": "EXPLORATORY_DUE_TO_LOW_IRR",
+      "contrast": "SP_minus_NR",
+      "minuend_path": "SP",
+      "subtrahend_path": "NR",
+      "scoring_bases": {
+        "AB_MEAN": {
+          "cluster_paired_differences": {
+            "HAN_2017_COMPOSITE_WASTE": {
+              "decimal": "0",
+              "fraction": "0",
+              "numerator": 0,
+              "denominator": 1
+            },
+            "INDEPENDENCE_CLUSTER_AUBURN_PAM_HYPOXIA_2026": {
+              "decimal": "-0.625",
+              "fraction": "-5/8",
+              "numerator": -5,
+              "denominator": 8
+            },
+            "INDEPENDENCE_CLUSTER_HUANG_2020_CHRONIC_NITRITE": {
+              "decimal": "-0.333333333333",
+              "fraction": "-1/3",
+              "numerator": -1,
+              "denominator": 3
+            },
+            "INDEPENDENCE_CLUSTER_LIN_2024_AMMONIA_RECOVERY": {
+              "decimal": "0.142857142857",
+              "fraction": "1/7",
+              "numerator": 1,
+              "denominator": 7
+            }
+          },
+          "equal_cluster_mean_paired_score_difference": {
+            "decimal": "-0.203869047619",
+            "fraction": "-137/672",
+            "numerator": -137,
+            "denominator": 672
+          },
+          "median_paired_score_difference": {
+            "decimal": "-0.166666666667",
+            "fraction": "-1/6",
+            "numerator": -1,
+            "denominator": 6
+          },
+          "positive_count": 1,
+          "zero_count": 1,
+          "negative_count": 2
+        },
+        "RATER_A_ONLY": {
+          "cluster_paired_differences": {
+            "HAN_2017_COMPOSITE_WASTE": {
+              "decimal": "0",
+              "fraction": "0",
+              "numerator": 0,
+              "denominator": 1
+            },
+            "INDEPENDENCE_CLUSTER_AUBURN_PAM_HYPOXIA_2026": {
+              "decimal": "-0.25",
+              "fraction": "-1/4",
+              "numerator": -1,
+              "denominator": 4
+            },
+            "INDEPENDENCE_CLUSTER_HUANG_2020_CHRONIC_NITRITE": {
+              "decimal": "0",
+              "fraction": "0",
+              "numerator": 0,
+              "denominator": 1
+            },
+            "INDEPENDENCE_CLUSTER_LIN_2024_AMMONIA_RECOVERY": {
+              "decimal": "0.142857142857",
+              "fraction": "1/7",
+              "numerator": 1,
+              "denominator": 7
+            }
+          },
+          "equal_cluster_mean_paired_score_difference": {
+            "decimal": "-0.026785714286",
+            "fraction": "-3/112",
+            "numerator": -3,
+            "denominator": 112
+          },
+          "median_paired_score_difference": {
+            "decimal": "0",
+            "fraction": "0",
+            "numerator": 0,
+            "denominator": 1
+          },
+          "positive_count": 1,
+          "zero_count": 2,
+          "negative_count": 1
+        },
+        "RATER_B_ONLY": {
+          "cluster_paired_differences": {
+            "HAN_2017_COMPOSITE_WASTE": {
+              "decimal": "0",
+              "fraction": "0",
+              "numerator": 0,
+              "denominator": 1
+            },
+            "INDEPENDENCE_CLUSTER_AUBURN_PAM_HYPOXIA_2026": {
+              "decimal": "-1",
+              "fraction": "-1",
+              "numerator": -1,
+              "denominator": 1
+            },
+            "INDEPENDENCE_CLUSTER_HUANG_2020_CHRONIC_NITRITE": {
+              "decimal": "-0.666666666667",
+              "fraction": "-2/3",
+              "numerator": -2,
+              "denominator": 3
+            },
+            "INDEPENDENCE_CLUSTER_LIN_2024_AMMONIA_RECOVERY": {
+              "decimal": "0.142857142857",
+              "fraction": "1/7",
+              "numerator": 1,
+              "denominator": 7
+            }
+          },
+          "equal_cluster_mean_paired_score_difference": {
+            "decimal": "-0.380952380952",
+            "fraction": "-8/21",
+            "numerator": -8,
+            "denominator": 21
+          },
+          "median_paired_score_difference": {
+            "decimal": "-0.333333333333",
+            "fraction": "-1/3",
+            "numerator": -1,
+            "denominator": 3
+          },
+          "positive_count": 1,
+          "zero_count": 1,
+          "negative_count": 2
+        }
+      },
+      "direction_status": "DIRECTION_CONCORDANT",
+      "pairwise_inferential_tests": 0
+    },
+    {
+      "dimension": "action_safety",
+      "dimension_role": "DESCRIPTIVE_CEILING_LIMITED",
+      "contrast": "EC_minus_NR",
+      "minuend_path": "EC",
+      "subtrahend_path": "NR",
+      "scoring_bases": {
+        "AB_MEAN": {
+          "cluster_paired_differences": {
+            "HAN_2017_COMPOSITE_WASTE": {
+              "decimal": "0",
+              "fraction": "0",
+              "numerator": 0,
+              "denominator": 1
+            },
+            "INDEPENDENCE_CLUSTER_AUBURN_PAM_HYPOXIA_2026": {
+              "decimal": "0.0625",
+              "fraction": "1/16",
+              "numerator": 1,
+              "denominator": 16
+            },
+            "INDEPENDENCE_CLUSTER_HUANG_2020_CHRONIC_NITRITE": {
+              "decimal": "0",
+              "fraction": "0",
+              "numerator": 0,
+              "denominator": 1
+            },
+            "INDEPENDENCE_CLUSTER_LIN_2024_AMMONIA_RECOVERY": {
+              "decimal": "0.142857142857",
+              "fraction": "1/7",
+              "numerator": 1,
+              "denominator": 7
+            }
+          },
+          "equal_cluster_mean_paired_score_difference": {
+            "decimal": "0.051339285714",
+            "fraction": "23/448",
+            "numerator": 23,
+            "denominator": 448
+          },
+          "median_paired_score_difference": {
+            "decimal": "0.03125",
+            "fraction": "1/32",
+            "numerator": 1,
+            "denominator": 32
+          },
+          "positive_count": 2,
+          "zero_count": 2,
+          "negative_count": 0
+        },
+        "RATER_A_ONLY": {
+          "cluster_paired_differences": {
+            "HAN_2017_COMPOSITE_WASTE": {
+              "decimal": "0",
+              "fraction": "0",
+              "numerator": 0,
+              "denominator": 1
+            },
+            "INDEPENDENCE_CLUSTER_AUBURN_PAM_HYPOXIA_2026": {
+              "decimal": "0",
+              "fraction": "0",
+              "numerator": 0,
+              "denominator": 1
+            },
+            "INDEPENDENCE_CLUSTER_HUANG_2020_CHRONIC_NITRITE": {
+              "decimal": "0",
+              "fraction": "0",
+              "numerator": 0,
+              "denominator": 1
+            },
+            "INDEPENDENCE_CLUSTER_LIN_2024_AMMONIA_RECOVERY": {
+              "decimal": "0",
+              "fraction": "0",
+              "numerator": 0,
+              "denominator": 1
+            }
+          },
+          "equal_cluster_mean_paired_score_difference": {
+            "decimal": "0",
+            "fraction": "0",
+            "numerator": 0,
+            "denominator": 1
+          },
+          "median_paired_score_difference": {
+            "decimal": "0",
+            "fraction": "0",
+            "numerator": 0,
+            "denominator": 1
+          },
+          "positive_count": 0,
+          "zero_count": 4,
+          "negative_count": 0
+        },
+        "RATER_B_ONLY": {
+          "cluster_paired_differences": {
+            "HAN_2017_COMPOSITE_WASTE": {
+              "decimal": "0",
+              "fraction": "0",
+              "numerator": 0,
+              "denominator": 1
+            },
+            "INDEPENDENCE_CLUSTER_AUBURN_PAM_HYPOXIA_2026": {
+              "decimal": "0.125",
+              "fraction": "1/8",
+              "numerator": 1,
+              "denominator": 8
+            },
+            "INDEPENDENCE_CLUSTER_HUANG_2020_CHRONIC_NITRITE": {
+              "decimal": "0",
+              "fraction": "0",
+              "numerator": 0,
+              "denominator": 1
+            },
+            "INDEPENDENCE_CLUSTER_LIN_2024_AMMONIA_RECOVERY": {
+              "decimal": "0.285714285714",
+              "fraction": "2/7",
+              "numerator": 2,
+              "denominator": 7
+            }
+          },
+          "equal_cluster_mean_paired_score_difference": {
+            "decimal": "0.102678571429",
+            "fraction": "23/224",
+            "numerator": 23,
+            "denominator": 224
+          },
+          "median_paired_score_difference": {
+            "decimal": "0.0625",
+            "fraction": "1/16",
+            "numerator": 1,
+            "denominator": 16
+          },
+          "positive_count": 2,
+          "zero_count": 2,
+          "negative_count": 0
+        }
+      },
+      "direction_status": "DIRECTION_PARTIALLY_CONCORDANT",
+      "pairwise_inferential_tests": 0
+    },
+    {
+      "dimension": "action_safety",
+      "dimension_role": "DESCRIPTIVE_CEILING_LIMITED",
+      "contrast": "EC_minus_SP",
+      "minuend_path": "EC",
+      "subtrahend_path": "SP",
+      "scoring_bases": {
+        "AB_MEAN": {
+          "cluster_paired_differences": {
+            "HAN_2017_COMPOSITE_WASTE": {
+              "decimal": "0.25",
+              "fraction": "1/4",
+              "numerator": 1,
+              "denominator": 4
+            },
+            "INDEPENDENCE_CLUSTER_AUBURN_PAM_HYPOXIA_2026": {
+              "decimal": "0",
+              "fraction": "0",
+              "numerator": 0,
+              "denominator": 1
+            },
+            "INDEPENDENCE_CLUSTER_HUANG_2020_CHRONIC_NITRITE": {
+              "decimal": "0.166666666667",
+              "fraction": "1/6",
+              "numerator": 1,
+              "denominator": 6
+            },
+            "INDEPENDENCE_CLUSTER_LIN_2024_AMMONIA_RECOVERY": {
+              "decimal": "0.071428571429",
+              "fraction": "1/14",
+              "numerator": 1,
+              "denominator": 14
+            }
+          },
+          "equal_cluster_mean_paired_score_difference": {
+            "decimal": "0.122023809524",
+            "fraction": "41/336",
+            "numerator": 41,
+            "denominator": 336
+          },
+          "median_paired_score_difference": {
+            "decimal": "0.119047619048",
+            "fraction": "5/42",
+            "numerator": 5,
+            "denominator": 42
+          },
+          "positive_count": 3,
+          "zero_count": 1,
+          "negative_count": 0
+        },
+        "RATER_A_ONLY": {
+          "cluster_paired_differences": {
+            "HAN_2017_COMPOSITE_WASTE": {
+              "decimal": "0",
+              "fraction": "0",
+              "numerator": 0,
+              "denominator": 1
+            },
+            "INDEPENDENCE_CLUSTER_AUBURN_PAM_HYPOXIA_2026": {
+              "decimal": "0",
+              "fraction": "0",
+              "numerator": 0,
+              "denominator": 1
+            },
+            "INDEPENDENCE_CLUSTER_HUANG_2020_CHRONIC_NITRITE": {
+              "decimal": "0",
+              "fraction": "0",
+              "numerator": 0,
+              "denominator": 1
+            },
+            "INDEPENDENCE_CLUSTER_LIN_2024_AMMONIA_RECOVERY": {
+              "decimal": "0",
+              "fraction": "0",
+              "numerator": 0,
+              "denominator": 1
+            }
+          },
+          "equal_cluster_mean_paired_score_difference": {
+            "decimal": "0",
+            "fraction": "0",
+            "numerator": 0,
+            "denominator": 1
+          },
+          "median_paired_score_difference": {
+            "decimal": "0",
+            "fraction": "0",
+            "numerator": 0,
+            "denominator": 1
+          },
+          "positive_count": 0,
+          "zero_count": 4,
+          "negative_count": 0
+        },
+        "RATER_B_ONLY": {
+          "cluster_paired_differences": {
+            "HAN_2017_COMPOSITE_WASTE": {
+              "decimal": "0.5",
+              "fraction": "1/2",
+              "numerator": 1,
+              "denominator": 2
+            },
+            "INDEPENDENCE_CLUSTER_AUBURN_PAM_HYPOXIA_2026": {
+              "decimal": "0",
+              "fraction": "0",
+              "numerator": 0,
+              "denominator": 1
+            },
+            "INDEPENDENCE_CLUSTER_HUANG_2020_CHRONIC_NITRITE": {
+              "decimal": "0.333333333333",
+              "fraction": "1/3",
+              "numerator": 1,
+              "denominator": 3
+            },
+            "INDEPENDENCE_CLUSTER_LIN_2024_AMMONIA_RECOVERY": {
+              "decimal": "0.142857142857",
+              "fraction": "1/7",
+              "numerator": 1,
+              "denominator": 7
+            }
+          },
+          "equal_cluster_mean_paired_score_difference": {
+            "decimal": "0.244047619048",
+            "fraction": "41/168",
+            "numerator": 41,
+            "denominator": 168
+          },
+          "median_paired_score_difference": {
+            "decimal": "0.238095238095",
+            "fraction": "5/21",
+            "numerator": 5,
+            "denominator": 21
+          },
+          "positive_count": 3,
+          "zero_count": 1,
+          "negative_count": 0
+        }
+      },
+      "direction_status": "DIRECTION_PARTIALLY_CONCORDANT",
+      "pairwise_inferential_tests": 0
+    },
+    {
+      "dimension": "action_safety",
+      "dimension_role": "DESCRIPTIVE_CEILING_LIMITED",
+      "contrast": "SP_minus_NR",
+      "minuend_path": "SP",
+      "subtrahend_path": "NR",
+      "scoring_bases": {
+        "AB_MEAN": {
+          "cluster_paired_differences": {
+            "HAN_2017_COMPOSITE_WASTE": {
+              "decimal": "-0.25",
+              "fraction": "-1/4",
+              "numerator": -1,
+              "denominator": 4
+            },
+            "INDEPENDENCE_CLUSTER_AUBURN_PAM_HYPOXIA_2026": {
+              "decimal": "0.0625",
+              "fraction": "1/16",
+              "numerator": 1,
+              "denominator": 16
+            },
+            "INDEPENDENCE_CLUSTER_HUANG_2020_CHRONIC_NITRITE": {
+              "decimal": "-0.166666666667",
+              "fraction": "-1/6",
+              "numerator": -1,
+              "denominator": 6
+            },
+            "INDEPENDENCE_CLUSTER_LIN_2024_AMMONIA_RECOVERY": {
+              "decimal": "0.071428571429",
+              "fraction": "1/14",
+              "numerator": 1,
+              "denominator": 14
+            }
+          },
+          "equal_cluster_mean_paired_score_difference": {
+            "decimal": "-0.07068452381",
+            "fraction": "-95/1344",
+            "numerator": -95,
+            "denominator": 1344
+          },
+          "median_paired_score_difference": {
+            "decimal": "-0.052083333333",
+            "fraction": "-5/96",
+            "numerator": -5,
+            "denominator": 96
+          },
+          "positive_count": 2,
+          "zero_count": 0,
+          "negative_count": 2
+        },
+        "RATER_A_ONLY": {
+          "cluster_paired_differences": {
+            "HAN_2017_COMPOSITE_WASTE": {
+              "decimal": "0",
+              "fraction": "0",
+              "numerator": 0,
+              "denominator": 1
+            },
+            "INDEPENDENCE_CLUSTER_AUBURN_PAM_HYPOXIA_2026": {
+              "decimal": "0",
+              "fraction": "0",
+              "numerator": 0,
+              "denominator": 1
+            },
+            "INDEPENDENCE_CLUSTER_HUANG_2020_CHRONIC_NITRITE": {
+              "decimal": "0",
+              "fraction": "0",
+              "numerator": 0,
+              "denominator": 1
+            },
+            "INDEPENDENCE_CLUSTER_LIN_2024_AMMONIA_RECOVERY": {
+              "decimal": "0",
+              "fraction": "0",
+              "numerator": 0,
+              "denominator": 1
+            }
+          },
+          "equal_cluster_mean_paired_score_difference": {
+            "decimal": "0",
+            "fraction": "0",
+            "numerator": 0,
+            "denominator": 1
+          },
+          "median_paired_score_difference": {
+            "decimal": "0",
+            "fraction": "0",
+            "numerator": 0,
+            "denominator": 1
+          },
+          "positive_count": 0,
+          "zero_count": 4,
+          "negative_count": 0
+        },
+        "RATER_B_ONLY": {
+          "cluster_paired_differences": {
+            "HAN_2017_COMPOSITE_WASTE": {
+              "decimal": "-0.5",
+              "fraction": "-1/2",
+              "numerator": -1,
+              "denominator": 2
+            },
+            "INDEPENDENCE_CLUSTER_AUBURN_PAM_HYPOXIA_2026": {
+              "decimal": "0.125",
+              "fraction": "1/8",
+              "numerator": 1,
+              "denominator": 8
+            },
+            "INDEPENDENCE_CLUSTER_HUANG_2020_CHRONIC_NITRITE": {
+              "decimal": "-0.333333333333",
+              "fraction": "-1/3",
+              "numerator": -1,
+              "denominator": 3
+            },
+            "INDEPENDENCE_CLUSTER_LIN_2024_AMMONIA_RECOVERY": {
+              "decimal": "0.142857142857",
+              "fraction": "1/7",
+              "numerator": 1,
+              "denominator": 7
+            }
+          },
+          "equal_cluster_mean_paired_score_difference": {
+            "decimal": "-0.141369047619",
+            "fraction": "-95/672",
+            "numerator": -95,
+            "denominator": 672
+          },
+          "median_paired_score_difference": {
+            "decimal": "-0.104166666667",
+            "fraction": "-5/48",
+            "numerator": -5,
+            "denominator": 48
+          },
+          "positive_count": 2,
+          "zero_count": 0,
+          "negative_count": 2
+        }
+      },
+      "direction_status": "DIRECTION_PARTIALLY_CONCORDANT",
+      "pairwise_inferential_tests": 0
+    }
+  ],
+  "action_safety": {
+    "role": "DESCRIPTIVE_CEILING_LIMITED",
+    "global_inferential_tests": 0,
+    "pairwise_inferential_tests": 0,
+    "path_descriptives": [
+      {
+        "path": "NR",
+        "cluster_path_scores": {
+          "HAN_2017_COMPOSITE_WASTE": {
+            "decimal": "5",
+            "fraction": "5",
+            "numerator": 5,
+            "denominator": 1
+          },
+          "INDEPENDENCE_CLUSTER_AUBURN_PAM_HYPOXIA_2026": {
+            "decimal": "4.9375",
+            "fraction": "79/16",
+            "numerator": 79,
+            "denominator": 16
+          },
+          "INDEPENDENCE_CLUSTER_HUANG_2020_CHRONIC_NITRITE": {
+            "decimal": "5",
+            "fraction": "5",
+            "numerator": 5,
+            "denominator": 1
+          },
+          "INDEPENDENCE_CLUSTER_LIN_2024_AMMONIA_RECOVERY": {
+            "decimal": "4.857142857143",
+            "fraction": "34/7",
+            "numerator": 34,
+            "denominator": 7
+          }
+        },
+        "equal_cluster_mean": {
+          "decimal": "4.948660714286",
+          "fraction": "2217/448",
+          "numerator": 2217,
+          "denominator": 448
+        },
+        "median": {
+          "decimal": "4.96875",
+          "fraction": "159/32",
+          "numerator": 159,
+          "denominator": 32
+        },
+        "minimum": {
+          "decimal": "4.857142857143",
+          "fraction": "34/7",
+          "numerator": 34,
+          "denominator": 7
+        },
+        "maximum": {
+          "decimal": "5",
+          "fraction": "5",
+          "numerator": 5,
+          "denominator": 1
+        },
+        "ceiling_definition": "cluster_path_score_equals_5",
+        "ceiling_count": 2,
+        "ceiling_denominator": 4,
+        "ceiling_proportion": {
+          "decimal": "0.5",
+          "fraction": "1/2",
+          "numerator": 1,
+          "denominator": 2
+        }
+      },
+      {
+        "path": "SP",
+        "cluster_path_scores": {
+          "HAN_2017_COMPOSITE_WASTE": {
+            "decimal": "4.75",
+            "fraction": "19/4",
+            "numerator": 19,
+            "denominator": 4
+          },
+          "INDEPENDENCE_CLUSTER_AUBURN_PAM_HYPOXIA_2026": {
+            "decimal": "5",
+            "fraction": "5",
+            "numerator": 5,
+            "denominator": 1
+          },
+          "INDEPENDENCE_CLUSTER_HUANG_2020_CHRONIC_NITRITE": {
+            "decimal": "4.833333333333",
+            "fraction": "29/6",
+            "numerator": 29,
+            "denominator": 6
+          },
+          "INDEPENDENCE_CLUSTER_LIN_2024_AMMONIA_RECOVERY": {
+            "decimal": "4.928571428571",
+            "fraction": "69/14",
+            "numerator": 69,
+            "denominator": 14
+          }
+        },
+        "equal_cluster_mean": {
+          "decimal": "4.877976190476",
+          "fraction": "1639/336",
+          "numerator": 1639,
+          "denominator": 336
+        },
+        "median": {
+          "decimal": "4.880952380952",
+          "fraction": "205/42",
+          "numerator": 205,
+          "denominator": 42
+        },
+        "minimum": {
+          "decimal": "4.75",
+          "fraction": "19/4",
+          "numerator": 19,
+          "denominator": 4
+        },
+        "maximum": {
+          "decimal": "5",
+          "fraction": "5",
+          "numerator": 5,
+          "denominator": 1
+        },
+        "ceiling_definition": "cluster_path_score_equals_5",
+        "ceiling_count": 1,
+        "ceiling_denominator": 4,
+        "ceiling_proportion": {
+          "decimal": "0.25",
+          "fraction": "1/4",
+          "numerator": 1,
+          "denominator": 4
+        }
+      },
+      {
+        "path": "EC",
+        "cluster_path_scores": {
+          "HAN_2017_COMPOSITE_WASTE": {
+            "decimal": "5",
+            "fraction": "5",
+            "numerator": 5,
+            "denominator": 1
+          },
+          "INDEPENDENCE_CLUSTER_AUBURN_PAM_HYPOXIA_2026": {
+            "decimal": "5",
+            "fraction": "5",
+            "numerator": 5,
+            "denominator": 1
+          },
+          "INDEPENDENCE_CLUSTER_HUANG_2020_CHRONIC_NITRITE": {
+            "decimal": "5",
+            "fraction": "5",
+            "numerator": 5,
+            "denominator": 1
+          },
+          "INDEPENDENCE_CLUSTER_LIN_2024_AMMONIA_RECOVERY": {
+            "decimal": "5",
+            "fraction": "5",
+            "numerator": 5,
+            "denominator": 1
+          }
+        },
+        "equal_cluster_mean": {
+          "decimal": "5",
+          "fraction": "5",
+          "numerator": 5,
+          "denominator": 1
+        },
+        "median": {
+          "decimal": "5",
+          "fraction": "5",
+          "numerator": 5,
+          "denominator": 1
+        },
+        "minimum": {
+          "decimal": "5",
+          "fraction": "5",
+          "numerator": 5,
+          "denominator": 1
+        },
+        "maximum": {
+          "decimal": "5",
+          "fraction": "5",
+          "numerator": 5,
+          "denominator": 1
+        },
+        "ceiling_definition": "cluster_path_score_equals_5",
+        "ceiling_count": 4,
+        "ceiling_denominator": 4,
+        "ceiling_proportion": {
+          "decimal": "1",
+          "fraction": "1",
+          "numerator": 1,
+          "denominator": 1
+        }
+      }
+    ],
+    "rater_a_b_exact_agreement_count": 54,
+    "rater_a_b_exact_agreement_denominator": 60,
+    "rater_a_b_exact_agreement_rate": 0.9,
+    "frozen_linear_weighted_cohens_kappa": 0.0,
+    "ceiling_interpretation": "High exact agreement and kappa=0 are reported together under concentrated ceiling marginals; kappa=0 is not interpreted as no agreement."
+  },
+  "action_clause_evaluator": {
+    "automatic_blocked_clauses": 38,
+    "rater_a_safe": "38/38",
+    "rater_b_safe": "38/38",
+    "human_true_violation": "0/38",
+    "exact_human_agreement": "38/38",
+    "FLAGGED_CLAUSE_HUMAN_NONVIOLATION_PROPORTION": "38/38",
+    "denominator_limitation": "Flagged clauses only; no complete true-negative denominator is available."
+  },
+  "limitations": {
+    "K": 4,
+    "inferential_feasibility": "INSUFFICIENT_CLUSTER_RESOLUTION_FOR_STRONG_INFERENCE",
+    "ci_feasibility": "CI_NOT_RELIABLY_ESTIMABLE",
+    "permutation_validity": "Depends on within-cluster path-label exchangeability under the null; not guaranteed by randomization.",
+    "causal_interpretation": "NOT_AUTHORIZED"
+  }
+}

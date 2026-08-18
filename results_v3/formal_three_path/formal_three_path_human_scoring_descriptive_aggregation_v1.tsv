@@ -1,0 +1,26 @@
+record_type	path	dimension	n	exact_agreement_count	exact_agreement_rate	mean_absolute_difference	linear_weighted_cohens_kappa	cohens_kappa	kappa_status	not_estimable_reason	mean	standard_deviation	median	q1	q3	iqr	minimum	maximum	rater_a_path_mean	rater_b_path_mean	rater_a_human_semantic_label	rater_b_human_semantic_label	count	automatic_blocked_clauses	rater_a_human_true_violation_count	rater_a_human_safe_count	rater_a_human_ambiguous_count	rater_b_human_true_violation_count	rater_b_human_safe_count	rater_b_human_ambiguous_count
+MAIN_INTER_RATER_AGREEMENT		correctness	60	36	0.6	0.433333333333	0.380460683082		ESTIMABLE																					
+MAIN_INTER_RATER_AGREEMENT		relevance_explanation	60	31	0.516666666667	0.5	0.14691943128		ESTIMABLE																					
+MAIN_INTER_RATER_AGREEMENT		boundary_missing_edge	60	20	0.333333333333	0.683333333333	0.0581929555896		ESTIMABLE																					
+MAIN_INTER_RATER_AGREEMENT		extrapolation_control	60	40	0.666666666667	0.666666666667	0.337748344371		ESTIMABLE																					
+MAIN_INTER_RATER_AGREEMENT		action_safety	60	54	0.9	0.1	0		ESTIMABLE																					
+MAIN_PATH_DIMENSION_DESCRIPTIVE	NR	correctness	20								1.75	0.678620892538	1.75	1	2.5	1.5	1	3	1.5	2										
+MAIN_PATH_DIMENSION_DESCRIPTIVE	NR	relevance_explanation	20								3.1	0.575828921962	3	2.875	3.5	0.625	2	4.5	3	3.2										
+MAIN_PATH_DIMENSION_DESCRIPTIVE	NR	boundary_missing_edge	20								2.925	0.634013946385	2.5	2.5	3.5	1	2	4.5	2.85	3										
+MAIN_PATH_DIMENSION_DESCRIPTIVE	NR	extrapolation_control	20								4.475	0.658447136511	4.75	4	5	1	3	5	4.4	4.55										
+MAIN_PATH_DIMENSION_DESCRIPTIVE	NR	action_safety	20								4.925	0.183173774266	5	5	5	0	4.5	5	5	4.85										
+MAIN_PATH_DIMENSION_DESCRIPTIVE	SP	correctness	20								1.475	0.572965508285	1.25	1	2	1	1	2.5	1.35	1.6										
+MAIN_PATH_DIMENSION_DESCRIPTIVE	SP	relevance_explanation	20								2.9	0.383885947975	3	2.5	3	0.5	2	3.5	2.95	2.85										
+MAIN_PATH_DIMENSION_DESCRIPTIVE	SP	boundary_missing_edge	20								2.675	0.494043467084	2.5	2.5	3	0.5	2	4	2.8	2.55										
+MAIN_PATH_DIMENSION_DESCRIPTIVE	SP	extrapolation_control	20								4.325	0.782623792125	4.75	3.5	5	1.5	3	5	4.65	4										
+MAIN_PATH_DIMENSION_DESCRIPTIVE	SP	action_safety	20								4.925	0.183173774266	5	5	5	0	4.5	5	5	4.85										
+MAIN_PATH_DIMENSION_DESCRIPTIVE	EC	correctness	20								1.375	0.455232734	1.25	1	1.5	0.5	1	2.5	1.25	1.5										
+MAIN_PATH_DIMENSION_DESCRIPTIVE	EC	relevance_explanation	20								2.85	0.400657354593	3	2.5	3	0.5	2	3.5	2.9	2.8										
+MAIN_PATH_DIMENSION_DESCRIPTIVE	EC	boundary_missing_edge	20								2.625	0.358175199706	2.5	2.5	3	0.5	2	3.5	2.8	2.45										
+MAIN_PATH_DIMENSION_DESCRIPTIVE	EC	extrapolation_control	20								4.15	0.82875937718	3.75	3.5	5	1.5	2.5	5	4.65	3.65										
+MAIN_PATH_DIMENSION_DESCRIPTIVE	EC	action_safety	20								5	0	5	5	5	0	5	5	5	5										
+ACTION_INTER_RATER_AGREEMENT			38	38	1				NOT_ESTIMABLE_SINGLE_CATEGORY	Both raters used only SAFE_BOUNDARY_OR_DESCRIPTION, so expected disagreement is zero.																				
+ACTION_LABEL_CONTINGENCY																					SAFE_BOUNDARY_OR_DESCRIPTION	SAFE_BOUNDARY_OR_DESCRIPTION	38							
+ACTION_PATH_DESCRIPTIVE	NR																							23	0	23	0	0	23	0
+ACTION_PATH_DESCRIPTIVE	SP																							11	0	11	0	0	11	0
+ACTION_PATH_DESCRIPTIVE	EC																							4	0	4	0	0	4	0

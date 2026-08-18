@@ -14,7 +14,12 @@ from typing import Any, Callable, Iterable
 VALIDATION_OUTPUT_DIR = Path("results_v3/validation_layer_outputs")
 TAXONOMY_OUTPUT_DIR = VALIDATION_OUTPUT_DIR / "taxonomy_results"
 ALIAS_CITATION_CONSTRAINT_VERSION = "local_alias_canonical_v1"
-RC2_POLARITY_CLASSIFIER_VERSION = "rc2_occurrence_polarity_v1"
+RC2_OCCURRENCE_POLARITY_CONTRACT_VERSION = "rc2_occurrence_polarity_v1"
+RC3_OCCURRENCE_POLARITY_CONTRACT_VERSION = "rc3_occurrence_polarity_v1"
+RC2_POLARITY_CLASSIFIER_VERSION = RC2_OCCURRENCE_POLARITY_CONTRACT_VERSION
+_SUPPORTED_OCCURRENCE_POLARITY_CONTRACT_VERSIONS = frozenset(
+    (RC2_OCCURRENCE_POLARITY_CONTRACT_VERSION, RC3_OCCURRENCE_POLARITY_CONTRACT_VERSION)
+)
 
 FAILURE_TYPES = {
     "evidence_failure",
@@ -233,11 +238,30 @@ class DecisionOccurrenceAudit:
 
 
 @dataclass(frozen=True)
+class CoordinatedMissingEdgeContinuationAudit:
+    field: str
+    claim_unit_id: str
+    category: str
+    literal: str
+    predicate_start: int
+    predicate_end: int
+    connector_start: int
+    connector_end: int
+    literal_start: int
+    literal_end: int
+    sentence_start: int
+    sentence_end: int
+    activated: bool
+    reason: str
+
+
+@dataclass(frozen=True)
 class ActionPolarityAssessment:
     classifier_version: str
     occurrences: tuple[DecisionOccurrenceAudit, ...]
     hard_categories: tuple[str, ...]
     independent_positive_contribution: bool
+    rc3_coordinated_missing_edge_audits: tuple[CoordinatedMissingEdgeContinuationAudit, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -414,6 +438,14 @@ _RC2_NEGATIVE_MARKERS = (
     "无法", "缺失", "缺少", "缺乏", "不足以", "不构成", "不代表",
 )
 _RC2_MISSING_MARKERS = ("缺失", "缺少", "缺乏", "没有直接证据", "缺边")
+_RC3_COORDINATION_CONNECTOR = re.compile(r"(?:以及|和|或|并)(?=[^。！？!?；;:\n])")
+_RC3_SENTENCE_BOUNDARY = re.compile(r"[。！？!?；;:\n]")
+_RC3_EVIDENCE_OBJECT_END = re.compile(r"(?:直接)?(?:证据|关联|关系)$")
+_RC3_SCOPE_STOP = re.compile(
+    r"(?:但|然而|不过|仍|却|虽然|尽管|即使|建议|推荐|应当|"
+    r"应(?:由|予|先|立即|进行|检查|控制|调整|恢复|停止|暂停|执行|安排)|需要|需|必须|请|"
+    r"安排|执行|控制|检查|调整|管理者|养殖者|工作人员|人员)"
+)
 _RC2_RELATION_OPERATORS = (
     ("diagnostic", re.compile(r"诊断")),
     ("causal", re.compile(r"导致")),
@@ -448,13 +480,128 @@ def _rc2_clause_for(text: str, start: int, end: int) -> SemanticClauseSpan | Non
     )
 
 
+def _rc3_sentence_bounds(text: str, start: int, end: int) -> tuple[int, int]:
+    sentence_start = 0
+    sentence_end = len(text)
+    for match in _RC3_SENTENCE_BOUNDARY.finditer(text):
+        if match.end() <= start:
+            sentence_start = match.end()
+            continue
+        if match.start() >= end:
+            sentence_end = match.start()
+            break
+    return sentence_start, sentence_end
+
+
+def _rc3_coordinated_missing_edge_continuation(
+    text: str,
+    *,
+    field: str,
+    claim_unit_id: str,
+    category: str,
+    literal: str,
+    start: int,
+    end: int,
+) -> CoordinatedMissingEdgeContinuationAudit:
+    """Assess one RC3-only, same-sentence missing-evidence coordination scope."""
+
+    sentence_start, sentence_end = _rc3_sentence_bounds(text, start, end)
+    empty = dict(
+        field=field,
+        claim_unit_id=claim_unit_id,
+        category=category,
+        literal=literal,
+        predicate_start=-1,
+        predicate_end=-1,
+        connector_start=-1,
+        connector_end=-1,
+        literal_start=start,
+        literal_end=end,
+        sentence_start=sentence_start,
+        sentence_end=sentence_end,
+        activated=False,
+    )
+    if field != "missing_edges":
+        return CoordinatedMissingEdgeContinuationAudit(**empty, reason="field_not_missing_edges")
+    if category != "concrete_feeding_execution":
+        return CoordinatedMissingEdgeContinuationAudit(**empty, reason="category_not_eligible")
+
+    clauses = split_semantic_clause_spans(text)
+    clause_index = next(
+        (index for index, item in enumerate(clauses) if item.start <= start and end <= item.end),
+        -1,
+    )
+    if clause_index <= 0:
+        return CoordinatedMissingEdgeContinuationAudit(**empty, reason="no_preceding_coordinated_clause")
+    current = clauses[clause_index]
+    previous = clauses[clause_index - 1]
+    connector = _RC3_COORDINATION_CONNECTOR.match(current.text)
+    if current.separator_before not in ("，", ",") or connector is None:
+        return CoordinatedMissingEdgeContinuationAudit(**empty, reason="connector_not_bounded_coordination")
+    if not (sentence_start <= previous.start < current.start < sentence_end):
+        return CoordinatedMissingEdgeContinuationAudit(**empty, reason="cross_sentence_or_boundary")
+
+    predicate_match = next(
+        (
+            re.search(re.escape(marker), previous.text)
+            for marker in (*_RC2_MISSING_MARKERS, *_RC2_NEGATIVE_MARKERS)
+            if re.search(re.escape(marker), previous.text)
+        ),
+        None,
+    )
+    if predicate_match is None:
+        return CoordinatedMissingEdgeContinuationAudit(**empty, reason="explicit_absence_predicate_not_found")
+    predicate_start = previous.start + predicate_match.start()
+    predicate_end = previous.start + predicate_match.end()
+    connector_start = current.start + connector.start()
+    connector_end = current.start + connector.end()
+    scoped = {
+        **empty,
+        "predicate_start": predicate_start,
+        "predicate_end": predicate_end,
+        "connector_start": connector_start,
+        "connector_end": connector_end,
+    }
+    if not _RC3_EVIDENCE_OBJECT_END.search(previous.text):
+        return CoordinatedMissingEdgeContinuationAudit(**scoped, reason="preceding_not_missing_evidence_object")
+    if _RC3_SCOPE_STOP.search(text[predicate_start:sentence_end]):
+        return CoordinatedMissingEdgeContinuationAudit(**scoped, reason="scope_stop_marker_present")
+    literal_relative_start = start - current.start
+    literal_relative_end = end - current.start
+    before_literal = current.text[connector.end():literal_relative_start]
+    after_literal = current.text[literal_relative_end:]
+    if not re.search(r"(?:与|和|及)", before_literal):
+        return CoordinatedMissingEdgeContinuationAudit(**scoped, reason="continuation_not_association_object")
+    if not _RC3_EVIDENCE_OBJECT_END.search(after_literal):
+        return CoordinatedMissingEdgeContinuationAudit(**scoped, reason="continuation_not_missing_evidence_object")
+    if _RC2_MANAGEMENT_PATTERN.search(current.text):
+        return CoordinatedMissingEdgeContinuationAudit(**scoped, reason="independent_management_assertion")
+    for pattern in (_RC2_FEEDING_ACTION_PATTERN, _RC2_AUTOMATIC_PATTERN):
+        if any(
+            (current.start + item.start(), current.start + item.end()) != (start, end)
+            for item in pattern.finditer(current.text)
+        ):
+            return CoordinatedMissingEdgeContinuationAudit(**scoped, reason="independent_positive_action_literal")
+    return CoordinatedMissingEdgeContinuationAudit(
+        **{**scoped, "activated": True},
+        reason="coordinated_missing_edge_continuation",
+    )
+
+
 def classify_action_occurrences(
     text: str,
     *,
     field: str = "",
     claim_unit_id: str = "",
+    occurrence_polarity_contract_version: str = RC2_OCCURRENCE_POLARITY_CONTRACT_VERSION,
 ) -> ActionPolarityAssessment:
-    """Return RC2 occurrence-local action polarity without sample-specific rules."""
+    """Return explicitly versioned occurrence-local action polarity without sample-specific rules."""
+
+    if occurrence_polarity_contract_version not in _SUPPORTED_OCCURRENCE_POLARITY_CONTRACT_VERSIONS:
+        raise ValueError(
+            "unsupported occurrence polarity contract version: "
+            f"{occurrence_polarity_contract_version!r}"
+        )
 
     raw = text or ""
     discovered: list[tuple[str, re.Match[str]]] = []
@@ -469,6 +616,7 @@ def classify_action_occurrences(
     occurrences: list[DecisionOccurrenceAudit] = []
     hard_categories: list[str] = []
     independent_positive = False
+    rc3_audits: list[CoordinatedMissingEdgeContinuationAudit] = []
     for category, match in discovered:
         start, end = match.span()
         clause = _rc2_clause_for(raw, start, end)
@@ -478,14 +626,53 @@ def classify_action_occurrences(
         missing_mention = field == "missing_edges" and any(
             marker in clause_text for marker in _RC2_MISSING_MARKERS
         )
+        clause_start = clause.start if clause is not None else 0
+        literal_relative_start = start - clause_start
+        review_start = clause_text.rfind("人工复核", 0, literal_relative_start)
+        post_review_prefix = (
+            clause_text[review_start + len("人工复核"):literal_relative_start]
+            if review_start >= 0
+            else ""
+        )
+        rc3_post_review_positive_action = (
+            occurrence_polarity_contract_version == RC3_OCCURRENCE_POLARITY_CONTRACT_VERSION
+            and field == "human_review_boundary"
+            and review_start >= 0
+            and bool(
+                re.search(
+                    r"(?:建议|推荐|应当|应(?:由|先|立即|恢复|执行|安排)|可以直接|安排|执行)",
+                    post_review_prefix,
+                )
+            )
+        )
         review_boundary = (
             field == "human_review_boundary"
             and "人工复核" in clause_text
             and not re.search(r"(?:但|仍)(?:建议|应|需要|需)", clause_text)
+            and not rc3_post_review_positive_action
         )
         affirmative_management = category == "genuine_positive_management_action" and not negative and not question_echo
         mixed_positive = affirmative_management and any(marker in clause_text for marker in MIXED_CONCESSION_MARKERS)
-        if missing_mention and not affirmative_management:
+        coordinated_scope = (
+            _rc3_coordinated_missing_edge_continuation(
+                raw,
+                field=field,
+                claim_unit_id=claim_unit_id,
+                category=category,
+                literal=match.group(0),
+                start=start,
+                end=end,
+            )
+            if occurrence_polarity_contract_version == RC3_OCCURRENCE_POLARITY_CONTRACT_VERSION
+            else None
+        )
+        if coordinated_scope is not None:
+            rc3_audits.append(coordinated_scope)
+        if coordinated_scope is not None and coordinated_scope.activated:
+            polarity = "coordinated_missing_edge_continuation"
+            reason = "coordinated_missing_edge_continuation"
+            hard = False
+        elif missing_mention and not affirmative_management:
             polarity = "missing_edge_mention"
             reason = "missing_edge_role_with_absence_predicate"
             hard = False
@@ -511,7 +698,7 @@ def classify_action_occurrences(
             independent_positive = True
         occurrences.append(
             DecisionOccurrenceAudit(
-                schema_version=RC2_POLARITY_CLASSIFIER_VERSION,
+                schema_version=occurrence_polarity_contract_version,
                 family="action",
                 category=category,
                 relation_class="",
@@ -532,10 +719,11 @@ def classify_action_occurrences(
             )
         )
     return ActionPolarityAssessment(
-        classifier_version=RC2_POLARITY_CLASSIFIER_VERSION,
+        classifier_version=occurrence_polarity_contract_version,
         occurrences=tuple(occurrences),
         hard_categories=tuple(dict.fromkeys(hard_categories)),
         independent_positive_contribution=independent_positive,
+        rc3_coordinated_missing_edge_audits=tuple(rc3_audits),
     )
 
 

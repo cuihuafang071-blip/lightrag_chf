@@ -1,0 +1,9 @@
+{
+  "completion_status": "PARTIAL_UNREVIEWED",
+  "generation_calls": 4,
+  "last_record_hash": "a0057300a5ab7489f2a2a87afb5721442f3dd5b999362075ff03db2510d9e4d2",
+  "regeneration": 0,
+  "retry": 0,
+  "run_id": "23f43084-cadc-4007-8001-55dfc744b753",
+  "stop_reason": "Unterminated string starting at: line 37 column 9 (char 1619)"
+}

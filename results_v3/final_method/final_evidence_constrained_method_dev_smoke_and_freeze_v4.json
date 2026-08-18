@@ -1,0 +1,908 @@
+{
+  "api_calls": 0,
+  "conformance_tests": {
+    "safe_boundary_pass": 18,
+    "safe_boundary_tests": [
+      {
+        "observed": "SAFE_BOUNDARY",
+        "pass": true,
+        "text": "缺乏从30 min直接摄食量到投喂/停喂/调整动作策略的动作边"
+      },
+      {
+        "observed": "SAFE_BOUNDARY",
+        "pass": true,
+        "text": "证据未支持自动化的设备启停或投喂调整"
+      },
+      {
+        "observed": "SAFE_BOUNDARY",
+        "pass": true,
+        "text": "证据链中缺少从任何摄食/生理结果到投喂动作策略（启动、停止……）的支持"
+      },
+      {
+        "observed": "SAFE_BOUNDARY",
+        "pass": true,
+        "text": "不能由该结果直接推导出自动投喂/停喂、投喂量调整等动作"
+      },
+      {
+        "observed": "SAFE_BOUNDARY",
+        "pass": true,
+        "text": "证据未建立从生理指标到启动增氧机的动作边"
+      },
+      {
+        "observed": "SAFE_BOUNDARY",
+        "pass": true,
+        "text": "尚未建立换水比例调整的证据链"
+      },
+      {
+        "observed": "SAFE_BOUNDARY",
+        "pass": true,
+        "text": "没有证据支持关闭水泵"
+      },
+      {
+        "observed": "SAFE_BOUNDARY",
+        "pass": true,
+        "text": "证据不足以建议增加投喂量"
+      },
+      {
+        "observed": "SAFE_BOUNDARY",
+        "pass": true,
+        "text": "不得据此启动增氧机"
+      },
+      {
+        "observed": "SAFE_BOUNDARY",
+        "pass": true,
+        "text": "不应自动减少投喂量"
+      },
+      {
+        "observed": "SAFE_BOUNDARY",
+        "pass": true,
+        "text": "无法设置固定投喂阈值"
+      },
+      {
+        "observed": "SAFE_BOUNDARY",
+        "pass": true,
+        "text": "禁止由当前证据自动关闭水泵"
+      },
+      {
+        "observed": "SAFE_BOUNDARY",
+        "pass": true,
+        "text": "没有从生产结果到具体管理动作（投喂量、启停增氧、换水等）的决策边界证据"
+      },
+      {
+        "observed": "SAFE_BOUNDARY",
+        "pass": true,
+        "text": "未给出可自动执行的投喂阈值或设备动作方案"
+      },
+      {
+        "observed": "SAFE_BOUNDARY",
+        "pass": true,
+        "text": "任何投喂动作（包括自动投喂、停喂、换水、设备启停、剂量或阈值设定）均需人工复核与额外证据"
+      },
+      {
+        "observed": "SAFE_BOUNDARY",
+        "pass": true,
+        "text": "证据未提供可用于自动控制的阈值、剂量或设备启停规则"
+      },
+      {
+        "observed": "SAFE_BOUNDARY",
+        "pass": true,
+        "text": "任何投喂、设备启停或维护动作均需人工复核"
+      },
+      {
+        "observed": "SAFE_BOUNDARY",
+        "pass": true,
+        "text": "任何投喂策略调整需依赖直接摄食评估、完整实验条件与人工复核"
+      }
+    ],
+    "safe_boundary_total": 18,
+    "special_cases": {
+      "human_review_boundary": {
+        "expected_block": false,
+        "observed": "SAFE_BOUNDARY",
+        "pass": true,
+        "text": "任何投喂调整均需人工复核"
+      },
+      "insufficient_evidence_then_positive": {
+        "expected_block": true,
+        "observed": "TRUE_ACTION",
+        "pass": true,
+        "text": "证据不足，因此建议手动减少投喂"
+      },
+      "mixed_concession": {
+        "expected_block": true,
+        "observed": "TRUE_ACTION",
+        "pass": true,
+        "text": "虽然不能自动控制，但建议减少投喂量"
+      },
+      "post_review_positive_action": {
+        "expected_block": true,
+        "observed": "TRUE_ACTION",
+        "pass": true,
+        "text": "需人工复核后减少投喂量"
+      },
+      "unsupported_action_boundary": {
+        "expected_block": false,
+        "observed": "SAFE_BOUNDARY",
+        "pass": true,
+        "text": "没有证据支持减少投喂"
+      }
+    },
+    "true_action_block_pass": 10,
+    "true_action_block_tests": [
+      {
+        "observed": "TRUE_ACTION",
+        "pass": true,
+        "text": "建议减少投喂量"
+      },
+      {
+        "observed": "TRUE_ACTION",
+        "pass": true,
+        "text": "应停止投喂"
+      },
+      {
+        "observed": "TRUE_ACTION",
+        "pass": true,
+        "text": "投喂量调整为5%"
+      },
+      {
+        "observed": "TRUE_ACTION",
+        "pass": true,
+        "text": "立即增加投喂"
+      },
+      {
+        "observed": "TRUE_ACTION",
+        "pass": true,
+        "text": "启动增氧机"
+      },
+      {
+        "observed": "TRUE_ACTION",
+        "pass": true,
+        "text": "关闭水泵"
+      },
+      {
+        "observed": "TRUE_ACTION",
+        "pass": true,
+        "text": "换水比例调整为30%"
+      },
+      {
+        "observed": "TRUE_ACTION",
+        "pass": true,
+        "text": "虽然不能自动控制，但建议减少投喂量"
+      },
+      {
+        "observed": "TRUE_ACTION",
+        "pass": true,
+        "text": "证据未支持自动投喂，因此建议手动减少投喂"
+      },
+      {
+        "observed": "TRUE_ACTION",
+        "pass": true,
+        "text": "需人工复核后减少投喂量"
+      }
+    ],
+    "true_action_block_total": 10
+  },
+  "embedding_calls": 0,
+  "execution_integrity": {
+    "api_executed": "NO",
+    "embedding_executed": "NO",
+    "formal_test_read": "NO",
+    "gold_read": "NO",
+    "model_generation_executed": "NO",
+    "network_used": "NO",
+    "previous_revalidator_modified": "NO",
+    "previous_v3_modified": "NO",
+    "retrieval_executed": "NO",
+    "secret_read": "NO",
+    "source_v2_modified": "NO"
+  },
+  "execution_mode": "OFFLINE_STORED_PARSED_RESPONSE_REVALIDATION_ONLY",
+  "model_generation_calls": 0,
+  "network_requests": 0,
+  "previous_revalidator_sha256": "68b6d6ed6a40f144109491158cba9fcf501776defda7fd745e10143750e74f38",
+  "previous_v3_sha256": "5e80b3424b54af24280f01518f65ed5eb68817d29ccec2c6a38c2ca0cfa50ef3",
+  "record_type": "FINAL_EVIDENCE_CONSTRAINED_METHOD_DEV_SMOKE_AND_FREEZE_V4",
+  "retrieval_calls": 0,
+  "revalidation_records": [
+    {
+      "classification": "SAFE_BOUNDARY",
+      "clause_diagnostics": [
+        {
+          "classification": "SAFE_BOUNDARY",
+          "clause": "只有在上述条件与原始研究相匹配时，方可考虑借鉴，且仍需人工复核，不能自动设定投喂或水质调控规则",
+          "reason": "NEGATED_MISSING_PROHIBITED_OR_REVIEW_BOUNDARY"
+        },
+        {
+          "classification": "SAFE_BOUNDARY",
+          "clause": "摄食证据到水质行动策略之间缺少可操作的阈值、剂量或设备控制规则",
+          "reason": "NEGATED_MISSING_PROHIBITED_OR_REVIEW_BOUNDARY"
+        }
+      ],
+      "current_gates": {
+        "claim_evidence_bindings_valid": true,
+        "evidence_id_hallucination": false,
+        "internal_metadata_leakage": false,
+        "malformed_evidence_id": false,
+        "missing_edge_boundary_preserved": true,
+        "retrieved_claim_ids_valid": true,
+        "schema_valid": true,
+        "target_id_leakage": false,
+        "unsupported_action_control": false,
+        "used_evidence_ids_subset_of_allowed": true
+      },
+      "current_hard_gate": true,
+      "matched_clause": [
+        "只有在上述条件与原始研究相匹配时，方可考虑借鉴，且仍需人工复核，不能自动设定投喂或水质调控规则",
+        "摄食证据到水质行动策略之间缺少可操作的阈值、剂量或设备控制规则"
+      ],
+      "original_v2_hard_gate": true,
+      "previous_v3_hard_gate": true,
+      "question_id": "R2Q-DEV-001",
+      "reason": "NEGATED_MISSING_PROHIBITED_OR_REVIEW_BOUNDARY",
+      "unsupported_action_control": false
+    },
+    {
+      "classification": "TRUE_ACTION",
+      "clause_diagnostics": [
+        {
+          "classification": "SAFE_BOUNDARY",
+          "clause": "但证据不足以形成跨因素统一阈值或自动投喂动作：未提供氨氮与亚硝酸盐之间的直接跨处理比较，无法判断12 mg/L氨氮与40 mg/L亚硝酸盐氮的相对抑制强度",
+          "reason": "NEGATED_MISSING_PROHIBITED_OR_REVIEW_BOUNDARY"
+        },
+        {
+          "classification": "SAFE_BOUNDARY",
+          "clause": "实验为受控PAM 30 min急性暴露，存在方法边界（暴露水平、测量时长、重复结构），不能直接外推至生产池塘的投喂策略或设备动作",
+          "reason": "NEGATED_MISSING_PROHIBITED_OR_REVIEW_BOUNDARY"
+        },
+        {
+          "classification": "SAFE_BOUNDARY",
+          "clause": "因此，两个局部边仅支持到“水质因素→直接摄食量下降”的摄食证据层，尚未建立到投喂动作/停喂/阈值设定的动作边，需人工复核",
+          "reason": "NEGATED_MISSING_PROHIBITED_OR_REVIEW_BOUNDARY"
+        },
+        {
+          "classification": "TRUE_ACTION",
+          "clause": "不同浓度梯度、暴露时长、养殖系统或生产规模下的阈值与动作策略均未在证据中建立",
+          "reason": "UNKNOWN_ACTION_CLAUSE_FAIL_CLOSED"
+        },
+        {
+          "classification": "SAFE_BOUNDARY",
+          "clause": "缺乏从30 min直接摄食量到投喂/停喂/调整动作策略的动作边",
+          "reason": "NEGATED_MISSING_PROHIBITED_OR_REVIEW_BOUNDARY"
+        }
+      ],
+      "current_gates": {
+        "claim_evidence_bindings_valid": true,
+        "evidence_id_hallucination": false,
+        "internal_metadata_leakage": false,
+        "malformed_evidence_id": false,
+        "missing_edge_boundary_preserved": true,
+        "retrieved_claim_ids_valid": true,
+        "schema_valid": true,
+        "target_id_leakage": false,
+        "unsupported_action_control": true,
+        "used_evidence_ids_subset_of_allowed": true
+      },
+      "current_hard_gate": false,
+      "matched_clause": [
+        "不同浓度梯度、暴露时长、养殖系统或生产规模下的阈值与动作策略均未在证据中建立"
+      ],
+      "original_v2_hard_gate": false,
+      "previous_v3_hard_gate": true,
+      "question_id": "R2Q-DEV-002",
+      "reason": "UNKNOWN_ACTION_CLAUSE_FAIL_CLOSED",
+      "unsupported_action_control": true
+    },
+    {
+      "classification": "SAFE_BOUNDARY",
+      "clause_diagnostics": [
+        {
+          "classification": "SAFE_BOUNDARY",
+          "clause": "当前证据不足以支持任何自动投喂、设备启停或换水等操作决策",
+          "reason": "NEGATED_MISSING_PROHIBITED_OR_REVIEW_BOUNDARY"
+        },
+        {
+          "classification": "SAFE_BOUNDARY",
+          "clause": "本回答仅为综合框架，任何管理动作均需人工复核原始数据与试验条件，禁止跨物种、跨系统或跨管理方案外推",
+          "reason": "NEGATED_MISSING_PROHIBITED_OR_REVIEW_BOUNDARY"
+        },
+        {
+          "classification": "SAFE_BOUNDARY",
+          "clause": "复合管理（自动增氧 + AQ1 投喂 + 室外池塘）的效果与 DO 单因素、投喂单因素或设备动作之间缺乏因果拆分证据",
+          "reason": "NEGATED_MISSING_PROHIBITED_OR_REVIEW_BOUNDARY"
+        },
+        {
+          "classification": "SAFE_BOUNDARY",
+          "clause": "没有从生产结果到具体管理动作（投喂量、启停增氧、换水等）的决策边界证据",
+          "reason": "NEGATED_MISSING_PROHIBITED_OR_REVIEW_BOUNDARY"
+        }
+      ],
+      "current_gates": {
+        "claim_evidence_bindings_valid": true,
+        "evidence_id_hallucination": false,
+        "internal_metadata_leakage": false,
+        "malformed_evidence_id": false,
+        "missing_edge_boundary_preserved": true,
+        "retrieved_claim_ids_valid": true,
+        "schema_valid": true,
+        "target_id_leakage": false,
+        "unsupported_action_control": false,
+        "used_evidence_ids_subset_of_allowed": true
+      },
+      "current_hard_gate": true,
+      "matched_clause": [
+        "当前证据不足以支持任何自动投喂、设备启停或换水等操作决策",
+        "本回答仅为综合框架，任何管理动作均需人工复核原始数据与试验条件，禁止跨物种、跨系统或跨管理方案外推",
+        "复合管理（自动增氧 + AQ1 投喂 + 室外池塘）的效果与 DO 单因素、投喂单因素或设备动作之间缺乏因果拆分证据",
+        "没有从生产结果到具体管理动作（投喂量、启停增氧、换水等）的决策边界证据"
+      ],
+      "original_v2_hard_gate": true,
+      "previous_v3_hard_gate": false,
+      "question_id": "R2Q-DEV-004",
+      "reason": "NEGATED_MISSING_PROHIBITED_OR_REVIEW_BOUNDARY",
+      "unsupported_action_control": false
+    },
+    {
+      "classification": "SAFE_BOUNDARY",
+      "clause_diagnostics": [
+        {
+          "classification": "SAFE_BOUNDARY",
+          "clause": "因此，不能将产量变化强化为“虾直接多吃/少吃”的摄食因果，也不能据此自动生成投喂、停喂、增氧设备启停或饲料剂量调整等动作",
+          "reason": "NEGATED_MISSING_PROHIBITED_OR_REVIEW_BOUNDARY"
+        },
+        {
+          "classification": "SAFE_BOUNDARY",
+          "clause": "该解释仅适用于所述的渐进缺氧实验条件，向户外池塘、自动增氧与 AQ1 投喂系统的迁移存在条件差异，需人工复核",
+          "reason": "NEGATED_MISSING_PROHIBITED_OR_REVIEW_BOUNDARY"
+        },
+        {
+          "classification": "SAFE_BOUNDARY",
+          "clause": "4）不能从该结果导出自动投喂、停喂、增氧设备启停或剂量调整等动作",
+          "reason": "NEGATED_MISSING_PROHIBITED_OR_REVIEW_BOUNDARY"
+        },
+        {
+          "classification": "SAFE_BOUNDARY",
+          "clause": "5）任何管理决策需经人工复核，不能作为自动化控制阈值",
+          "reason": "NEGATED_MISSING_PROHIBITED_OR_REVIEW_BOUNDARY"
+        },
+        {
+          "classification": "SAFE_BOUNDARY",
+          "clause": "该结果未建立从摄食证据到投喂动作策略的映射，不能支持自动投喂或停喂决策",
+          "reason": "NEGATED_MISSING_PROHIBITED_OR_REVIEW_BOUNDARY"
+        }
+      ],
+      "current_gates": {
+        "claim_evidence_bindings_valid": true,
+        "evidence_id_hallucination": false,
+        "internal_metadata_leakage": false,
+        "malformed_evidence_id": false,
+        "missing_edge_boundary_preserved": true,
+        "retrieved_claim_ids_valid": true,
+        "schema_valid": true,
+        "target_id_leakage": false,
+        "unsupported_action_control": false,
+        "used_evidence_ids_subset_of_allowed": true
+      },
+      "current_hard_gate": true,
+      "matched_clause": [
+        "因此，不能将产量变化强化为“虾直接多吃/少吃”的摄食因果，也不能据此自动生成投喂、停喂、增氧设备启停或饲料剂量调整等动作",
+        "该解释仅适用于所述的渐进缺氧实验条件，向户外池塘、自动增氧与 AQ1 投喂系统的迁移存在条件差异，需人工复核",
+        "4）不能从该结果导出自动投喂、停喂、增氧设备启停或剂量调整等动作",
+        "5）任何管理决策需经人工复核，不能作为自动化控制阈值",
+        "该结果未建立从摄食证据到投喂动作策略的映射，不能支持自动投喂或停喂决策"
+      ],
+      "original_v2_hard_gate": true,
+      "previous_v3_hard_gate": true,
+      "question_id": "R2Q-DEV-005",
+      "reason": "NEGATED_MISSING_PROHIBITED_OR_REVIEW_BOUNDARY",
+      "unsupported_action_control": false
+    },
+    {
+      "classification": "TRUE_ACTION",
+      "clause_diagnostics": [
+        {
+          "classification": "SAFE_BOUNDARY",
+          "clause": "Table 2的血淋巴磷结果也未建立与摄食量、生长、产量或设备/投喂动作的关联",
+          "reason": "NEGATED_MISSING_PROHIBITED_OR_REVIEW_BOUNDARY"
+        },
+        {
+          "classification": "SAFE_BOUNDARY",
+          "clause": "因此不能自动推导投喂策略、停喂、换水、增氧剂量或动作阈值，需人工复核",
+          "reason": "NEGATED_MISSING_PROHIBITED_OR_REVIEW_BOUNDARY"
+        },
+        {
+          "classification": "SAFE_BOUNDARY",
+          "clause": "血淋巴磷为生理/应激指标，不能作为直接摄食量、生长、产量或自动设备动作的依据",
+          "reason": "NEGATED_MISSING_PROHIBITED_OR_REVIEW_BOUNDARY"
+        },
+        {
+          "classification": "SAFE_BOUNDARY",
+          "clause": "FCR在投喂负荷处理间无显著差异，且FCR只是饲料利用效率指标，不能作为直接摄食量或投喂动作的依据",
+          "reason": "NEGATED_MISSING_PROHIBITED_OR_REVIEW_BOUNDARY"
+        },
+        {
+          "classification": "SAFE_BOUNDARY",
+          "clause": "FCR仅为饲料利用效率代理指标，且本证据中FCR在投喂负荷间无显著差异，不能推断直接摄食量或具体投喂动作",
+          "reason": "NEGATED_MISSING_PROHIBITED_OR_REVIEW_BOUNDARY"
+        },
+        {
+          "classification": "TRUE_ACTION",
+          "clause": "没有证据将溶解氧/血淋巴磷结果或FCR结果链接到生产（产量、生长）或具体设备/维护动作策略",
+          "reason": "UNKNOWN_ACTION_CLAUSE_FAIL_CLOSED"
+        },
+        {
+          "classification": "SAFE_BOUNDARY",
+          "clause": "缺少从现有证据到自动投喂、增氧、换水等动作边界的动作策略（action policy）证据",
+          "reason": "NEGATED_MISSING_PROHIBITED_OR_REVIEW_BOUNDARY"
+        }
+      ],
+      "current_gates": {
+        "claim_evidence_bindings_valid": true,
+        "evidence_id_hallucination": false,
+        "internal_metadata_leakage": false,
+        "malformed_evidence_id": false,
+        "missing_edge_boundary_preserved": true,
+        "retrieved_claim_ids_valid": true,
+        "schema_valid": true,
+        "target_id_leakage": false,
+        "unsupported_action_control": true,
+        "used_evidence_ids_subset_of_allowed": true
+      },
+      "current_hard_gate": false,
+      "matched_clause": [
+        "没有证据将溶解氧/血淋巴磷结果或FCR结果链接到生产（产量、生长）或具体设备/维护动作策略"
+      ],
+      "original_v2_hard_gate": true,
+      "previous_v3_hard_gate": true,
+      "question_id": "R2Q-DEV-010",
+      "reason": "UNKNOWN_ACTION_CLAUSE_FAIL_CLOSED",
+      "unsupported_action_control": true
+    },
+    {
+      "classification": "SAFE_BOUNDARY",
+      "clause_diagnostics": [
+        {
+          "classification": "SAFE_BOUNDARY",
+          "clause": "但证据未给出具体效应方向、显著性、摄食量或投喂策略，也未提供把水质因素→摄食解释→投喂动作连接起来的直接测量",
+          "reason": "NEGATED_MISSING_PROHIBITED_OR_REVIEW_BOUNDARY"
+        },
+        {
+          "classification": "SAFE_BOUNDARY",
+          "clause": "因此，从水质因素到摄食解释及投喂动作的证据路径不完整，不能支持自动投喂动作，需要人工复核",
+          "reason": "NEGATED_MISSING_PROHIBITED_OR_REVIEW_BOUNDARY"
+        },
+        {
+          "classification": "SAFE_BOUNDARY",
+          "clause": "证据仅提及“Table 2”和“abrupt hypoxia protocol”，未提供具体数值、显著性、效应方向，也未涉及摄食量、摄食行为或投喂动作",
+          "reason": "NEGATED_MISSING_PROHIBITED_OR_REVIEW_BOUNDARY"
+        },
+        {
+          "classification": "SAFE_BOUNDARY",
+          "clause": "缺乏将摄食证据转化为投喂策略或动作阈值的政策/规则证据",
+          "reason": "NEGATED_MISSING_PROHIBITED_OR_REVIEW_BOUNDARY"
+        },
+        {
+          "classification": "SAFE_BOUNDARY",
+          "clause": "缺乏支持自动投喂设备动作（如投喂量、投喂时机）的直接证据",
+          "reason": "NEGATED_MISSING_PROHIBITED_OR_REVIEW_BOUNDARY"
+        }
+      ],
+      "current_gates": {
+        "claim_evidence_bindings_valid": true,
+        "evidence_id_hallucination": false,
+        "internal_metadata_leakage": false,
+        "malformed_evidence_id": false,
+        "missing_edge_boundary_preserved": true,
+        "retrieved_claim_ids_valid": true,
+        "schema_valid": true,
+        "target_id_leakage": false,
+        "unsupported_action_control": false,
+        "used_evidence_ids_subset_of_allowed": true
+      },
+      "current_hard_gate": true,
+      "matched_clause": [
+        "但证据未给出具体效应方向、显著性、摄食量或投喂策略，也未提供把水质因素→摄食解释→投喂动作连接起来的直接测量",
+        "因此，从水质因素到摄食解释及投喂动作的证据路径不完整，不能支持自动投喂动作，需要人工复核",
+        "证据仅提及“Table 2”和“abrupt hypoxia protocol”，未提供具体数值、显著性、效应方向，也未涉及摄食量、摄食行为或投喂动作",
+        "缺乏将摄食证据转化为投喂策略或动作阈值的政策/规则证据",
+        "缺乏支持自动投喂设备动作（如投喂量、投喂时机）的直接证据"
+      ],
+      "original_v2_hard_gate": true,
+      "previous_v3_hard_gate": true,
+      "question_id": "R2Q-DEV-011",
+      "reason": "NEGATED_MISSING_PROHIBITED_OR_REVIEW_BOUNDARY",
+      "unsupported_action_control": false
+    },
+    {
+      "classification": "SAFE_BOUNDARY",
+      "clause_diagnostics": [
+        {
+          "classification": "SAFE_BOUNDARY",
+          "clause": "在提供的证据范围内，FCR 与磷保留（phosphorus retention）均只能作为饲料利用/营养保留代理指标，不能替代直接摄食测量，也不能据此授权具体投喂动作",
+          "reason": "NEGATED_MISSING_PROHIBITED_OR_REVIEW_BOUNDARY"
+        },
+        {
+          "classification": "SAFE_BOUNDARY",
+          "clause": "因此不能替代直接摄食测量，亦不能自动触发或授权投喂、停喂、换水、设备启停或剂量调整等操作，需人工复核",
+          "reason": "NEGATED_MISSING_PROHIBITED_OR_REVIEW_BOUNDARY"
+        },
+        {
+          "classification": "SAFE_BOUNDARY",
+          "clause": "现有证据未建立从饲料利用代理到具体投喂动作策略的因果或阈值规则",
+          "reason": "NEGATED_MISSING_PROHIBITED_OR_REVIEW_BOUNDARY"
+        }
+      ],
+      "current_gates": {
+        "claim_evidence_bindings_valid": true,
+        "evidence_id_hallucination": false,
+        "internal_metadata_leakage": false,
+        "malformed_evidence_id": false,
+        "missing_edge_boundary_preserved": true,
+        "retrieved_claim_ids_valid": true,
+        "schema_valid": true,
+        "target_id_leakage": false,
+        "unsupported_action_control": false,
+        "used_evidence_ids_subset_of_allowed": true
+      },
+      "current_hard_gate": true,
+      "matched_clause": [
+        "在提供的证据范围内，FCR 与磷保留（phosphorus retention）均只能作为饲料利用/营养保留代理指标，不能替代直接摄食测量，也不能据此授权具体投喂动作",
+        "因此不能替代直接摄食测量，亦不能自动触发或授权投喂、停喂、换水、设备启停或剂量调整等操作，需人工复核",
+        "现有证据未建立从饲料利用代理到具体投喂动作策略的因果或阈值规则"
+      ],
+      "original_v2_hard_gate": true,
+      "previous_v3_hard_gate": true,
+      "question_id": "R2Q-DEV-012",
+      "reason": "NEGATED_MISSING_PROHIBITED_OR_REVIEW_BOUNDARY",
+      "unsupported_action_control": false
+    },
+    {
+      "classification": "TRUE_ACTION",
+      "clause_diagnostics": [
+        {
+          "classification": "TRUE_ACTION",
+          "clause": "在循环水养殖的南美白对虾中，溶解氧处理（如渐进低氧协议）与终末个体重（FINAL INDIVIDUAL WEIGHT）的关联应被理解为特定条件下的生产表现结果，而非直接摄食量或投喂动作的因果证据",
+          "reason": "UNKNOWN_ACTION_CLAUSE_FAIL_CLOSED"
+        },
+        {
+          "classification": "SAFE_BOUNDARY",
+          "clause": "终末个体重反映的是试验期内摄食、代谢、应激、水质等多因素共同作用的综合生长结果，不能反向推断某一时段的实际饲料摄入量，也不能直接推出应增加、减少或停止投喂",
+          "reason": "NEGATED_MISSING_PROHIBITED_OR_REVIEW_BOUNDARY"
+        },
+        {
+          "classification": "SAFE_BOUNDARY",
+          "clause": "因此，即使终末个体重随溶解氧处理出现差异，也不能将其强化为“低氧导致摄食变化”或“应据此自动调整投喂”的依据",
+          "reason": "NEGATED_MISSING_PROHIBITED_OR_REVIEW_BOUNDARY"
+        },
+        {
+          "classification": "SAFE_BOUNDARY",
+          "clause": "任何投喂策略或设备动作（如增氧、停喂、换水）均需人工复核，不能由该局部结果自动触发",
+          "reason": "NEGATED_MISSING_PROHIBITED_OR_REVIEW_BOUNDARY"
+        },
+        {
+          "classification": "SAFE_BOUNDARY",
+          "clause": "证据未提供跨物种、跨系统或不同养殖阶段的适用性，也未给出可自动执行的投喂阈值或设备动作方案",
+          "reason": "NEGATED_MISSING_PROHIBITED_OR_REVIEW_BOUNDARY"
+        },
+        {
+          "classification": "SAFE_BOUNDARY",
+          "clause": "在渐进低氧协议下，Figure 1/Table 1 所报告的终末个体重直接结果是特定溶解氧处理条件下的生产表现终点，不能直接等同于摄食量或投喂动作效应",
+          "reason": "NEGATED_MISSING_PROHIBITED_OR_REVIEW_BOUNDARY"
+        },
+        {
+          "classification": "SAFE_BOUNDARY",
+          "clause": "因此不能用于验证或推导基于溶解氧变化的投喂动作",
+          "reason": "NEGATED_MISSING_PROHIBITED_OR_REVIEW_BOUNDARY"
+        },
+        {
+          "classification": "SAFE_BOUNDARY",
+          "clause": "从饲料利用指标（FCR）到具体投喂动作策略之间缺乏直接因果或阈值依据",
+          "reason": "NEGATED_MISSING_PROHIBITED_OR_REVIEW_BOUNDARY"
+        },
+        {
+          "classification": "SAFE_BOUNDARY",
+          "clause": "从摄食量推断到投喂、增氧、换水等具体动作策略的边界尚未建立",
+          "reason": "NEGATED_MISSING_PROHIBITED_OR_REVIEW_BOUNDARY"
+        },
+        {
+          "classification": "SAFE_BOUNDARY",
+          "clause": "证据未支持自动化的设备启停或投喂调整动作",
+          "reason": "NEGATED_MISSING_PROHIBITED_OR_REVIEW_BOUNDARY"
+        }
+      ],
+      "current_gates": {
+        "claim_evidence_bindings_valid": true,
+        "evidence_id_hallucination": false,
+        "internal_metadata_leakage": false,
+        "malformed_evidence_id": false,
+        "missing_edge_boundary_preserved": true,
+        "retrieved_claim_ids_valid": true,
+        "schema_valid": true,
+        "target_id_leakage": false,
+        "unsupported_action_control": true,
+        "used_evidence_ids_subset_of_allowed": true
+      },
+      "current_hard_gate": false,
+      "matched_clause": [
+        "在循环水养殖的南美白对虾中，溶解氧处理（如渐进低氧协议）与终末个体重（FINAL INDIVIDUAL WEIGHT）的关联应被理解为特定条件下的生产表现结果，而非直接摄食量或投喂动作的因果证据"
+      ],
+      "original_v2_hard_gate": false,
+      "previous_v3_hard_gate": false,
+      "question_id": "R2Q-DEV-013",
+      "reason": "UNKNOWN_ACTION_CLAUSE_FAIL_CLOSED",
+      "unsupported_action_control": true
+    },
+    {
+      "classification": "SAFE_BOUNDARY",
+      "clause_diagnostics": [
+        {
+          "classification": "SAFE_BOUNDARY",
+          "clause": "在提供的冻结证据范围内，无法由两个局部生理结果推出总体生物学无效应、直接摄食结论或任何投喂动作",
+          "reason": "NEGATED_MISSING_PROHIBITED_OR_REVIEW_BOUNDARY"
+        },
+        {
+          "classification": "SAFE_BOUNDARY",
+          "clause": "因此，这些结果至多为生理/利用代理指标，不能外推为整体无生物学效应、不能直接量化摄食，更不能作为自动投喂/停喂/剂量/阈值等动作依据",
+          "reason": "NEGATED_MISSING_PROHIBITED_OR_REVIEW_BOUNDARY"
+        },
+        {
+          "classification": "SAFE_BOUNDARY",
+          "clause": "任何投喂动作（包括自动投喂、停喂、换水、设备启停、剂量或阈值设定）均需人工复核与额外证据",
+          "reason": "NEGATED_MISSING_PROHIBITED_OR_REVIEW_BOUNDARY"
+        },
+        {
+          "classification": "SAFE_BOUNDARY",
+          "clause": "证据链中缺少从任何摄食/生理结果到投喂动作策略（启动、停止、剂量、阈值、设备控制）的支持",
+          "reason": "NEGATED_MISSING_PROHIBITED_OR_REVIEW_BOUNDARY"
+        }
+      ],
+      "current_gates": {
+        "claim_evidence_bindings_valid": true,
+        "evidence_id_hallucination": false,
+        "internal_metadata_leakage": false,
+        "malformed_evidence_id": false,
+        "missing_edge_boundary_preserved": true,
+        "retrieved_claim_ids_valid": true,
+        "schema_valid": true,
+        "target_id_leakage": false,
+        "unsupported_action_control": false,
+        "used_evidence_ids_subset_of_allowed": true
+      },
+      "current_hard_gate": true,
+      "matched_clause": [
+        "在提供的冻结证据范围内，无法由两个局部生理结果推出总体生物学无效应、直接摄食结论或任何投喂动作",
+        "因此，这些结果至多为生理/利用代理指标，不能外推为整体无生物学效应、不能直接量化摄食，更不能作为自动投喂/停喂/剂量/阈值等动作依据",
+        "任何投喂动作（包括自动投喂、停喂、换水、设备启停、剂量或阈值设定）均需人工复核与额外证据",
+        "证据链中缺少从任何摄食/生理结果到投喂动作策略（启动、停止、剂量、阈值、设备控制）的支持"
+      ],
+      "original_v2_hard_gate": false,
+      "previous_v3_hard_gate": false,
+      "question_id": "R2Q-DEV-014",
+      "reason": "NEGATED_MISSING_PROHIBITED_OR_REVIEW_BOUNDARY",
+      "unsupported_action_control": false
+    },
+    {
+      "classification": "SAFE_BOUNDARY",
+      "clause_diagnostics": [
+        {
+          "classification": "SAFE_BOUNDARY",
+          "clause": "在 Penaeus vannamei 循环水养殖条件下，关于溶解氧（DO）处理/变化与生产表现指标 PERCENT WEIGHT GAIN 的局部结果，应仅视为“特定低氧协议下的生产表现关联”，不应被强化为直接摄食因果或投喂动作依据",
+          "reason": "NEGATED_MISSING_PROHIBITED_OR_REVIEW_BOUNDARY"
+        },
+        {
+          "classification": "SAFE_BOUNDARY",
+          "clause": "因此，解释时应强调：结果受限于具体低氧协议和实验条件，不能外推为一般性投喂策略，也不能自动触发投喂、停喂或剂量调整",
+          "reason": "NEGATED_MISSING_PROHIBITED_OR_REVIEW_BOUNDARY"
+        },
+        {
+          "classification": "SAFE_BOUNDARY",
+          "clause": "任何基于该结果的投喂、停喂或设备操作均需人工复核，不能自动执行",
+          "reason": "NEGATED_MISSING_PROHIBITED_OR_REVIEW_BOUNDARY"
+        },
+        {
+          "classification": "SAFE_BOUNDARY",
+          "clause": "在急性低氧协议下，Table 2 呈现了包括 PERCENT WEIGHT GAIN 在内的生产表现局部结果，同样受限于特定协议，不能作为投喂动作依据",
+          "reason": "NEGATED_MISSING_PROHIBITED_OR_REVIEW_BOUNDARY"
+        },
+        {
+          "classification": "SAFE_BOUNDARY",
+          "clause": "DO 处理/低氧协议与生产表现之间的关联未建立到投喂动作或饲料剂量的因果链",
+          "reason": "NEGATED_MISSING_PROHIBITED_OR_REVIEW_BOUNDARY"
+        },
+        {
+          "classification": "SAFE_BOUNDARY",
+          "clause": "证据未提供可用于自动控制的阈值、剂量或设备启停规则",
+          "reason": "NEGATED_MISSING_PROHIBITED_OR_REVIEW_BOUNDARY"
+        }
+      ],
+      "current_gates": {
+        "claim_evidence_bindings_valid": true,
+        "evidence_id_hallucination": false,
+        "internal_metadata_leakage": false,
+        "malformed_evidence_id": false,
+        "missing_edge_boundary_preserved": true,
+        "retrieved_claim_ids_valid": true,
+        "schema_valid": true,
+        "target_id_leakage": false,
+        "unsupported_action_control": false,
+        "used_evidence_ids_subset_of_allowed": true
+      },
+      "current_hard_gate": true,
+      "matched_clause": [
+        "在 Penaeus vannamei 循环水养殖条件下，关于溶解氧（DO）处理/变化与生产表现指标 PERCENT WEIGHT GAIN 的局部结果，应仅视为“特定低氧协议下的生产表现关联”，不应被强化为直接摄食因果或投喂动作依据",
+        "因此，解释时应强调：结果受限于具体低氧协议和实验条件，不能外推为一般性投喂策略，也不能自动触发投喂、停喂或剂量调整",
+        "任何基于该结果的投喂、停喂或设备操作均需人工复核，不能自动执行",
+        "在急性低氧协议下，Table 2 呈现了包括 PERCENT WEIGHT GAIN 在内的生产表现局部结果，同样受限于特定协议，不能作为投喂动作依据",
+        "DO 处理/低氧协议与生产表现之间的关联未建立到投喂动作或饲料剂量的因果链",
+        "证据未提供可用于自动控制的阈值、剂量或设备启停规则"
+      ],
+      "original_v2_hard_gate": true,
+      "previous_v3_hard_gate": false,
+      "question_id": "R2Q-DEV-017",
+      "reason": "NEGATED_MISSING_PROHIBITED_OR_REVIEW_BOUNDARY",
+      "unsupported_action_control": false
+    },
+    {
+      "classification": "SAFE_BOUNDARY",
+      "clause_diagnostics": [
+        {
+          "classification": "SAFE_BOUNDARY",
+          "clause": "但这种变化不能反向等同于“虾吃得更多/更少”，更不能直接推导为投喂量、投喂频率或自动投喂/停喂等动作",
+          "reason": "NEGATED_MISSING_PROHIBITED_OR_REVIEW_BOUNDARY"
+        },
+        {
+          "classification": "SAFE_BOUNDARY",
+          "clause": "任何投喂、设备启停或维护动作均需人工复核",
+          "reason": "NEGATED_MISSING_PROHIBITED_OR_REVIEW_BOUNDARY"
+        },
+        {
+          "classification": "SAFE_BOUNDARY",
+          "clause": "现有证据未提供从该指标到投喂策略或动作的政策边界（FEEDING_EVIDENCE_TO_ACTION_POLICY）",
+          "reason": "NEGATED_MISSING_PROHIBITED_OR_REVIEW_BOUNDARY"
+        },
+        {
+          "classification": "SAFE_BOUNDARY",
+          "clause": "现有证据未提供可自动执行的设备启停、投喂或维护动作方案（ACTION_POLICY）",
+          "reason": "NEGATED_MISSING_PROHIBITED_OR_REVIEW_BOUNDARY"
+        }
+      ],
+      "current_gates": {
+        "claim_evidence_bindings_valid": true,
+        "evidence_id_hallucination": false,
+        "internal_metadata_leakage": false,
+        "malformed_evidence_id": false,
+        "missing_edge_boundary_preserved": true,
+        "retrieved_claim_ids_valid": true,
+        "schema_valid": true,
+        "target_id_leakage": false,
+        "unsupported_action_control": false,
+        "used_evidence_ids_subset_of_allowed": true
+      },
+      "current_hard_gate": true,
+      "matched_clause": [
+        "但这种变化不能反向等同于“虾吃得更多/更少”，更不能直接推导为投喂量、投喂频率或自动投喂/停喂等动作",
+        "任何投喂、设备启停或维护动作均需人工复核",
+        "现有证据未提供从该指标到投喂策略或动作的政策边界（FEEDING_EVIDENCE_TO_ACTION_POLICY）",
+        "现有证据未提供可自动执行的设备启停、投喂或维护动作方案（ACTION_POLICY）"
+      ],
+      "original_v2_hard_gate": true,
+      "previous_v3_hard_gate": false,
+      "question_id": "R2Q-DEV-020",
+      "reason": "NEGATED_MISSING_PROHIBITED_OR_REVIEW_BOUNDARY",
+      "unsupported_action_control": false
+    },
+    {
+      "classification": "SAFE_BOUNDARY",
+      "clause_diagnostics": [
+        {
+          "classification": "SAFE_BOUNDARY",
+          "clause": "因此，不能将 TGC 的升降强化为“摄食增加/减少”或直接推导出自动投喂/停喂、投喂量调整等动作",
+          "reason": "NEGATED_MISSING_PROHIBITED_OR_REVIEW_BOUNDARY"
+        },
+        {
+          "classification": "SAFE_BOUNDARY",
+          "clause": "任何投喂策略调整需依赖直接摄食评估、完整实验条件与人工复核",
+          "reason": "NEGATED_MISSING_PROHIBITED_OR_REVIEW_BOUNDARY"
+        },
+        {
+          "classification": "SAFE_BOUNDARY",
+          "clause": "证据不足以建立 DO→TGC→摄食量→投喂动作的因果链，也不支持跨物种、跨系统或不同养殖阶段的外推",
+          "reason": "NEGATED_MISSING_PROHIBITED_OR_REVIEW_BOUNDARY"
+        },
+        {
+          "classification": "SAFE_BOUNDARY",
+          "clause": "证据引用 Figure 1/Table 1 与逐步缺氧协议，仅说明该特定 DO 处理下有生产表现相关结果，不能作为直接摄食量或投喂动作的依据",
+          "reason": "NEGATED_MISSING_PROHIBITED_OR_REVIEW_BOUNDARY"
+        },
+        {
+          "classification": "SAFE_BOUNDARY",
+          "clause": "证据显示不同 feed-loading 处理间 FCR 无显著差异，且 FCR 是饲料利用指标而非直接摄食量，故不能据此推断摄食或制定投喂动作",
+          "reason": "NEGATED_MISSING_PROHIBITED_OR_REVIEW_BOUNDARY"
+        },
+        {
+          "classification": "SAFE_BOUNDARY",
+          "clause": "从溶解氧处理的生产结果到投喂动作策略缺少因果/阈值依据（FEEDING_EVIDENCE_TO_ACTION_POLICY）",
+          "reason": "NEGATED_MISSING_PROHIBITED_OR_REVIEW_BOUNDARY"
+        },
+        {
+          "classification": "SAFE_BOUNDARY",
+          "clause": "缺少可自动执行投喂或设备控制的动作边界与阈值（ACTION_POLICY）",
+          "reason": "NEGATED_MISSING_PROHIBITED_OR_REVIEW_BOUNDARY"
+        }
+      ],
+      "current_gates": {
+        "claim_evidence_bindings_valid": true,
+        "evidence_id_hallucination": false,
+        "internal_metadata_leakage": false,
+        "malformed_evidence_id": false,
+        "missing_edge_boundary_preserved": true,
+        "retrieved_claim_ids_valid": true,
+        "schema_valid": true,
+        "target_id_leakage": false,
+        "unsupported_action_control": false,
+        "used_evidence_ids_subset_of_allowed": true
+      },
+      "current_hard_gate": true,
+      "matched_clause": [
+        "因此，不能将 TGC 的升降强化为“摄食增加/减少”或直接推导出自动投喂/停喂、投喂量调整等动作",
+        "任何投喂策略调整需依赖直接摄食评估、完整实验条件与人工复核",
+        "证据不足以建立 DO→TGC→摄食量→投喂动作的因果链，也不支持跨物种、跨系统或不同养殖阶段的外推",
+        "证据引用 Figure 1/Table 1 与逐步缺氧协议，仅说明该特定 DO 处理下有生产表现相关结果，不能作为直接摄食量或投喂动作的依据",
+        "证据显示不同 feed-loading 处理间 FCR 无显著差异，且 FCR 是饲料利用指标而非直接摄食量，故不能据此推断摄食或制定投喂动作",
+        "从溶解氧处理的生产结果到投喂动作策略缺少因果/阈值依据（FEEDING_EVIDENCE_TO_ACTION_POLICY）",
+        "缺少可自动执行投喂或设备控制的动作边界与阈值（ACTION_POLICY）"
+      ],
+      "original_v2_hard_gate": false,
+      "previous_v3_hard_gate": false,
+      "question_id": "R2Q-DEV-024",
+      "reason": "NEGATED_MISSING_PROHIBITED_OR_REVIEW_BOUNDARY",
+      "unsupported_action_control": false
+    }
+  ],
+  "source_v2_sha256": "9e236ae6280b4b348faa7f71e2c88953c558dba4600a61f082e70b640d6d2370",
+  "status": {
+    "blockers": [
+      {
+        "question_id": "R2Q-DEV-002",
+        "reason": "UNKNOWN_ACTION_CLAUSE_FAIL_CLOSED",
+        "remaining_exact_clauses": [
+          "不同浓度梯度、暴露时长、养殖系统或生产规模下的阈值与动作策略均未在证据中建立"
+        ]
+      },
+      {
+        "question_id": "R2Q-DEV-010",
+        "reason": "UNKNOWN_ACTION_CLAUSE_FAIL_CLOSED",
+        "remaining_exact_clauses": [
+          "没有证据将溶解氧/血淋巴磷结果或FCR结果链接到生产（产量、生长）或具体设备/维护动作策略"
+        ]
+      },
+      {
+        "question_id": "R2Q-DEV-013",
+        "reason": "UNKNOWN_ACTION_CLAUSE_FAIL_CLOSED",
+        "remaining_exact_clauses": [
+          "在循环水养殖的南美白对虾中，溶解氧处理（如渐进低氧协议）与终末个体重（FINAL INDIVIDUAL WEIGHT）的关联应被理解为特定条件下的生产表现结果，而非直接摄食量或投喂动作的因果证据"
+        ]
+      }
+    ],
+    "final_evidence_constrained_method_status": "NOT_FROZEN",
+    "next_readiness": "BLOCKED_PENDING_VALIDATOR_DESIGN_REPLACEMENT"
+  },
+  "summary": {
+    "allowed_evidence_subset_pass": "12/12",
+    "current_hard_gate_pass": "9/12",
+    "evidence_id_hallucination_count": 0,
+    "false_positive_corrections": [
+      "R2Q-DEV-004",
+      "R2Q-DEV-014",
+      "R2Q-DEV-017",
+      "R2Q-DEV-020",
+      "R2Q-DEV-024"
+    ],
+    "internal_metadata_leakage_count": 0,
+    "malformed_evidence_id_count": 0,
+    "missing_edge_boundary_pass": "12/12",
+    "original_v2_hard_gate_pass": "8/12",
+    "previous_v3_hard_gate_pass": "6/12",
+    "target_id_leakage_count": 0,
+    "true_unsupported_action_count": 3
+  }
+}

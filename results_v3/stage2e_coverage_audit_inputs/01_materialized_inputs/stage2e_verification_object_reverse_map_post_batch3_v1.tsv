@@ -1,0 +1,46 @@
+verification_object_id	final_verdict	mapped_working_rows	mapping_relation	mapping_confidence	note
+S2E-B1-01	VERIFIED	SRCREC-032	ONE_TO_ONE	HIGH	Exact temperature-to-measured-intake mapping.
+S2E-B1-02	VERIFIED	SRCREC-035	ONE_TO_ONE	HIGH	Exact ammonia-nitrogen-to-measured-intake mapping.
+S2E-B1-03	VERIFIED	SRCREC-037	ONE_TO_ONE	HIGH	Exact nitrite-nitrogen-to-measured-intake mapping.
+S2E-B1-04	VERIFIED	SRCREC-034	ONE_TO_ONE	HIGH	Exact click-intake association mapping; proxy boundary retained.
+S2E-B1-05	HOLD	SRCREC-061	ONE_TO_ONE	HIGH	Completed HOLD maps exact temperature-food-consumption row; not Batch3 eligible by default.
+S2E-B1-06	VERIFIED	SRCREC-063	ONE_TO_ONE	HIGH	Exact click-intake association mapping.
+S2E-B1-07A	VERIFIED	SRCREC-001	ONE_TO_ONE	HIGH	Exact gradual-hypoxia intake mapping.
+S2E-B1-07B	VERIFIED	SRCREC-002	ONE_TO_ONE	HIGH	Exact abrupt-hypoxia intake mapping.
+S2E-B1-08	VERIFIED	SRCREC-017	ONE_TO_ONE	HIGH	Exact composite-load-to-NO3-N mapping.
+S2E-B1-09A	VERIFIED	SRCREC-015	ONE_TO_ONE	HIGH	Exact composite-load-to-TAN mapping.
+S2E-B1-09B	VERIFIED	SRCREC-016	ONE_TO_ONE	HIGH	Exact composite-load-to-NO2-N NULL mapping.
+S2E-B1-10	VERIFIED	SRCREC-018	ONE_TO_ONE	HIGH	Exact FCR NULL mapping; not intake.
+S2E-B1-11	VERIFIED	SRCREC-064	ONE_TO_ONE	HIGH	Exact dietary-C:N-to-week-4-NO3-N mapping.
+S2E-B1-12	VERIFIED	SRCREC-065	ONE_TO_ONE	HIGH	Exact dietary-C:N-to-NO2-N mapping.
+S2E-B1-13	VERIFIED	SRCREC-066	ONE_TO_ONE	HIGH	Exact dietary-C:N-to-TAN NULL mapping.
+S2E-B1-14	VERIFIED	SRCREC-078	ONE_TO_ONE	HIGH	Partial row coverage: object covers TAN only; working row also contains NO2-N.
+S2E-B1-15	VERIFIED	SRCREC-075	ONE_TO_ONE	HIGH	Exact chronic-nitrate selected growth/performance NULL mapping.
+HOLD-H1	HOLD	NONE	UNMAPPED	HIGH	Completed survival-conflict HOLD has no corresponding reconstructed working row; it is not NOT_COVERED and not auto-rebatched.
+HOLD-H2	HOLD	NONE	UNMAPPED	HIGH	Completed feed-intake/shared-loop HOLD has no corresponding reconstructed working row; it is not NOT_COVERED and not auto-rebatched.
+S2E-B2-01	VERIFIED	SRCREC-039	ONE_TO_ONE	HIGH	Exact composite-DO-management growth NULL mapping.
+S2E-B2-02	HOLD	SRCREC-040	ONE_TO_ONE	HIGH	Exact completed feed-input HOLD mapping; feed input is not intake.
+S2E-B2-03	VERIFIED	SRCREC-042	ONE_TO_ONE	HIGH	Exact non-survival growth NULL mapping.
+S2E-B2-04	VERIFIED	SRCREC-043	ONE_TO_ONE	HIGH	Exact FCR/feed-utilization NULL mapping.
+S2E-B2-05	HOLD	SRCREC-055	ONE_TO_ONE	HIGH	Exact completed digestibility HOLD mapping; abstract-level support remains incomplete.
+S2E-B2-06	VERIFIED	SRCREC-051	ONE_TO_ONE	HIGH	Exact selected-antioxidant NULL mapping.
+S2E-B2-07	VERIFIED	SRCREC-006;SRCREC-007;SRCREC-008;SRCREC-009;SRCREC-010;SRCREC-011	ONE_OBJECT_TO_MULTI_ROW	HIGH	Constraint object partially covers the shared composite-factor/causal boundary of six outcome rows.
+S2E-B2-08	VERIFIED	SRCREC-019	ONE_TO_ONE	HIGH	Exact SGR NULL mapping.
+S2E-B2-09	VERIFIED	SRCREC-068	ONE_TO_ONE	HIGH	Exact water-C:N NULL mapping; dietary and water C:N remain distinct.
+S2E-B2-10	VERIFIED	NONE	UNMAPPED	HIGH	Recovered alpha-diversity object has no distinct matching row in the reconstructed 87-row baseline.
+S2E-B2-11	VERIFIED	SRCREC-069	ONE_TO_ONE	HIGH	Exact overall-community-composition NULL mapping.
+S2E-B2-12	VERIFIED	SRCREC-076	ONE_TO_ONE	HIGH	Exact DESCRIPTIVE_ONLY survival mapping; never inferential survival NULL.
+S2E-B2-13	VERIFIED	SRCREC-077	ONE_TO_ONE	HIGH	Exact selected health/pathology mapping.
+S2E-B2-14	VERIFIED	SRCREC-086	ONE_TO_ONE	HIGH	Exact selected water-quality NULL mapping; shared-loop boundary retained.
+S2E-B3-01	VERIFIED	SRCREC-011	MULTI_OBJECT_TO_ONE_ROW	HIGH	B3-01 covers histopathology while B2-07 retains the composite causal boundary.
+S2E-B3-02	VERIFIED	SRCREC-013	ONE_TO_ONE	HIGH	Exact antioxidant disturbance/recovery mapping.
+S2E-B3-03	VERIFIED	SRCREC-014	ONE_TO_ONE	HIGH	Exact selected ACP/AKP response/recovery mapping.
+S2E-B3-04	VERIFIED	SRCREC-044	ONE_TO_ONE	HIGH	Exact selected hemolymph biochemical NULL mapping.
+S2E-B3-05	HOLD	SRCREC-062	ONE_TO_ONE	HIGH	Exact completed HOLD; temperature remains completely confounded with RAS identity.
+S2E-B3-06A	VERIFIED	SRCREC-023	MULTI_OBJECT_TO_ONE_ROW	HIGH	Atomic descriptive ammonia-removal relation; paired with B3-06B.
+S2E-B3-06B	VERIFIED	SRCREC-023	MULTI_OBJECT_TO_ONE_ROW	HIGH	Atomic descriptive nitrite-removal relation; paired with B3-06A.
+S2E-B3-07A	VERIFIED	SRCREC-028	MULTI_OBJECT_TO_ONE_ROW	HIGH	Atomic feeding-latency relation; paired with B3-07B.
+S2E-B3-07B	VERIFIED	SRCREC-028	MULTI_OBJECT_TO_ONE_ROW	HIGH	Atomic total-feeding-time relation; paired with B3-07A.
+S2E-B3-08	VERIFIED	SRCREC-031	ONE_TO_ONE	HIGH	Exact constraint-only prediction-versus-causality mapping.
+S2E-B3-09	VERIFIED	SRCREC-070	ONE_TO_ONE	HIGH	Exact component-level temperature-to-TAN-removal mapping.
+S2E-B3-10	VERIFIED	SRCREC-082	ONE_TO_ONE	HIGH	Exact condition-dependent hydraulic-loading mapping.

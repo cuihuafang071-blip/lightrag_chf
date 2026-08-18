@@ -1,0 +1,23 @@
+invariant_id	expected_value	actual_value	status	evidence
+PREFLIGHT_E0_V3_MANIFEST	0 hash or size failures	0	PASS	all 27 non-self entries verified
+PREFLIGHT_CANONICAL_SHA256	330 matching full fingerprints	330	PASS	canonical payload UTF-8 bytes
+PREFLIGHT_VISIBLE_TOKEN	330 matching visible tokens	330	PASS	first 24 uppercase hex
+SOURCE_RECORDS	18	18	PASS	formal source registry
+CLAIM_RECORDS	104	104	PASS	formal claim registry
+EVIDENCE_RECORDS	208	208	PASS	formal evidence registry
+ATOMIC_TRANSACTIONS	104	104	PASS	transaction ledger
+COMPLETE_TRANSACTIONS	104	104	PASS	transaction ledger
+FORMAL_ID_COLLISIONS	0	0	PASS	global ID set
+FOREIGN_KEY_ERRORS	0	0	PASS	formal source/claim joins
+PREFIX_ERRORS	0	0	PASS	formal ID templates
+DIRECT_RESULT	104	104	PASS	evidence role count
+METHOD_BOUNDARY	104	104	PASS	evidence role count
+UPSTREAM_KEY_ERRORS	0	0	PASS	208 exact unique keys
+DATASET_FAMILIES	18	18	PASS	source registry
+INDEPENDENCE_CLUSTERS	18	18	PASS	source registry
+COUNT_ELIGIBLE	16	16	PASS	source registry
+UNRESOLVED_DO_NOT_COUNT	2	2	PASS	source registry
+V2_CANONICAL_PAYLOAD_CHANGES	0	0	PASS	eb40c73c2cf3b16ce2c94a95b0a598a04d7fd4549519fb635597855b72dda820
+V2_FINGERPRINT_CHANGES	0	0	PASS	no E0 registry mutation
+V2_TOKEN_CHANGES	0	0	PASS	no E0 preflight mutation
+STAGE2F_D_SEMANTIC_CHANGES	0	0	PASS	read-only Stage2F-D joins

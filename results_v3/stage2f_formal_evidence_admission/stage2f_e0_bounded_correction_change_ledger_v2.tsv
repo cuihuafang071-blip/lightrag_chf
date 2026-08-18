@@ -1,0 +1,5 @@
+change_id	change_scope	v1_reference	v2_artifact	change_description	semantic_impact	fingerprint_impact	verification_status
+E0V2-01	PROFILE	stage2f_e0_formal_id_materialization_profile_v1.md/json	stage2f_e0_formal_id_materialization_profile_v2.md/json	Frozen self-contained deterministic materialization contract including literal source_identity_basis_version and formal templates.	NONE_STAGE2F_D_V2_PRESERVED	EXPECTED_ALL_330_PROFILE_VERSION_DEPENDENCY	PASS
+E0V2-02	CONFORMANCE	stage2f_e0_id_profile_conformance_test_vectors_v1.tsv	stage2f_e0_id_profile_conformance_test_vectors_v2.tsv	Raw-input normalization vectors and fail-closed cases added.	NONE	NOT_APPLICABLE	12_OF_12_PASS
+E0V2-03	REPLAYABILITY	stage2f_e0_prospective_identity_input_registry_v1.tsv	canonical registry and prospective input registry v2	All 330 ordered inputs, canonical escaped payloads, payload hex, full hashes and tokens recorded.	NONE	EXPECTED_ALL_330_RECOMPUTED	330_OF_330_REPLAYABLE
+E0V2-04	CLOSURE	manifest and summary v1	manifest and summary v2	Non-circular manifest closure; summary has no manifest hash.	NONE	NOT_APPLICABLE	PENDING_MANIFEST_WRITE

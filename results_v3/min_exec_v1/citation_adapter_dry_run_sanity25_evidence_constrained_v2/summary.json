@@ -1,0 +1,27 @@
+{
+  "run_scope": "cell_run",
+  "cell_run_intent": "fresh_bounded_cell",
+  "is_recovery": false,
+  "dataset": "sanity25",
+  "path": "evidence-constrained",
+  "outputs": {
+    "sanity25": {
+      "evidence-constrained": {
+        "eval_path": "results_v3/min_exec_v1/citation_adapter_dry_run_sanity25_evidence_constrained_v2/sanity25_evidence-constrained_scores.jsonl",
+        "taxonomy_path": "results_v3/min_exec_v1/citation_adapter_dry_run_sanity25_evidence_constrained_v2/sanity25_evidence_constrained_semantic_boundary_taxonomy.jsonl",
+        "protocol_path": "results_v3/min_exec_v1/citation_adapter_dry_run_sanity25_evidence_constrained_v2/sanity25_evidence_constrained_protocol_log.json"
+      }
+    }
+  },
+  "recovery_from": null,
+  "source_failed_run_status": null,
+  "dry_run": true,
+  "stability_enabled": false,
+  "stability_path": "",
+  "structured_path_mode": "clean_lexical_baseline",
+  "structured_lexical_baseline_lock": true,
+  "legacy_structured_path_used": false,
+  "definition_lock_version": "v3_2",
+  "compliance_status_before_execution": "DEFINITION_COMPLIANT",
+  "note": "Fresh bounded cell-run artifact. No stability or aggregation performed."
+}

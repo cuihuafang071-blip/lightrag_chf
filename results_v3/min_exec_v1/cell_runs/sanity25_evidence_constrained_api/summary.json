@@ -1,0 +1,25 @@
+{
+  "run_scope": "cell_run",
+  "dataset": "sanity25",
+  "path": "evidence-constrained",
+  "outputs": {
+    "sanity25": {
+      "evidence-constrained": {
+        "eval_path": "results_v3/min_exec_v1/cell_runs/sanity25_evidence_constrained_api/sanity25_evidence-constrained_scores.jsonl",
+        "taxonomy_path": "results_v3/min_exec_v1/cell_runs/sanity25_evidence_constrained_api/sanity25_evidence_constrained_semantic_boundary_taxonomy.jsonl",
+        "protocol_path": "results_v3/min_exec_v1/cell_runs/sanity25_evidence_constrained_api/sanity25_evidence_constrained_protocol_log.json"
+      }
+    }
+  },
+  "recovery_from": "failed_partial_api_run",
+  "source_failed_run_status": "exit_130",
+  "dry_run": false,
+  "stability_enabled": false,
+  "stability_path": "",
+  "structured_path_mode": "clean_lexical_baseline",
+  "structured_lexical_baseline_lock": true,
+  "legacy_structured_path_used": false,
+  "definition_lock_version": "v3_2",
+  "compliance_status_before_execution": "DEFINITION_COMPLIANT",
+  "note": "Cell-run recovery artifact. No stability or aggregation performed."
+}
