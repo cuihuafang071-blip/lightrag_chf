@@ -51,6 +51,18 @@ rag_storage_aquaculture/
 examples/input/
 examples/output/
 
+# Local-only literature corpus
+# Keep source metadata and claim-mapping workbooks, but do not publish full-text
+# PDFs by default. These files may be copyrighted or redistribution-restricted.
+/source fulltexts/
+/source/*.pdf
+/source/*.xlsx
+
+# Reproducibility archives are generated from files already kept in results_v3.
+# Keep the unpacked, inspectable artifacts as the Git authority.
+/results_v3/**/*.zip
+/results_v3/**/pycache/
+
 # Miscellaneous
 .DS_Store
 TODO.md
