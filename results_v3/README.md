@@ -15,6 +15,7 @@
 7. `formal_lightrag_kb/`：正式知识库 builder、adapter、freeze manifest 和 workspace；
 8. `final_method/`：最终 evidence-constrained 方法的 smoke、结构和语义边界验证；
 9. `formal_three_path/`：NR/SP/EC 正式执行、稳定性、人工评分、统计、综合和论文草稿。
+10. `reproducibility_validation/`：正式标签的干净克隆、无 API 复现报告和环境冻结清单。
 
 ## B. 正式结果入口
 
@@ -31,6 +32,8 @@
 | cluster 统计 | `formal_three_path/formal_three_path_cluster_statistical_analysis_report_v1.md` |
 | 当前综合报告 | `formal_three_path/formal_three_path_multi_layer_result_synthesis_and_claim_boundary_review_v2.md` |
 | 论文有界草稿 | `formal_three_path/thesis_results_and_discussion_bounded_draft_v1.md` |
+| 干净环境复现报告 | `reproducibility_validation/formal_three_path_v1_0_0_reproducibility_validation_report_v1.md` |
+| 复现环境冻结清单 | `reproducibility_validation/formal_three_path_v1_0_0_environment_freeze.txt` |
 
 ## C. 历史与开发审计区
 

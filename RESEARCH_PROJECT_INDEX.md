@@ -20,6 +20,8 @@
 
 正式实验链已经形成：R2 范围冻结、生成模型选择、正式知识库构建、最终方法冻结、三路径执行、稳定性分析、双评分者人工评价、cluster 统计和结果综合均已有对应产物。
 
+正式快照 `aquaculture-formal-three-path-v1.0.0` 已完成独立干净克隆复现。RC3 合约 44/44 通过，正式 KB 双重重建及 cluster 统计输出均与冻结产物逐字节一致；详见 `results_v3/reproducibility_validation/formal_three_path_v1_0_0_reproducibility_validation_report_v1.md`。
+
 当前最接近论文入口的文件是：
 
 1. `results_v3/formal_three_path/formal_three_path_multi_layer_result_synthesis_and_claim_boundary_review_v2.md`：当前综合结论和 claim boundary；
@@ -43,6 +45,7 @@
 | 最终 EC 方法 | `final_method/` | 已到 v5 冻结记录 | 包含动作语义边界、结构检查和开发 smoke |
 | 三路径正式实验 | `formal_three_path/` | 已完成 | 31 题 × 3 路径，共 93/93 cells；另有稳定性与人工评价 |
 | 结果综合与论文写作 | `formal_three_path/*synthesis*`、`thesis_*` | 已有有界草稿，仍需论文级收口 | 必须保留小样本、cluster 数量、评分可靠性和外推限制 |
+| 干净环境复现 | `reproducibility_validation/` | 已通过 | 验证确定性离线组件；不宣称外部模型未来响应可逐字复现 |
 
 ## 4. 根目录使用规则
 
@@ -86,5 +89,5 @@
 - 将综合报告中的 `SUPPORTED`、`PARTIALLY_SUPPORTED`、`NOT_SUPPORTED` 和 `INCONCLUSIVE_DUE_TO_LIMITATION` 逐项映射到论文表格与段落；
 - 对人工评分可靠性、仅 4 个 eligible clusters、稳定性样本规模和统计功效作显式限制说明；
 - 对动作安全评估器已发现的误判边界继续保留人工复核，不把结构化自动指标直接解释为生产安全；
-- 在论文定稿前执行一次从冻结输入到主要聚合结果的干净环境复现；
+- 以已通过的 v1.0.0 复现报告作为论文方法和结果审计附件；
 - 若需要扩大结论强度，再规划独立外部数据、专家评价或真实场景验证，而不是继续在现有样本上反复微调。
