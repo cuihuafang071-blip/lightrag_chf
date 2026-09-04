@@ -1,0 +1,125 @@
+{
+  "case_identity_determinism_passed": true,
+  "continuous_ponds_loaded": 17,
+  "continuous_rows_loaded": 72750,
+  "dataset_id": "fwi_continuous_water_quality_monitoring",
+  "dataset_version": "GIT_SNAPSHOT_4cfa138e725db541e7ae14b89170909bef7dafb1",
+  "determinism_passed": true,
+  "stage": "STAGE3_MINIMAL_BENCHMARK_TOOLS_EVALUATOR",
+  "stage3_closed": false,
+  "stage3_status": "READY_FOR_GPT_STAGE3_REVIEW",
+  "stage4_started": false,
+  "validation": {
+    "benchmark_status": "STAGE3_INTERNAL_VALIDATION_ONLY",
+    "case_count": 8,
+    "cases_failed": 0,
+    "cases_passed": 8,
+    "formal_benchmark_built": false,
+    "formal_split_created": false,
+    "llm_used": false,
+    "pipeline": "FWI_CANONICAL_TO_TOOL_TO_OBSERVATION_EVIDENCE_TO_INDEPENDENT_EVALUATOR",
+    "records": [
+      {
+        "case_id": "s3iv_779078840086437df4cc",
+        "evaluation_passed": true,
+        "evidence_hash": "c64d64ea4a25c24533fc819ded20bad06476d38750552f765015c34316b43357",
+        "failed_checks": [],
+        "observation_state": "VALID",
+        "source_hash": "b67c2ce72f4147e738748c6c4a386ac5fa9a3c6f995665dee7180209a3b53eb2",
+        "task_type": "T1_TREND",
+        "tool_name": "stage3_endpoint_median_trend",
+        "tool_status": "SUCCESS"
+      },
+      {
+        "case_id": "s3iv_aeebef0cce03f9b9de9e",
+        "evaluation_passed": true,
+        "evidence_hash": "4cae25da163f7d057828b3f01c389eb97167e6c3fc2cd0afd61ae1771c6cae6c",
+        "failed_checks": [],
+        "observation_state": "VALID",
+        "source_hash": "b67c2ce72f4147e738748c6c4a386ac5fa9a3c6f995665dee7180209a3b53eb2",
+        "task_type": "T2_CHANGE_POINT",
+        "tool_name": "stage3_single_mean_shift",
+        "tool_status": "SUCCESS"
+      },
+      {
+        "case_id": "s3iv_4d815d8df43b5cc79d32",
+        "evaluation_passed": true,
+        "evidence_hash": "f0aa16702815313969054712aaa4a5fbd41518f66862615018564879ee2620cd",
+        "failed_checks": [],
+        "observation_state": "ANOMALOUS",
+        "source_hash": "072d6447febc390a1fb3c3893788353e28e614b8fcf5461681e7e87f1e50827b",
+        "task_type": "T3_OBSERVATION_ANOMALY",
+        "tool_name": "stage3_qc_anomaly_extract",
+        "tool_status": "SUCCESS"
+      },
+      {
+        "case_id": "s3iv_ad5f667dd2e721102e9c",
+        "evaluation_passed": true,
+        "evidence_hash": "6a8e069b9c71f65389cb33703e04a546cf00151961c04c0022b95e8121e54972",
+        "failed_checks": [],
+        "observation_state": "ANOMALOUS",
+        "source_hash": "527981e8caedf1fb080b634a67ae04fdb79d2f5939d31381b56041a0d7107341",
+        "task_type": "T3_OBSERVATION_ANOMALY",
+        "tool_name": "stage3_qc_anomaly_extract",
+        "tool_status": "SUCCESS"
+      },
+      {
+        "case_id": "s3iv_7ad5ad3a8721c64a6247",
+        "evaluation_passed": true,
+        "evidence_hash": "a78b1f0c6a6f72c66f31f2a68a4cb45fe696213af66658217ca4ef2249ef0200",
+        "failed_checks": [],
+        "observation_state": "SENSOR_SUSPECTED",
+        "source_hash": "96d494503effd6b16f0deb9ce2ebf4ea55dc12d99464e3bdf2af80f76b6b167e",
+        "task_type": "T4_SENSOR_SUSPECT",
+        "tool_name": "stage3_sensor_suspect_extract",
+        "tool_status": "SUCCESS"
+      },
+      {
+        "case_id": "s3iv_8f3a6ab1f45ee161e24a",
+        "evaluation_passed": true,
+        "evidence_hash": "f6ebc6057d0b1880feea3c4af6408f1569a4ff311e9527d5c89a6af28b849bbb",
+        "failed_checks": [],
+        "observation_state": "SENSOR_SUSPECTED",
+        "source_hash": "1b5713211035c9c454b9151634307306c3e7e2439ca4f12b01e04f0acbfd06af",
+        "task_type": "T4_SENSOR_SUSPECT",
+        "tool_name": "stage3_sensor_suspect_extract",
+        "tool_status": "SUCCESS"
+      },
+      {
+        "case_id": "s3iv_6880f6467d220a10821e",
+        "evaluation_passed": true,
+        "evidence_hash": "5502edb38b878fe09bea2bbdbc1651b86d456e6c4aec45b66b70a54047de845a",
+        "failed_checks": [],
+        "observation_state": "INSUFFICIENT",
+        "source_hash": "5727c301c8aba1609ca84f408fdfbbcb556e26d2feab2ad330c67d3eb8787c98",
+        "task_type": "T1_TREND",
+        "tool_name": "stage3_endpoint_median_trend",
+        "tool_status": "INSUFFICIENT"
+      },
+      {
+        "case_id": "s3iv_3ae94c8e57331e98b6a5",
+        "evaluation_passed": true,
+        "evidence_hash": "cea01a83491ddb31577429367454166d541c39901ac1ac98ae6a7193280577fc",
+        "failed_checks": [],
+        "observation_state": "CONFLICTING",
+        "source_hash": "4d2c2a0e368e4fa762f4dda740b0985b7eee509645769eeac2b06055b2a6c594",
+        "task_type": "T1_TREND",
+        "tool_name": "stage3_endpoint_median_trend",
+        "tool_status": "CONFLICTING_INPUT"
+      }
+    ],
+    "state_coverage": {
+      "ANOMALOUS": 2,
+      "CONFLICTING": 1,
+      "INSUFFICIENT": 1,
+      "SENSOR_SUSPECTED": 2,
+      "VALID": 2
+    },
+    "tool_coverage": {
+      "stage3_endpoint_median_trend": 3,
+      "stage3_qc_anomaly_extract": 2,
+      "stage3_sensor_suspect_extract": 2,
+      "stage3_single_mean_shift": 1
+    }
+  }
+}

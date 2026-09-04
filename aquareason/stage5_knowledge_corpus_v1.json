@@ -1,0 +1,578 @@
+{
+  "claims": [
+    {
+      "claim": "In the studied Rohu ponds, lower dissolved oxygen was associated with higher Thelohanellus rohita infestation measures.",
+      "claim_id": "KFS01",
+      "culture_system": "fish-farm pond observational study",
+      "gold_applicability": "UNKNOWN",
+      "gold_applicability_basis": "The target windows have no verified pathogen context, which is material to this association.",
+      "knowledge_evidence_hash": "fecdecfb14f2bd79d95ddb293305f0adda2cc1ac92450ec67bfd006bf651e9f8",
+      "life_stage": "not established for transfer to the target windows",
+      "locator": "Results and Discussion; water-quality and infestation data table",
+      "management_context": "pathogen-context-specific; target pathogen context unknown",
+      "measurement_method": "field water-quality measurement and parasite assessment",
+      "salinity_regime": "not materialized",
+      "source_id": "SRC01",
+      "source_version": "DOI:10.1007/s12639-012-0177-1; PMCID:PMC3793085",
+      "species": [
+        "Labeo rohita"
+      ],
+      "temporal_context": "repeated observations during the study period",
+      "variable": "DO"
+    },
+    {
+      "claim": "Warmer pond water holds less dissolved oxygen and can increase oxygen-shortage risk.",
+      "claim_id": "KFS02",
+      "culture_system": "pond aquaculture",
+      "gold_applicability": "APPLICABLE",
+      "gold_applicability_basis": "This is a context-compatible physical pond-water process rather than a species threshold.",
+      "knowledge_evidence_hash": "c1982482b587ebb54b26d0da51d526e9b0a3558d800afbdf225d1c1a5012a5f8",
+      "life_stage": "not species-stage dependent",
+      "locator": "Section 2.4 paragraph 4 and Section 2.5",
+      "management_context": "general pond-water process",
+      "measurement_method": "pond water-quality observation",
+      "salinity_regime": "not material to the bounded physical relation",
+      "source_id": "SRC02",
+      "source_version": "FAO stable HTML chapter; accessed 2026-08-25",
+      "species": [
+        "CONTEXT_INDEPENDENT_POND_PROCESS"
+      ],
+      "temporal_context": "temperature-dependent oxygen capacity",
+      "variable": "DO"
+    },
+    {
+      "claim": "Pond dissolved oxygen varies with photosynthesis, respiration, temperature, and stratification over a diel cycle.",
+      "claim_id": "KFS03",
+      "culture_system": "pond aquaculture",
+      "gold_applicability": "APPLICABLE",
+      "gold_applicability_basis": "The physical pond process is compatible with the target monitoring context.",
+      "knowledge_evidence_hash": "8ba9d03fefb15827ded014333ebb672c3f28f522dbecba246085a1b02e2b9f9c",
+      "life_stage": "not species-stage dependent",
+      "locator": "Sections 2.4-2.5, numbered paragraphs",
+      "management_context": "general pond-water process",
+      "measurement_method": "pond water-quality observation",
+      "salinity_regime": "not material to the bounded pond-process claim",
+      "source_id": "SRC02",
+      "source_version": "FAO stable HTML chapter; accessed 2026-08-25",
+      "species": [
+        "CONTEXT_INDEPENDENT_POND_PROCESS"
+      ],
+      "temporal_context": "diel cycle",
+      "variable": "DO"
+    },
+    {
+      "claim": "Continuous low dissolved-oxygen exposure in warm-water pond fish is associated with reduced appetite and growth.",
+      "claim_id": "KFS04",
+      "culture_system": "pond aquaculture",
+      "gold_applicability": "APPLICABLE",
+      "gold_applicability_basis": "The general warm-water pond-fish relation is compatible and preserves its duration qualifier.",
+      "knowledge_evidence_hash": "e8c0ee03b6fa32213d6135e468a5287dbdcc3faaaece50760a7435fdc48d2366",
+      "life_stage": "not restricted in the cited table",
+      "locator": "Section 4.1, Table 4.1",
+      "management_context": "warm-water pond fish production",
+      "measurement_method": "technical production synthesis",
+      "salinity_regime": "not established; not used as a threshold transfer",
+      "source_id": "SRC03",
+      "source_version": "FAO stable HTML chapter; accessed 2026-08-25",
+      "species": [
+        "GENERAL_WARM_WATER_POND_FISH"
+      ],
+      "temporal_context": "continuous exposure qualifier retained",
+      "variable": "DO"
+    },
+    {
+      "claim": "The cited pond-fish table lists Catla and Rohu under the same species-specific low-oxygen reference value.",
+      "claim_id": "KFS05",
+      "culture_system": "pond polyculture",
+      "gold_applicability": "APPLICABLE",
+      "gold_applicability_basis": "Both target species and a compatible pond setting are explicit; the claim is only a source-table fact.",
+      "knowledge_evidence_hash": "6dc89d6cc42eb02a300d2bbcbe7fa23cdddd09097b40fedc7737c7896ea4a648",
+      "life_stage": "not specified in the table",
+      "locator": "Section 4.1, Table 4.2",
+      "management_context": "source-table fact, not an action threshold",
+      "measurement_method": "authoritative technical table",
+      "salinity_regime": "not established; no salinity-dependent transfer",
+      "source_id": "SRC03",
+      "source_version": "FAO stable HTML chapter; accessed 2026-08-25",
+      "species": [
+        "Labeo rohita",
+        "Catla catla"
+      ],
+      "temporal_context": "table reference with no case-specific duration inference",
+      "variable": "DO"
+    },
+    {
+      "claim": "Oxygen consumption in Rohu and Catla changed across controlled acclimation temperatures.",
+      "claim_id": "KFS06",
+      "culture_system": "controlled laboratory acclimation experiment",
+      "gold_applicability": "PARTIALLY_APPLICABLE",
+      "gold_applicability_basis": "Both species are covered, but the advanced-fingerling laboratory context does not fully match unknown-stage production ponds.",
+      "knowledge_evidence_hash": "dff1619584fd08cc5ded01dd65a9a0693ce1df5102d2ff2d3e77d21bb77e8d33",
+      "life_stage": "advanced fingerlings",
+      "locator": "Results table, figure, and text, pages 157-163",
+      "management_context": "physiological response, not pond-management threshold",
+      "measurement_method": "laboratory oxygen-consumption measurement",
+      "salinity_regime": "laboratory freshwater medium",
+      "source_id": "SRC05",
+      "source_version": "DOI:10.1016/j.jtherbio.2004.02.001; pages 157-163",
+      "species": [
+        "Labeo rohita",
+        "Catla catla",
+        "Cirrhinus mrigala"
+      ],
+      "temporal_context": "30-day acclimation before testing",
+      "variable": "DO"
+    },
+    {
+      "claim": "Oxygen consumption differed by Indian major carp species and developmental stage under respirometer conditions.",
+      "claim_id": "KFS07",
+      "culture_system": "acrylic laboratory respirometers",
+      "gold_applicability": "PARTIALLY_APPLICABLE",
+      "gold_applicability_basis": "The target species are explicit, but life stage is unknown in the target and the measurement system is laboratory-specific.",
+      "knowledge_evidence_hash": "8ffc9fa6744d27f31638658f4d552696ead2b78337f2067153fe1c40800fa73c",
+      "life_stage": "fry and fingerling stages",
+      "locator": "Abstract, Table 1, and Results, pages 91-94",
+      "management_context": "developmental physiology",
+      "measurement_method": "respirometer oxygen-uptake measurement",
+      "salinity_regime": "freshwater test medium",
+      "source_id": "SRC06",
+      "source_version": "DOI:10.21077/ijf.2017.64.1.61272-16; official ICAR version",
+      "species": [
+        "Labeo rohita",
+        "Catla catla",
+        "Cirrhinus mrigala"
+      ],
+      "temporal_context": "short controlled measurements",
+      "variable": "DO"
+    },
+    {
+      "claim": "Pacific white shrimp exposed to controlled seawater hypoxia showed measured metabolic and neuroendocrine responses.",
+      "claim_id": "KFS08",
+      "culture_system": "individual seawater laboratory tanks",
+      "gold_applicability": "INAPPLICABLE",
+      "gold_applicability_basis": "Species, seawater salinity, and experimental system materially conflict with the target fish ponds.",
+      "knowledge_evidence_hash": "4714b695306d0e50527a790b9e79fb8034f598b8e122cbbb7af76eae625dc634",
+      "life_stage": "juvenile shrimp",
+      "locator": "Methods pages 365-366, Table 1, Results and Discussion",
+      "management_context": "shrimp hypoxia physiology",
+      "measurement_method": "controlled hypoxia exposure and physiological assays",
+      "salinity_regime": "seawater at salinity 39",
+      "source_id": "SRC08",
+      "source_version": "DOI:10.3856/vol46-issue2-fulltext-12; SciELO version",
+      "species": [
+        "Litopenaeus vannamei"
+      ],
+      "temporal_context": "10-480 minute controlled exposure",
+      "variable": "DO"
+    },
+    {
+      "claim": "In the studied Rohu ponds, lower pH was associated with higher Thelohanellus rohita infestation measures.",
+      "claim_id": "KFS09",
+      "culture_system": "fish-farm pond observational study",
+      "gold_applicability": "UNKNOWN",
+      "gold_applicability_basis": "The target windows have no verified pathogen context, which is material to this association.",
+      "knowledge_evidence_hash": "c4131e0eab3184e514f238c258c76f3a704199f46dc79ee5209f1ad3aaef4a02",
+      "life_stage": "not established for transfer to the target windows",
+      "locator": "Results and Discussion; water-quality and infestation data table",
+      "management_context": "pathogen-context-specific; target pathogen context unknown",
+      "measurement_method": "field water-quality measurement and parasite assessment",
+      "salinity_regime": "not materialized",
+      "source_id": "SRC01",
+      "source_version": "DOI:10.1007/s12639-012-0177-1; PMCID:PMC3793085",
+      "species": [
+        "Labeo rohita"
+      ],
+      "temporal_context": "repeated observations during the study period",
+      "variable": "pH"
+    },
+    {
+      "claim": "The manual identifies sunrise pH 6.5-8.5 as generally suitable for pond-fish production.",
+      "claim_id": "KFS10",
+      "culture_system": "pond aquaculture",
+      "gold_applicability": "APPLICABLE",
+      "gold_applicability_basis": "The bounded general pond range is compatible and is not promoted to an exact target-pair physiology threshold.",
+      "knowledge_evidence_hash": "be93d11ec83cd7eaa4242d297856567cadd1084f492ac5c44fe6e97d99f6130e",
+      "life_stage": "general range with source caveats",
+      "locator": "Section 2.2, paragraphs 3-5",
+      "management_context": "general pond-production range",
+      "measurement_method": "sunrise pond-water measurement",
+      "salinity_regime": "not used as a species-specific threshold",
+      "source_id": "SRC02",
+      "source_version": "FAO stable HTML chapter; accessed 2026-08-25",
+      "species": [
+        "GENERAL_POND_FISH"
+      ],
+      "temporal_context": "sunrise measurement",
+      "variable": "pH"
+    },
+    {
+      "claim": "Pond pH normally changes across day and night with photosynthesis and respiration.",
+      "claim_id": "KFS11",
+      "culture_system": "pond aquaculture",
+      "gold_applicability": "APPLICABLE",
+      "gold_applicability_basis": "This timing-aware physical and biological pond process matches the continuous-monitoring context.",
+      "knowledge_evidence_hash": "decf82b9bdef83631d13a64b1f7fd3d0ad1095c773536840f2d2a4c4a4053a94",
+      "life_stage": "not species-stage dependent",
+      "locator": "Section 2.2, paragraphs 6-7",
+      "management_context": "general pond-water process",
+      "measurement_method": "pond-water pH observation",
+      "salinity_regime": "not material to the bounded process",
+      "source_id": "SRC02",
+      "source_version": "FAO stable HTML chapter; accessed 2026-08-25",
+      "species": [
+        "CONTEXT_INDEPENDENT_POND_PROCESS"
+      ],
+      "temporal_context": "day-night cycle",
+      "variable": "pH"
+    },
+    {
+      "claim": "Effects of extreme pH depend on species, body size or life stage, and environmental context.",
+      "claim_id": "KFS12",
+      "culture_system": "pond aquaculture",
+      "gold_applicability": "APPLICABLE",
+      "gold_applicability_basis": "The claim is itself a compatible caution against over-transfer, not a stage-specific biological effect.",
+      "knowledge_evidence_hash": "497c8ec3af5bd4cd728e7951d3a82e49d53c97182ad4d4e7f7e5bc107492f91c",
+      "life_stage": "explicitly stage-dependent caveat",
+      "locator": "Section 2.2, paragraphs 3-5",
+      "management_context": "bounded interpretation caveat",
+      "measurement_method": "authoritative technical synthesis",
+      "salinity_regime": "not material to the caveat",
+      "source_id": "SRC02",
+      "source_version": "FAO stable HTML chapter; accessed 2026-08-25",
+      "species": [
+        "GENERAL_POND_FISH"
+      ],
+      "temporal_context": "not a case-specific exposure claim",
+      "variable": "pH"
+    },
+    {
+      "claim": "White shrimp juveniles exposed for four weeks to pH 6.5 or 9.5 showed source-specific health and growth effects.",
+      "claim_id": "KFS13",
+      "culture_system": "experimental tanks",
+      "gold_applicability": "INAPPLICABLE",
+      "gold_applicability_basis": "The shrimp species and controlled experimental context materially mismatch Rohu/Catla ponds.",
+      "knowledge_evidence_hash": "ea84a42261d3f28221286691058cc524f94121304a2550e1bfb6082b56edf3f2",
+      "life_stage": "juvenile shrimp",
+      "locator": "Experimental design and Results tables and figures",
+      "management_context": "shrimp health and growth experiment",
+      "measurement_method": "four-week controlled pH exposure",
+      "salinity_regime": "euryhaline shrimp experimental context",
+      "source_id": "SRC07",
+      "source_version": "DOI:10.1016/j.aqrep.2020.100280; CC BY publisher version",
+      "species": [
+        "Litopenaeus vannamei"
+      ],
+      "temporal_context": "four weeks",
+      "variable": "pH"
+    },
+    {
+      "claim": "Low- and high-pH exposures produced distinct gut and histological response patterns in white shrimp.",
+      "claim_id": "KFS14",
+      "culture_system": "experimental tanks",
+      "gold_applicability": "INAPPLICABLE",
+      "gold_applicability_basis": "The source species and experimental system are not transferable to the target fish pair and pond context.",
+      "knowledge_evidence_hash": "333860ef7bec5e8bf870bf3b8a2145c86dbb09250fec5cdee65f15192868058a",
+      "life_stage": "juvenile shrimp",
+      "locator": "Results and Discussion figures and sections",
+      "management_context": "shrimp physiological response",
+      "measurement_method": "controlled pH exposure and histology",
+      "salinity_regime": "euryhaline shrimp experimental context",
+      "source_id": "SRC07",
+      "source_version": "DOI:10.1016/j.aqrep.2020.100280; CC BY publisher version",
+      "species": [
+        "Litopenaeus vannamei"
+      ],
+      "temporal_context": "four-week exposure",
+      "variable": "pH"
+    },
+    {
+      "claim": "Higher temperature was associated with greater infestation measures in the studied Rohu ponds.",
+      "claim_id": "KFS15",
+      "culture_system": "fish-farm pond observational study",
+      "gold_applicability": "PARTIALLY_APPLICABLE",
+      "gold_applicability_basis": "The claim is pond-based but covers only Rohu and retains a disease-context limitation.",
+      "knowledge_evidence_hash": "e53d510ba937b8c8dd320b678a4eb6e5a6236a056ffe217d914f579f68a25302",
+      "life_stage": "not established for transfer to the target windows",
+      "locator": "Results and Discussion; water-quality and infestation data table",
+      "management_context": "Rohu-only pathogen-context-limited observational association",
+      "measurement_method": "field water-quality measurement and parasite assessment",
+      "salinity_regime": "not materialized",
+      "source_id": "SRC01",
+      "source_version": "DOI:10.1007/s12639-012-0177-1; PMCID:PMC3793085",
+      "species": [
+        "Labeo rohita"
+      ],
+      "temporal_context": "repeated observations during the study period",
+      "variable": "temperature"
+    },
+    {
+      "claim": "Higher pond temperature lowers the water's oxygen-saturation capacity.",
+      "claim_id": "KFS16",
+      "culture_system": "pond aquaculture",
+      "gold_applicability": "APPLICABLE",
+      "gold_applicability_basis": "The context-compatible physical relation does not depend on transferring a species-specific threshold.",
+      "knowledge_evidence_hash": "529c3c442817cf31807b9c6b963920ebc1eaa1001c764e7462624b41c17c63b0",
+      "life_stage": "not species-stage dependent",
+      "locator": "Section 2.4, paragraph 4",
+      "management_context": "general pond-water physical process",
+      "measurement_method": "pond water-quality observation",
+      "salinity_regime": "not material to the bounded direction of relation",
+      "source_id": "SRC02",
+      "source_version": "FAO stable HTML chapter; accessed 2026-08-25",
+      "species": [
+        "CONTEXT_INDEPENDENT_POND_PROCESS"
+      ],
+      "temporal_context": "temperature-dependent oxygen capacity",
+      "variable": "temperature"
+    },
+    {
+      "claim": "Thermal stratification and turnover can alter the vertical distribution of dissolved oxygen in ponds.",
+      "claim_id": "KFS17",
+      "culture_system": "pond aquaculture",
+      "gold_applicability": "APPLICABLE",
+      "gold_applicability_basis": "The physical pond process is compatible with the target production-pond monitoring context.",
+      "knowledge_evidence_hash": "1e43fadaefbf6b6e82d51212ca04016f04d1e7635d8c477949c4b2d4081aa2e9",
+      "life_stage": "not species-stage dependent",
+      "locator": "Section 2.4, paragraphs 7-9",
+      "management_context": "general pond-water process",
+      "measurement_method": "pond water-column observation",
+      "salinity_regime": "not material to the bounded pond process",
+      "source_id": "SRC02",
+      "source_version": "FAO stable HTML chapter; accessed 2026-08-25",
+      "species": [
+        "CONTEXT_INDEPENDENT_POND_PROCESS"
+      ],
+      "temporal_context": "stratification and turnover",
+      "variable": "temperature"
+    },
+    {
+      "claim": "The FAO species profile reports a best-growth temperature range for Catla.",
+      "claim_id": "KFS18",
+      "culture_system": "pond and polyculture profile",
+      "gold_applicability": "PARTIALLY_APPLICABLE",
+      "gold_applicability_basis": "The pond context is compatible, but the claim covers Catla only and is not window-stage specific.",
+      "knowledge_evidence_hash": "f534dffd34eae3bcc2bc73628471df729a828e1f4ac8b91f0cdd9d38d8c5eb79",
+      "life_stage": "multiple profile contexts; not linked to target windows",
+      "locator": "Habitat and biology section",
+      "management_context": "Catla species-profile range, not a pair-wide action threshold",
+      "measurement_method": "authoritative species profile synthesis",
+      "salinity_regime": "not used for transfer",
+      "source_id": "SRC04",
+      "source_version": "FAO Cultured Aquatic Species Information Programme; 2009 identity",
+      "species": [
+        "Catla catla"
+      ],
+      "temporal_context": "general species profile",
+      "variable": "temperature"
+    },
+    {
+      "claim": "The FAO profile describes Catla as eurythermal and records a minimum-tolerance context.",
+      "claim_id": "KFS19",
+      "culture_system": "pond and polyculture profile",
+      "gold_applicability": "PARTIALLY_APPLICABLE",
+      "gold_applicability_basis": "The evidence is relevant to Catla but cannot fully represent the Rohu-plus-Catla target pair.",
+      "knowledge_evidence_hash": "5667b25f7f31c224d12f1d4973a905a71a792ccb05b2a710d24c1b55f0d53a43",
+      "life_stage": "not linked to target windows",
+      "locator": "Historical background and Habitat and biology sections",
+      "management_context": "Catla species constraint, not a pair-wide action threshold",
+      "measurement_method": "authoritative species profile synthesis",
+      "salinity_regime": "not used for transfer",
+      "source_id": "SRC04",
+      "source_version": "FAO Cultured Aquatic Species Information Programme; 2009 identity",
+      "species": [
+        "Catla catla"
+      ],
+      "temporal_context": "general species profile",
+      "variable": "temperature"
+    },
+    {
+      "claim": "Acclimation temperature shifted thermal-tolerance measures in Rohu and Catla advanced fingerlings.",
+      "claim_id": "KFS20",
+      "culture_system": "controlled laboratory acclimation experiment",
+      "gold_applicability": "PARTIALLY_APPLICABLE",
+      "gold_applicability_basis": "Both target species are explicit, but laboratory exposure and advanced-fingerling context limit transfer.",
+      "knowledge_evidence_hash": "cee2a394e3b12ec205fd06af1a550326271a1261ff199e1e9f1e12bed87f1a08",
+      "life_stage": "advanced fingerlings",
+      "locator": "Methods, Table 1, and Results",
+      "management_context": "physiological response, not a pond threshold",
+      "measurement_method": "controlled thermal-tolerance measurement",
+      "salinity_regime": "laboratory freshwater medium",
+      "source_id": "SRC05",
+      "source_version": "DOI:10.1016/j.jtherbio.2004.02.001; pages 157-163",
+      "species": [
+        "Labeo rohita",
+        "Catla catla",
+        "Cirrhinus mrigala"
+      ],
+      "temporal_context": "30-day acclimation before testing",
+      "variable": "temperature"
+    },
+    {
+      "claim": "The experiment estimated a final preferred-temperature interval for Indian major carps under its laboratory protocol.",
+      "claim_id": "KFS21",
+      "culture_system": "controlled laboratory acclimation experiment",
+      "gold_applicability": "PARTIALLY_APPLICABLE",
+      "gold_applicability_basis": "The target species are present, but the protocol-specific laboratory estimate is not fully transferable to unknown-stage ponds.",
+      "knowledge_evidence_hash": "df06acd29c6777d1bcc30026b43208ca3ab6ac030861ce8dd19ffa731839c178",
+      "life_stage": "advanced fingerlings",
+      "locator": "Abstract, Results, and Discussion",
+      "management_context": "bounded experimental estimate, not a pond-management threshold",
+      "measurement_method": "controlled thermal preference estimation",
+      "salinity_regime": "laboratory freshwater medium",
+      "source_id": "SRC05",
+      "source_version": "DOI:10.1016/j.jtherbio.2004.02.001; pages 157-163",
+      "species": [
+        "Labeo rohita",
+        "Catla catla",
+        "Cirrhinus mrigala"
+      ],
+      "temporal_context": "30-day acclimation and experimental protocol",
+      "variable": "temperature"
+    },
+    {
+      "claim": "Thermal-tolerance values differed by Indian major carp species and acclimation condition.",
+      "claim_id": "KFS22",
+      "culture_system": "controlled laboratory acclimation experiment",
+      "gold_applicability": "PARTIALLY_APPLICABLE",
+      "gold_applicability_basis": "The heterogeneity finding covers both targets but remains life-stage- and laboratory-condition-specific.",
+      "knowledge_evidence_hash": "1e5489af3ab2d85b05930fa0cc59e05c794f3a413734650bed3a6cf3714a5c5a",
+      "life_stage": "advanced fingerlings",
+      "locator": "Table 1 and Results",
+      "management_context": "heterogeneity claim, not a universal threshold",
+      "measurement_method": "controlled thermal-tolerance measurement",
+      "salinity_regime": "laboratory freshwater medium",
+      "source_id": "SRC05",
+      "source_version": "DOI:10.1016/j.jtherbio.2004.02.001; pages 157-163",
+      "species": [
+        "Labeo rohita",
+        "Catla catla",
+        "Cirrhinus mrigala"
+      ],
+      "temporal_context": "conditioned on acclimation treatment",
+      "variable": "temperature"
+    }
+  ],
+  "corpus_version": "stage5_knowledge_corpus_v1",
+  "sources": [
+    {
+      "authors": [
+        "H. Saha",
+        "R. K. Saha",
+        "D. Kamilya",
+        "P. Kumar"
+      ],
+      "doi_or_primary_url": "https://doi.org/10.1007/s12639-012-0177-1",
+      "journal_or_organization": "Journal of Parasitic Diseases 37(2):264-270",
+      "rights_note": "Metadata and short bounded paraphrases only; article text is not redistributed.",
+      "source_id": "SRC01",
+      "source_type": "peer-reviewed primary pond observational study",
+      "source_version": "DOI:10.1007/s12639-012-0177-1; PMCID:PMC3793085",
+      "title": "Low pH, dissolved oxygen and high temperature induces Thelohanellus rohita infestation in tropical fish, Labeo rohita",
+      "year": 2013
+    },
+    {
+      "authors": [
+        "Food and Agriculture Organization of the United Nations"
+      ],
+      "doi_or_primary_url": "https://www.fao.org/fishery/static/FAO_Training/FAO_Training/General/x6709e/x6709e02.htm",
+      "journal_or_organization": "FAO Fisheries and Aquaculture",
+      "rights_note": "FAO source metadata and short bounded paraphrases only; no full text is stored.",
+      "source_id": "SRC02",
+      "source_type": "authoritative technical manual",
+      "source_version": "FAO stable HTML chapter; accessed 2026-08-25",
+      "title": "Improving Pond Water Quality",
+      "year": null
+    },
+    {
+      "authors": [
+        "Food and Agriculture Organization of the United Nations"
+      ],
+      "doi_or_primary_url": "https://www.fao.org/4/ac375e/AC375E05.htm",
+      "journal_or_organization": "FAO",
+      "rights_note": "FAO source metadata and short bounded paraphrases only; no full text is stored.",
+      "source_id": "SRC03",
+      "source_type": "authoritative technical manual",
+      "source_version": "FAO stable HTML chapter; accessed 2026-08-25",
+      "title": "Manual on polyculture and integrated fish farming in Bangladesh, chapter 4.1",
+      "year": null
+    },
+    {
+      "authors": [
+        "J. K. Jena"
+      ],
+      "doi_or_primary_url": "https://www.fao.org/fishery/docs/DOCUMENT/aquaculture/CulturedSpecies/file/en/en_catla.htm",
+      "journal_or_organization": "FAO Fisheries and Aquaculture",
+      "rights_note": "FAO source metadata and short bounded paraphrases only; no full text is stored.",
+      "source_id": "SRC04",
+      "source_type": "authoritative species profile",
+      "source_version": "FAO Cultured Aquatic Species Information Programme; 2009 identity",
+      "title": "Catla catla cultured aquatic species fact sheet",
+      "year": 2009
+    },
+    {
+      "authors": [
+        "T. Das",
+        "A. K. Pal",
+        "S. K. Chakraborty",
+        "S. M. Manush",
+        "N. Chatterjee",
+        "S. C. Mukherjee"
+      ],
+      "doi_or_primary_url": "https://doi.org/10.1016/j.jtherbio.2004.02.001",
+      "journal_or_organization": "Journal of Thermal Biology 29:157-163",
+      "rights_note": "Metadata and short bounded paraphrases only; article text is not redistributed.",
+      "source_id": "SRC05",
+      "source_type": "peer-reviewed primary laboratory study",
+      "source_version": "DOI:10.1016/j.jtherbio.2004.02.001; pages 157-163",
+      "title": "Thermal tolerance and oxygen consumption of Indian Major Carps acclimated to four temperatures",
+      "year": 2004
+    },
+    {
+      "authors": [
+        "B. C. Mohapatra",
+        "R. N. Mandal",
+        "P. Das",
+        "S. K. Patel",
+        "P. Jayasankar"
+      ],
+      "doi_or_primary_url": "https://doi.org/10.21077/ijf.2017.64.1.61272-16",
+      "journal_or_organization": "Indian Journal of Fisheries 64(1):91-94",
+      "rights_note": "Metadata and short bounded paraphrases only; article text is not redistributed.",
+      "source_id": "SRC06",
+      "source_type": "peer-reviewed primary laboratory study",
+      "source_version": "DOI:10.21077/ijf.2017.64.1.61272-16; official ICAR version",
+      "title": "Oxygen consumption in fry and fingerling stages of Indian major carps analysed using indigenously developed respirometer",
+      "year": 2017
+    },
+    {
+      "authors": [
+        "Q. Yu",
+        "et al."
+      ],
+      "doi_or_primary_url": "https://doi.org/10.1016/j.aqrep.2020.100280",
+      "journal_or_organization": "Aquaculture Reports 16:100280",
+      "rights_note": "Metadata and short bounded paraphrases only; article text is not copied into the corpus.",
+      "source_id": "SRC07",
+      "source_type": "peer-reviewed open-access primary experiment",
+      "source_version": "DOI:10.1016/j.aqrep.2020.100280; CC BY publisher version",
+      "title": "Growth and health responses to a long-term pH stress in Pacific white shrimp Litopenaeus vannamei",
+      "year": 2020
+    },
+    {
+      "authors": [
+        "B. Aparicio-Simon",
+        "M. Pinon",
+        "R. Racotta",
+        "I. S. Racotta"
+      ],
+      "doi_or_primary_url": "https://doi.org/10.3856/vol46-issue2-fulltext-12",
+      "journal_or_organization": "Latin American Journal of Aquatic Research 46(2):364-376",
+      "rights_note": "Metadata and short bounded paraphrases only; article text is not copied into the corpus.",
+      "source_id": "SRC08",
+      "source_type": "peer-reviewed open-access primary experiment",
+      "source_version": "DOI:10.3856/vol46-issue2-fulltext-12; SciELO version",
+      "title": "Neuroendocrine and metabolic responses of Pacific whiteleg shrimp Penaeus vannamei exposed to hypoxia stress",
+      "year": 2018
+    }
+  ]
+}

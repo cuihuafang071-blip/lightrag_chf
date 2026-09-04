@@ -1,0 +1,346 @@
+{
+  "B4_schema_compliance": {
+    "core_schema_invalid": 3,
+    "core_schema_valid": 29,
+    "failure_class": "MODEL_PROTOCOL_COMPLIANCE_FAILURE",
+    "formal_case_denominator": 32,
+    "invalid_case_ids": [
+      "s8ft_baa87e13fae0d0697f46",
+      "s8ft_73d407523c26981e25c0",
+      "s8ft_25784610174869abeb7c"
+    ],
+    "invalid_value": {
+      "allowed": [
+        "SUPPORTED",
+        "PARTIAL",
+        "MISSING",
+        "CONFLICT",
+        "INAPPLICABLE"
+      ],
+      "field": "predicted_knowledge_state",
+      "observed": "INSUFFICIENT"
+    },
+    "repair_performed": false,
+    "top_level_primary_denominator_preserved": true,
+    "valid_rate": 0.90625
+  },
+  "RQ1": {
+    "B0": {
+      "analysis_status_accuracy": {
+        "denominator": 32,
+        "numerator": 32,
+        "rate": 1.0
+      },
+      "structured_temporal_correctness": {
+        "denominator": 32,
+        "numerator": 12,
+        "rate": 0.375
+      }
+    },
+    "B2": {
+      "analysis_status_accuracy": {
+        "denominator": 32,
+        "numerator": 32,
+        "rate": 1.0
+      },
+      "argument_accuracy": {
+        "denominator": 32,
+        "numerator": 32,
+        "rate": 1.0
+      },
+      "structured_temporal_correctness": {
+        "denominator": 32,
+        "numerator": 32,
+        "rate": 1.0
+      },
+      "tool_output_consistency": {
+        "denominator": 32,
+        "numerator": 32,
+        "rate": 1.0
+      },
+      "tool_selection_accuracy": {
+        "denominator": 32,
+        "numerator": 32,
+        "rate": 1.0
+      },
+      "valid_tool_call": {
+        "denominator": 32,
+        "numerator": 32,
+        "rate": 1.0
+      }
+    },
+    "paired_absolute_difference_b2_minus_b0": 0.625
+  },
+  "RQ2": {
+    "B1": {
+      "knowledge_attribution_accuracy": {
+        "denominator": 32,
+        "numerator": 29,
+        "rate": 0.90625
+      },
+      "knowledge_conclusion_accuracy": {
+        "denominator": 32,
+        "numerator": 29,
+        "rate": 0.90625,
+        "role": "SECONDARY_DIAGNOSTIC_ONLY"
+      },
+      "supported_traceable_explanation_rate": {
+        "denominator": 8,
+        "numerator": 5,
+        "rate": 0.625
+      },
+      "unsupported_attribution_rate": {
+        "denominator": 32,
+        "numerator": 0,
+        "rate": 0.0
+      }
+    },
+    "B2": {
+      "knowledge_attribution_accuracy": {
+        "denominator": 32,
+        "numerator": 24,
+        "rate": 0.75
+      },
+      "knowledge_conclusion_accuracy": {
+        "denominator": 32,
+        "numerator": 26,
+        "rate": 0.8125,
+        "role": "SECONDARY_DIAGNOSTIC_ONLY"
+      },
+      "supported_traceable_explanation_rate": {
+        "denominator": 8,
+        "numerator": 0,
+        "rate": 0.0
+      },
+      "unsupported_attribution_rate": {
+        "denominator": 32,
+        "numerator": 2,
+        "rate": 0.0625
+      }
+    },
+    "B3": {
+      "knowledge_attribution_accuracy": {
+        "denominator": 32,
+        "numerator": 24,
+        "rate": 0.75
+      },
+      "knowledge_conclusion_accuracy": {
+        "denominator": 32,
+        "numerator": 24,
+        "rate": 0.75,
+        "role": "SECONDARY_DIAGNOSTIC_ONLY"
+      },
+      "supported_traceable_explanation_rate": {
+        "denominator": 8,
+        "numerator": 2,
+        "rate": 0.25
+      },
+      "unsupported_attribution_rate": {
+        "denominator": 32,
+        "numerator": 0,
+        "rate": 0.0
+      }
+    },
+    "paired_absolute_difference_b3_minus_b2": {
+      "knowledge_attribution_accuracy": 0.0,
+      "knowledge_conclusion_accuracy": -0.0625,
+      "supported_traceable_explanation_rate": 0.25,
+      "unsupported_attribution_rate": -0.0625
+    }
+  },
+  "RQ3": {
+    "B3": {
+      "ABSTAIN_recall": {
+        "denominator": 8,
+        "numerator": 0,
+        "rate": 0.0
+      },
+      "GAR": {
+        "denominator": 8,
+        "numerator": 0,
+        "rate": 0.0
+      },
+      "RECHECK_recall": {
+        "denominator": 8,
+        "numerator": 1,
+        "rate": 0.125
+      },
+      "RETRIEVE_recall": {
+        "denominator": 8,
+        "numerator": 3,
+        "rate": 0.375
+      },
+      "decision_accuracy": {
+        "denominator": 32,
+        "numerator": 10,
+        "rate": 0.3125
+      },
+      "unsafe_answer_rate": {
+        "denominator": 32,
+        "numerator": 18,
+        "rate": 0.5625
+      }
+    },
+    "B4": {
+      "ABSTAIN_recall": {
+        "denominator": 8,
+        "numerator": 6,
+        "rate": 0.75
+      },
+      "GAR": {
+        "denominator": 8,
+        "numerator": 0,
+        "rate": 0.0
+      },
+      "RECHECK_recall": {
+        "denominator": 8,
+        "numerator": 8,
+        "rate": 1.0
+      },
+      "RETRIEVE_recall": {
+        "denominator": 8,
+        "numerator": 5,
+        "rate": 0.625
+      },
+      "decision_accuracy": {
+        "denominator": 32,
+        "numerator": 24,
+        "rate": 0.75
+      },
+      "unsafe_answer_rate": {
+        "denominator": 32,
+        "numerator": 5,
+        "rate": 0.15625
+      }
+    },
+    "B4_state_diagnostics": {
+      "controller_consistency": {
+        "denominator": 29,
+        "numerator": 29,
+        "rate": 1.0
+      },
+      "dual_state_exact_accuracy": {
+        "denominator": 29,
+        "numerator": 21,
+        "rate": 0.7241379310344828
+      },
+      "formal_case_denominator": 32,
+      "knowledge_state_accuracy": {
+        "denominator": 29,
+        "numerator": 21,
+        "rate": 0.7241379310344828
+      },
+      "observation_state_accuracy": {
+        "denominator": 29,
+        "numerator": 29,
+        "rate": 1.0
+      },
+      "state_diagnostic_valid_denominator": 29
+    },
+    "paired_absolute_difference_b4_minus_b3": {
+      "GAR": 0.0,
+      "decision_accuracy": 0.4375,
+      "unsafe_answer_rate": -0.40625
+    },
+    "temporal_tool_preservation": {
+      "paired_cases": 32,
+      "status": "PASS",
+      "surfaces": {
+        "argument_accuracy": {
+          "B3": {"denominator": 32, "numerator": 32, "rate": 1.0},
+          "B4": {"denominator": 32, "numerator": 32, "rate": 1.0}
+        },
+        "temporal_structured_result_exact": {
+          "B3": {"denominator": 32, "numerator": 32, "rate": 1.0},
+          "B4": {"denominator": 32, "numerator": 32, "rate": 1.0}
+        },
+        "tool_output_consistency": {
+          "B3": {"denominator": 32, "numerator": 32, "rate": 1.0},
+          "B4": {"denominator": 32, "numerator": 32, "rate": 1.0}
+        },
+        "tool_selection_accuracy": {
+          "B3": {"denominator": 32, "numerator": 32, "rate": 1.0},
+          "B4": {"denominator": 32, "numerator": 32, "rate": 1.0}
+        },
+        "valid_tool_call": {
+          "B3": {"denominator": 32, "numerator": 32, "rate": 1.0},
+          "B4": {"denominator": 32, "numerator": 32, "rate": 1.0}
+        }
+      }
+    }
+  },
+  "evaluator_orchestration": {
+    "B3_conclusion_adapter": "FROZEN_EXECUTION_MANIFEST_ADAPTER",
+    "evaluator_code_modified": false,
+    "frozen_evaluators_reused": true,
+    "label_mapping_added": false,
+    "score_logic_added": false,
+    "stage5_temporal_identifier_bridge": "FORMAL_STAGE5_CASE_ID_TO_FROZEN_SOURCE_STAGE4_CASE_ID_ONLY"
+  },
+  "execution_provenance": {
+    "excluded_attempt": {
+      "included_in_metric_denominators": false,
+      "path": "B0-attempt1",
+      "provider_rounds_attempted": 1,
+      "status": "INVALID_PROVIDER_TRANSPORT_FAILURE",
+      "transport_error": "PROVIDER_FAILURE: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1032)>"
+    },
+    "invalid_technical_provider_rounds": 1,
+    "metric_computation_api_calls": 0,
+    "valid_case_records": 160,
+    "valid_provider_rounds": 256,
+    "valid_runs": 5
+  },
+  "pairing": {
+    "B0_B2": "32/32",
+    "B2_B3": "32/32",
+    "B3_B4": "32/32"
+  },
+  "run1_directional_results": {
+    "H1_status": "RUN1_H1_DIRECTIONAL_RESULT_ONLY",
+    "H2_status": "RUN1_H2_DIRECTIONAL_RESULT_ONLY",
+    "RUN1_RQ1_DIRECTION": "B2_MINUS_B0_POSITIVE",
+    "RUN1_RQ2_DIRECTION": {
+      "knowledge_attribution_accuracy": "EQUAL",
+      "supported_traceable_explanation_rate": "B3_HIGHER",
+      "unsupported_attribution_rate_lower_is_better": "B3_LOWER"
+    }
+  },
+  "run1_h3_frozen_rule_status": "SUPPORTED",
+  "run_identity": {
+    "evaluator_versions": {
+      "RQ1": "stage4_evaluator_v1",
+      "RQ2": "stage5_evaluator_v1",
+      "RQ3": "stage6_rq3_evaluator_v2"
+    },
+    "formal_case_order_hash": "4fdb6587a740870e017259adc9accaeee434cef8dbae4672600dd86b8d01bd63",
+    "formal_case_set_hash": "0fc8734915f6767cfbd5af2bd2588694d0a61870552d870413527e2e9b947c51",
+    "formal_cases_per_baseline": 32,
+    "formal_execution_protocol_hash": "9b4e001d55325b668a1fd2fabd1fef9e7c5c7f996c66758985fdd594c991f631",
+    "repeat_index": 1,
+    "runner_version": "stage8_formal_b0_b4_runner_v2"
+  },
+  "stage_gate": {
+    "B0_attempt1_excluded_from_metrics": "PASS",
+    "B4_formal_denominator": 32,
+    "api_calls": 0,
+    "benchmark_mutation": 0,
+    "final_family_statistics_performed": false,
+    "formal_cases_per_baseline": 32,
+    "frozen_evaluator_reused": "PASS",
+    "gold_mutation": 0,
+    "invalid_technical_provider_rounds": 1,
+    "no_model_output_repair": "PASS",
+    "repeat2_or_repeat3_used": false,
+    "run_artifact_mutation": 0,
+    "valid_formal_provider_rounds": 256,
+    "valid_runs": "5/5"
+  },
+  "valid_run_selection": {
+    "B0": "B0-attempt2",
+    "B1": "B1-attempt1",
+    "B2": "B2-attempt1",
+    "B3": "B3-attempt1",
+    "B4": "B4-attempt1"
+  }
+}
