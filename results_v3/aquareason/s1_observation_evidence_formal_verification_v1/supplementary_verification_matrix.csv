@@ -1,0 +1,8 @@
+dimension,passed,denominator,unit,evidence_file,checks
+source-row trace,8,8,fixed Stage3 internal case,stage3_case_checks.csv,source_ref_roundtrip;source_binding;exact_source_set
+source-hash,8,8,fixed Stage3 internal case,stage3_case_checks.csv,source_hash
+evidence-hash,8,8,fixed Stage3 internal case,stage3_case_checks.csv,evidence_hash
+tool recomputation,8,8,fixed Stage3 internal case,stage3_case_checks.csv,tool_name;tool_version;tool_args;independent_args;independent_tool_status;tool_output_consistency;sealed_temporal_result
+QC reconstruction,8,8,fixed Stage3 internal case,stage3_case_checks.csv,full_qc_state;derived_observation_state;expected_observation_state
+case-window binding,8,8,fixed Stage3 internal case,stage3_case_checks.csv,dataset_identity;case_binding;device_identity;unit;time_bounds;evidence_id;exact_source_set
+mutation detection,8,8,existing test method (not mutation instances),mutation_test_inventory.csv,8 methods; subset/superset are 2 paths in 1 method; hidden leakage separate

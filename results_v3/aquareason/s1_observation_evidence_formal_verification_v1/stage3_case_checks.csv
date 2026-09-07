@@ -1,0 +1,9 @@
+case_id,task_type,observation_state,source_ref_count,source_ref_roundtrip,evidence_required_fields,dataset_identity,case_binding,device_identity,unit,time_bounds,evidence_id,exact_source_set,source_binding,source_hash,evidence_hash,tool_name,tool_version,tool_args,tool_status_oracle,independent_args,independent_tool_status,tool_output_consistency,sealed_temporal_result,derived_observation_state,full_qc_state,expected_observation_state,passed
+s3iv_779078840086437df4cc,T1_TREND,VALID,24,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True
+s3iv_aeebef0cce03f9b9de9e,T2_CHANGE_POINT,VALID,24,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True
+s3iv_4d815d8df43b5cc79d32,T3_OBSERVATION_ANOMALY,ANOMALOUS,1,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True
+s3iv_ad5f667dd2e721102e9c,T3_OBSERVATION_ANOMALY,ANOMALOUS,2,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True
+s3iv_7ad5ad3a8721c64a6247,T4_SENSOR_SUSPECT,SENSOR_SUSPECTED,2,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True
+s3iv_8f3a6ab1f45ee161e24a,T4_SENSOR_SUSPECT,SENSOR_SUSPECTED,7,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True
+s3iv_6880f6467d220a10821e,T1_TREND,INSUFFICIENT,1,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True
+s3iv_3ae94c8e57331e98b6a5,T1_TREND,CONFLICTING,10,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True

@@ -1,0 +1,1058 @@
+[
+  {
+    "case_id": "s3iv_779078840086437df4cc",
+    "evaluation": {
+      "case_id": "s3iv_779078840086437df4cc",
+      "checks": {
+        "case_binding": true,
+        "dataset_identity": true,
+        "derived_observation_state": true,
+        "device_identity": true,
+        "evidence_hash": true,
+        "evidence_id": true,
+        "evidence_required_fields": true,
+        "exact_source_set": true,
+        "expected_observation_state": true,
+        "full_qc_state": true,
+        "independent_args": true,
+        "independent_tool_status": true,
+        "sealed_temporal_result": true,
+        "source_binding": true,
+        "source_hash": true,
+        "time_bounds": true,
+        "tool_args": true,
+        "tool_name": true,
+        "tool_output_consistency": true,
+        "tool_status_oracle": true,
+        "tool_version": true,
+        "unit": true
+      },
+      "errors": [],
+      "evaluator_version": "stage3_evaluator_v1",
+      "passed": true
+    },
+    "evidence": {
+      "dataset_id": "fwi_continuous_water_quality_monitoring",
+      "dataset_version": "GIT_SNAPSHOT_4cfa138e725db541e7ae14b89170909bef7dafb1",
+      "device_id": "UNKNOWN_PHYSICAL_DEVICE",
+      "end_timestamp": "2025-12-14 08:00:00",
+      "evidence_hash": "c64d64ea4a25c24533fc819ded20bad06476d38750552f765015c34316b43357",
+      "evidence_id": "oe_7302f0c4333cec7f3d086fe2",
+      "pond_id": "ara2_0677080b",
+      "qc_state": {
+        "anomaly_present": false,
+        "anomaly_types": [],
+        "continuity_rule": "STAGE3_V1_OPERATIONAL_WINDOW_CONTINUITY_RULE",
+        "observation_state": "VALID",
+        "sensor_evidence_types": [],
+        "sensor_suspect_evidence_present": false
+      },
+      "source_hash": "b67c2ce72f4147e738748c6c4a386ac5fa9a3c6f995665dee7180209a3b53eb2",
+      "source_rows": [
+        {
+          "file": "csv/ara2_0677080b.csv",
+          "row_number": 2,
+          "timestamp": "2025-12-14 02:15:00"
+        },
+        {
+          "file": "csv/ara2_0677080b.csv",
+          "row_number": 3,
+          "timestamp": "2025-12-14 02:30:00"
+        },
+        {
+          "file": "csv/ara2_0677080b.csv",
+          "row_number": 4,
+          "timestamp": "2025-12-14 02:45:00"
+        },
+        {
+          "file": "csv/ara2_0677080b.csv",
+          "row_number": 5,
+          "timestamp": "2025-12-14 03:00:00"
+        },
+        {
+          "file": "csv/ara2_0677080b.csv",
+          "row_number": 6,
+          "timestamp": "2025-12-14 03:15:00"
+        },
+        {
+          "file": "csv/ara2_0677080b.csv",
+          "row_number": 7,
+          "timestamp": "2025-12-14 03:30:00"
+        },
+        {
+          "file": "csv/ara2_0677080b.csv",
+          "row_number": 8,
+          "timestamp": "2025-12-14 03:45:00"
+        },
+        {
+          "file": "csv/ara2_0677080b.csv",
+          "row_number": 9,
+          "timestamp": "2025-12-14 04:00:00"
+        },
+        {
+          "file": "csv/ara2_0677080b.csv",
+          "row_number": 10,
+          "timestamp": "2025-12-14 04:15:00"
+        },
+        {
+          "file": "csv/ara2_0677080b.csv",
+          "row_number": 11,
+          "timestamp": "2025-12-14 04:30:00"
+        },
+        {
+          "file": "csv/ara2_0677080b.csv",
+          "row_number": 12,
+          "timestamp": "2025-12-14 04:45:00"
+        },
+        {
+          "file": "csv/ara2_0677080b.csv",
+          "row_number": 13,
+          "timestamp": "2025-12-14 05:00:00"
+        },
+        {
+          "file": "csv/ara2_0677080b.csv",
+          "row_number": 14,
+          "timestamp": "2025-12-14 05:15:00"
+        },
+        {
+          "file": "csv/ara2_0677080b.csv",
+          "row_number": 15,
+          "timestamp": "2025-12-14 05:30:00"
+        },
+        {
+          "file": "csv/ara2_0677080b.csv",
+          "row_number": 16,
+          "timestamp": "2025-12-14 05:45:00"
+        },
+        {
+          "file": "csv/ara2_0677080b.csv",
+          "row_number": 17,
+          "timestamp": "2025-12-14 06:00:00"
+        },
+        {
+          "file": "csv/ara2_0677080b.csv",
+          "row_number": 18,
+          "timestamp": "2025-12-14 06:15:00"
+        },
+        {
+          "file": "csv/ara2_0677080b.csv",
+          "row_number": 19,
+          "timestamp": "2025-12-14 06:30:00"
+        },
+        {
+          "file": "csv/ara2_0677080b.csv",
+          "row_number": 20,
+          "timestamp": "2025-12-14 06:45:00"
+        },
+        {
+          "file": "csv/ara2_0677080b.csv",
+          "row_number": 21,
+          "timestamp": "2025-12-14 07:00:00"
+        },
+        {
+          "file": "csv/ara2_0677080b.csv",
+          "row_number": 22,
+          "timestamp": "2025-12-14 07:15:00"
+        },
+        {
+          "file": "csv/ara2_0677080b.csv",
+          "row_number": 23,
+          "timestamp": "2025-12-14 07:30:00"
+        },
+        {
+          "file": "csv/ara2_0677080b.csv",
+          "row_number": 24,
+          "timestamp": "2025-12-14 07:45:00"
+        },
+        {
+          "file": "csv/ara2_0677080b.csv",
+          "row_number": 25,
+          "timestamp": "2025-12-14 08:00:00"
+        }
+      ],
+      "start_timestamp": "2025-12-14 02:15:00",
+      "tool_args": {
+        "edge_points": 3,
+        "min_valid": 6,
+        "stable_tolerance": {
+          "DO": 0.1,
+          "pH": 0.02,
+          "temperature": 0.1
+        }
+      },
+      "tool_name": "stage3_endpoint_median_trend",
+      "tool_output": {
+        "end_value": 1.08,
+        "n_valid": 24,
+        "slope_per_hour": -0.7321739130434782,
+        "start_value": 5.29,
+        "time_span_seconds": 20700,
+        "tool_status": "SUCCESS",
+        "trend_class": "DECREASING"
+      },
+      "tool_status": "SUCCESS",
+      "tool_version": "stage3_v1",
+      "unit": "mg/L",
+      "variable": "DO",
+      "window_id": "win_23f7c0f0dc973c4fc7c6bb35"
+    }
+  },
+  {
+    "case_id": "s3iv_aeebef0cce03f9b9de9e",
+    "evaluation": {
+      "case_id": "s3iv_aeebef0cce03f9b9de9e",
+      "checks": {
+        "case_binding": true,
+        "dataset_identity": true,
+        "derived_observation_state": true,
+        "device_identity": true,
+        "evidence_hash": true,
+        "evidence_id": true,
+        "evidence_required_fields": true,
+        "exact_source_set": true,
+        "expected_observation_state": true,
+        "full_qc_state": true,
+        "independent_args": true,
+        "independent_tool_status": true,
+        "sealed_temporal_result": true,
+        "source_binding": true,
+        "source_hash": true,
+        "time_bounds": true,
+        "tool_args": true,
+        "tool_name": true,
+        "tool_output_consistency": true,
+        "tool_status_oracle": true,
+        "tool_version": true,
+        "unit": true
+      },
+      "errors": [],
+      "evaluator_version": "stage3_evaluator_v1",
+      "passed": true
+    },
+    "evidence": {
+      "dataset_id": "fwi_continuous_water_quality_monitoring",
+      "dataset_version": "GIT_SNAPSHOT_4cfa138e725db541e7ae14b89170909bef7dafb1",
+      "device_id": "UNKNOWN_PHYSICAL_DEVICE",
+      "end_timestamp": "2025-12-14 08:00:00",
+      "evidence_hash": "4cae25da163f7d057828b3f01c389eb97167e6c3fc2cd0afd61ae1771c6cae6c",
+      "evidence_id": "oe_43876076e7d28775c3913d8b",
+      "pond_id": "ara2_0677080b",
+      "qc_state": {
+        "anomaly_present": false,
+        "anomaly_types": [],
+        "continuity_rule": "STAGE3_V1_OPERATIONAL_WINDOW_CONTINUITY_RULE",
+        "observation_state": "VALID",
+        "sensor_evidence_types": [],
+        "sensor_suspect_evidence_present": false
+      },
+      "source_hash": "b67c2ce72f4147e738748c6c4a386ac5fa9a3c6f995665dee7180209a3b53eb2",
+      "source_rows": [
+        {
+          "file": "csv/ara2_0677080b.csv",
+          "row_number": 2,
+          "timestamp": "2025-12-14 02:15:00"
+        },
+        {
+          "file": "csv/ara2_0677080b.csv",
+          "row_number": 3,
+          "timestamp": "2025-12-14 02:30:00"
+        },
+        {
+          "file": "csv/ara2_0677080b.csv",
+          "row_number": 4,
+          "timestamp": "2025-12-14 02:45:00"
+        },
+        {
+          "file": "csv/ara2_0677080b.csv",
+          "row_number": 5,
+          "timestamp": "2025-12-14 03:00:00"
+        },
+        {
+          "file": "csv/ara2_0677080b.csv",
+          "row_number": 6,
+          "timestamp": "2025-12-14 03:15:00"
+        },
+        {
+          "file": "csv/ara2_0677080b.csv",
+          "row_number": 7,
+          "timestamp": "2025-12-14 03:30:00"
+        },
+        {
+          "file": "csv/ara2_0677080b.csv",
+          "row_number": 8,
+          "timestamp": "2025-12-14 03:45:00"
+        },
+        {
+          "file": "csv/ara2_0677080b.csv",
+          "row_number": 9,
+          "timestamp": "2025-12-14 04:00:00"
+        },
+        {
+          "file": "csv/ara2_0677080b.csv",
+          "row_number": 10,
+          "timestamp": "2025-12-14 04:15:00"
+        },
+        {
+          "file": "csv/ara2_0677080b.csv",
+          "row_number": 11,
+          "timestamp": "2025-12-14 04:30:00"
+        },
+        {
+          "file": "csv/ara2_0677080b.csv",
+          "row_number": 12,
+          "timestamp": "2025-12-14 04:45:00"
+        },
+        {
+          "file": "csv/ara2_0677080b.csv",
+          "row_number": 13,
+          "timestamp": "2025-12-14 05:00:00"
+        },
+        {
+          "file": "csv/ara2_0677080b.csv",
+          "row_number": 14,
+          "timestamp": "2025-12-14 05:15:00"
+        },
+        {
+          "file": "csv/ara2_0677080b.csv",
+          "row_number": 15,
+          "timestamp": "2025-12-14 05:30:00"
+        },
+        {
+          "file": "csv/ara2_0677080b.csv",
+          "row_number": 16,
+          "timestamp": "2025-12-14 05:45:00"
+        },
+        {
+          "file": "csv/ara2_0677080b.csv",
+          "row_number": 17,
+          "timestamp": "2025-12-14 06:00:00"
+        },
+        {
+          "file": "csv/ara2_0677080b.csv",
+          "row_number": 18,
+          "timestamp": "2025-12-14 06:15:00"
+        },
+        {
+          "file": "csv/ara2_0677080b.csv",
+          "row_number": 19,
+          "timestamp": "2025-12-14 06:30:00"
+        },
+        {
+          "file": "csv/ara2_0677080b.csv",
+          "row_number": 20,
+          "timestamp": "2025-12-14 06:45:00"
+        },
+        {
+          "file": "csv/ara2_0677080b.csv",
+          "row_number": 21,
+          "timestamp": "2025-12-14 07:00:00"
+        },
+        {
+          "file": "csv/ara2_0677080b.csv",
+          "row_number": 22,
+          "timestamp": "2025-12-14 07:15:00"
+        },
+        {
+          "file": "csv/ara2_0677080b.csv",
+          "row_number": 23,
+          "timestamp": "2025-12-14 07:30:00"
+        },
+        {
+          "file": "csv/ara2_0677080b.csv",
+          "row_number": 24,
+          "timestamp": "2025-12-14 07:45:00"
+        },
+        {
+          "file": "csv/ara2_0677080b.csv",
+          "row_number": 25,
+          "timestamp": "2025-12-14 08:00:00"
+        }
+      ],
+      "start_timestamp": "2025-12-14 02:15:00",
+      "tool_args": {
+        "magnitude_threshold": {
+          "DO": 1.0,
+          "pH": 0.25,
+          "temperature": 1.0
+        },
+        "min_segment": 4,
+        "min_valid": 8
+      },
+      "tool_name": "stage3_single_mean_shift",
+      "tool_output": {
+        "change_detected": true,
+        "change_index": 4,
+        "change_magnitude": -3.2955,
+        "change_timestamp": "2025-12-14 03:15:00",
+        "n_valid": 24,
+        "score": 3.2955,
+        "tool_status": "SUCCESS"
+      },
+      "tool_status": "SUCCESS",
+      "tool_version": "stage3_v1",
+      "unit": "mg/L",
+      "variable": "DO",
+      "window_id": "win_23f7c0f0dc973c4fc7c6bb35"
+    }
+  },
+  {
+    "case_id": "s3iv_4d815d8df43b5cc79d32",
+    "evaluation": {
+      "case_id": "s3iv_4d815d8df43b5cc79d32",
+      "checks": {
+        "case_binding": true,
+        "dataset_identity": true,
+        "derived_observation_state": true,
+        "device_identity": true,
+        "evidence_hash": true,
+        "evidence_id": true,
+        "evidence_required_fields": true,
+        "exact_source_set": true,
+        "expected_observation_state": true,
+        "full_qc_state": true,
+        "independent_args": true,
+        "independent_tool_status": true,
+        "sealed_temporal_result": true,
+        "source_binding": true,
+        "source_hash": true,
+        "time_bounds": true,
+        "tool_args": true,
+        "tool_name": true,
+        "tool_output_consistency": true,
+        "tool_status_oracle": true,
+        "tool_version": true,
+        "unit": true
+      },
+      "errors": [],
+      "evaluator_version": "stage3_evaluator_v1",
+      "passed": true
+    },
+    "evidence": {
+      "dataset_id": "fwi_continuous_water_quality_monitoring",
+      "dataset_version": "GIT_SNAPSHOT_4cfa138e725db541e7ae14b89170909bef7dafb1",
+      "device_id": "UNKNOWN_PHYSICAL_DEVICE",
+      "end_timestamp": "2025-12-17 14:30:00",
+      "evidence_hash": "f0aa16702815313969054712aaa4a5fbd41518f66862615018564879ee2620cd",
+      "evidence_id": "oe_38a3dc9e5acee76067f2942c",
+      "pond_id": "ara2_0677080b",
+      "qc_state": {
+        "anomaly_present": true,
+        "anomaly_types": [
+          "RECORDED_QC_EVENT:DO_jump_>2"
+        ],
+        "continuity_rule": "STAGE3_V1_OPERATIONAL_WINDOW_CONTINUITY_RULE",
+        "observation_state": "ANOMALOUS",
+        "sensor_evidence_types": [
+          "EXPLICIT_PUBLISHER_QC_FLAG"
+        ],
+        "sensor_suspect_evidence_present": true
+      },
+      "source_hash": "072d6447febc390a1fb3c3893788353e28e614b8fcf5461681e7e87f1e50827b",
+      "source_rows": [
+        {
+          "file": "csv/ara2_0677080b.csv",
+          "row_number": 332,
+          "timestamp": "2025-12-17 14:30:00"
+        }
+      ],
+      "start_timestamp": "2025-12-17 14:30:00",
+      "tool_args": {
+        "gap_seconds": 1200,
+        "publisher_qc": true,
+        "zero_artifact": true
+      },
+      "tool_name": "stage3_qc_anomaly_extract",
+      "tool_output": {
+        "affected_rows": [
+          {
+            "file": "csv/ara2_0677080b.csv",
+            "reasons": [
+              "DO_jump_>2"
+            ],
+            "row_number": 332,
+            "timestamp": "2025-12-17 14:30:00"
+          }
+        ],
+        "anomaly_present": true,
+        "anomaly_types": [
+          "RECORDED_QC_EVENT:DO_jump_>2"
+        ],
+        "source_qc_flags": [
+          "DO_jump_>2"
+        ],
+        "tool_status": "SUCCESS"
+      },
+      "tool_status": "SUCCESS",
+      "tool_version": "stage3_v1",
+      "unit": "mg/L",
+      "variable": "DO",
+      "window_id": "win_c598a29baacb89381372eaa5"
+    }
+  },
+  {
+    "case_id": "s3iv_ad5f667dd2e721102e9c",
+    "evaluation": {
+      "case_id": "s3iv_ad5f667dd2e721102e9c",
+      "checks": {
+        "case_binding": true,
+        "dataset_identity": true,
+        "derived_observation_state": true,
+        "device_identity": true,
+        "evidence_hash": true,
+        "evidence_id": true,
+        "evidence_required_fields": true,
+        "exact_source_set": true,
+        "expected_observation_state": true,
+        "full_qc_state": true,
+        "independent_args": true,
+        "independent_tool_status": true,
+        "sealed_temporal_result": true,
+        "source_binding": true,
+        "source_hash": true,
+        "time_bounds": true,
+        "tool_args": true,
+        "tool_name": true,
+        "tool_output_consistency": true,
+        "tool_status_oracle": true,
+        "tool_version": true,
+        "unit": true
+      },
+      "errors": [],
+      "evaluator_version": "stage3_evaluator_v1",
+      "passed": true
+    },
+    "evidence": {
+      "dataset_id": "fwi_continuous_water_quality_monitoring",
+      "dataset_version": "GIT_SNAPSHOT_4cfa138e725db541e7ae14b89170909bef7dafb1",
+      "device_id": "UNKNOWN_PHYSICAL_DEVICE",
+      "end_timestamp": "2025-12-15 14:45:00",
+      "evidence_hash": "6a8e069b9c71f65389cb33703e04a546cf00151961c04c0022b95e8121e54972",
+      "evidence_id": "oe_7cfc3f17a629b81c25d2ee03",
+      "pond_id": "ara2_0677080b",
+      "qc_state": {
+        "anomaly_present": true,
+        "anomaly_types": [
+          "PROGRAMMATIC_ANOMALY:TIMESTAMP_GAP_GT_20_MIN",
+          "RECORDED_QC_EVENT:time_gap_>20min"
+        ],
+        "continuity_rule": "STAGE3_V1_OPERATIONAL_WINDOW_CONTINUITY_RULE",
+        "observation_state": "ANOMALOUS",
+        "sensor_evidence_types": [
+          "EXPLICIT_PUBLISHER_QC_FLAG"
+        ],
+        "sensor_suspect_evidence_present": true
+      },
+      "source_hash": "527981e8caedf1fb080b634a67ae04fdb79d2f5939d31381b56041a0d7107341",
+      "source_rows": [
+        {
+          "file": "csv/ara2_0677080b.csv",
+          "row_number": 146,
+          "timestamp": "2025-12-15 14:15:00"
+        },
+        {
+          "file": "csv/ara2_0677080b.csv",
+          "row_number": 147,
+          "timestamp": "2025-12-15 14:45:00"
+        }
+      ],
+      "start_timestamp": "2025-12-15 14:15:00",
+      "tool_args": {
+        "gap_seconds": 1200,
+        "publisher_qc": true,
+        "zero_artifact": true
+      },
+      "tool_name": "stage3_qc_anomaly_extract",
+      "tool_output": {
+        "affected_rows": [
+          {
+            "file": "csv/ara2_0677080b.csv",
+            "reasons": [
+              "time_gap_>20min"
+            ],
+            "row_number": 146,
+            "timestamp": "2025-12-15 14:15:00"
+          },
+          {
+            "file": "csv/ara2_0677080b.csv",
+            "reasons": [
+              "time_gap_>20min"
+            ],
+            "row_number": 147,
+            "timestamp": "2025-12-15 14:45:00"
+          }
+        ],
+        "anomaly_present": true,
+        "anomaly_types": [
+          "PROGRAMMATIC_ANOMALY:TIMESTAMP_GAP_GT_20_MIN",
+          "RECORDED_QC_EVENT:time_gap_>20min"
+        ],
+        "source_qc_flags": [
+          "time_gap_>20min"
+        ],
+        "tool_status": "SUCCESS"
+      },
+      "tool_status": "SUCCESS",
+      "tool_version": "stage3_v1",
+      "unit": "mg/L",
+      "variable": "DO",
+      "window_id": "win_713a5eafca71c750fb481b42"
+    }
+  },
+  {
+    "case_id": "s3iv_7ad5ad3a8721c64a6247",
+    "evaluation": {
+      "case_id": "s3iv_7ad5ad3a8721c64a6247",
+      "checks": {
+        "case_binding": true,
+        "dataset_identity": true,
+        "derived_observation_state": true,
+        "device_identity": true,
+        "evidence_hash": true,
+        "evidence_id": true,
+        "evidence_required_fields": true,
+        "exact_source_set": true,
+        "expected_observation_state": true,
+        "full_qc_state": true,
+        "independent_args": true,
+        "independent_tool_status": true,
+        "sealed_temporal_result": true,
+        "source_binding": true,
+        "source_hash": true,
+        "time_bounds": true,
+        "tool_args": true,
+        "tool_name": true,
+        "tool_output_consistency": true,
+        "tool_status_oracle": true,
+        "tool_version": true,
+        "unit": true
+      },
+      "errors": [],
+      "evaluator_version": "stage3_evaluator_v1",
+      "passed": true
+    },
+    "evidence": {
+      "dataset_id": "fwi_continuous_water_quality_monitoring",
+      "dataset_version": "GIT_SNAPSHOT_4cfa138e725db541e7ae14b89170909bef7dafb1",
+      "device_id": "UNKNOWN_PHYSICAL_DEVICE",
+      "end_timestamp": "2026-01-09 08:15:00",
+      "evidence_hash": "a78b1f0c6a6f72c66f31f2a68a4cb45fe696213af66658217ca4ef2249ef0200",
+      "evidence_id": "oe_8e95f4c8a643b97922c48d7a",
+      "pond_id": "ara2_0677080b",
+      "qc_state": {
+        "anomaly_present": true,
+        "anomaly_types": [
+          "PROGRAMMATIC_ANOMALY:ZERO_ARTIFACT",
+          "RECORDED_QC_EVENT:DO_<0.1"
+        ],
+        "continuity_rule": "STAGE3_V1_OPERATIONAL_WINDOW_CONTINUITY_RULE",
+        "observation_state": "SENSOR_SUSPECTED",
+        "sensor_evidence_types": [
+          "EXPLICIT_PUBLISHER_QC_FLAG",
+          "PUBLISHER_ZERO_ARTIFACT",
+          "RECORDED_CALIBRATION"
+        ],
+        "sensor_suspect_evidence_present": true
+      },
+      "source_hash": "96d494503effd6b16f0deb9ce2ebf4ea55dc12d99464e3bdf2af80f76b6b167e",
+      "source_rows": [
+        {
+          "file": "csv/Key_Events.csv",
+          "row_number": 12,
+          "timestamp": "9th Jan 2026"
+        },
+        {
+          "file": "csv/ara2_0677080b.csv",
+          "row_number": 1721,
+          "timestamp": "2026-01-09 08:15:00"
+        }
+      ],
+      "start_timestamp": "2026-01-09 08:15:00",
+      "tool_args": {
+        "conflicting_duplicates": true,
+        "handheld_qc": true,
+        "publisher_qc_as_weak": true,
+        "publisher_zero_note": true,
+        "recorded_events": true
+      },
+      "tool_name": "stage3_sensor_suspect_extract",
+      "tool_output": {
+        "affected_rows": [
+          {
+            "file": "csv/Key_Events.csv",
+            "row_number": 12,
+            "timestamp": "9th Jan 2026"
+          },
+          {
+            "file": "csv/ara2_0677080b.csv",
+            "row_number": 1721,
+            "timestamp": "2026-01-09 08:15:00"
+          }
+        ],
+        "evidence_authority": "HARD_RECORDED",
+        "evidence_types": [
+          "EXPLICIT_PUBLISHER_QC_FLAG",
+          "PUBLISHER_ZERO_ARTIFACT",
+          "RECORDED_CALIBRATION"
+        ],
+        "recommended_observation_state": "SENSOR_SUSPECTED",
+        "sensor_suspect_evidence_present": true,
+        "tool_status": "SUCCESS"
+      },
+      "tool_status": "SUCCESS",
+      "tool_version": "stage3_v1",
+      "unit": "mg/L",
+      "variable": "DO",
+      "window_id": "win_d421bccea4f5e8639da0a019"
+    }
+  },
+  {
+    "case_id": "s3iv_8f3a6ab1f45ee161e24a",
+    "evaluation": {
+      "case_id": "s3iv_8f3a6ab1f45ee161e24a",
+      "checks": {
+        "case_binding": true,
+        "dataset_identity": true,
+        "derived_observation_state": true,
+        "device_identity": true,
+        "evidence_hash": true,
+        "evidence_id": true,
+        "evidence_required_fields": true,
+        "exact_source_set": true,
+        "expected_observation_state": true,
+        "full_qc_state": true,
+        "independent_args": true,
+        "independent_tool_status": true,
+        "sealed_temporal_result": true,
+        "source_binding": true,
+        "source_hash": true,
+        "time_bounds": true,
+        "tool_args": true,
+        "tool_name": true,
+        "tool_output_consistency": true,
+        "tool_status_oracle": true,
+        "tool_version": true,
+        "unit": true
+      },
+      "errors": [],
+      "evaluator_version": "stage3_evaluator_v1",
+      "passed": true
+    },
+    "evidence": {
+      "dataset_id": "fwi_continuous_water_quality_monitoring",
+      "dataset_version": "GIT_SNAPSHOT_4cfa138e725db541e7ae14b89170909bef7dafb1",
+      "device_id": "UNKNOWN_PHYSICAL_DEVICE",
+      "end_timestamp": "2026-01-08 01:15:00",
+      "evidence_hash": "f6ebc6057d0b1880feea3c4af6408f1569a4ff311e9527d5c89a6af28b849bbb",
+      "evidence_id": "oe_cb752685ebc2fca1e23a9a91",
+      "pond_id": "ara2_3b2f3973",
+      "qc_state": {
+        "anomaly_present": true,
+        "anomaly_types": [
+          "RECORDED_QC_EVENT:DO_jump_>2"
+        ],
+        "continuity_rule": "STAGE3_V1_OPERATIONAL_WINDOW_CONTINUITY_RULE",
+        "observation_state": "SENSOR_SUSPECTED",
+        "sensor_evidence_types": [
+          "EXPLICIT_PUBLISHER_QC_FLAG",
+          "RECORDED_CALIBRATION"
+        ],
+        "sensor_suspect_evidence_present": true
+      },
+      "source_hash": "1b5713211035c9c454b9151634307306c3e7e2439ca4f12b01e04f0acbfd06af",
+      "source_rows": [
+        {
+          "file": "csv/Key_Events.csv",
+          "row_number": 3,
+          "timestamp": "8th Jan 2026"
+        },
+        {
+          "file": "csv/ara2_3b2f3973.csv",
+          "row_number": 2743,
+          "timestamp": "2026-01-08 00:00:00"
+        },
+        {
+          "file": "csv/ara2_3b2f3973.csv",
+          "row_number": 2744,
+          "timestamp": "2026-01-08 00:15:00"
+        },
+        {
+          "file": "csv/ara2_3b2f3973.csv",
+          "row_number": 2745,
+          "timestamp": "2026-01-08 00:30:00"
+        },
+        {
+          "file": "csv/ara2_3b2f3973.csv",
+          "row_number": 2746,
+          "timestamp": "2026-01-08 00:45:00"
+        },
+        {
+          "file": "csv/ara2_3b2f3973.csv",
+          "row_number": 2747,
+          "timestamp": "2026-01-08 01:00:00"
+        },
+        {
+          "file": "csv/ara2_3b2f3973.csv",
+          "row_number": 2748,
+          "timestamp": "2026-01-08 01:15:00"
+        }
+      ],
+      "start_timestamp": "2026-01-08 00:00:00",
+      "tool_args": {
+        "conflicting_duplicates": true,
+        "handheld_qc": true,
+        "publisher_qc_as_weak": true,
+        "publisher_zero_note": true,
+        "recorded_events": true
+      },
+      "tool_name": "stage3_sensor_suspect_extract",
+      "tool_output": {
+        "affected_rows": [
+          {
+            "file": "csv/Key_Events.csv",
+            "row_number": 3,
+            "timestamp": "8th Jan 2026"
+          },
+          {
+            "file": "csv/ara2_3b2f3973.csv",
+            "row_number": 2743,
+            "timestamp": "2026-01-08 00:00:00"
+          },
+          {
+            "file": "csv/ara2_3b2f3973.csv",
+            "row_number": 2744,
+            "timestamp": "2026-01-08 00:15:00"
+          }
+        ],
+        "evidence_authority": "HARD_RECORDED",
+        "evidence_types": [
+          "EXPLICIT_PUBLISHER_QC_FLAG",
+          "RECORDED_CALIBRATION"
+        ],
+        "recommended_observation_state": "SENSOR_SUSPECTED",
+        "sensor_suspect_evidence_present": true,
+        "tool_status": "SUCCESS"
+      },
+      "tool_status": "SUCCESS",
+      "tool_version": "stage3_v1",
+      "unit": "mg/L",
+      "variable": "DO",
+      "window_id": "win_d553eec6ba8d9081f7e3d1ee"
+    }
+  },
+  {
+    "case_id": "s3iv_6880f6467d220a10821e",
+    "evaluation": {
+      "case_id": "s3iv_6880f6467d220a10821e",
+      "checks": {
+        "case_binding": true,
+        "dataset_identity": true,
+        "derived_observation_state": true,
+        "device_identity": true,
+        "evidence_hash": true,
+        "evidence_id": true,
+        "evidence_required_fields": true,
+        "exact_source_set": true,
+        "expected_observation_state": true,
+        "full_qc_state": true,
+        "independent_args": true,
+        "independent_tool_status": true,
+        "sealed_temporal_result": true,
+        "source_binding": true,
+        "source_hash": true,
+        "time_bounds": true,
+        "tool_args": true,
+        "tool_name": true,
+        "tool_output_consistency": true,
+        "tool_status_oracle": true,
+        "tool_version": true,
+        "unit": true
+      },
+      "errors": [],
+      "evaluator_version": "stage3_evaluator_v1",
+      "passed": true
+    },
+    "evidence": {
+      "dataset_id": "fwi_continuous_water_quality_monitoring",
+      "dataset_version": "GIT_SNAPSHOT_4cfa138e725db541e7ae14b89170909bef7dafb1",
+      "device_id": "UNKNOWN_PHYSICAL_DEVICE",
+      "end_timestamp": "2025-12-14 02:15:00",
+      "evidence_hash": "5502edb38b878fe09bea2bbdbc1651b86d456e6c4aec45b66b70a54047de845a",
+      "evidence_id": "oe_c7b79388f1a68b3d08b20632",
+      "pond_id": "ara2_0677080b",
+      "qc_state": {
+        "anomaly_present": false,
+        "anomaly_types": [],
+        "continuity_rule": "STAGE3_V1_OPERATIONAL_WINDOW_CONTINUITY_RULE",
+        "observation_state": "INSUFFICIENT",
+        "sensor_evidence_types": [],
+        "sensor_suspect_evidence_present": false
+      },
+      "source_hash": "5727c301c8aba1609ca84f408fdfbbcb556e26d2feab2ad330c67d3eb8787c98",
+      "source_rows": [
+        {
+          "file": "csv/ara2_0677080b.csv",
+          "row_number": 2,
+          "timestamp": "2025-12-14 02:15:00"
+        }
+      ],
+      "start_timestamp": "2025-12-14 02:15:00",
+      "tool_args": {
+        "edge_points": 3,
+        "min_valid": 6,
+        "stable_tolerance": {
+          "DO": 0.1,
+          "pH": 0.02,
+          "temperature": 0.1
+        }
+      },
+      "tool_name": "stage3_endpoint_median_trend",
+      "tool_output": {
+        "end_value": null,
+        "n_valid": 1,
+        "slope_per_hour": null,
+        "start_value": null,
+        "time_span_seconds": 0,
+        "tool_status": "INSUFFICIENT",
+        "trend_class": "INSUFFICIENT"
+      },
+      "tool_status": "INSUFFICIENT",
+      "tool_version": "stage3_v1",
+      "unit": "mg/L",
+      "variable": "DO",
+      "window_id": "win_aba7252c0202d3a5d46348b8"
+    }
+  },
+  {
+    "case_id": "s3iv_3ae94c8e57331e98b6a5",
+    "evaluation": {
+      "case_id": "s3iv_3ae94c8e57331e98b6a5",
+      "checks": {
+        "case_binding": true,
+        "dataset_identity": true,
+        "derived_observation_state": true,
+        "device_identity": true,
+        "evidence_hash": true,
+        "evidence_id": true,
+        "evidence_required_fields": true,
+        "exact_source_set": true,
+        "expected_observation_state": true,
+        "full_qc_state": true,
+        "independent_args": true,
+        "independent_tool_status": true,
+        "sealed_temporal_result": true,
+        "source_binding": true,
+        "source_hash": true,
+        "time_bounds": true,
+        "tool_args": true,
+        "tool_name": true,
+        "tool_output_consistency": true,
+        "tool_status_oracle": true,
+        "tool_version": true,
+        "unit": true
+      },
+      "errors": [],
+      "evaluator_version": "stage3_evaluator_v1",
+      "passed": true
+    },
+    "evidence": {
+      "dataset_id": "fwi_continuous_water_quality_monitoring",
+      "dataset_version": "GIT_SNAPSHOT_4cfa138e725db541e7ae14b89170909bef7dafb1",
+      "device_id": "UNKNOWN_PHYSICAL_DEVICE",
+      "end_timestamp": "2025-12-23 10:30:00",
+      "evidence_hash": "cea01a83491ddb31577429367454166d541c39901ac1ac98ae6a7193280577fc",
+      "evidence_id": "oe_a74e916a3f708dc33c9ddd7c",
+      "pond_id": "ara2_3ed4df8e",
+      "qc_state": {
+        "anomaly_present": true,
+        "anomaly_types": [
+          "RECORDED_QC_EVENT:flyover_window"
+        ],
+        "continuity_rule": "STAGE3_V1_OPERATIONAL_WINDOW_CONTINUITY_RULE",
+        "observation_state": "CONFLICTING",
+        "sensor_evidence_types": [
+          "CONFLICTING_DUPLICATE_TIMESTAMP",
+          "EXPLICIT_PUBLISHER_QC_FLAG"
+        ],
+        "sensor_suspect_evidence_present": true
+      },
+      "source_hash": "4d2c2a0e368e4fa762f4dda740b0985b7eee509645769eeac2b06055b2a6c594",
+      "source_rows": [
+        {
+          "file": "csv/ara2_3ed4df8e.csv",
+          "row_number": 887,
+          "timestamp": "2025-12-23 08:30:00"
+        },
+        {
+          "file": "csv/ara2_3ed4df8e.csv",
+          "row_number": 888,
+          "timestamp": "2025-12-23 08:45:00"
+        },
+        {
+          "file": "csv/ara2_3ed4df8e.csv",
+          "row_number": 889,
+          "timestamp": "2025-12-23 09:00:00"
+        },
+        {
+          "file": "csv/ara2_3ed4df8e.csv",
+          "row_number": 890,
+          "timestamp": "2025-12-23 09:15:00"
+        },
+        {
+          "file": "csv/ara2_3ed4df8e.csv",
+          "row_number": 891,
+          "timestamp": "2025-12-23 09:30:00"
+        },
+        {
+          "file": "csv/ara2_3ed4df8e.csv",
+          "row_number": 892,
+          "timestamp": "2025-12-23 09:30:00"
+        },
+        {
+          "file": "csv/ara2_3ed4df8e.csv",
+          "row_number": 893,
+          "timestamp": "2025-12-23 09:45:00"
+        },
+        {
+          "file": "csv/ara2_3ed4df8e.csv",
+          "row_number": 894,
+          "timestamp": "2025-12-23 10:00:00"
+        },
+        {
+          "file": "csv/ara2_3ed4df8e.csv",
+          "row_number": 895,
+          "timestamp": "2025-12-23 10:15:00"
+        },
+        {
+          "file": "csv/ara2_3ed4df8e.csv",
+          "row_number": 896,
+          "timestamp": "2025-12-23 10:30:00"
+        }
+      ],
+      "start_timestamp": "2025-12-23 08:30:00",
+      "tool_args": {
+        "edge_points": 3,
+        "min_valid": 6,
+        "stable_tolerance": {
+          "DO": 0.1,
+          "pH": 0.02,
+          "temperature": 0.1
+        }
+      },
+      "tool_name": "stage3_endpoint_median_trend",
+      "tool_output": {
+        "end_value": null,
+        "n_valid": 10,
+        "slope_per_hour": null,
+        "start_value": null,
+        "time_span_seconds": 0,
+        "tool_status": "CONFLICTING_INPUT",
+        "trend_class": "CONFLICTING"
+      },
+      "tool_status": "CONFLICTING_INPUT",
+      "tool_version": "stage3_v1",
+      "unit": "mg/L",
+      "variable": "DO",
+      "window_id": "win_741fa14d5107de3fd61437c4"
+    }
+  }
+]

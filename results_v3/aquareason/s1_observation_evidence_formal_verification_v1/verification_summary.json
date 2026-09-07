@@ -1,0 +1,134 @@
+{
+  "api_calls": 0,
+  "artifact": "S1_OBSERVATION_EVIDENCE_FORMAL_VERIFICATION_V1",
+  "date_utc": "2026-09-06T12:12:45.974542+00:00",
+  "git_head": "7f0674dcc8ac7bfdf72c5673c377b2dde02f445a",
+  "independent_review": "SEPARATE_ARTIFACT_REQUIRED",
+  "mutation_test_methods": 8,
+  "new_performance_experiments": 0,
+  "protected_inputs_unchanged": true,
+  "python": "3.11.15",
+  "stage3_case_count": 8,
+  "stage3_historical_report_40_roster_available": false,
+  "stage3_historical_summary_byte_exact_match": true,
+  "stage3_historical_summary_semantic_exact_match": true,
+  "stage3_historical_summary_sha256": "0192781459bda17801577c5f9dd59921809a95fc960fcd1d5609718d355bd77e",
+  "stage3_test_classes": {
+    "tests.aquareason.data_and_tools_tests.DataLoaderTests": 9,
+    "tests.aquareason.data_and_tools_tests.GoldenVectorToolTests": 17,
+    "tests.aquareason.evidence_benchmark_evaluator_tests.EvidenceBenchmarkEvaluatorTests": 18,
+    "tests.aquareason.stage3_pipeline_tests.FullStage3PipelineTests": 5
+  },
+  "stage3_tests_passed": 49,
+  "stage3_tests_run": 49,
+  "stage8_existing_execution": {
+    "invalid_attempt": {
+      "included_in_performance": false,
+      "path": "inputs/aquareason_stage8_formal/runtime/formal-run1/B0-attempt1",
+      "provider_rounds_attempted": 1,
+      "status": "INVALID_PROVIDER_TRANSPORT_FAILURE",
+      "transport_error": "PROVIDER_FAILURE: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1032)>"
+    },
+    "invalid_technical_provider_rounds": 1,
+    "selected_runs": {
+      "run1.B0": {
+        "provider_rounds": 32,
+        "records": 32,
+        "selected_attempt": "B0-attempt2",
+        "status": "COMPLETE_API_RUN"
+      },
+      "run1.B1": {
+        "provider_rounds": 32,
+        "records": 32,
+        "selected_attempt": "B1-attempt1",
+        "status": "COMPLETE_API_RUN"
+      },
+      "run1.B2": {
+        "provider_rounds": 64,
+        "records": 32,
+        "selected_attempt": "B2-attempt1",
+        "status": "COMPLETE_API_RUN"
+      },
+      "run1.B3": {
+        "provider_rounds": 64,
+        "records": 32,
+        "selected_attempt": "B3-attempt1",
+        "status": "COMPLETE_API_RUN"
+      },
+      "run1.B4": {
+        "provider_rounds": 64,
+        "records": 32,
+        "selected_attempt": "B4-attempt1",
+        "status": "COMPLETE_API_RUN"
+      },
+      "run2.B0": {
+        "provider_rounds": 32,
+        "records": 32,
+        "selected_attempt": "B0-attempt1",
+        "status": "COMPLETE_API_RUN"
+      },
+      "run2.B1": {
+        "provider_rounds": 32,
+        "records": 32,
+        "selected_attempt": "B1-attempt1",
+        "status": "COMPLETE_API_RUN"
+      },
+      "run2.B2": {
+        "provider_rounds": 64,
+        "records": 32,
+        "selected_attempt": "B2-attempt1",
+        "status": "COMPLETE_API_RUN"
+      },
+      "run2.B3": {
+        "provider_rounds": 64,
+        "records": 32,
+        "selected_attempt": "B3-attempt1",
+        "status": "COMPLETE_API_RUN"
+      },
+      "run2.B4": {
+        "provider_rounds": 64,
+        "records": 32,
+        "selected_attempt": "B4-attempt1",
+        "status": "COMPLETE_API_RUN"
+      },
+      "run3.B0": {
+        "provider_rounds": 32,
+        "records": 32,
+        "selected_attempt": "B0-attempt1",
+        "status": "COMPLETE_API_RUN"
+      },
+      "run3.B1": {
+        "provider_rounds": 32,
+        "records": 32,
+        "selected_attempt": "B1-attempt1",
+        "status": "COMPLETE_API_RUN"
+      },
+      "run3.B2": {
+        "provider_rounds": 64,
+        "records": 32,
+        "selected_attempt": "B2-attempt1",
+        "status": "COMPLETE_API_RUN"
+      },
+      "run3.B3": {
+        "provider_rounds": 64,
+        "records": 32,
+        "selected_attempt": "B3-attempt1",
+        "status": "COMPLETE_API_RUN"
+      },
+      "run3.B4": {
+        "provider_rounds": 64,
+        "records": 32,
+        "selected_attempt": "B4-attempt1",
+        "status": "COMPLETE_API_RUN"
+      }
+    },
+    "valid_baseline_runs": 15,
+    "valid_case_records": 480,
+    "valid_provider_rounds": 768
+  },
+  "stage8_trace_denominator": "32 fixed cases x 3 tool-bearing baselines x 3 repeats = 288 records, not independent cases",
+  "stage8_traces_exact_matched": 288,
+  "stage8_unique_formal_cases": 32,
+  "verification_gate": "PASS",
+  "verification_kind": "bounded executable contract verification, not mathematical proof"
+}

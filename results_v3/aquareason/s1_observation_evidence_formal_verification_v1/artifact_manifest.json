@@ -1,0 +1,15 @@
+{
+  "formal_verification_report.md": "51332d186add5cae0bcde7efe1731a35354cc8a5c6468d945a2cfaccffa91442",
+  "mutation_test_inventory.csv": "d61c0a747ff0b206e2178519bd15f512e1a32819e9e81ed8d90447e4c1c275ed",
+  "protected_input_identity.json": "08dbba1ace12f285c4d8c03d442e1381c82a4fc60ad4acdab7a60cfa914e4701",
+  "stage3_case_checks.csv": "2acb4714a512a9dee20598a558758d8da6528f6659419007dda12de25e1d548b",
+  "stage3_current_summary.json": "0192781459bda17801577c5f9dd59921809a95fc960fcd1d5609718d355bd77e",
+  "stage3_evidence_and_checks.json": "e69cc82ca0312773ba1dfb699aeea7b021148d1aca9639d902fba1ece69c1104",
+  "stage3_test_inventory.csv": "a89fb9c6cb3b9a9f2f63c83dbd52e1a9d31f2ebaa40a79be3345a48edff33e7a",
+  "stage3_tests.log": "5f3298c3fadb90288acde897493f042297f897765623630e395f9c1a6302ceca",
+  "stage3_validation_stdout.log": "0192781459bda17801577c5f9dd59921809a95fc960fcd1d5609718d355bd77e",
+  "stage8_trace_checks.csv": "92b63a0896f3ef5291fd81b5ba30c1320f27ccc1d6f297cb0a2b20d30bf5e889",
+  "supplementary_verification_matrix.csv": "5ba74bb65335e8c9f50618b2a62341b4d98299a147a7a8844b7bf67e82bde941",
+  "verification_summary.json": "5d98958ae41c7e5f18930fa8862ce732d4be20621fa6ce887a587d8988cdf9ed",
+  "verify_s1.py": "6282998da3112e1e73d36bbbc66062bf7807bf69547f33846c7cf2a64ccc2440"
+}

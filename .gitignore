@@ -46,6 +46,9 @@ neo4jWorkDir/
 
 # Data & Storage
 inputs/
+/aquareason_stage8_formal_frozen_v1_bundle/*
+!/aquareason_stage8_formal_frozen_v1_bundle/formal_case_manifest.json
+!/aquareason_stage8_formal_frozen_v1_bundle/formal_static_validation_summary.json
 rag_storage/
 rag_storage_aquaculture/
 examples/input/
